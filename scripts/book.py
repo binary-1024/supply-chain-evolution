@@ -153,7 +153,25 @@ class Book(Atlas):
                              section=b['name']+'　/　'+no+'　'+t['title'],tone=tone)
                     for j,e in enumerate(part):
                         self.anchor('node-'+e['id'],j*360,date(e)+'　'+e['title'],2)
-        for n,part in enumerate(chunks(self.db['incidents'],2)):
+        self.add('risk_guide','risks',section='风险演进')
+        self.anchor('risks',title='风险演进')
+        for mode,label in [('eras','六段历史'),('signals','四组报告数据'),('cve','CVE 编号索引')]:
+            self.add('risk_'+mode,'risk-'+mode,section='风险演进　/　'+label)
+            self.anchor('risk-'+mode,title=label,level=1)
+        for slug,t in self.tracks.items():
+            self.add('risk_track','risk-'+slug,t,section='风险演进　/　'+t['name'],tone=COLORS[t['book']])
+            self.anchor('risk-'+slug,title=t['name'],level=1)
+        for slug,k in self.proofs.items():
+            rows=[r for r in self.records.values() if r['evidence']==slug]
+            pages=(len(rows)+9)//10
+            for i,part in enumerate(chunks(rows,(len(rows)+pages-1)//pages)):
+                self.add('evidence',f'proof-{slug}-{i}',k,part,i+1,pages,section='风险演进　/　'+k['name'])
+                if not i:
+                    self.anchor('proof-'+slug,title='按证据读　·　'+k['name'],level=1)
+                for j,r in enumerate(part):
+                    self.anchor('risk-row-'+r['node'],130+j*60)
+        incidents=sorted(self.incidents.values(),key=lambda i:self.by_id[i['node']]['date'])
+        for n,part in enumerate(chunks(incidents,2)):
             self.add('incidents',f'reports-{n}',part,section='事件档案',tone=ORANGE)
             if not n:
                 self.anchor('incidents',title='事件档案')
@@ -334,9 +352,10 @@ class Book(Atlas):
             self.rule(y+82)
         self.text(L,648,'附录',16,HEAD,GREEN)
         for j,(key,name,count) in enumerate([
-            ('incidents','事件档案','incidents'),('tours','阅读路线','tours'),('comparisons','概念对照','comparisons'),
+            ('risks','风险演进',None),('incidents','事件档案','incidents'),('tours','阅读路线','tours'),('comparisons','概念对照','comparisons'),
             ('cases','教学案例','cases'),('sources','资料索引','sources')]):
-            self.jump(key,L+(j%2)*(CW/2+10),681+30*(j//2),name+'　·　'+str(len(self.db[count])),CW/2-16,11)
+            total=len(self.db[count]) if count else len(self.records)
+            self.jump(key,L+(j%2)*(CW/2+10),681+30*(j//2),name+'　·　'+str(total),CW/2-16,11)
 
     def draw_timeline(self):
         self.text(L,93,'演进年表',26,HEAD,GREEN)
@@ -421,7 +440,11 @@ class Book(Atlas):
         tone=self.sheet.tone
         for j,e in enumerate(items):
             top=68+j*364
-            self.text(L,top+11,date(e)+'　 /　 '+e['kind'],10.6,BOLD,tone)
+            r=self.records.get(e['id'])
+            label=date(e)+'　 /　 '+e['kind']
+            if r:
+                label+='　 /　 '+self.proofs[r['evidence']]['name']+('　'+r['cve'] if r.get('cve') else '')
+            self.text(L,top+11,label,10.6,BOLD,tone,limit=CW-140)
             self.text(R,top+11,'第 '+self.topic_no[t['id']]+' 章　·　'+f'{t["events"].index(e)+1:02}　 /　 '+str(len(t['events'])),9,BODY,MUTED,'right',link='topic-'+t['id'])
             self.text(L,top+43,e['title'],18.5,HEAD,tone,limit=CW)
             self.text(L,top+70,e['question'],12.5,HEAD,INK,limit=CW)
@@ -438,6 +461,8 @@ class Book(Atlas):
                 ref=self.refs[key]
                 self.text(x,y,'['+ref['no']+']',10,BOLD,tone,link='ref-'+key)
                 x+=48
+            if r:
+                self.text(R-135,y,'风险演进',9.5,BOLD,GREEN,'right',link='risk-row-'+e['id'])
             if e['id'] in self.incidents:
                 self.text(R-74,y,'事件档案',9.5,BOLD,ORANGE,'right',link='report-'+e['id'])
             self.text(R,y,'在线阅读 →',9.5,BOLD,tone,'right',link=self.site+'#node/'+e['id'])
@@ -457,6 +482,146 @@ class Book(Atlas):
             nxt=self.topics[(i+1)%len(self.topics)]
             choices=choices[:4]+[('另一条线',nxt['title']+' · '+nxt['question'],'topic-'+nxt['id'])]
             self.summary(442,'延伸阅读',choices)
+
+    def draw_risk_guide(self):
+        self.text(L,92,'风险演进',26,HEAD,GREEN)
+        self.text(R,90,str(len(self.records))+' 条记录　 /　 按问题或证据选读',11,BOLD,MUTED,'right')
+        self.para(L,121,self.risk['intro'],size=11,lead=17)
+        for j,(key,title) in enumerate([('eras','六段历史'),('signals','四组报告数据'),('cve','CVE 编号索引')]):
+            self.jump('risk-'+key,L+j*175,172,title,154,11,HEAD,ORANGE)
+        self.rule(188,color=GREEN)
+        self.text(L,219,'按风险读',16,HEAD,GREEN)
+        self.text(R,218,'点击篇名进入分期解读',9.5,BODY,MUTED,'right')
+        for j,(key,t) in enumerate(self.tracks.items()):
+            y=250+33*j
+            color=COLORS[t['book']]
+            self.text(L,y,t['name'],11.2,HEAD,color)
+            self.jump('risk-'+key,L+124,y,t['question'],CW-124,10.3,BODY,color)
+            self.rule(y+11)
+        self.text(L,496,'按证据读',16,HEAD,GREEN)
+        self.text(R,495,'记录按主要证据归类',9.5,BODY,MUTED,'right')
+        for j,(key,k) in enumerate(self.proofs.items()):
+            y=525+34*j
+            count=sum(r['evidence']==key for r in self.records.values())
+            self.text(L,y,k['name']+'　'+str(count),10.6,HEAD,GREEN)
+            self.jump('proof-'+key,L+100,y,k['note'],CW-100,9.8,BODY,MUTED)
+            self.rule(y+11)
+        self.box(L,691,CW,79)
+        self.para(L+13,715,self.risk['scope'],CW-26,10.2,16,color=MUTED)
+        self.text(L+13,757,'在交互图中选择时期、风险与证据　→',10,BOLD,GREEN,link=self.site+'#risk')
+
+    def draw_risk_eras(self):
+        self.text(L,91,'风险沿什么路径传播？',23,HEAD,GREEN)
+        self.text(R,89,'返回风险目录　→',10,BOLD,ORANGE,'right',link='risks')
+        self.para(L,121,'分期按本册的代表材料组织。新的风险出现后，以往的风险仍然存在。数字链接到正文页。',size=10.5,color=MUTED)
+        for j,era in enumerate(self.risk['eras']):
+            y=164+j*102
+            self.rule(y-19)
+            self.text(L,y,span(era),12,HEAD,ORANGE)
+            self.text(L+104,y,era['title'],13,HEAD,GREEN)
+            end=self.para(L,y+23,era['text'],CW,10.4,16)
+            assert end<=y+57
+            for k,node_id in enumerate(era['nodes']):
+                x=L+(CW+12)*k/3
+                item=self.by_id[node_id]
+                tag=item['title']
+                self.text(x,y+66,tag,9.2,BODY,GREEN,limit=141)
+                self.text(x+159,y+66,self.pages['node-'+node_id],9.5,BOLD,GREEN,'right')
+                self.link(x,y+54,159,17,'node-'+node_id)
+        self.rule(758,color=GREEN)
+
+    def draw_risk_signals(self):
+        self.text(L,93,'四组报告数据',25,HEAD,GREEN)
+        self.text(R,91,'返回风险目录　→',10,BOLD,ORANGE,'right',link='risks')
+        self.para(L,124,'攻击事件、关联包、恶意包与技能样本各有单位，无法拼成一条增长曲线。点篇名核对原报告。',size=10.6,color=MUTED)
+        for j,s in enumerate(self.risk['signals']):
+            y=175+146*j
+            e=self.by_id[s['node']]
+            self.rule(y-20)
+            self.text(L,y,s['window'],10,BOLD,MUTED)
+            self.text(L,y+34,s['figure'],17,HEAD,ORANGE,limit=128)
+            self.text(L,y+56,s['unit'],11,BOLD,ORANGE)
+            self.jump('node-'+s['node'],L+151,y,e['title'],CW-151,13,HEAD)
+            end=self.para(L+151,y+26,s['text'],CW-151,11,17.5)
+            end=self.para(L+151,end+6,e['limit'],CW-151,10.3,16,color=MUTED)
+            assert end<y+131
+        self.rule(729,color=GREEN)
+        self.text(L,761,'继续对读　/　从一条漏洞公告到一次真实攻击　→',11,BOLD,GREEN,link='tour-breach')
+
+    def draw_risk_cve(self):
+        self.text(L,93,'CVE 编号索引',25,HEAD,GREEN)
+        self.text(R,91,'返回风险目录　→',10,BOLD,ORANGE,'right',link='risks')
+        self.para(L,126,'同一编号可以关联多份记录。公告会描述组件缺陷，也可能记录有意加入的恶意内容。按本册记录的日期对读，同一编号下的披露和攻击分别列出。',size=11,lead=18,color=MUTED)
+        self.box(L,176,CW,27)
+        for x,title in [(6,'编号'),(116,'记录日期'),(196,'主要证据'),(268,'对应篇目')]:
+            self.text(L+x,194,title,10,BOLD,GREEN)
+        rows=[(cve,key) for cve,keys in self.cves.items() for key in keys]
+        step=510/len(rows)
+        assert step>26
+        for j,(cve,key) in enumerate(rows):
+            e=self.by_id[key]
+            y=204+(j+.65)*step
+            self.text(L+6,y,cve,10.2,BOLD,GREEN,link=self.site+'#risk/'+cve.lower())
+            self.text(L+116,y,date(e),9.7,BODY,MUTED)
+            self.text(L+196,y,self.proofs[self.records[key]['evidence']]['name'],10,BODY,ORANGE)
+            self.jump('node-'+key,L+268,y,e['title'],CW-275,10,BODY,GREEN)
+            self.rule(y+step*.35)
+        self.jump('compare-exposure',L,755,'对照　/　漏洞、攻击、投毒和故障怎样区分？',CW,11.5,HEAD)
+
+    def draw_risk_track(self,t):
+        color=self.sheet.tone
+        self.text(L,90,t['name'],23,HEAD,color)
+        self.text(R,88,'返回风险目录　→',10,BOLD,ORANGE,'right',link='risks')
+        self.text(L,125,t['question'],13.2,HEAD,INK)
+        y=self.para(L,153,t['intro'],size=10.8,lead=17.4,color=MUTED)
+        assert y<212
+        self.text(L,221,'按时期对读',10,BOLD,color)
+        self.text(R,221,'右侧数字为相应记录的正文页',9.5,BODY,MUTED,'right')
+        sections=list(self.risk_sections(t))
+        step=min((647-239)/len(sections),110 if len(sections)<4 else 125)
+        for i,(era,turn,rows) in enumerate(sections):
+            y=236+i*step
+            self.rule(y)
+            self.text(L,y+17,span(era),10.2,BOLD,color)
+            links={self.pages['node-'+r['node']]:'node-'+r['node'] for r in rows}
+            self.text(L+82,y+17,turn['title'],11.3,HEAD,color,limit=CW-82-30*len(links))
+            for j,(page,target) in enumerate(reversed(links.items())):
+                self.text(R-j*30,y+17,page,9.7,BOLD,color,'right',link=target)
+            last=self.para(L,y+37,turn['text'],CW,10.5,15.8)
+            assert last<=y+step+2,(t['id'],y,last,step)
+        if len(sections)<4:
+            self.rule(y+step)
+            self.jump('compare-'+t['compare'],L,y+step+30,'进一步对照不同类型的证据',CW,11.5,HEAD)
+            self.jump('case-'+t['practice'],L,y+step+57,'练习　/　更换一项证据，再判断能否交付',CW,11.5,HEAD)
+        self.box(L,655,CW,72)
+        self.text(L+13,676,'怎样核实',11.2,BOLD,color)
+        last=self.para(L+13,697,t['verify'],CW-26,10.4,16)
+        assert last<=731
+        self.text(L,754,'延伸阅读',10,BOLD,MUTED)
+        for i,key in enumerate(t['controls']):
+            self.text(L+62+i*150,754,self.by_id[key]['title'],9.6,BOLD,color,limit=144,link='node-'+key)
+
+    def draw_evidence(self,k,rows,part,count):
+        self.text(L,92,k['name'],23,HEAD,GREEN)
+        self.text(L+121,90,f'{part}　/　{count}',10,BODY,MUTED)
+        self.text(R,90,'返回风险目录　→',10,BOLD,ORANGE,'right',link='risks')
+        self.para(L,124,k['note'],size=10.7,color=MUTED)
+        for j,r in enumerate(rows):
+            e=self.by_id[r['node']]
+            y=170+j*60
+            color=COLORS[self.tracks[r['tracks'][0]]['book']]
+            self.rule(y-18)
+            self.text(L,y,date(e),10.2,BOLD,color)
+            self.jump('node-'+r['node'],L+84,y,e['title'],CW-84,11.7,HEAD,color)
+            self.text(L,y+22,self.tracks[r['tracks'][0]]['short'],9.5,BODY,color,limit=80,link='risk-'+r['tracks'][0])
+            self.text(L+84,y+22,r['change'],10.2,BODY,INK,limit=CW-84)
+        if len(rows)<=5:
+            self.summary(170+len(rows)*60+12,'联系上下游',[
+                ('攻击与披露','漏洞、攻击、投毒和故障怎样区分？','compare-exposure'),
+                ('投毒层次','哪些变化会被误称为“大模型投毒”？','compare-poison'),
+                ('核查现场','一次异常回答，能把新版模型交给用户吗？','case-poison')])
+        self.rule(747,color=GREEN)
+        self.text(L,771,'点击左侧风险类型回到分期解读，点击篇名查阅正文与来源。',9.6,BODY,MUTED)
 
     def draw_incidents(self,items):
         for i,inc in enumerate(items):

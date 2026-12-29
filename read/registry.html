@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/registry.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -30,31 +30,44 @@
 <h2>03　软件包与仓库</h2><ol>
 <li><a href="#node-cpan"><time>1995</time>CPAN 上线</a></li>
 <li><a href="#node-pypi"><time>2002</time>Python 包索引提案</a></li>
+<li><a href="#node-rubygems-audit"><time>2013</time>RubyGems 复核仓库里的包</a></li>
 <li><a href="#node-pep438"><time>2013</time>从站外链接到集中托管</a></li>
 <li><a href="#node-simple"><time>2015</time>Python 简单仓库接口</a></li>
 <li><a href="#node-left-pad"><time>2016</time>left-pad 撤包</a></li>
 <li><a href="#node-gh-package"><time>2019</time>GitHub Package Registry 测试版</a></li>
+<li><a href="#node-ua-parser"><time>2021</time>ua-parser-js 的三个恶意版本</a></li>
 <li><a href="#node-torchtriton"><time>2022</time>PyTorch 夜间版依赖事件</a></li>
+<li><a href="#node-pypi-batch"><time>2023</time>PyPI 上批量出现恶意包</a></li>
+<li><a href="#node-num2words"><time>2025</time>PyPI 复盘 num2words 的两次异常发布</a></li>
+<li><a href="#node-npm-token"><time>2025</time>npm 停用经典令牌</a></li>
+<li><a href="#node-litellm"><time>2026</time>LiteLLM 的 PyPI 发布与上游扫描器</a></li>
 <li><a href="#node-pypi-ui"><time>2026</time>PyPI 把来源提示放上项目页</a></li>
 <li><a href="#node-pypi-archives"><time>2026</time>PyPI 收紧归档格式检查</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 03 章</div>
 <h1>软件包与仓库</h1><p>同名的包，来自同一个地方吗？</p></header>
 <p>仓库先帮人找到软件，再替机器回答哪些文件可以下载。索引、文件托管与发布者身份是三层信息。包名可以相同，登记它的服务、实际返回的文件和维护它的人都可能不同。</p>
-<details class="in-page"><summary>本章目录 · 9 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
 <li><a href="#node-cpan"><time>1995.10</time>CPAN 上线</a></li>
 <li><a href="#node-pypi"><time>2002.10.24</time>Python 包索引提案</a></li>
+<li><a href="#node-rubygems-audit"><time>2013.01.31</time>RubyGems 复核仓库里的包</a></li>
 <li><a href="#node-pep438"><time>2013.03.15</time>从站外链接到集中托管</a></li>
 <li><a href="#node-simple"><time>2015.09.04</time>Python 简单仓库接口</a></li>
 <li><a href="#node-left-pad"><time>2016.03.22</time>left-pad 撤包</a></li>
 <li><a href="#node-gh-package"><time>2019.05.10</time>GitHub Package Registry 测试版</a></li>
+<li><a href="#node-ua-parser"><time>2021.10.22</time>ua-parser-js 的三个恶意版本</a></li>
 <li><a href="#node-torchtriton"><time>2022.12.31</time>PyTorch 夜间版依赖事件</a></li>
+<li><a href="#node-pypi-batch"><time>2023.02.27</time>PyPI 上批量出现恶意包</a></li>
+<li><a href="#node-num2words"><time>2025.07.31</time>PyPI 复盘 num2words 的两次异常发布</a></li>
+<li><a href="#node-npm-token"><time>2025.12.09</time>npm 停用经典令牌</a></li>
+<li><a href="#node-litellm"><time>2026.03.24</time>LiteLLM 的 PyPI 发布与上游扫描器</a></li>
 <li><a href="#node-pypi-ui"><time>2026.11.06</time>PyPI 把来源提示放上项目页</a></li>
 <li><a href="#node-pypi-archives"><time>2026.11.18</time>PyPI 收紧归档格式检查</a></li>
 </ol></details>
 <section class="passage" id="node-cpan" tabindex="-1">
 <div class="passage-top"><time datetime="1995-10">1995.10</time>发布<a href="#node-cpan" aria-label="定位到CPAN 上线">本节链接</a></div>
-<h2>CPAN 上线</h2><p class="asking">想复用一个陌生作者的模块，要去哪里找？</p><p>CPAN 从 1995 年 10 月起在线提供 Perl 资源。分发包、模块与作者有各自的组织方式，镜像让更多用户能取得归档。集中查找和分散下载可以同时存在。</p>
+<h2>CPAN 上线</h2>
+<p class="asking">想复用一个陌生作者的模块，要去哪里找？</p><p>CPAN 从 1995 年 10 月起在线提供 Perl 资源。分发包、模块与作者有各自的组织方式，镜像让更多用户能取得归档。集中查找和分散下载可以同时存在。</p>
 <h3>举个例子</h3><p>一个分发包里可能有几个模块。排查某个模块的来源时，先定位包含它的发行包，再找到上传记录与取得文件的镜像。</p>
 <div class="note-box"><b>证据边界</b><p>模块名、发行包名和作者标识的粒度不同。搜索返回第一个同名结果，仍需核对具体文件。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -67,7 +80,8 @@
 </section>
 <section class="passage" id="node-pypi" tabindex="-1">
 <div class="passage-top"><time datetime="2002-10-24">2002.10.24</time>规范<a href="#node-pypi" aria-label="定位到Python 包索引提案">本节链接</a></div>
-<h2>Python 包索引提案</h2><p class="asking">登记一项软件和保存一份文件有什么差别？</p><p>PEP 301 提出用中心索引登记 Distutils 的包元数据，描述了项目、版本、用户角色和注册命令。用户可以从一处查询许多作者维护的软件。</p>
+<h2>Python 包索引提案</h2>
+<p class="asking">登记一项软件和保存一份文件有什么差别？</p><p>PEP 301 提出用中心索引登记 Distutils 的包元数据，描述了项目、版本、用户角色和注册命令。用户可以从一处查询许多作者维护的软件。</p>
 <h3>举个例子</h3><p>登记表记载项目作者和下载地址。假如作者迁移网站，索引仍会告诉你这个版本曾经存在，地址却未必还能取到文件。</p>
 <div class="note-box"><b>证据边界</b><p>日期取提案创建日。登记元数据不能代替保存发行物，也不等于后来 PyPI 的完整实现。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -77,9 +91,26 @@
 <a href="../index.html#tour/install">路线 · 安装来源 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-rubygems-audit" tabindex="-1">
+<div class="passage-top"><time datetime="2013-01-31">2013.01.31</time>事件<a href="#node-rubygems-audit" aria-label="定位到RubyGems 复核仓库里的包">本节链接</a></div>
+<h2>RubyGems 复核仓库里的包</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#artifact">托管与模型文件</a>
+</div>
+<p class="asking">怎样查明仓库失守时，已经发布的包有没有变？</p><p>RubyGems 在 1 月 30 日发生安全事件，次日公开文件核验过程。团队从存储中取回 gem 文件，整理校验值，并用此前保有的外部副本等材料交叉检查，报告未发现发行包遭到篡改。</p>
+<h3>举个例子</h3><p>事故之后重新计算的一组摘要，能记录当前状态。只有再找到事前留存的值，才有时间上的对照。</p>
+<div class="note-box"><b>证据边界</b><p>结论限定于团队检查的 gem 文件。账户、后台服务和某次下载是否受影响各有不同证据。</p></div>
+<div class="paired"><b>事件对读</b><p>平台遭入侵后，两份调查分别说明公开文件是否有改动迹象。需要辨认两次声明各自覆盖的资源。</p><a class="arrow-link" href="loading.html#node-hf-incident">Hugging Face 平台披露　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[316]</span><a href="https://blog.rubygems.org/2013/01/31/data-verification.html" target="_blank" rel="noopener noreferrer">RubyGems · Data Verification ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/rubygems-audit">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-pep438" tabindex="-1">
 <div class="passage-top"><time datetime="2013-03-15">2013.03.15</time>规范<a href="#node-pep438" aria-label="定位到从站外链接到集中托管">本节链接</a></div>
-<h2>从站外链接到集中托管</h2><p class="asking">安装工具跟着链接离开索引时，多信任了谁？</p><p>PEP 438 讨论 Python 包文件散落在外站的问题，提出分阶段调整索引和安装器对外部链接的处理。项目索引页面、托管服务与实际下载端点由此被明确区分。</p>
+<h2>从站外链接到集中托管</h2>
+<p class="asking">安装工具跟着链接离开索引时，多信任了谁？</p><p>PEP 438 讨论 Python 包文件散落在外站的问题，提出分阶段调整索引和安装器对外部链接的处理。项目索引页面、托管服务与实际下载端点由此被明确区分。</p>
 <h3>举个例子</h3><p>两个安装任务都查询同一个索引。一个文件直接从索引托管处取得，另一个还访问作者网站，后者多依赖了一个站点的可用性与控制权。</p>
 <div class="note-box"><b>证据边界</b><p>这份历史方案后来被 PEP 470 取代。它解释当时的迁移讨论，不能当作今天安装器行为的说明书。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -90,7 +121,8 @@
 </section>
 <section class="passage" id="node-simple" tabindex="-1">
 <div class="passage-top"><time datetime="2015-09-04">2015.09.04</time>规范<a href="#node-simple" aria-label="定位到Python 简单仓库接口">本节链接</a></div>
-<h2>Python 简单仓库接口</h2><p class="asking">包名换了大小写，就成了新项目吗？</p><p>PEP 503 记录了简单仓库接口。规范化名称时将字母转成小写，并把连续的点、下划线和连字符折为一个连字符。每个项目页面再列出可选文件。</p>
+<h2>Python 简单仓库接口</h2>
+<p class="asking">包名换了大小写，就成了新项目吗？</p><p>PEP 503 记录了简单仓库接口。规范化名称时将字母转成小写，并把连续的点、下划线和连字符折为一个连字符。每个项目页面再列出可选文件。</p>
 <h3>举个例子</h3><p>在这套规则里，Blue_Tea 与 blue.tea 会得到同一个查询名 blue-tea。审计表应保留原始拼写，并用规范化值辅助关联。</p>
 <div class="note-box"><b>证据边界</b><p>规则有生态边界。同一个规范化名字出现在两个独立仓库中，不能据此推断两边发布者相同。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -103,7 +135,11 @@
 </section>
 <section class="passage" id="node-left-pad" tabindex="-1">
 <div class="passage-top"><time datetime="2016-03-22">2016.03.22</time>事件<a href="#node-left-pad" aria-label="定位到left-pad 撤包">本节链接</a></div>
-<h2>left-pad 撤包</h2><p class="asking">少了一个小包，为什么很多项目同时构建失败？</p><p>npm 记录了作者撤下多个包后，依赖 left-pad 的项目和它们的下游出现大量安装失败。直接引用者只占传播路径的一部分，仓库后来恢复了相关版本。</p>
+<h2>left-pad 撤包</h2>
+<div class="risk-meta"><b>中断复盘</b>
+<a href="risks.html#outage">可用性中断</a>
+</div>
+<p class="asking">少了一个小包，为什么很多项目同时构建失败？</p><p>npm 记录了作者撤下多个包后，依赖 left-pad 的项目和它们的下游出现大量安装失败。直接引用者只占传播路径的一部分，仓库后来恢复了相关版本。</p>
 <h3>举个例子</h3><p>同一项目在保留缓存的电脑上构建成功，在全新机器上失败。对照安装日志后发现，两台机器需要同一个文件，只有后者尝试重新下载。</p>
 <div class="note-box"><b>证据边界</b><p>这里发生的是可用性中断。锁定版本能指明缺少哪一份，无法让已撤下的文件自动重新出现。</p></div>
 <div class="paired"><b>事件对读</b><p>一边缺少预期文件，另一边出现非预期候选。只保留包名都会丢失关键条件。</p><a class="arrow-link" href="registry.html#node-torchtriton">PyTorch 夜间版依赖事件　→</a></div>
@@ -116,7 +152,8 @@
 </section>
 <section class="passage" id="node-gh-package" tabindex="-1">
 <div class="passage-top"><time datetime="2019-05-10">2019.05.10</time>发布<a href="#node-gh-package" aria-label="定位到GitHub Package Registry 测试版">本节链接</a></div>
-<h2>GitHub Package Registry 测试版</h2><p class="asking">代码和包放在同一个平台，身份就能对应吗？</p><p>GitHub 宣布测试包托管服务，把代码协作与软件分发放在同一平台。仓库协作人员可以在相近的界面管理源码和包，用户也更容易找到项目上下文。</p>
+<h2>GitHub Package Registry 测试版</h2>
+<p class="asking">代码和包放在同一个平台，身份就能对应吗？</p><p>GitHub 宣布测试包托管服务，把代码协作与软件分发放在同一平台。仓库协作人员可以在相近的界面管理源码和包，用户也更容易找到项目上下文。</p>
 <h3>举个例子</h3><p>团队允许所有成员读源码，只允许发布工作流写入包仓库。检查时分别列出两处的读写主体，确认实际权限符合设计。</p>
 <div class="note-box"><b>证据边界</b><p>项目页面上的关联有助于导航。要证明某个包确实由该仓库的某次提交构建，还需要能对应到文件的构建记录。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -125,9 +162,32 @@
 <a href="../index.html#node/gh-package">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-ua-parser" tabindex="-1">
+<div class="passage-top"><time datetime="2021-10-22">2021.10.22</time>事件<a href="#node-ua-parser" aria-label="定位到ua-parser-js 的三个恶意版本">本节链接</a></div>
+<h2>ua-parser-js 的三个恶意版本</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+<a class="cve" href="risks.html#cve-2021-4229">CVE-2021-4229</a>
+</div>
+<p class="asking">一个包有三条版本线被波及，应该把它们连成一个区间吗？</p><p>GitHub 审核的公告列出 ua-parser-js 的 0.7.29、0.8.0、1.0.0 三个带恶意代码的版本，并逐一给出后续版本。该事件有 CVE-2021-4229 编号，公告描述的是被加入包中的恶意内容。</p>
+<h3>举个例子</h3><p>若把三个版本连成从最小到最大的单一区间，会把中间未列入的版本也算进去。复核应逐个比对。</p>
+<div class="note-box"><b>证据边界</b><p>公告能界定哪些版本有问题。是否安装、是否运行及实际损失都要另查。</p></div>
+<div class="paired"><b>事件对读</b><p>两起都有 CVE 编号。前者是三个版本中的恶意改动，后者是特定组件存在可触发的缺陷。</p><a class="arrow-link" href="inventory.html#node-log4j">Log4j 的组件边界　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[331]</span><a href="https://github.com/advisories/GHSA-pjwm-rvh2-c87w" target="_blank" rel="noopener noreferrer">GitHub · Embedded malware in ua-parser-js · GHSA-pjwm-rvh2-c87w ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/ua-parser">在图谱中打开 ↗</a>
+<a href="../index.html#tour/breach">路线 · 漏洞与攻击 ↗</a>
+<a href="../index.html#compare/exposure">对照 · 漏洞与攻击 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-torchtriton" tabindex="-1">
 <div class="passage-top"><time datetime="2022-12-31">2022.12.31</time>事件<a href="#node-torchtriton" aria-label="定位到PyTorch 夜间版依赖事件">本节链接</a></div>
-<h2>PyTorch 夜间版依赖事件</h2><p class="asking">都是 PyTorch，为什么只追查一部分安装？</p><p>PyTorch 公告把范围限定在 12 月 25 日至 30 日间，Linux 上经 pip 安装的特定夜间版。外部索引出现了与其依赖同名的包。公告同时明确，稳定版用户不在这次影响范围内。</p>
+<h2>PyTorch 夜间版依赖事件</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">都是 PyTorch，为什么只追查一部分安装？</p><p>PyTorch 公告把范围限定在 12 月 25 日至 30 日间，Linux 上经 pip 安装的特定夜间版。外部索引出现了与其依赖同名的包。公告同时明确，稳定版用户不在这次影响范围内。</p>
 <h3>举个例子</h3><p>两份训练环境清单都只写了 PyTorch。一份记录稳定版，另一份保留夜间版安装日志。后者还要对照实际解析到的文件与索引来源。</p>
 <div class="note-box"><b>证据边界</b><p>不能从框架名称推断全部模型受影响。训练环境暴露、权重发生变化和部署端受影响，分别需要独立证据。</p></div>
 <div class="paired"><b>事件对读</b><p>两个案例都从安装失败或异常开始。核对文件是否能取得之后，还要核对是否取得了预期文件。</p><a class="arrow-link" href="registry.html#node-left-pad">left-pad 撤包　→</a></div>
@@ -139,9 +199,73 @@
 <a href="../index.html#case/package">案例 · 同名依赖 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-pypi-batch" tabindex="-1">
+<div class="passage-top"><time datetime="2023-02-27">2023.02.27</time>事件<a href="#node-pypi-batch" aria-label="定位到PyPI 上批量出现恶意包">本节链接</a></div>
+<h2>PyPI 上批量出现恶意包</h2>
+<div class="risk-meta"><b>样本观测</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">大量新名字同时出现，应该按包名还是按事件统计？</p><p>Sonatype 报告在 PyPI 观察到数批恶意包。它们名称各异，描述却高度相似，仓库管理员陆续移除这些发布。与接管一个知名项目相比，这类样本依靠大量新条目进入公共索引。</p>
+<h3>举个例子</h3><p>清理记录中有几百个包名，复核者先按相同来源和共同特征归组，再分别核查本地是否下载。</p>
+<div class="note-box"><b>证据边界</b><p>报告记录了仓库中的样本。包名个数、独立活动数与受影响安装量口径不同。</p></div>
+<div class="paired"><b>事件对读</b><p>大量新包和既有包的新版本都可出现在同一索引中，但它们借用既有项目信任的方式不同。</p><a class="arrow-link" href="registry.html#node-num2words">PyPI 复盘 num2words 的两次异常发布　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[334]</span><a href="https://www.sonatype.com/blog/attacker-floods-pypi-with-450-malicious-packages-that-drop-windows-trojan-via-dropbox" target="_blank" rel="noopener noreferrer">Sonatype · Attacker Floods PyPI With 1000s of Malicious Packages That Drop Windows Trojan Via Dropbox ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-batch">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-num2words" tabindex="-1">
+<div class="passage-top"><time datetime="2025-07-31">2025.07.31</time>事件<a href="#node-num2words" aria-label="定位到PyPI 复盘 num2words 的两次异常发布">本节链接</a></div>
+<h2>PyPI 复盘 num2words 的两次异常发布</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">平台本身没有被攻破，为什么仍会出现恶意版本？</p><p>PyPI 在事件报告中说，四个用户账户遭到钓鱼攻击，攻击者上传了 num2words 的两个版本。平台处置了相关账户与令牌，移除这两个版本，并说明此次攻击没有攻破 PyPI 平台本身。</p>
+<h3>举个例子</h3><p>一份通报同时提到账户数、令牌数和发布数。调查人员需要把每次发布还原到具体包和时间。</p>
+<div class="note-box"><b>证据边界</b><p>日期取事件报告。不能按受损账户数直接推算被修改的包数，也不能把账户失守改写为平台失守。</p></div>
+<div class="paired"><b>事件对读</b><p>一边是用户账户失守且发生异常发布，另一边是仓库遭遇安全事件后复核存量文件。</p><a class="arrow-link" href="registry.html#node-rubygems-audit">RubyGems 复核仓库里的包　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[339]</span><a href="https://blog.pypi.org/posts/2025-07-31-incident-report-phishing-attack/" target="_blank" rel="noopener noreferrer">PyPI · Incident Report · Phishing Attack ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/num2words">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-npm-token" tabindex="-1">
+<div class="passage-top"><time datetime="2025-12-09">2025.12.09</time>实践<a href="#node-npm-token" aria-label="定位到npm 停用经典令牌">本节链接</a></div>
+<h2>npm 停用经典令牌</h2>
+<p class="asking">平台宣布收紧凭据以后，怎么确认一项旧权限已经退出？</p><p>GitHub 在变更日志中宣布撤销 npm 经典令牌，并介绍基于会话的登录方式与细粒度令牌管理。此前的安全计划说明了意图，这次记录给出了平台执行变更的时间点。</p>
+<h3>举个例子</h3><p>自动发布台账里仍写着一枚旧令牌。复核者另查迁移后的发布主体、权限范围和成功上传记录。</p>
+<div class="note-box"><b>证据边界</b><p>撤销特定类型的长期令牌不能覆盖所有账户与流程风险。旧版发行物也不会因此自动恢复可信。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[343]</span><a href="https://blog.github.com/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available/" target="_blank" rel="noopener noreferrer">GitHub · npm classic tokens revoked, session-based auth and CLI token management now available ↗</a></li>
+<li><span>[026]</span><a href="https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/" target="_blank" rel="noopener noreferrer">GitHub · Our plan for a more secure npm supply chain ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/npm-token">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-litellm" tabindex="-1">
+<div class="passage-top"><time datetime="2026-03-24">2026.03.24</time>事件<a href="#node-litellm" aria-label="定位到LiteLLM 的 PyPI 发布与上游扫描器">本节链接</a></div>
+<h2>LiteLLM 的 PyPI 发布与上游扫描器</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+<a href="risks.html#delivery">构建与更新攻击</a>
+</div>
+<p class="asking">模型调用出现供应链告警，先查模型还是先查网关？</p><p>Snyk 报告，3 月 24 日在 PyPI 发现 LiteLLM 1.82.7 与 1.82.8 含有恶意代码。Snyk 与 ReversingLabs 将异常发布与此前 Trivy 事件波及的构建环境、发布凭据联系起来。</p>
+<h3>举个例子</h3><p>内部网关的模型名称没变，部署镜像却升级了 Python 包。先找镜像实际包含的包文件，再对照当时的运行范围。</p>
+<div class="note-box"><b>证据边界</b><p>这条关联来自研究团队的调查。它涉及模型调用软件，不能证明网关背后的大模型参数被投毒。</p></div>
+<div class="paired"><b>事件对读</b><p>安全工具告警和下游包异常是两种证据。跨项目关联来自调查报告，确认本地影响还要查两侧的时间线。</p><a class="arrow-link" href="build.html#node-trivy">Trivy 扫描器与配套动作遭到篡改　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[345]</span><a href="https://snyk.io/blog/poisoned-security-scanner-backdooring-litellm/" target="_blank" rel="noopener noreferrer">Snyk · How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM ↗</a></li>
+<li><span>[346]</span><a href="https://www.reversinglabs.com/blog/appsec-weaponized-trivylitellm" target="_blank" rel="noopener noreferrer">ReversingLabs · When AppSec is weaponized · Inside the Trivy–LiteLLM attack ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/litellm">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-pypi-ui" tabindex="-1">
 <div class="passage-top"><time datetime="2026-11-06">2026.11.06</time>发布<a href="#node-pypi-ui" aria-label="定位到PyPI 把来源提示放上项目页">本节链接</a></div>
-<h2>PyPI 把来源提示放上项目页</h2><p class="asking">包页面上没有来源证明，说明了什么？</p><p>PyPI 更新项目页面，把不同文件的来源信息和警告放在更容易找到的位置。界面将缺少可验证来源与某些异常的发布情形分开提示。</p>
+<h2>PyPI 把来源提示放上项目页</h2>
+<p class="asking">包页面上没有来源证明，说明了什么？</p><p>PyPI 更新项目页面，把不同文件的来源信息和警告放在更容易找到的位置。界面将缺少可验证来源与某些异常的发布情形分开提示。</p>
 <h3>举个例子</h3><p>同一版本先上传源码包，再补发适配某个平台的 wheel。只看版本页的项目名称，会漏掉两个文件的上传时间与证明差别。</p>
 <div class="note-box"><b>证据边界</b><p>缺少证明的直接含义是无法借这份材料核实来源。是否存在恶意内容，要另行检查。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -152,7 +276,8 @@
 </section>
 <section class="passage" id="node-pypi-archives" tabindex="-1">
 <div class="passage-top"><time datetime="2026-11-18">2026.11.18</time>发布<a href="#node-pypi-archives" aria-label="定位到PyPI 收紧归档格式检查">本节链接</a></div>
-<h2>PyPI 收紧归档格式检查</h2><p class="asking">同一份文件，两个解包工具看到的内容会相同吗？</p><p>PyPI 说明其逐步拒收部分旧式 V7 tar 源码包，以及带有可能造成解析歧义的归档注释的 wheel。仓库开始在上传环节缩小不同解析器可能产生分歧的空间。</p>
+<h2>PyPI 收紧归档格式检查</h2>
+<p class="asking">同一份文件，两个解包工具看到的内容会相同吗？</p><p>PyPI 说明其逐步拒收部分旧式 V7 tar 源码包，以及带有可能造成解析歧义的归档注释的 wheel。仓库开始在上传环节缩小不同解析器可能产生分歧的空间。</p>
 <h3>举个例子</h3><p>仓库检查器与安装器拿到相同字节。若两者对目录边界的解释不同，检查器列出的文件表就不能完整说明安装结果。</p>
 <div class="note-box"><b>证据边界</b><p>摘要一致只解决字节是否一致的问题。这次规则收紧针对特定格式，不保证所有解析器对所有输入都一致。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

@@ -82,6 +82,35 @@ def main():
     for t in db['comparisons']:
         for row in t['rows']:
             assert all(flatten(v) in chunks[b.pages['compare-'+t['id']]] for v in row['cells'])
+    for key,t in b.tracks.items():
+        page=b.pages['risk-'+key]
+        assert page in targets[b.pages['risks']] and b.pages['risks'] in targets[page]
+        for field in ('name','question','intro','verify'):
+            assert flatten(t[field]) in chunks[page],(key,field)
+        for _,turn,rows in b.risk_sections(t):
+            assert all(flatten(v) in chunks[page] for v in turn.values()),turn
+            assert all(b.pages['node-'+r['node']] in targets[page] for r in rows),key
+        for target in t['controls']:
+            assert b.pages['node-'+target] in targets[page]
+        if len(t['turns'])<4:
+            assert '再判断能否交付' in chunks[page]
+    for key,r in b.records.items():
+        page=b.pages['risk-row-'+key]
+        body=b.pages['node-'+key]
+        assert page in targets[body] and body in targets[page],key
+        assert flatten(r['change']) in chunks[page],key
+        assert b.proofs[r['evidence']]['name'] in chunks[body],key
+        if 'cve' in r:
+            assert r['cve'] in chunks[body] and r['cve'] in chunks[b.pages['risk-cve']]
+            assert body in targets[b.pages['risk-cve']]
+    for s in b.risk['signals']:
+        page=b.pages['risk-signals']
+        assert all(flatten(s[k]) in chunks[page] for k in ('window','figure','unit','text')),s
+        assert b.pages['node-'+s['node']] in targets[page]
+    for key,inc in b.incidents.items():
+        page=b.pages['report-'+key]
+        assert b.pages['node-'+key] in targets[page]
+        assert all(flatten(inc[k]) in chunks[page] for k in ('subject','question','evidence','relation')),key
     print(f'PDF OK · {len(doc)} pages, {len(plan)} bookmarks, {sum(map(len,targets.values()))} links')
     print(f'{len(b.events)} articles, {len(b.refs)} original sources, {len(db["cases"])} cases checked')
 

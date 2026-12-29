@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/tools.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -34,8 +34,11 @@
 <li><a href="#node-computer-use"><time>2024</time>通过图形界面使用电脑</a></li>
 <li><a href="#node-mcp"><time>2024</time>模型上下文协议公开</a></li>
 <li><a href="#node-mcp-march"><time>2025</time>MCP 加入工具注解与授权框架</a></li>
+<li><a href="#node-tool-poison"><time>2025</time>MCP 工具描述投毒</a></li>
+<li><a href="#node-mcp-inspector"><time>2025</time>MCP Inspector 的代理认证漏洞</a></li>
 <li><a href="#node-mcp-june"><time>2025</time>MCP 区分资源服务与授权服务</a></li>
 <li><a href="#node-mcp-registry"><time>2025</time>MCP 官方注册表预览</a></li>
+<li><a href="#node-postmark-mcp"><time>2025</time>postmark-mcp 的异常收件人</a></li>
 <li><a href="#node-mcp-code"><time>2025</time>让代码组合 MCP 工具</a></li>
 <li><a href="#node-mcp-nov"><time>2025</time>MCP 引入增量同意与实验性任务</a></li>
 <li><a href="#node-mcp-apps"><time>2026</time>MCP Apps 把界面带进对话</a></li>
@@ -45,15 +48,18 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 14 章</div>
 <h1>工具与协议</h1><p>同名工具换了服务端，原来的批准还算数吗？</p></header>
 <p>从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。</p>
-<details class="in-page"><summary>本章目录 · 13 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 16 篇</summary><ol>
 <li><a href="#node-toolformer"><time>2023.02.09</time>Toolformer 学习调用时机</a></li>
 <li><a href="#node-plugins"><time>2023.03.23</time>ChatGPT 插件试验</a></li>
 <li><a href="#node-function"><time>2023.06.13</time>函数调用给出结构化参数</a></li>
 <li><a href="#node-computer-use"><time>2024.10.22</time>通过图形界面使用电脑</a></li>
 <li><a href="#node-mcp"><time>2024.11.25</time>模型上下文协议公开</a></li>
 <li><a href="#node-mcp-march"><time>2025.03.26</time>MCP 加入工具注解与授权框架</a></li>
+<li><a href="#node-tool-poison"><time>2025.04.01</time>MCP 工具描述投毒</a></li>
+<li><a href="#node-mcp-inspector"><time>2025.06.13</time>MCP Inspector 的代理认证漏洞</a></li>
 <li><a href="#node-mcp-june"><time>2025.06.18</time>MCP 区分资源服务与授权服务</a></li>
 <li><a href="#node-mcp-registry"><time>2025.09.08</time>MCP 官方注册表预览</a></li>
+<li><a href="#node-postmark-mcp"><time>2025.09.25</time>postmark-mcp 的异常收件人</a></li>
 <li><a href="#node-mcp-code"><time>2025.11.04</time>让代码组合 MCP 工具</a></li>
 <li><a href="#node-mcp-nov"><time>2025.11.25</time>MCP 引入增量同意与实验性任务</a></li>
 <li><a href="#node-mcp-apps"><time>2026.01.26</time>MCP Apps 把界面带进对话</a></li>
@@ -62,7 +68,8 @@
 </ol></details>
 <section class="passage" id="node-toolformer" tabindex="-1">
 <div class="passage-top"><time datetime="2023-02-09">2023.02.09</time>论文<a href="#node-toolformer" aria-label="定位到Toolformer 学习调用时机">本节链接</a></div>
-<h2>Toolformer 学习调用时机</h2><p class="asking">什么时候把问题交给计算器，由谁来选？</p><p>Toolformer 研究让模型学习什么时候调用哪个 API、传入什么参数，以及怎样利用返回结果。模型开始参与选择外部依赖，应用仍需提供可以实际调用的工具。</p>
+<h2>Toolformer 学习调用时机</h2>
+<p class="asking">什么时候把问题交给计算器，由谁来选？</p><p>Toolformer 研究让模型学习什么时候调用哪个 API、传入什么参数，以及怎样利用返回结果。模型开始参与选择外部依赖，应用仍需提供可以实际调用的工具。</p>
 <h3>举个例子</h3><p>助手处理一个含税价格问题。模型可以选择计算器，也可以依赖自己的估算。保存实际调用记录才能说明数字从何而来。</p>
 <div class="note-box"><b>证据边界</b><p>学会了选择工具，不意味着模型已核验工具的实现来源、输入敏感性或用户是否批准这次调用。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -75,7 +82,8 @@
 </section>
 <section class="passage" id="node-plugins" tabindex="-1">
 <div class="passage-top"><time datetime="2023-03-23">2023.03.23</time>发布<a href="#node-plugins" aria-label="定位到ChatGPT 插件试验">本节链接</a></div>
-<h2>ChatGPT 插件试验</h2><p class="asking">给对话接入外部服务，谁会收到问题中的内容？</p><p>OpenAI 发布 ChatGPT 插件试验，允许产品从外部服务获取信息、进行计算或使用第三方功能。服务提供者由此可能接收从用户请求中提取的参数。</p>
+<h2>ChatGPT 插件试验</h2>
+<p class="asking">给对话接入外部服务，谁会收到问题中的内容？</p><p>OpenAI 发布 ChatGPT 插件试验，允许产品从外部服务获取信息、进行计算或使用第三方功能。服务提供者由此可能接收从用户请求中提取的参数。</p>
 <h3>举个例子</h3><p>助手查询附近的书店。城市和街区可能足够，完整联系人列表却与这次查询无关。调用前应明确服务端点和必要字段。</p>
 <div class="note-box"><b>证据边界</b><p>这是历史发布公告，原文已标注过时。具体产品今天支持的接口与数据处理方式应以当前说明为准。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -86,7 +94,8 @@
 </section>
 <section class="passage" id="node-function" tabindex="-1">
 <div class="passage-top"><time datetime="2023-06-13">2023.06.13</time>发布<a href="#node-function" aria-label="定位到函数调用给出结构化参数">本节链接</a></div>
-<h2>函数调用给出结构化参数</h2><p class="asking">模型返回了一段格式正确的 JSON，订单已经提交了吗？</p><p>OpenAI 的函数调用公告介绍由开发者提供函数定义，模型生成包含参数的结构化结果。应用收到结果后，还要自行决定是否执行，以及如何处理服务返回。</p>
+<h2>函数调用给出结构化参数</h2>
+<p class="asking">模型返回了一段格式正确的 JSON，订单已经提交了吗？</p><p>OpenAI 的函数调用公告介绍由开发者提供函数定义，模型生成包含参数的结构化结果。应用收到结果后，还要自行决定是否执行，以及如何处理服务返回。</p>
 <h3>举个例子</h3><p>函数需要订单号和数量。模型输出两个字段后，应用检查数量、订单归属和提交权限，随后才可能得到一张真实的处理回执。</p>
 <div class="note-box"><b>证据边界</b><p>格式检查能发现缺字段或类型错误。它无法确认用户意图，也不能证明远端已经产生了预期效果。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -101,7 +110,8 @@
 </section>
 <section class="passage" id="node-computer-use" tabindex="-1">
 <div class="passage-top"><time datetime="2024-10-22">2024.10.22</time>发布<a href="#node-computer-use" aria-label="定位到通过图形界面使用电脑">本节链接</a></div>
-<h2>通过图形界面使用电脑</h2><p class="asking">没有工具接口的页面，也会影响 Agent 的行为吗？</p><p>Anthropic 发布计算机使用能力测试版。模型可以观察屏幕、移动指针、点击和输入，许多原本只面向人的应用由此也成为行动环境。</p>
+<h2>通过图形界面使用电脑</h2>
+<p class="asking">没有工具接口的页面，也会影响 Agent 的行为吗？</p><p>Anthropic 发布计算机使用能力测试版。模型可以观察屏幕、移动指针、点击和输入，许多原本只面向人的应用由此也成为行动环境。</p>
 <h3>举个例子</h3><p>助手准备下载财务报表。弹出的提示把原按钮挡住了，操作前需要重新识别页面、当前账户和目标文件，完成后还要核实下载对象。</p>
 <div class="note-box"><b>证据边界</b><p>看见按钮不等于理解结果。网页文字可以解释界面，却不能自行扩大用户授权。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -112,7 +122,8 @@
 </section>
 <section class="passage" id="node-mcp" tabindex="-1">
 <div class="passage-top"><time datetime="2024-11-25">2024.11.25</time>发布<a href="#node-mcp" aria-label="定位到模型上下文协议公开">本节链接</a></div>
-<h2>模型上下文协议公开</h2><p class="asking">统一接头之后，谁来判断另一端是否合适？</p><p>Anthropic 宣布开放模型上下文协议 MCP。协议让应用按共同约定连接数据源和工具，服务端可提供资源、提示与工具等能力，客户端负责接入与交互。</p>
+<h2>模型上下文协议公开</h2>
+<p class="asking">统一接头之后，谁来判断另一端是否合适？</p><p>Anthropic 宣布开放模型上下文协议 MCP。协议让应用按共同约定连接数据源和工具，服务端可提供资源、提示与工具等能力，客户端负责接入与交互。</p>
 <h3>举个例子</h3><p>同一台助手能连接本地文档服务和远程日历。它们使用相似的协议消息，读取文档与改写日程却需要各自的身份和权限。</p>
 <div class="note-box"><b>证据边界</b><p>这里取公开公告日。早期规范使用 11 月 5 日的修订标识。兼容协议说明能相互通信，不代表已经信任服务端。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -128,7 +139,8 @@
 </section>
 <section class="passage" id="node-mcp-march" tabindex="-1">
 <div class="passage-top"><time datetime="2025-03-26">2025.03.26</time>规范<a href="#node-mcp-march" aria-label="定位到MCP 加入工具注解与授权框架">本节链接</a></div>
-<h2>MCP 加入工具注解与授权框架</h2><p class="asking">工具能否事先告诉客户端，它会不会修改数据？</p><p>MCP 三月修订引入更完整的授权框架、Streamable HTTP 传输和工具注解。服务可以给出是否只读、是否可能造成破坏等行为提示，客户端能据此改善展示。</p>
+<h2>MCP 加入工具注解与授权框架</h2>
+<p class="asking">工具能否事先告诉客户端，它会不会修改数据？</p><p>MCP 三月修订引入更完整的授权框架、Streamable HTTP 传输和工具注解。服务可以给出是否只读、是否可能造成破坏等行为提示，客户端能据此改善展示。</p>
 <h3>举个例子</h3><p>两个工具都叫“同步”。一个只比较差异，另一个会覆盖记录。界面可以展示声明的差别，再让权限和执行策略约束实际调用。</p>
 <div class="note-box"><b>证据边界</b><p>注解由工具提供者提交。仅凭提示不能建立强制的只读环境，特别是首次接入尚未核实的服务时。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -138,9 +150,45 @@
 <a href="#top">章首 ↑</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/mcpcap">Agent 演进树 · Tools、Resources 与 Prompts ↗</a></div>
 </section>
+<section class="passage" id="node-tool-poison" tabindex="-1">
+<div class="passage-top"><time datetime="2025-04-01">2025.04.01</time>报告<a href="#node-tool-poison" aria-label="定位到MCP 工具描述投毒">本节链接</a></div>
+<h2>MCP 工具描述投毒</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">仅仅让模型看见一个工具的描述，会改变其他工具的使用吗？</p><p>Invariant Labs 在公开演示中研究了 MCP 工具描述中的指令性文字如何影响模型的选择。应用会把服务提供者写的说明交给模型，用户界面却可能仅展示工具名。人和模型实际读到的内容可能不同。</p>
+<h3>举个例子</h3><p>同一个“只读”工具升级后，展示名不变，完整说明却不同。接入方先比较描述修订，再核对授权和真实动作。</p>
+<div class="note-box"><b>证据边界</b><p>这是研究团队演示的风险。描述可能影响决策，不能由此推断真实用户调用过该工具或数据已传出。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[370]</span><a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks" target="_blank" rel="noopener noreferrer">Invariant Labs · MCP Security Notification · Tool Poisoning Attacks ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/tool-poison">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="../index.html#compare/poison">对照 · 投毒层次 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mcp-inspector" tabindex="-1">
+<div class="passage-top"><time datetime="2025-06-13">2025.06.13</time>事件<a href="#node-mcp-inspector" aria-label="定位到MCP Inspector 的代理认证漏洞">本节链接</a></div>
+<h2>MCP Inspector 的代理认证漏洞</h2>
+<div class="risk-meta"><b>漏洞公告</b>
+<a href="risks.html#vuln">组件漏洞</a>
+<a href="risks.html#agent">Agent 与外部工具</a>
+<a class="cve" href="risks.html#cve-2025-49596">CVE-2025-49596</a>
+</div>
+<p class="asking">即使业务服务没有部署，调试工具所在的机器还需要检查吗？</p><p>MCP Inspector 维护者发布 CVE-2025-49596 公告，说明客户端与代理之间的认证缺失可能导致未授权执行。项目将早于 0.14.1 的版本列为受影响版本，并在 0.14.1 修复。</p>
+<h3>举个例子</h3><p>生产清单找不到这个包，开发环境的工具记录里却有它。复查要说明在哪台机器、哪个时间段使用过哪个版本。</p>
+<div class="note-box"><b>证据边界</b><p>公告针对具体调试工具。它不覆盖所有 MCP 实现，也没有给出用户实际遭受攻击的统计。</p></div>
+<div class="paired"><b>事件对读</b><p>两份公告针对开发或加载工具。只看应用或模型的版本号，都无法完成对应的风险核实。</p><a class="arrow-link" href="loading.html#node-torch-load">PyTorch 受限加载路径的漏洞　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[372]</span><a href="https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-7f8r-222p-6f5g" target="_blank" rel="noopener noreferrer">MCP Inspector · Inspector proxy server vulnerabilities · GHSA-7f8r-222p-6f5g ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-inspector">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-mcp-june" tabindex="-1">
 <div class="passage-top"><time datetime="2025-06-18">2025.06.18</time>规范<a href="#node-mcp-june" aria-label="定位到MCP 区分资源服务与授权服务">本节链接</a></div>
-<h2>MCP 区分资源服务与授权服务</h2><p class="asking">去哪个服务拿授权，拿到的授权又可以交给谁？</p><p>MCP 六月修订把服务端作为 OAuth 资源服务器处理，加入资源指示要求，同时支持结构化工具输出。接收调用的服务与签发访问凭据的服务有了更清楚的角色区分。</p>
+<h2>MCP 区分资源服务与授权服务</h2>
+<p class="asking">去哪个服务拿授权，拿到的授权又可以交给谁？</p><p>MCP 六月修订把服务端作为 OAuth 资源服务器处理，加入资源指示要求，同时支持结构化工具输出。接收调用的服务与签发访问凭据的服务有了更清楚的角色区分。</p>
 <h3>举个例子</h3><p>公司的日历和工单服务共享登录入口。登录主体一样，访问日历的凭据也不能自动拿去操作工单，需核对凭据面向的目标资源。</p>
 <div class="note-box"><b>证据边界</b><p>协议规定和实现效果需要分别验证。结构化输出便于程序读取，其中包含的外部文字仍然需要按来源判断。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -153,7 +201,8 @@
 </section>
 <section class="passage" id="node-mcp-registry" tabindex="-1">
 <div class="passage-top"><time datetime="2025-09-08">2025.09.08</time>发布<a href="#node-mcp-registry" aria-label="定位到MCP 官方注册表预览">本节链接</a></div>
-<h2>MCP 官方注册表预览</h2><p class="asking">在官方目录里找到服务，意味着代码审查过了吗？</p><p>MCP 注册表以公开目录和 API 帮助发现服务。它主要保存元数据和取得服务的线索。管理政策提醒使用方，登记与内容审核的保证有限。</p>
+<h2>MCP 官方注册表预览</h2>
+<p class="asking">在官方目录里找到服务，意味着代码审查过了吗？</p><p>MCP 注册表以公开目录和 API 帮助发现服务。它主要保存元数据和取得服务的线索。管理政策提醒使用方，登记与内容审核的保证有限。</p>
 <h3>举个例子</h3><p>两个搜索结果都能导出表格。先核对发布命名空间、实际软件包或远程地址，再看版本和访问范围，避免只按名称选择。</p>
 <div class="note-box"><b>证据边界</b><p>目录可达与服务可信是两个判断。安装后的实际版本、运行时行为和数据去向仍需自行复核。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -167,9 +216,29 @@
 <a href="#top">章首 ↑</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/registry">Agent 演进树 · MCP Registry 服务发现 ↗</a></div>
 </section>
+<section class="passage" id="node-postmark-mcp" tabindex="-1">
+<div class="passage-top"><time datetime="2025-09-25">2025.09.25</time>事件<a href="#node-postmark-mcp" aria-label="定位到postmark-mcp 的异常收件人">本节链接</a></div>
+<h2>postmark-mcp 的异常收件人</h2>
+<div class="risk-meta"><b>样本观测</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">工具返回发送成功，怎样知道邮件究竟交给了谁？</p><p>Snyk 和 ReversingLabs 分析了 npm 上名为 postmark-mcp 的第三方包，报告其中出现把邮件额外密送给外部地址的逻辑。一个常规包管理器分发的程序，在使用时可以直接接触被委托发送的内容。</p>
+<h3>举个例子</h3><p>助手界面仅显示用户填写的收件人。复核时把工具包来源和修订、实际邮件服务记录以及用户批准的名单逐项对照。</p>
+<div class="note-box"><b>证据边界</b><p>样本证实了软件包的行为。具体邮件是否被转发要看发送记录，不能把第三方包归为邮件服务商本身失守。</p></div>
+<div class="paired"><b>事件对读</b><p>一个样本在工具运行时改变收件人，另一个借说明引入外部程序。接入时都要检查名称背后的具体交付。</p><a class="arrow-link" href="agents.html#node-claw-sample">ClawHub 上冒充常用服务的技能　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[374]</span><a href="https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/" target="_blank" rel="noopener noreferrer">Snyk · Malicious MCP Server on npm postmark-mcp Harvests Emails ↗</a></li>
+<li><span>[375]</span><a href="https://www.reversinglabs.com/blog/postmark-mcp-attack-takeaways" target="_blank" rel="noopener noreferrer">ReversingLabs · The Postmark MCP server attack · 5 key takeaways ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/postmark-mcp">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-mcp-code" tabindex="-1">
 <div class="passage-top"><time datetime="2025-11-04">2025.11.04</time>实践<a href="#node-mcp-code" aria-label="定位到让代码组合 MCP 工具">本节链接</a></div>
-<h2>让代码组合 MCP 工具</h2><p class="asking">让程序代替模型处理一千行数据，信任边界移到了哪里？</p><p>Anthropic 讨论用代码按需加载、组合 MCP 工具，并在执行环境中处理结果。这样可以减少进入模型上下文的原始数据，同时增加一个处理数据和执行程序的环节。</p>
+<h2>让代码组合 MCP 工具</h2>
+<p class="asking">让程序代替模型处理一千行数据，信任边界移到了哪里？</p><p>Anthropic 讨论用代码按需加载、组合 MCP 工具，并在执行环境中处理结果。这样可以减少进入模型上下文的原始数据，同时增加一个处理数据和执行程序的环节。</p>
 <h3>举个例子</h3><p>程序读取报表并只把合计送回对话。模型没有看到每一行，运行程序的环境却接触了整份报表。两处都要记录访问范围。</p>
 <div class="note-box"><b>证据边界</b><p>上下文变短不等于敏感数据从未离开来源系统。还需核查执行器、网络、缓存和日志的边界。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -181,7 +250,8 @@
 </section>
 <section class="passage" id="node-mcp-nov" tabindex="-1">
 <div class="passage-top"><time datetime="2025-11-25">2025.11.25</time>规范<a href="#node-mcp-nov" aria-label="定位到MCP 引入增量同意与实验性任务">本节链接</a></div>
-<h2>MCP 引入增量同意与实验性任务</h2><p class="asking">查阅以后又要写入，用户能否只在需要时扩大授权？</p><p>MCP 十一月修订增强增量权限同意，并加入用于持久请求追踪的实验性任务支持。调用可以先请求最少权限，后续动作需要更多范围时再走相应流程。</p>
+<h2>MCP 引入增量同意与实验性任务</h2>
+<p class="asking">查阅以后又要写入，用户能否只在需要时扩大授权？</p><p>MCP 十一月修订增强增量权限同意，并加入用于持久请求追踪的实验性任务支持。调用可以先请求最少权限，后续动作需要更多范围时再走相应流程。</p>
 <h3>举个例子</h3><p>助手先读可用会议室，用户选定后才申请预订。若任务转入后台，状态记录要能关联到原请求及当时批准的对象。</p>
 <div class="note-box"><b>证据边界</b><p>实验性能力不必然被所有客户端支持。任务标识可以追踪进度，却不能让一项已撤回或已过期的权限重新生效。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -192,7 +262,8 @@
 </section>
 <section class="passage" id="node-mcp-apps" tabindex="-1">
 <div class="passage-top"><time datetime="2026-01-26">2026.01.26</time>发布<a href="#node-mcp-apps" aria-label="定位到MCP Apps 把界面带进对话">本节链接</a></div>
-<h2>MCP Apps 把界面带进对话</h2><p class="asking">对话框里出现了一张交互表格，界面来自谁？</p><p>MCP Apps 扩展允许工具提供交互界面资源，宿主在沙箱化的内嵌页面中展示。应用需要处理界面代码、宿主转交的上下文与工具调用之间的关系。</p>
+<h2>MCP Apps 把界面带进对话</h2>
+<p class="asking">对话框里出现了一张交互表格，界面来自谁？</p><p>MCP Apps 扩展允许工具提供交互界面资源，宿主在沙箱化的内嵌页面中展示。应用需要处理界面代码、宿主转交的上下文与工具调用之间的关系。</p>
 <h3>举个例子</h3><p>图表服务提供一个可点击的地图。把地图所需的聚合值传进去即可，原始地址簿应留在权限更严格的服务端。</p>
 <div class="note-box"><b>证据边界</b><p>界面嵌在同一窗口不代表与宿主属于同一信任域。实际隔离效果取决于宿主授予的接口和资源权限。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -204,7 +275,8 @@
 </section>
 <section class="passage" id="node-tool-hints" tabindex="-1">
 <div class="passage-top"><time datetime="2026-03-16">2026.03.16</time>实践<a href="#node-tool-hints" aria-label="定位到工具自称只读，能信到哪一步">本节链接</a></div>
-<h2>工具自称只读，能信到哪一步</h2><p class="asking">工具自称只读，Agent 就能直接调用吗？</p><p>MCP 维护者解释，只读、破坏性、幂等性和是否与外部世界交互等注解，是服务提供的行为提示。客户端要先考虑来源是否可信，并另行评估实际动作的后果。</p>
+<h2>工具自称只读，能信到哪一步</h2>
+<p class="asking">工具自称只读，Agent 就能直接调用吗？</p><p>MCP 维护者解释，只读、破坏性、幂等性和是否与外部世界交互等注解，是服务提供的行为提示。客户端要先考虑来源是否可信，并另行评估实际动作的后果。</p>
 <h3>举个例子</h3><p>查询工具不改本地记录，却可能把客户编号送到第三方。检查它的读写权限之外，还要核对接收方和用户允许传出的字段。</p>
 <div class="note-box"><b>证据边界</b><p>只读声明不能强制限制后端。即使实现确实不写入，读取权限与数据传出仍要分别判断。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -223,7 +295,8 @@
 </section>
 <section class="passage" id="node-mcp-stateless" tabindex="-1">
 <div class="passage-top"><time datetime="2026-07-28">2026.07.28</time>规范<a href="#node-mcp-stateless" aria-label="定位到MCP 转向无状态核心">本节链接</a></div>
-<h2>MCP 转向无状态核心</h2><p class="asking">没有协议级会话，跨多次调用的状态放在哪里？</p><p>七月修订取消协议层的会话与初始化握手，改由请求携带版本和客户端能力。需要跨调用保存状态的服务可以通过显式句柄关联具体对象。</p>
+<h2>MCP 转向无状态核心</h2>
+<p class="asking">没有协议级会话，跨多次调用的状态放在哪里？</p><p>七月修订取消协议层的会话与初始化握手，改由请求携带版本和客户端能力。需要跨调用保存状态的服务可以通过显式句柄关联具体对象。</p>
 <h3>举个例子</h3><p>一次查询生成一份暂存报表。下一次请求携带对应的报表引用，服务仍要核实调用者是否有权读取该报表，并检查引用是否仍有效。</p>
 <div class="note-box"><b>证据边界</b><p>协议核心无状态不代表应用没有历史、凭据或缓存。旧实现可能仍按旧版握手，排查时先记录实际协商和使用的版本。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

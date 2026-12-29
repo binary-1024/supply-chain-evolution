@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/maintain.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -31,38 +31,49 @@
 <li><a href="#node-debian"><time>1993</time>Debian 组织发行版</a></li>
 <li><a href="#node-apache"><time>1995</time>Apache HTTP Server 首次公开发布</a></li>
 <li><a href="#node-mozilla"><time>1998</time>Netscape 公开浏览器源码</a></li>
+<li><a href="#node-linux-cvs"><time>2003</time>Linux 内核 CVS 副本的异常改动</a></li>
 <li><a href="#node-dco"><time>2004</time>贡献者的来源声明</a></li>
 <li><a href="#node-git"><time>2005</time>Git 与分布式历史</a></li>
 <li><a href="#node-github"><time>2008</time>GitHub 正式上线</a></li>
 <li><a href="#node-heartbleed"><time>2014</time>Heartbleed 与公共基础设施</a></li>
 <li><a href="#node-debian-lts"><time>2014</time>Debian 6 转入长期支持</a></li>
+<li><a href="#node-eslint"><time>2018</time>ESLint 维护账户被用来发包</a></li>
 <li><a href="#node-event-stream"><time>2018</time>event-stream 的维护权交接</a></li>
 <li><a href="#node-python-end"><time>2020</time>Python 2 结束官方支持</a></li>
 <li><a href="#node-openssf"><time>2020</time>OpenSSF 成立</a></li>
+<li><a href="#node-node-ipc"><time>2022</time>node-ipc 维护者引入破坏性代码</a></li>
 <li><a href="#node-xz"><time>2024</time>XZ Utils 发布压缩包事件</a></li>
-<li><a href="#node-shai-hulud"><time>2025</time>npm 维护账户与连锁发布</a></li>
+<li><a href="#node-chalk"><time>2025</time>chalk 与 debug 等 npm 包出现异常版本</a></li>
+<li><a href="#node-shai-hulud"><time>2025</time>Shai-Hulud 与 npm 连锁发布</a></li>
+<li><a href="#node-shai-second"><time>2025</time>Shai-Hulud 第二波的跨项目影响</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 02 章</div>
 <h1>社区与维护权</h1><p>谁有权把下一版交给用户？</p></header>
 <p>项目扩大之后，写代码、接收贡献、维护旧分支和向用户发布逐渐由不同的人承担。维护者更替、支持期结束、凭据转移和平台规则改变，都会改变下游能依赖的承诺。</p>
-<details class="in-page"><summary>本章目录 · 13 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 18 篇</summary><ol>
 <li><a href="#node-debian"><time>1993.08.16</time>Debian 组织发行版</a></li>
 <li><a href="#node-apache"><time>1995.04</time>Apache HTTP Server 首次公开发布</a></li>
 <li><a href="#node-mozilla"><time>1998</time>Netscape 公开浏览器源码</a></li>
+<li><a href="#node-linux-cvs"><time>2003.11.06</time>Linux 内核 CVS 副本的异常改动</a></li>
 <li><a href="#node-dco"><time>2004</time>贡献者的来源声明</a></li>
 <li><a href="#node-git"><time>2005</time>Git 与分布式历史</a></li>
 <li><a href="#node-github"><time>2008.04.10</time>GitHub 正式上线</a></li>
 <li><a href="#node-heartbleed"><time>2014.04.07</time>Heartbleed 与公共基础设施</a></li>
 <li><a href="#node-debian-lts"><time>2014.06.16</time>Debian 6 转入长期支持</a></li>
+<li><a href="#node-eslint"><time>2018.07.12</time>ESLint 维护账户被用来发包</a></li>
 <li><a href="#node-event-stream"><time>2018.11</time>event-stream 的维护权交接</a></li>
 <li><a href="#node-python-end"><time>2020.01.01</time>Python 2 结束官方支持</a></li>
 <li><a href="#node-openssf"><time>2020.08.03</time>OpenSSF 成立</a></li>
+<li><a href="#node-node-ipc"><time>2022.03.16</time>node-ipc 维护者引入破坏性代码</a></li>
 <li><a href="#node-xz"><time>2024.03.29</time>XZ Utils 发布压缩包事件</a></li>
-<li><a href="#node-shai-hulud"><time>2025.09</time>npm 维护账户与连锁发布</a></li>
+<li><a href="#node-chalk"><time>2025.09.08</time>chalk 与 debug 等 npm 包出现异常版本</a></li>
+<li><a href="#node-shai-hulud"><time>2025.09.14</time>Shai-Hulud 与 npm 连锁发布</a></li>
+<li><a href="#node-shai-second"><time>2025.11.24</time>Shai-Hulud 第二波的跨项目影响</a></li>
 </ol></details>
 <section class="passage" id="node-debian" tabindex="-1">
 <div class="passage-top"><time datetime="1993-08-16">1993.08.16</time>实践<a href="#node-debian" aria-label="定位到Debian 组织发行版">本节链接</a></div>
-<h2>Debian 组织发行版</h2><p class="asking">上游项目已经发布，发行版还做什么？</p><p>Ian Murdock 发起 Debian，把 Linux 发行版的设计与维护向社区开放。项目宣言强调共同设计、质量与维护。上游作者之外，用户还依赖一群选择、打包和整合软件的人。</p>
+<h2>Debian 组织发行版</h2>
+<p class="asking">上游项目已经发布，发行版还做什么？</p><p>Ian Murdock 发起 Debian，把 Linux 发行版的设计与维护向社区开放。项目宣言强调共同设计、质量与维护。上游作者之外，用户还依赖一群选择、打包和整合软件的人。</p>
 <h3>举个例子</h3><p>上游发布 2.0 后，某发行版可能继续维护 1.9，并附带自己的修补。用户报错时要写清系统来源和完整包版本。</p>
 <div class="note-box"><b>证据边界</b><p>不同发行版可能采用不同修补策略。上游版本号相同，无法单独证明交付内容相同。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -74,7 +85,8 @@
 </section>
 <section class="passage" id="node-apache" tabindex="-1">
 <div class="passage-top"><time datetime="1995-04">1995.04</time>发布<a href="#node-apache" aria-label="定位到Apache HTTP Server 首次公开发布">本节链接</a></div>
-<h2>Apache HTTP Server 首次公开发布</h2><p class="asking">原作者离开后，谁来收拢散落的补丁？</p><p>NCSA HTTPd 的开发放缓后，多位站点管理员手中各有修补。大家建立邮件列表和共享空间，汇集修改、测试后在 1995 年 4 月公开发布 Apache 0.6.2。</p>
+<h2>Apache HTTP Server 首次公开发布</h2>
+<p class="asking">原作者离开后，谁来收拢散落的补丁？</p><p>NCSA HTTPd 的开发放缓后，多位站点管理员手中各有修补。大家建立邮件列表和共享空间，汇集修改、测试后在 1995 年 4 月公开发布 Apache 0.6.2。</p>
 <h3>举个例子</h3><p>甲修了兼容性问题，乙调整了缓存。两个站点各自运行正常，放到同一个发行包里仍要检查它们是否相互影响。</p>
 <div class="note-box"><b>证据边界</b><p>这个案例说明整合者承担的工作。共同维护能分担劳动，实际审查深度还得看每次改动的记录。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -85,7 +97,8 @@
 </section>
 <section class="passage" id="node-mozilla" tabindex="-1">
 <div class="passage-top"><time datetime="1998">1998</time>实践<a href="#node-mozilla" aria-label="定位到Netscape 公开浏览器源码">本节链接</a></div>
-<h2>Netscape 公开浏览器源码</h2><p class="asking">代码从公司走向社区以后，发布工作如何继续？</p><p>1998 年，Netscape 浏览器套件源码公开，Mozilla 项目由此成立。项目历史记录了社区建设、后续版本以及基金会的形成，展示了开放源码之后仍需长期投入的组织工作。</p>
+<h2>Netscape 公开浏览器源码</h2>
+<p class="asking">代码从公司走向社区以后，发布工作如何继续？</p><p>1998 年，Netscape 浏览器套件源码公开，Mozilla 项目由此成立。项目历史记录了社区建设、后续版本以及基金会的形成，展示了开放源码之后仍需长期投入的组织工作。</p>
 <h3>举个例子</h3><p>发布日收到的源码可以归档。若要跟进一年后的修补，还要知道哪个分支被维护、由谁发布，以及更新从哪里取得。</p>
 <div class="note-box"><b>证据边界</b><p>公开当日只提供了一个时间截面。项目持续性需要用后续发布、维护记录和责任安排来判断。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -94,9 +107,26 @@
 <a href="../index.html#node/mozilla">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-linux-cvs" tabindex="-1">
+<div class="passage-top"><time datetime="2003-11-06">2003.11.06</time>事件<a href="#node-linux-cvs" aria-label="定位到Linux 内核 CVS 副本的异常改动">本节链接</a></div>
+<h2>Linux 内核 CVS 副本的异常改动</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">一份看起来正常的提交，为何没有对应的上游变更？</p><p>LWN 的 Jonathan Corbet 记录了一次试图给 Linux 内核加入后门的事件。当时主线由 BitKeeper 管理，另有 CVS 副本供读者使用。异常修改出现在副本里，缺少与主线对应的变更记录，很快引起注意。</p>
+<h3>举个例子</h3><p>维护人同时保留主仓和导出库。复核时逐条比对变更来源，发现一项改动只出现在导出库。</p>
+<div class="note-box"><b>证据边界</b><p>材料支持副本出现异常和改动被识别。没有据此把官方内核发行版列为已投毒。</p></div>
+<div class="paired"><b>事件对读</b><p>一处异常出现在导出的源码副本，一处在已签署的发行压缩包中。两者离最终交付的距离不同。</p><a class="arrow-link" href="maintain.html#node-xz">XZ Utils 发布压缩包事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[315]</span><a href="https://lwn.net/Articles/57135/" target="_blank" rel="noopener noreferrer">J. Corbet · LWN · An attempt to backdoor the kernel ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/linux-cvs">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-dco" tabindex="-1">
 <div class="passage-top"><time datetime="2004">2004</time>实践<a href="#node-dco" aria-label="定位到贡献者的来源声明">本节链接</a></div>
-<h2>贡献者的来源声明</h2><p class="asking">补丁末尾的一行署名承诺了什么？</p><p>Developer Certificate of Origin 要求提交者确认自己有权贡献这份改动，或从符合条件的路径接收了它。Linux 提交流程通过 Signed-off-by 记录这一声明。这里以 DCO 文本标示的早期版权年份为锚。</p>
+<h2>贡献者的来源声明</h2>
+<p class="asking">补丁末尾的一行署名承诺了什么？</p><p>Developer Certificate of Origin 要求提交者确认自己有权贡献这份改动，或从符合条件的路径接收了它。Linux 提交流程通过 Signed-off-by 记录这一声明。这里以 DCO 文本标示的早期版权年份为锚。</p>
 <h3>举个例子</h3><p>同事转交了一份补丁。接手者应保留原贡献路径，并确认自己符合适用的声明条款，而非随手代替原作者签名。</p>
 <div class="note-box"><b>证据边界</b><p>文字署名、密码学签名与技术审查分别回答不同问题。现引文本为 1.1 版，不能拿 2004 年当作该版的确切发布日期。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -108,7 +138,8 @@
 </section>
 <section class="passage" id="node-git" tabindex="-1">
 <div class="passage-top"><time datetime="2005">2005</time>发布<a href="#node-git" aria-label="定位到Git 与分布式历史">本节链接</a></div>
-<h2>Git 与分布式历史</h2><p class="asking">拿到一个源码目录，怎样指明审过的那一份？</p><p>Linux 内核社区在 2005 年发展出 Git。分布式仓库存有提交历史，提交标识可以指向具体快照及其父提交。发布者还可为标签或提交签名，把指定对象同签名身份联系起来。</p>
+<h2>Git 与分布式历史</h2>
+<p class="asking">拿到一个源码目录，怎样指明审过的那一份？</p><p>Linux 内核社区在 2005 年发展出 Git。分布式仓库存有提交历史，提交标识可以指向具体快照及其父提交。发布者还可为标签或提交签名，把指定对象同签名身份联系起来。</p>
 <h3>举个例子</h3><p>评审时记录分支名和提交标识。第二天分支又前进了三次，构建任务仍可明确选择昨天审过的提交。</p>
 <div class="note-box"><b>证据边界</b><p>提交标识不表达审查质量。即使标签签名有效，也要知道预期由谁签署，以及打包时究竟取了哪个对象。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -120,7 +151,8 @@
 </section>
 <section class="passage" id="node-github" tabindex="-1">
 <div class="passage-top"><time datetime="2008-04-10">2008.04.10</time>发布<a href="#node-github" aria-label="定位到GitHub 正式上线">本节链接</a></div>
-<h2>GitHub 正式上线</h2><p class="asking">每个人都有仓库副本，为何还要确认官方地址？</p><p>GitHub 宣布网站正式开放。分布式 Git 使复制历史很方便，团队也能选定一个共同的远端，把该地址作为协作入口。相同的历史可以出现在不同所有者名下。</p>
+<h2>GitHub 正式上线</h2>
+<p class="asking">每个人都有仓库副本，为何还要确认官方地址？</p><p>GitHub 宣布网站正式开放。分布式 Git 使复制历史很方便，团队也能选定一个共同的远端，把该地址作为协作入口。相同的历史可以出现在不同所有者名下。</p>
 <h3>举个例子</h3><p>原项目和分叉昨天还指向同一提交。今天两边各自接受改动，文档里的下载地址就会决定用户跟随哪一条线。</p>
 <div class="note-box"><b>证据边界</b><p>这里标记托管平台上线。分支保护、自动构建等后来出现的能力要按各自的发布记录考察。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -132,7 +164,12 @@
 </section>
 <section class="passage" id="node-heartbleed" tabindex="-1">
 <div class="passage-top"><time datetime="2014-04-07">2014.04.07</time>事件<a href="#node-heartbleed" aria-label="定位到Heartbleed 与公共基础设施">本节链接</a></div>
-<h2>Heartbleed 与公共基础设施</h2><p class="asking">一个基础库出问题，维护成本落在谁身上？</p><p>OpenSSL 公布 Heartbleed 安全公告。Linux 基金会后来的回顾把 Core Infrastructure Initiative 的成立与这次事件联系起来。大量下游共同依赖一个库，维护资源却未必随使用范围增长。</p>
+<h2>Heartbleed 与公共基础设施</h2>
+<div class="risk-meta"><b>漏洞公告</b>
+<a href="risks.html#vuln">组件漏洞</a>
+<a class="cve" href="risks.html#cve-2014-0160">CVE-2014-0160</a>
+</div>
+<p class="asking">一个基础库出问题，维护成本落在谁身上？</p><p>OpenSSL 公布 Heartbleed 安全公告。Linux 基金会后来的回顾把 Core Infrastructure Initiative 的成立与这次事件联系起来。大量下游共同依赖一个库，维护资源却未必随使用范围增长。</p>
 <h3>举个例子</h3><p>业务系统、设备固件和发行版各自带了一份库。即便上游已经修补，三个团队仍要各自确认部署对象、替换范围和后续处理。</p>
 <div class="note-box"><b>证据边界</b><p>这是共享组件缺陷造成的广泛影响。公开公告没有把它归为有人篡改上游发布物的事件。</p></div>
 <div class="paired"><b>事件对读</b><p>共享组件会让大量产品需要复核，核查时都要进一步定位到实际交付物。</p><a class="arrow-link" href="inventory.html#node-log4j">Log4j 的组件边界　→</a></div>
@@ -145,7 +182,8 @@
 </section>
 <section class="passage" id="node-debian-lts" tabindex="-1">
 <div class="passage-top"><time datetime="2014-06-16">2014.06.16</time>实践<a href="#node-debian-lts" aria-label="定位到Debian 6 转入长期支持">本节链接</a></div>
-<h2>Debian 6 转入长期支持</h2><p class="asking">常规支持结束，旧系统怎样继续收到修订？</p><p>Debian 宣布为第六版 Squeeze 延长安全更新至 2016 年 2 月的基础设施已经就绪。项目列出参与的志愿者和机构，并请受益组织加入，以覆盖更多软件包。</p>
+<h2>Debian 6 转入长期支持</h2>
+<p class="asking">常规支持结束，旧系统怎样继续收到修订？</p><p>Debian 宣布为第六版 Squeeze 延长安全更新至 2016 年 2 月的基础设施已经就绪。项目列出参与的志愿者和机构，并请受益组织加入，以覆盖更多软件包。</p>
 <h3>举个例子</h3><p>仓库中有两台同版本主机。只有一台按长期支持安排接收后续更新。核对时，先看维护渠道与软件包覆盖，再读取实际安装记录。</p>
 <div class="note-box"><b>证据边界</b><p>公告记录当时的支持安排。发行版延长支持与每个包都能持续收到更新，是两个不同层次的问题。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -154,12 +192,32 @@
 <a href="../index.html#node/debian-lts">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-eslint" tabindex="-1">
+<div class="passage-top"><time datetime="2018-07-12">2018.07.12</time>事件<a href="#node-eslint" aria-label="定位到ESLint 维护账户被用来发包">本节链接</a></div>
+<h2>ESLint 维护账户被用来发包</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">一个项目名下有许多包，哪几个版本真的发布过？</p><p>ESLint 团队复盘，一名维护者的 npm 账户被他人控制，eslint-scope 和 eslint-config-eslint 出现恶意版本。团队撤下相关版本，向使用者说明风险并检查其他发布。</p>
+<h3>举个例子</h3><p>构建系统里运行的是代码检查工具。追溯一次任务时，还要找当时解析出的辅助包，生产环境清单里可能没有它们。</p>
+<div class="note-box"><b>证据边界</b><p>有发布权限的项目范围比实际恶意发布的包更广，不能给所有 ESLint 版本下同一个结论。</p></div>
+<div class="paired"><b>事件对读</b><p>ESLint 团队通报账户遭到控制，node-ipc 公告则把改动归于维护者本人。需要分别核实操作者。</p><a class="arrow-link" href="maintain.html#node-node-ipc">node-ipc 维护者引入破坏性代码　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[327]</span><a href="https://eslint.org/blog/2018/07/postmortem-for-malicious-package-publishes/" target="_blank" rel="noopener noreferrer">ESLint · Postmortem for Malicious Packages Published on July 12th, 2018 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/eslint">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-event-stream" tabindex="-1">
 <div class="passage-top"><time datetime="2018-11">2018.11</time>事件<a href="#node-event-stream" aria-label="定位到event-stream 的维护权交接">本节链接</a></div>
-<h2>event-stream 的维护权交接</h2><p class="asking">包名和安装命令都没变，信任关系变了吗？</p><p>npm 的复盘记录，新维护者在 event-stream 3.3.6 中加入了一项直接依赖。该依赖中的恶意内容针对特定下游应用。此前积累的使用量没有反映新维护者带来的发布变化。</p>
+<h2>event-stream 的维护权交接</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">包名和安装命令都没变，信任关系变了吗？</p><p>npm 的复盘记录，新维护者在 event-stream 3.3.6 中加入了一项直接依赖。该依赖中的恶意内容针对特定下游应用。此前积累的使用量没有反映新维护者带来的发布变化。</p>
 <h3>举个例子</h3><p>把前后两版依赖图叠起来看。顶层仍叫原名，新增的一条边却把另一个发布者的代码带进构建流程。</p>
 <div class="note-box"><b>证据边界</b><p>记录中出现这项依赖与实际受到影响是两个判断。要结合具体版本、目标应用和使用路径缩小范围。</p></div>
-<div class="paired"><b>事件对读</b><p>两起事件都要回看维护权限，但新增依赖与账户遭到滥用是不同的事实。</p><a class="arrow-link" href="maintain.html#node-shai-hulud">npm 维护账户与连锁发布　→</a></div>
+<div class="paired"><b>事件对读</b><p>两起事件都要回看维护权限，但新增依赖与账户遭到滥用是不同的事实。</p><a class="arrow-link" href="maintain.html#node-shai-hulud">Shai-Hulud 与 npm 连锁发布　→</a></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
 <li><span>[023]</span><a href="https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident" target="_blank" rel="noopener noreferrer">npm · Details about the event-stream incident ↗</a></li>
 </ol><div class="row-links">
@@ -168,7 +226,8 @@
 </section>
 <section class="passage" id="node-python-end" tabindex="-1">
 <div class="passage-top"><time datetime="2020-01-01">2020.01.01</time>实践<a href="#node-python-end" aria-label="定位到Python 2 结束官方支持">本节链接</a></div>
-<h2>Python 2 结束官方支持</h2><p class="asking">还能下载旧版本，就能继续等修复吗？</p><p>Python 团队将 2020 年 1 月 1 日定为 Python 2 的支持终点。最后一个发行版 2.7.18 到 4 月 20 日才发布。下载页仍保留旧文件并标出停止支持的状态。</p>
+<h2>Python 2 结束官方支持</h2>
+<p class="asking">还能下载旧版本，就能继续等修复吗？</p><p>Python 团队将 2020 年 1 月 1 日定为 Python 2 的支持终点。最后一个发行版 2.7.18 到 4 月 20 日才发布。下载页仍保留旧文件并标出停止支持的状态。</p>
 <h3>举个例子</h3><p>一台生产设备使用供应商修改过的解释器。保存版本号以外，还要询问谁继续维护、维护到哪天，最近一次修订对应哪份文件。</p>
 <div class="note-box"><b>证据边界</b><p>上游时间表说明上游承诺。发行版或商业供应商另行提供的维护，需要查其自己的合同和修订记录。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -180,7 +239,8 @@
 </section>
 <section class="passage" id="node-openssf" tabindex="-1">
 <div class="passage-top"><time datetime="2020-08-03">2020.08.03</time>实践<a href="#node-openssf" aria-label="定位到OpenSSF 成立">本节链接</a></div>
-<h2>OpenSSF 成立</h2><p class="asking">各家公司反复检查同一批上游，哪些工作能共用？</p><p>Linux 基金会宣布成立 Open Source Security Foundation，整合已有的开源安全协作力量。识别关键项目、共享工具和安全实践由多个组织共同推进。</p>
+<h2>OpenSSF 成立</h2>
+<p class="asking">各家公司反复检查同一批上游，哪些工作能共用？</p><p>Linux 基金会宣布成立 Open Source Security Foundation，整合已有的开源安全协作力量。识别关键项目、共享工具和安全实践由多个组织共同推进。</p>
 <h3>举个例子</h3><p>三家厂商都依赖同一个解析库，可以共同出资改进上游测试。每家仍须核对自己究竟交付了哪一个版本。</p>
 <div class="note-box"><b>证据边界</b><p>加入基金会、采用某个工具或参与工作组，都不能直接证明某次发布的安全性。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -189,9 +249,32 @@
 <a href="../index.html#node/openssf">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-node-ipc" tabindex="-1">
+<div class="passage-top"><time datetime="2022-03-16">2022.03.16</time>事件<a href="#node-node-ipc" aria-label="定位到node-ipc 维护者引入破坏性代码">本节链接</a></div>
+<h2>node-ipc 维护者引入破坏性代码</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+<a class="cve" href="risks.html#cve-2022-23812">CVE-2022-23812</a>
+</div>
+<p class="asking">维护者使用自己的身份发布，为什么还要看行为变化？</p><p>GitHub 公告将 node-ipc 10.1.1 和 10.1.2 中的恶意代码归于维护者本人，记录其在特定条件下可能破坏用户文件。该记录以 CVE-2022-23812 编号。</p>
+<h3>举个例子</h3><p>发布者和签署身份都与上一版相同，代码审查却发现工具开始接触本职功能之外的文件。</p>
+<div class="note-box"><b>证据边界</b><p>公告描述的是特定版本及条件。维护者主动改动与账户被盗是两种不同的调查结论。</p></div>
+<div class="paired"><b>事件对读</b><p>一个案例涉及原维护者自己的改动，另一个涉及交接后加入的新依赖。只看账号是否合规会遗漏行为变化。</p><a class="arrow-link" href="maintain.html#node-event-stream">event-stream 的维护权交接　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[333]</span><a href="https://github.com/advisories/GHSA-97m3-w2cp-4xx6" target="_blank" rel="noopener noreferrer">GitHub · Embedded Malicious Code in node-ipc · GHSA-97m3-w2cp-4xx6 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/node-ipc">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-xz" tabindex="-1">
 <div class="passage-top"><time datetime="2024-03-29">2024.03.29</time>事件<a href="#node-xz" aria-label="定位到XZ Utils 发布压缩包事件">本节链接</a></div>
-<h2>XZ Utils 发布压缩包事件</h2><p class="asking">为什么核对了仓库，还要再看发行压缩包？</p><p>XZ 项目维护者确认，5.6.0 与 5.6.1 的发行压缩包含有后门，且由制作这些包的发布者签名。Red Hat 同日发布范围说明。源码仓库、发行包和发行版采用的构建输入需要分别取证。</p>
+<h2>XZ Utils 发布压缩包事件</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+<a href="risks.html#delivery">构建与更新攻击</a>
+<a class="cve" href="risks.html#cve-2024-3094">CVE-2024-3094</a>
+</div>
+<p class="asking">为什么核对了仓库，还要再看发行压缩包？</p><p>XZ 项目维护者确认，5.6.0 与 5.6.1 的发行压缩包含有后门，且由制作这些包的发布者签名。Red Hat 同日发布范围说明。源码仓库、发行包和发行版采用的构建输入需要分别取证。</p>
 <h3>举个例子</h3><p>同一版本留了两份材料，一份从仓库导出，一份来自发布下载区。记录两份摘要，再查发行版实际使用的那一份。</p>
 <div class="note-box"><b>证据边界</b><p>有效签名可以帮助识别发布来源。是否含有问题、哪些构建受影响，还取决于内容、构建条件与下游采用情况。</p></div>
 <div class="paired"><b>事件对读</b><p>两者都提醒接收方继续查签署前的材料。公开记录的具体经过各不相同。</p><a class="arrow-link" href="delivery.html#node-solarwinds">SolarWinds Orion 更新事件　→</a></div>
@@ -201,13 +284,34 @@
 </ol><div class="row-links">
 <a href="../index.html#node/xz">在图谱中打开 ↗</a>
 <a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#tour/breach">路线 · 漏洞与攻击 ↗</a>
 <a href="../index.html#case/release">案例 · 发布验收 ↗</a>
 <a href="#top">章首 ↑</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/incident">Agent 评测与验证 · 事故分级与证据保全 ↗</a></div>
 </section>
+<section class="passage" id="node-chalk" tabindex="-1">
+<div class="passage-top"><time datetime="2025-09-08">2025.09.08</time>事件<a href="#node-chalk" aria-label="定位到chalk 与 debug 等 npm 包出现异常版本">本节链接</a></div>
+<h2>chalk 与 debug 等 npm 包出现异常版本</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">同一天冒出的多个异常版本怎样追溯到自己的产品？</p><p>Aikido Security 报告，9 月 8 日在 npm 观察到包括 chalk 与 debug 在内的多个常用包发布了带恶意改动的版本。报告引用维护者对钓鱼事件的说明，并指出部分异常行为针对浏览器环境。</p>
+<h3>举个例子</h3><p>锁文件显示工具依赖了该版本。前端团队还要核对打包结果，确认哪段代码真正进入面向用户的网页。</p>
+<div class="note-box"><b>证据边界</b><p>报告中的包下载量是项目流行度背景。受影响版本被获取、被打包和在浏览器中运行各有范围。</p></div>
+<div class="paired"><b>事件对读</b><p>两份报告都列出多个恶意版本。把版本匹配继续追到实际打包和执行，可以缩小下游范围。</p><a class="arrow-link" href="registry.html#node-ua-parser">ua-parser-js 的三个恶意版本　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[341]</span><a href="https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised" target="_blank" rel="noopener noreferrer">Aikido Security · npm debug and chalk packages compromised ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/chalk">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-shai-hulud" tabindex="-1">
-<div class="passage-top"><time datetime="2025-09">2025.09</time>事件<a href="#node-shai-hulud" aria-label="定位到npm 维护账户与连锁发布">本节链接</a></div>
-<h2>npm 维护账户与连锁发布</h2><p class="asking">一个维护账户的影响范围有多大？</p><p>GitHub 在 9 月的复盘中描述了 Shai-Hulud 事件，受损维护账户关联的包发生了连锁传播。平台随后公布加强认证、缩短凭据寿命和推动可信发布的计划。</p>
+<div class="passage-top"><time datetime="2025-09-14">2025.09.14</time>事件<a href="#node-shai-hulud" aria-label="定位到Shai-Hulud 与 npm 连锁发布">本节链接</a></div>
+<h2>Shai-Hulud 与 npm 连锁发布</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">一个维护账户的影响范围有多大？</p><p>GitHub 在 9 月 22 日的复盘中表示，平台于 9 月 14 日收到 Shai-Hulud 攻击通报。蠕虫借助失守的维护者账户在多个 npm 包之间传播。平台随后公布加强认证、缩短凭据寿命和推动可信发布的计划。</p>
 <h3>举个例子</h3><p>某位维护者负责十个项目，其中三个还共用自动发布配置。响应时既要核对哪些包发布了新版本，也要盘点它们共享的授权。</p>
 <div class="note-box"><b>证据边界</b><p>账户具备的权限给出了潜在范围。真正发生的发布要用仓库日志与版本记录确认，计划中的控制措施也需另查落地时间。</p></div>
 <div class="paired"><b>事件对读</b><p>先圈出维护权限的潜在范围，再用发行记录缩小到实际范围。</p><a class="arrow-link" href="maintain.html#node-event-stream">event-stream 的维护权交接　→</a></div>
@@ -215,6 +319,23 @@
 <li><span>[026]</span><a href="https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/" target="_blank" rel="noopener noreferrer">GitHub · Our plan for a more secure npm supply chain ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/shai-hulud">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-shai-second" tabindex="-1">
+<div class="passage-top"><time datetime="2025-11-24">2025.11.24</time>事件<a href="#node-shai-second" aria-label="定位到Shai-Hulud 第二波的跨项目影响">本节链接</a></div>
+<h2>Shai-Hulud 第二波的跨项目影响</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">两次报告用了相近的名字，能共用一张受影响版本表吗？</p><p>Wiz 在 11 月报告了一轮与 Shai-Hulud 相关的 npm 活动。研究团队记录了多家项目的恶意发布以及外泄材料进入代码托管平台的迹象。与 9 月的首轮通报对读时，需要重新核对包、时间和授权关系。</p>
+<h3>举个例子</h3><p>团队保存了 9 月的排查结果。11 月要把新一轮报告对应到新的依赖快照和运行记录，保留两次复核的日期。</p>
+<div class="note-box"><b>证据边界</b><p>命名反映报告方的关联判断。不能据此认定两轮涉及同一批账户、同一组版本或相同受害者。</p></div>
+<div class="paired"><b>事件对读</b><p>同一系列名称不保证两次通报共享版本清单。按各自的观察期还原仓库与凭据的交集。</p><a class="arrow-link" href="maintain.html#node-shai-hulud">Shai-Hulud 与 npm 连锁发布　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[342]</span><a href="https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack" target="_blank" rel="noopener noreferrer">Wiz Research · Sha1-Hulud 2.0 Supply Chain Attack · November 2025 ↗</a></li>
+<li><span>[026]</span><a href="https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/" target="_blank" rel="noopener noreferrer">GitHub · Our plan for a more secure npm supply chain ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/shai-second">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="afterword"><h2>读完这一章</h2><p>复盘一次交接，可以把贡献声明、合并记录和实际发布凭据排在同一条时间线上。若缺了其中一段，就把缺口留在记录里。</p></section>

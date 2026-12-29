@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/resolve.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -38,12 +38,13 @@
 <li><a href="#node-dependabot"><time>2020</time>Dependabot 批量跟进更新</a></li>
 <li><a href="#node-terraform"><time>2020</time>Terraform 锁定基础设施插件</a></li>
 <li><a href="#node-pylock"><time>2025</time>PEP 751 与 pylock.toml</a></li>
+<li><a href="#node-axios"><time>2026</time>Axios 的异常发布带入新依赖</a></li>
 <li><a href="#node-cooldown"><time>2026</time>Dependabot 的更新等待期</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 04 章</div>
 <h1>版本与依赖</h1><p>同一份依赖声明，会装出几种结果？</p></header>
 <p>从一个直接依赖出发，解析器还要挑选它需要的其他程序。不同生态把要求、选择和校验结果写进不同文件。基础设施插件也加入了这条链。重做一次安装，哪些选择能沿用？</p>
-<details class="in-page"><summary>本章目录 · 11 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 12 篇</summary><ol>
 <li><a href="#node-maven"><time>2005.10.20</time>Maven 2 与传递依赖</a></li>
 <li><a href="#node-shrinkwrap"><time>2012.02.27</time>npm shrinkwrap 记录依赖树</a></li>
 <li><a href="#node-pep440"><time>2013.03.18</time>Python 版本标识</a></li>
@@ -54,11 +55,13 @@
 <li><a href="#node-dependabot"><time>2020.06.01</time>Dependabot 批量跟进更新</a></li>
 <li><a href="#node-terraform"><time>2020.12.02</time>Terraform 锁定基础设施插件</a></li>
 <li><a href="#node-pylock"><time>2025.03.31</time>PEP 751 与 pylock.toml</a></li>
+<li><a href="#node-axios"><time>2026.03.31</time>Axios 的异常发布带入新依赖</a></li>
 <li><a href="#node-cooldown"><time>2026.07.23</time>Dependabot 的更新等待期</a></li>
 </ol></details>
 <section class="passage" id="node-maven" tabindex="-1">
 <div class="passage-top"><time datetime="2005-10-20">2005.10.20</time>发布<a href="#node-maven" aria-label="定位到Maven 2 与传递依赖">本节链接</a></div>
-<h2>Maven 2 与传递依赖</h2><p class="asking">两个库带来了同一组件的不同版本，谁说了算？</p><p>Maven 2.0 发布。Maven 的依赖机制会把依赖的依赖带入解析，并通过调解规则处理冲突。官方指南以路径最近的声明说明默认选择逻辑。</p>
+<h2>Maven 2 与传递依赖</h2>
+<p class="asking">两个库带来了同一组件的不同版本，谁说了算？</p><p>Maven 2.0 发布。Maven 的依赖机制会把依赖的依赖带入解析，并通过调解规则处理冲突。官方指南以路径最近的声明说明默认选择逻辑。</p>
 <h3>举个例子</h3><p>应用直接要求库 C 的 1 版，同时经 A、B 间接要求 C 的 2 版。在没有其他覆盖规则的例子中，直接声明离应用更近。</p>
 <div class="note-box"><b>证据边界</b><p>这里用 2.0 的发布日定位这代工具，规则解释取自官方指南。依赖管理、作用域和排除项都会改变实际结果。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -72,7 +75,8 @@
 </section>
 <section class="passage" id="node-shrinkwrap" tabindex="-1">
 <div class="passage-top"><time datetime="2012-02-27">2012.02.27</time>实践<a href="#node-shrinkwrap" aria-label="定位到npm shrinkwrap 记录依赖树">本节链接</a></div>
-<h2>npm shrinkwrap 记录依赖树</h2><p class="asking">通过测试的那棵依赖树，怎样带到生产环境？</p><p>Pacheco 用 Node.js 项目解释了一个难题，直接依赖的范围没有改，间接依赖仍会移动。shrinkwrap 把已安装的依赖关系写入文件，供后续安装使用。</p>
+<h2>npm shrinkwrap 记录依赖树</h2>
+<p class="asking">通过测试的那棵依赖树，怎样带到生产环境？</p><p>Pacheco 用 Node.js 项目解释了一个难题，直接依赖的范围没有改，间接依赖仍会移动。shrinkwrap 把已安装的依赖关系写入文件，供后续安装使用。</p>
 <h3>举个例子</h3><p>周一测试时 B 选了 C 1.2，周二符合范围的 C 1.3 出现。保留周一的选择，能把这次变动推迟到专门的升级评审。</p>
 <div class="note-box"><b>证据边界</b><p>这是历史机制示例。锁定结果还需要上游文件可取得，且无法保证所有操作系统上的构建步骤一致。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -84,7 +88,8 @@
 </section>
 <section class="passage" id="node-pep440" tabindex="-1">
 <div class="passage-top"><time datetime="2013-03-18">2013.03.18</time>规范<a href="#node-pep440" aria-label="定位到Python 版本标识">本节链接</a></div>
-<h2>Python 版本标识</h2><p class="asking">字符串排序为什么会排错升级顺序？</p><p>PEP 440 规定 Python 项目如何表达版本、比较发行段并标记预发布或后续发布。版本在进入范围判断前，要按所属生态的规则解析。</p>
+<h2>Python 版本标识</h2>
+<p class="asking">字符串排序为什么会排错升级顺序？</p><p>PEP 440 规定 Python 项目如何表达版本、比较发行段并标记预发布或后续发布。版本在进入范围判断前，要按所属生态的规则解析。</p>
 <h3>举个例子</h3><p>把 1.10 与 1.9 逐字符比较会得到错误的直觉。按数字发行段比较，10 大于 9，因而 1.10 排在后面。</p>
 <div class="note-box"><b>证据边界</b><p>创建日期标记讨论起点。另一种包管理器可能有自己的预发布、后缀和兼容范围语义。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -95,7 +100,8 @@
 </section>
 <section class="passage" id="node-cargo" tabindex="-1">
 <div class="passage-top"><time datetime="2015-05-15">2015.05.15</time>发布<a href="#node-cargo" aria-label="定位到Rust 1.0 与 Cargo">本节链接</a></div>
-<h2>Rust 1.0 与 Cargo</h2><p class="asking">为什么一个 Rust 项目会有两份依赖文件？</p><p>Rust 1.0 的发布文章介绍了 Cargo 和 crates.io。Cargo 手册把作者编写的依赖要求与工具生成的精确结果分开，前者记录在 Cargo.toml，后者记录在 Cargo.lock。</p>
+<h2>Rust 1.0 与 Cargo</h2>
+<p class="asking">为什么一个 Rust 项目会有两份依赖文件？</p><p>Rust 1.0 的发布文章介绍了 Cargo 和 crates.io。Cargo 手册把作者编写的依赖要求与工具生成的精确结果分开，前者记录在 Cargo.toml，后者记录在 Cargo.lock。</p>
 <h3>举个例子</h3><p>依赖允许使用一组兼容版本。一次更新只改变锁文件，评审者仍能看到某个间接库从哪一版移动到了哪一版。</p>
 <div class="note-box"><b>证据边界</b><p>一次解析的记录不能替代对最终产物的盘点。条件编译、选用的特性和构建目标仍会影响实际代码。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -108,7 +114,8 @@
 </section>
 <section class="passage" id="node-npm-lock" tabindex="-1">
 <div class="passage-top"><time datetime="2017-05-25">2017.05.25</time>发布<a href="#node-npm-lock" aria-label="定位到npm 5 自动生成锁文件">本节链接</a></div>
-<h2>npm 5 自动生成锁文件</h2><p class="asking">自动写出的文件，为什么值得逐行审？</p><p>npm 5 在没有 npm-shrinkwrap.json 时默认创建 package-lock.json。锁文件记录具体依赖树，包来源和完整性字段还能帮助安装者复核取得的文件。</p>
+<h2>npm 5 自动生成锁文件</h2>
+<p class="asking">自动写出的文件，为什么值得逐行审？</p><p>npm 5 在没有 npm-shrinkwrap.json 时默认创建 package-lock.json。锁文件记录具体依赖树，包来源和完整性字段还能帮助安装者复核取得的文件。</p>
 <h3>举个例子</h3><p>一次小改动把一项依赖从固定版本改成范围。对照锁文件发现，实际变化还包括两个间接包和一个下载地址。</p>
 <div class="note-box"><b>证据边界</b><p>锁文件本身也是需要审查的输入。它忠实记录了一次选择，无法判断这次选择是否符合团队意图。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -123,7 +130,8 @@
 </section>
 <section class="passage" id="node-go-mod" tabindex="-1">
 <div class="passage-top"><time datetime="2018-08-24">2018.08.24</time>发布<a href="#node-go-mod" aria-label="定位到Go 1.11 试行模块机制">本节链接</a></div>
-<h2>Go 1.11 试行模块机制</h2><p class="asking">导入一个包，版本选择发生在哪一层？</p><p>Go 1.11 初步支持模块。一棵文件树中的多个包可以由根目录的 go.mod 共同管理。模块路径和依赖要求让版本选择有了明确的记录单位。</p>
+<h2>Go 1.11 试行模块机制</h2>
+<p class="asking">导入一个包，版本选择发生在哪一层？</p><p>Go 1.11 初步支持模块。一棵文件树中的多个包可以由根目录的 go.mod 共同管理。模块路径和依赖要求让版本选择有了明确的记录单位。</p>
 <h3>举个例子</h3><p>产品同时使用某个模块里的解析包和校验包。清点时保留两个导入路径与各自的使用位置，再关联它们所属模块的实际版本。</p>
 <div class="note-box"><b>证据边界</b><p>这里记录初步支持的发布日。模块、源码里的导入路径和程序最后包含的代码各有边界，不能把它们逐行等同。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -135,7 +143,8 @@
 </section>
 <section class="passage" id="node-go-sum" tabindex="-1">
 <div class="passage-top"><time datetime="2019-08-29">2019.08.29</time>发布<a href="#node-go-sum" aria-label="定位到Go 模块镜像与校验数据库">本节链接</a></div>
-<h2>Go 模块镜像与校验数据库</h2><p class="asking">第一次下载一个版本，如何知道别人拿到的是同一份？</p><p>Go 团队宣布模块镜像、索引与校验数据库可投入使用。对适用的公共模块，工具能把本地记录与公共校验记录相对照，减小同名同版向不同人返回不同内容的风险。</p>
+<h2>Go 模块镜像与校验数据库</h2>
+<p class="asking">第一次下载一个版本，如何知道别人拿到的是同一份？</p><p>Go 团队宣布模块镜像、索引与校验数据库可投入使用。对适用的公共模块，工具能把本地记录与公共校验记录相对照，减小同名同版向不同人返回不同内容的风险。</p>
 <h3>举个例子</h3><p>甲乙第一次拉取同一模块版本。两人先分别确认模块路径和版本，再比较内容记录。私有模块还要按自己的配置核对来源。</p>
 <div class="note-box"><b>证据边界</b><p>go.sum 可包含多个版本的校验记录。决定构建选用哪一版还要看模块图和版本选择规则，不能把它当作完整锁文件。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -150,7 +159,8 @@
 </section>
 <section class="passage" id="node-dependabot" tabindex="-1">
 <div class="passage-top"><time datetime="2020-06-01">2020.06.01</time>发布<a href="#node-dependabot" aria-label="定位到Dependabot 批量跟进更新">本节链接</a></div>
-<h2>Dependabot 批量跟进更新</h2><p class="asking">有了锁文件，旧依赖由谁来更新？</p><p>GitHub 公布 Dependabot 版本更新能力。仓库可以按计划检查新版本，让机器人提交可审查的变更，把升级放进日常的评审与测试流程。</p>
+<h2>Dependabot 批量跟进更新</h2>
+<p class="asking">有了锁文件，旧依赖由谁来更新？</p><p>GitHub 公布 Dependabot 版本更新能力。仓库可以按计划检查新版本，让机器人提交可审查的变更，把升级放进日常的评审与测试流程。</p>
 <h3>举个例子</h3><p>机器人把一个解析库从 2.1 更新到 2.2。维护者除了核对版本差异，还可检查新增依赖和现有回归样本。</p>
 <div class="note-box"><b>证据边界</b><p>自动提出变更与批准变更是两步。测试覆盖不到的行为变化，不会因为请求来自机器人就自然消失。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -161,7 +171,8 @@
 </section>
 <section class="passage" id="node-terraform" tabindex="-1">
 <div class="passage-top"><time datetime="2020-12-02">2020.12.02</time>发布<a href="#node-terraform" aria-label="定位到Terraform 锁定基础设施插件">本节链接</a></div>
-<h2>Terraform 锁定基础设施插件</h2><p class="asking">部署脚本没改，执行它的插件会变吗？</p><p>Terraform 0.14 引入依赖锁文件，在初始化时记录选定的提供程序版本及校验值。团队能把这份文件与基础设施配置一同评审，减少不同执行环境里的选择差异。</p>
+<h2>Terraform 锁定基础设施插件</h2>
+<p class="asking">部署脚本没改，执行它的插件会变吗？</p><p>Terraform 0.14 引入依赖锁文件，在初始化时记录选定的提供程序版本及校验值。团队能把这份文件与基础设施配置一同评审，减少不同执行环境里的选择差异。</p>
 <h3>举个例子</h3><p>网络配置由一个远程模块展开，再由云服务插件执行。重建工作区时，分别查远程模块的修订和锁文件里的插件版本。</p>
 <div class="note-box"><b>证据边界</b><p>Terraform 文档明确指出锁文件目前只跟踪提供程序。远程模块版本选择和已经部署的云资源状态要另行确认。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -173,7 +184,8 @@
 </section>
 <section class="passage" id="node-pylock" tabindex="-1">
 <div class="passage-top"><time datetime="2025-03-31">2025.03.31</time>规范<a href="#node-pylock" aria-label="定位到PEP 751 与 pylock.toml">本节链接</a></div>
-<h2>PEP 751 与 pylock.toml</h2><p class="asking">换了安装工具，怎样复用先前的解析结果？</p><p>PEP 751 获得决议，定义可由机器生成、也便于人阅读的 Python 安装锁文件格式。它可以描述适用环境、包、文件及其校验信息，减少安装时重新求解的需要。</p>
+<h2>PEP 751 与 pylock.toml</h2>
+<p class="asking">换了安装工具，怎样复用先前的解析结果？</p><p>PEP 751 获得决议，定义可由机器生成、也便于人阅读的 Python 安装锁文件格式。它可以描述适用环境、包、文件及其校验信息，减少安装时重新求解的需要。</p>
 <h3>举个例子</h3><p>同一项目在两个平台上需要不同的 wheel。读取锁文件时先匹配目标环境，再查所选文件是否属于对应记录。</p>
 <div class="note-box"><b>证据边界</b><p>格式达成共识后，各工具的支持范围仍需核实。源码包在本地编译的结果还受到工具链影响。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -182,9 +194,26 @@
 <a href="../index.html#node/pylock">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-axios" tabindex="-1">
+<div class="passage-top"><time datetime="2026-03-31">2026.03.31</time>事件<a href="#node-axios" aria-label="定位到Axios 的异常发布带入新依赖">本节链接</a></div>
+<h2>Axios 的异常发布带入新依赖</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">项目名与以往相同，为什么一次小版本升级值得重看依赖图？</p><p>Axios 维护者 Jason Saayman 在复盘中说，3 月 31 日有人借用其受损账户，向 npm 上传了 1.14.1 和 0.30.4 两个恶意版本。两者都带入了额外依赖。</p>
+<h3>举个例子</h3><p>同一企业的两个应用分别停留在新旧发布线。审查者在两份锁文件中都要检查实际解析出的那一版和新增的依赖边。</p>
+<div class="note-box"><b>证据边界</b><p>日期为复盘所述发布日，公开复盘在 4 月。包被发布不等于每个历史用户都取得了它。</p></div>
+<div class="paired"><b>事件对读</b><p>新依赖可以从交接后的维护者带入，也可能来自被控制的账户。两起事件都需要查版本变化与上传主体。</p><a class="arrow-link" href="maintain.html#node-event-stream">event-stream 的维护权交接　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[347]</span><a href="https://github.com/axios/axios/issues/10636" target="_blank" rel="noopener noreferrer">J. Saayman · Axios · Post Mortem · axios npm supply chain compromise ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/axios">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-cooldown" tabindex="-1">
 <div class="passage-top"><time datetime="2026-07-23">2026.07.23</time>实践<a href="#node-cooldown" aria-label="定位到Dependabot 的更新等待期">本节链接</a></div>
-<h2>Dependabot 的更新等待期</h2><p class="asking">普通升级和已知风险修复，应该排同一条队吗？</p><p>GitHub 解释了 Dependabot 对常规版本更新采用的默认三天等待期，给生态留出发现异常的时间。安全更新使用另一条路径，避免常规等待期延误已知问题的处置。</p>
+<h2>Dependabot 的更新等待期</h2>
+<p class="asking">普通升级和已知风险修复，应该排同一条队吗？</p><p>GitHub 解释了 Dependabot 对常规版本更新采用的默认三天等待期，给生态留出发现异常的时间。安全更新使用另一条路径，避免常规等待期延误已知问题的处置。</p>
 <h3>举个例子</h3><p>周一发布一个功能版，同时另一个库收到安全修复。前者可以按常规节奏观察，后者应按风险和兼容性单独处理。</p>
 <div class="note-box"><b>证据边界</b><p>等待只能增加发现问题的机会。三天后无人报告并不证明版本可靠，具体行为还受仓库配置影响。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

@@ -11,6 +11,7 @@
 | 领域、分期与代表篇目 | [guide.json](data/guide.json) |
 | 四个领域的章节和节点 | [origins.json](data/origins.json)、[delivery.json](data/delivery.json)、[models.json](data/models.json)、[agents.json](data/agents.json) |
 | 资料及其编号 | [sources.json](data/sources.json) |
+| 风险类型、证据类别、分期、报告与关联节点 | [risks.json](data/risks.json) |
 | 按问题选读、事件追溯与对照 | [tours.json](data/tours.json)、[incidents.json](data/incidents.json)、[comparisons.json](data/comparisons.json) |
 | 教学情境与跨册入口 | [cases.json](data/cases.json)、[companions.json](data/companions.json) |
 
@@ -19,6 +20,15 @@
 - 事件节点同步在事件档案中登记，尽量对读一件机制不同或范围不同的事件。平台自述要保留主体和时间。技术前史、直接影响与编者对照分别陈述。
 - 每个教学案例有三项独立检查。每项选项按满足、待核、冲突的次序记录，编码分别为 0、1、2。结论取三项中最高的级别，初始状态放在 `initial`。变更时验证所有组合。
 - 更新选材截止日时同步检查 [构建脚本](scripts/build.py) 的 `DATE`、分期、封面文字和 README。保留他人引用过的片段地址。
+
+## 如何维护风险演进
+
+- 每条 `records` 关联一个已有节点。全册只存一份史实和引用。用 `tracks` 指定一个或多个相关风险，首项用于图册主分类，`change` 简明解释发生变化的环节。事件档案按环节分组，风险页按机制和证据筛选，两种视图复用相同节点。
+- `advisory` 记录漏洞公告，`attack` 记录已披露的真实入侵或恶意改动，`sample` 记录公开渠道发现的恶意样本，`outage` 记录中断。四类均登记到事件档案。`study` 只收研究或演示，不能据此断言具名产品受害。不要链接恶意文件或附带复现步骤。
+- 有 CVE 编号时，同时写入记录的 `cve` 和节点 `terms`。同一编号可有多条记录，日期分别取修复、公开确认等有来源的时间点。核对原公告是否修订、撤回或更正。
+- `eras` 给出全局时期解读。每条风险线在有记录的时期补充 `turns`，解释当时具体发生的变化。`controls` 提供核验材料，`compare` 和 `practice` 连接对照表与练习。三者都是编者选读，不主张直接因果。
+- `signals` 的每个数字从对应节点的原始报告复核。写明观察窗口、计数单位和适用范围。区分样本、包名、上传、安装、实际利用和受害者。不可用收录数量推断行业发生率。
+- 风险视图的片段地址形如 `#risk/oss/attack/powers`，依次表示风险、证据和时期。中间未选的维度写为 `all`，末尾未选的维度可以省略。`#risk/cve` 提供编号索引，`#signals` 对读报告。
 
 ## 本地阅读
 
@@ -60,7 +70,7 @@ python3 scripts/browser.py --engine firefox --offline
 
 `art.py` 从本仓库的 SVG 生成分享封面与图册插图。图册的目录、书签、节点、资料互跳和案例均取自同一份数据。新增文字后请重新生成字体和图册，抽看长标题、引文、表格、长章节及窄屏页面。印刷版字体和中间图像留在 `.cache/`。
 
-`check.py` 核对数据引用、日期、生成结果、静态页面、OPML 与 ZIP。`check_print.py` 打开图册逐页核对内容、书签和链接。`browser.py` 默认使用临时本地 HTTP 服务，`--full` 在 Chromium 中遍历节点、资料、双线与案例条件，`--offline` 另测独立 HTML 和解压目录。跨册入口及外部引文需要另行联网复核。
+`check.py` 核对数据引用、日期、生成结果、静态页面、OPML 与 ZIP。`check_print.py` 打开图册逐页核对内容、书签和链接。`browser.py` 默认使用临时本地 HTTP 服务，`--full` 在 Chromium 中遍历节点、资料、双线、风险筛选与案例条件，`--offline` 另测独立 HTML 和解压目录。跨册入口及外部引文需要另行联网复核。
 
 ## 发布
 

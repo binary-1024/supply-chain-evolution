@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/models.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -62,7 +62,8 @@
 </ol></details>
 <section class="passage" id="node-model-cards" tabindex="-1">
 <div class="passage-top"><time datetime="2018-10-05">2018.10.05</time>论文<a href="#node-model-cards" aria-label="定位到模型卡记录用途和评测条件">本节链接</a></div>
-<h2>模型卡记录用途和评测条件</h2><p class="asking">一张准确率表，能否告诉我们模型适合谁用？</p><p>Mitchell 等人建议用模型卡说明预期用途、评测过程、不同群体上的表现和局限。模型被移交时，开发者对使用条件的认识也可以随之传递。</p>
+<h2>模型卡记录用途和评测条件</h2>
+<p class="asking">一张准确率表，能否告诉我们模型适合谁用？</p><p>Mitchell 等人建议用模型卡说明预期用途、评测过程、不同群体上的表现和局限。模型被移交时，开发者对使用条件的认识也可以随之传递。</p>
 <h3>举个例子</h3><p>语音模型在安静房间测试。把设备、背景噪声和说话人范围写在模型卡里，接收方就能看出车站广播还有哪些情形没测过。</p>
 <div class="note-box"><b>证据边界</b><p>模型卡是有作者和版本的说明。它不天然对应下载目录中的每个文件，声明的性能也要结合评测数据复核。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -76,7 +77,8 @@
 </section>
 <section class="passage" id="node-bert" tabindex="-1">
 <div class="passage-top"><time datetime="2018-10-11">2018.10.11</time>论文<a href="#node-bert" aria-label="定位到BERT 让预训练成为可接收的上游">本节链接</a></div>
-<h2>BERT 让预训练成为可接收的上游</h2><p class="asking">拿到一个预训练模型，为什么还要保留词表？</p><p>BERT 论文说明预训练后再微调的方式。配套仓库把权重、WordPiece 词表和配置共同交付，也说明预处理后的完整预训练数据无法随仓库一起发布。</p>
+<h2>BERT 让预训练成为可接收的上游</h2>
+<p class="asking">拿到一个预训练模型，为什么还要保留词表？</p><p>BERT 论文说明预训练后再微调的方式。配套仓库把权重、WordPiece 词表和配置共同交付，也说明预处理后的完整预训练数据无法随仓库一起发布。</p>
 <h3>举个例子</h3><p>同一串编号通过两份次序不同的词表会变成不同词元。模型文件完整，应用仍可能因为词表拿错而产生完全不同的输入。</p>
 <div class="note-box"><b>证据边界</b><p>日期取论文首次提交日。能使用发布的检查点，不等于已经具备从原始资料重建预训练全过程的条件。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -91,7 +93,8 @@
 </section>
 <section class="passage" id="node-gpt2" tabindex="-1">
 <div class="passage-top"><time datetime="2019-11-05">2019.11.05</time>发布<a href="#node-gpt2" aria-label="定位到GPT-2 分阶段发布完成">本节链接</a></div>
-<h2>GPT-2 分阶段发布完成</h2><p class="asking">项目有论文时，外部团队就能取得最大模型吗？</p><p>OpenAI 先公布 GPT-2 研究及部分材料，随后分阶段发布不同规模的模型。11 月公告说明最后发布了 15 亿参数版本的代码与权重。</p>
+<h2>GPT-2 分阶段发布完成</h2>
+<p class="asking">项目有论文时，外部团队就能取得最大模型吗？</p><p>OpenAI 先公布 GPT-2 研究及部分材料，随后分阶段发布不同规模的模型。11 月公告说明最后发布了 15 亿参数版本的代码与权重。</p>
 <h3>举个例子</h3><p>一篇复现实验写于年初，另一篇写于年底。即使都写 GPT-2，研究者当时能下载的规模也可能不同，比较前要查实际检查点。</p>
 <div class="note-box"><b>证据边界</b><p>这里定位的是该轮分阶段开放的最后一步。公开研究、开放代码和开放某个规模的权重可以是不同日期。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -103,7 +106,8 @@
 </section>
 <section class="passage" id="node-bloom" tabindex="-1">
 <div class="passage-top"><time datetime="2022-11-09">2022.11.09</time>论文<a href="#node-bloom" aria-label="定位到BLOOM 与协作式发布">本节链接</a></div>
-<h2>BLOOM 与协作式发布</h2><p class="asking">多人协作训练的模型，是否允许任意用途？</p><p>BigScience 的 BLOOM 论文记录开放协作的大型多语模型。模型卡提供相关材料并标注 BigScience BLOOM RAIL 许可，让读者能同时看到可获取的权重和使用限制。</p>
+<h2>BLOOM 与协作式发布</h2>
+<p class="asking">多人协作训练的模型，是否允许任意用途？</p><p>BigScience 的 BLOOM 论文记录开放协作的大型多语模型。模型卡提供相关材料并标注 BigScience BLOOM RAIL 许可，让读者能同时看到可获取的权重和使用限制。</p>
 <h3>举个例子</h3><p>研发团队下载模型做对比实验。计划把模型提供给外部客户前，仍需回到相应版本的许可和用途条款，核对分发形式。</p>
 <div class="note-box"><b>证据边界</b><p>论文发布日期晚于部分材料的公开。可访问性、协作人数与是否满足特定开源定义，是三个不同维度。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -118,7 +122,8 @@
 </section>
 <section class="passage" id="node-llama" tabindex="-1">
 <div class="passage-top"><time datetime="2023-02-24">2023.02.24</time>发布<a href="#node-llama" aria-label="定位到LLaMA 的申请式开放">本节链接</a></div>
-<h2>LLaMA 的申请式开放</h2><p class="asking">有模型介绍页，为何还要保留申请记录？</p><p>Meta 公布第一代 LLaMA，说明采用面向研究的非商业许可，按申请逐个授予访问。材料是否存在、个人能否取得与准许怎样使用由不同环节决定。</p>
+<h2>LLaMA 的申请式开放</h2>
+<p class="asking">有模型介绍页，为何还要保留申请记录？</p><p>Meta 公布第一代 LLaMA，说明采用面向研究的非商业许可，按申请逐个授予访问。材料是否存在、个人能否取得与准许怎样使用由不同环节决定。</p>
 <h3>举个例子</h3><p>研究员获得一份模型用于课题。新同事准备把它放进商业服务时，需要重新检查许可与取得条件，不能直接沿用原课题的申请结论。</p>
 <div class="note-box"><b>证据边界</b><p>该节点仅指第一代发布安排。后续 Llama 系列有各自的条款和版本，不能互相代用。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -129,7 +134,8 @@
 </section>
 <section class="passage" id="node-llama2" tabindex="-1">
 <div class="passage-top"><time datetime="2023-07-18">2023.07.18</time>发布<a href="#node-llama2" aria-label="定位到Llama 2 的社区许可">本节链接</a></div>
-<h2>Llama 2 的社区许可</h2><p class="asking">公告说允许商用，为什么还要看协议正文？</p><p>Meta 在 Llama 2 公告中介绍研究和商业用途。对应的社区许可还列出再分发、署名、可接受使用政策及特定规模下的额外条件等内容。</p>
+<h2>Llama 2 的社区许可</h2>
+<p class="asking">公告说允许商用，为什么还要看协议正文？</p><p>Meta 在 Llama 2 公告中介绍研究和商业用途。对应的社区许可还列出再分发、署名、可接受使用政策及特定规模下的额外条件等内容。</p>
 <h3>举个例子</h3><p>一个小型产品团队与一家大型平台评审同一模型。两方的业务规模和分发方式不同，应按适用于各自的条款分别核对。</p>
 <div class="note-box"><b>证据边界</b><p>公告便于了解发布范围。具体权利与条件要查所取版本的许可正文，不能把推广用语直接用作合规结论。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -144,7 +150,8 @@
 </section>
 <section class="passage" id="node-olmo" tabindex="-1">
 <div class="passage-top"><time datetime="2024-02-01">2024.02.01</time>论文<a href="#node-olmo" aria-label="定位到OLMo 公布训练与评测材料">本节链接</a></div>
-<h2>OLMo 公布训练与评测材料</h2><p class="asking">研究者除了运行模型，还能复核哪些步骤？</p><p>OLMo 论文强调随权重一同公开训练数据、训练代码和评测代码。这些材料使下游有机会重新检查数据处理、优化配置和评测方法。</p>
+<h2>OLMo 公布训练与评测材料</h2>
+<p class="asking">研究者除了运行模型，还能复核哪些步骤？</p><p>OLMo 论文强调随权重一同公开训练数据、训练代码和评测代码。这些材料使下游有机会重新检查数据处理、优化配置和评测方法。</p>
 <h3>举个例子</h3><p>模型在某类题上表现异常。若能取得训练配方和评测脚本，就可以分别复查数据是否重合、脚本如何计分，以及检查点从何而来。</p>
 <div class="note-box"><b>证据边界</b><p>材料可得降低了独立复核门槛。算力预算、运行环境和随机性仍会影响能否重做完整训练及所得结果。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -156,7 +163,8 @@
 </section>
 <section class="passage" id="node-qwen25" tabindex="-1">
 <div class="passage-top"><time datetime="2024-09-19">2024.09.19</time>发布<a href="#node-qwen25" aria-label="定位到Qwen2.5 同系列的许可差异">本节链接</a></div>
-<h2>Qwen2.5 同系列的许可差异</h2><p class="asking">一个系列里换个参数规模，许可审查要重做吗？</p><p>Qwen2.5 的发布说明明确写出，所列开放模型中，3B 与 72B 是通用 Apache 2.0 说明的例外，并提示查阅各自的许可文件。系列级标签会丢掉这类差异。</p>
+<h2>Qwen2.5 同系列的许可差异</h2>
+<p class="asking">一个系列里换个参数规模，许可审查要重做吗？</p><p>Qwen2.5 的发布说明明确写出，所列开放模型中，3B 与 72B 是通用 Apache 2.0 说明的例外，并提示查阅各自的许可文件。系列级标签会丢掉这类差异。</p>
 <h3>举个例子</h3><p>试验用了 7B，部署计划改为 3B。把审查表主键从系列名改成具体仓库、修订和文件，再查看新版本随附条款。</p>
 <div class="note-box"><b>证据边界</b><p>这里引用 2024 年该次发布的说明。没有把例外归成同一种许可，也没有把它推及后来各代产品。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -169,7 +177,8 @@
 </section>
 <section class="passage" id="node-osaid" tabindex="-1">
 <div class="passage-top"><time datetime="2024-10-28">2024.10.28</time>规范<a href="#node-osaid" aria-label="定位到开源 AI 定义 1.0">本节链接</a></div>
-<h2>开源 AI 定义 1.0</h2><p class="asking">“开放权重”与“开源 AI”差在哪些材料上？</p><p>OSI 发布定义 1.0，围绕使用、研究、修改和分享的自由，进一步列出适于修改的形式，包括数据相关信息、代码和参数。数据部分细分可公开、可取得和无法分享等情形。</p>
+<h2>开源 AI 定义 1.0</h2>
+<p class="asking">“开放权重”与“开源 AI”差在哪些材料上？</p><p>OSI 发布定义 1.0，围绕使用、研究、修改和分享的自由，进一步列出适于修改的形式，包括数据相关信息、代码和参数。数据部分细分可公开、可取得和无法分享等情形。</p>
 <h3>举个例子</h3><p>某仓库提供模型权重和推理脚本。按这份定义继续检查时，还要看数据来源与筛选说明、训练和处理代码，以及材料适用的条款。</p>
 <div class="note-box"><b>证据边界</b><p>这是 OSI 的判断框架。它没有把所有原始样本一律公开规定为唯一做法，也不自动为本图谱收录的任何模型授予认证。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -184,7 +193,8 @@
 </section>
 <section class="passage" id="node-qwen3" tabindex="-1">
 <div class="passage-top"><time datetime="2025-04-29">2025.04.29</time>发布<a href="#node-qwen3" aria-label="定位到Qwen3 的基座与后训练版">本节链接</a></div>
-<h2>Qwen3 的基座与后训练版</h2><p class="asking">同样标作 8B，能否把基座和后训练版互换上线？</p><p>Qwen3 公告列出稠密与混合专家模型，区分预训练基座及后训练对应版本，并说明此次列出的开放权重模型采用 Apache 2.0 许可。参数规模只是标识的一部分。</p>
+<h2>Qwen3 的基座与后训练版</h2>
+<p class="asking">同样标作 8B，能否把基座和后训练版互换上线？</p><p>Qwen3 公告列出稠密与混合专家模型，区分预训练基座及后训练对应版本，并说明此次列出的开放权重模型采用 Apache 2.0 许可。参数规模只是标识的一部分。</p>
 <h3>举个例子</h3><p>训练组要求原始基座，服务组使用后训练模型。两份清单都写 8B，仍需补全具体模型 ID、修订和输入模板，才不会取错文件。</p>
 <div class="note-box"><b>证据边界</b><p>这里讨论公告列出的版本。后续衍生、量化和第三方托管版本，需分别核对材料与许可。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -196,7 +206,8 @@
 </section>
 <section class="passage" id="node-gpt-oss" tabindex="-1">
 <div class="passage-top"><time datetime="2025-08-05">2025.08.05</time>发布<a href="#node-gpt-oss" aria-label="定位到gpt-oss 的开放权重发布">本节链接</a></div>
-<h2>gpt-oss 的开放权重发布</h2><p class="asking">使用托管服务与自己部署开放权重，责任如何变化？</p><p>OpenAI 发布 gpt-oss-120b 和 gpt-oss-20b 两个开放权重模型，说明适用 Apache 2.0 许可，并提供模型卡。部署方可以更直接地选择运行环境和接入工具。</p>
+<h2>gpt-oss 的开放权重发布</h2>
+<p class="asking">使用托管服务与自己部署开放权重，责任如何变化？</p><p>OpenAI 发布 gpt-oss-120b 和 gpt-oss-20b 两个开放权重模型，说明适用 Apache 2.0 许可，并提供模型卡。部署方可以更直接地选择运行环境和接入工具。</p>
 <h3>举个例子</h3><p>团队把线上接口换成本地推理。除了模型文件，交付清单还要补齐推理引擎、模型输入格式、权限策略和后续更新负责人。</p>
 <div class="note-box"><b>证据边界</b><p>开放权重扩大了部署选择。训练过程能否重做，仍要逐项核查数据、训练代码与资源，不能只看权重许可。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -208,7 +219,8 @@
 </section>
 <section class="passage" id="node-olmo3" tabindex="-1">
 <div class="passage-top"><time datetime="2025-11-20">2025.11.20</time>发布<a href="#node-olmo3" aria-label="定位到Olmo 3 展示模型形成过程">本节链接</a></div>
-<h2>Olmo 3 展示模型形成过程</h2><p class="asking">为什么保留中间检查点比只留最终权重更有用？</p><p>Ai2 用 model flow 一词介绍 Olmo 3，强调模型形成过程中的不同训练阶段、检查点、数据集与依赖。读者可以沿具体阶段比较模型行为的变化。</p>
+<h2>Olmo 3 展示模型形成过程</h2>
+<p class="asking">为什么保留中间检查点比只留最终权重更有用？</p><p>Ai2 用 model flow 一词介绍 Olmo 3，强调模型形成过程中的不同训练阶段、检查点、数据集与依赖。读者可以沿具体阶段比较模型行为的变化。</p>
 <h3>举个例子</h3><p>某种格式错误在基座上少见，在后训练版中频繁出现。逐个比较中间检查点，可以缩小需要复核的数据批次与配置范围。</p>
 <div class="note-box"><b>证据边界</b><p>定位到某阶段只给出线索。要进一步说明哪项数据或训练改动造成行为变化，仍需控制其他条件做对照。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -219,7 +231,8 @@
 </section>
 <section class="passage" id="node-open-review" tabindex="-1">
 <div class="passage-top"><time datetime="2026-12-16">2026.12.16</time>实践<a href="#node-open-review" aria-label="定位到开放材料与外部复核">本节链接</a></div>
-<h2>开放材料与外部复核</h2><p class="asking">独立评测者分别能在本地模型和托管接口上看见什么？</p><p>Hugging Face 团队的讨论材料比较了开放材料所支持的独立检查，以及受控访问所支持的集中管理。不同开放方式会改变谁能保存版本、独立测试和实施修正。</p>
+<h2>开放材料与外部复核</h2>
+<p class="asking">独立评测者分别能在本地模型和托管接口上看见什么？</p><p>Hugging Face 团队的讨论材料比较了开放材料所支持的独立检查，以及受控访问所支持的集中管理。不同开放方式会改变谁能保存版本、独立测试和实施修正。</p>
 <h3>举个例子</h3><p>同一个评测团队可以留存本地权重重复测试，而托管端的行为可能随服务更新。后者更需保存请求条件、日期和提供方返回的版本信息。</p>
 <div class="note-box"><b>证据边界</b><p>这是一份机构观点材料。开放方式会改变可用证据，不能单凭开放或封闭标签排出模型的安全高低。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/agents.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -38,7 +38,9 @@
 <li><a href="#node-aaif"><time>2025</time>Agentic AI Foundation 成立</a></li>
 <li><a href="#node-owasp-agentic"><time>2025</time>OWASP 归纳 Agent 应用风险</a></li>
 <li><a href="#node-skills-spec"><time>2025</time>技能格式走向跨平台复用</a></li>
+<li><a href="#node-toxicskills"><time>2026</time>ToxicSkills 调查中的恶意技能</a></li>
 <li><a href="#node-clawhub"><time>2026</time>ClawHub 引入技能扫描</a></li>
+<li><a href="#node-claw-sample"><time>2026</time>ClawHub 上冒充常用服务的技能</a></li>
 <li><a href="#node-a2a-v1"><time>2026</time>A2A 1.0 与任务产物</a></li>
 <li><a href="#node-openclaw-release"><time>2026</time>OpenClaw 的发行复盘</a></li>
 <li><a href="#node-skill-card"><time>2026</time>ClawHub 展示技能卡</a></li>
@@ -50,7 +52,7 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 16 章</div>
 <h1>技能与多方协作</h1><p>任务交棒之后，谁对结果负责？</p></header>
 <p>Agent 可以把任务转给另一位 Agent，也能把别人写好的技能装进自己的运行环境。前者增加一个受托方，后者增加一批会被读取乃至执行的材料。服务发现、技能分发和协议治理又各有不同的维护者。</p>
-<details class="in-page"><summary>本章目录 · 18 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 20 篇</summary><ol>
 <li><a href="#node-autogen"><time>2023.08.16</time>AutoGen 组织多方对话</a></li>
 <li><a href="#node-agents-sdk"><time>2025.03.11</time>Agents SDK 的交接与追踪</a></li>
 <li><a href="#node-a2a"><time>2025.04.09</time>A2A 让 Agent 公布能力</a></li>
@@ -61,7 +63,9 @@
 <li><a href="#node-aaif"><time>2025.12.09</time>Agentic AI Foundation 成立</a></li>
 <li><a href="#node-owasp-agentic"><time>2025.12.09</time>OWASP 归纳 Agent 应用风险</a></li>
 <li><a href="#node-skills-spec"><time>2025.12.18</time>技能格式走向跨平台复用</a></li>
+<li><a href="#node-toxicskills"><time>2026.02.05</time>ToxicSkills 调查中的恶意技能</a></li>
 <li><a href="#node-clawhub"><time>2026.02.07</time>ClawHub 引入技能扫描</a></li>
+<li><a href="#node-claw-sample"><time>2026.02.10</time>ClawHub 上冒充常用服务的技能</a></li>
 <li><a href="#node-a2a-v1"><time>2026.03.12</time>A2A 1.0 与任务产物</a></li>
 <li><a href="#node-openclaw-release"><time>2026.05.05</time>OpenClaw 的发行复盘</a></li>
 <li><a href="#node-skill-card"><time>2026.06.01</time>ClawHub 展示技能卡</a></li>
@@ -72,7 +76,8 @@
 </ol></details>
 <section class="passage" id="node-autogen" tabindex="-1">
 <div class="passage-top"><time datetime="2023-08-16">2023.08.16</time>论文<a href="#node-autogen" aria-label="定位到AutoGen 组织多方对话">本节链接</a></div>
-<h2>AutoGen 组织多方对话</h2><p class="asking">“审核员同意了”这句话，来自有权批准的人吗？</p><p>AutoGen 研究让多个可配置的 Agent 通过对话共同完成任务，也可以接入人和工具。一个应用里的角色分工开始直接影响信息和任务怎样流转。</p>
+<h2>AutoGen 组织多方对话</h2>
+<p class="asking">“审核员同意了”这句话，来自有权批准的人吗？</p><p>AutoGen 研究让多个可配置的 Agent 通过对话共同完成任务，也可以接入人和工具。一个应用里的角色分工开始直接影响信息和任务怎样流转。</p>
 <h3>举个例子</h3><p>一位助手写草稿，另一位按规范检查。后者给出“可以发布”的建议后，发布服务仍须核对真实的批准主体与本次发布对象。</p>
 <div class="note-box"><b>证据边界</b><p>对话中的角色名只说明设计分工。独立授权、独立证据和独立判断需要另外建立，多个角色还可能共用同一底座。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -83,7 +88,8 @@
 </section>
 <section class="passage" id="node-agents-sdk" tabindex="-1">
 <div class="passage-top"><time datetime="2025-03-11">2025.03.11</time>发布<a href="#node-agents-sdk" aria-label="定位到Agents SDK 的交接与追踪">本节链接</a></div>
-<h2>Agents SDK 的交接与追踪</h2><p class="asking">客服助手把请求转给退款助手，原始目标怎样保留下来？</p><p>OpenAI 发布 Agents SDK，介绍交接、保护检查和执行追踪等能力。控制权在不同 Agent 之间移动时，可以记录哪一步调用了谁、又交给了哪个工具。</p>
+<h2>Agents SDK 的交接与追踪</h2>
+<p class="asking">客服助手把请求转给退款助手，原始目标怎样保留下来？</p><p>OpenAI 发布 Agents SDK，介绍交接、保护检查和执行追踪等能力。控制权在不同 Agent 之间移动时，可以记录哪一步调用了谁、又交给了哪个工具。</p>
 <h3>举个例子</h3><p>客服接到“查询退款进度”。交给财务助手时，保留原动作是查询这一限定，跟踪记录中也要区分查询接口与实际退款接口。</p>
 <div class="note-box"><b>证据边界</b><p>追踪能提供过程线索。是否允许退款由业务授权决定，追踪中还要避免无必要地保存敏感原文。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -97,7 +103,8 @@
 </section>
 <section class="passage" id="node-a2a" tabindex="-1">
 <div class="passage-top"><time datetime="2025-04-09">2025.04.09</time>发布<a href="#node-a2a" aria-label="定位到A2A 让 Agent 公布能力">本节链接</a></div>
-<h2>A2A 让 Agent 公布能力</h2><p class="asking">合作方只给一张能力卡片，能先知道什么？</p><p>Google 公布 Agent2Agent 协议，介绍用 JSON 形式的 Agent Card 表达可提供的能力，客户端可以据此寻找合适的远端 Agent，再围绕任务进行协作。</p>
+<h2>A2A 让 Agent 公布能力</h2>
+<p class="asking">合作方只给一张能力卡片，能先知道什么？</p><p>Google 公布 Agent2Agent 协议，介绍用 JSON 形式的 Agent Card 表达可提供的能力，客户端可以据此寻找合适的远端 Agent，再围绕任务进行协作。</p>
 <h3>举个例子</h3><p>供应商卡片写着“可以制作发货计划”。采购助手据此发出询价任务，发送真实客户地址以前，还需核对端点身份与共享授权。</p>
 <div class="note-box"><b>证据边界</b><p>能力卡是发现和交互的依据。它不能证明对方拥有本次订单的处理权，也不保证对方一定履约。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -113,7 +120,8 @@
 </section>
 <section class="passage" id="node-research-team" tabindex="-1">
 <div class="passage-top"><time datetime="2025-06-13">2025.06.13</time>实践<a href="#node-research-team" aria-label="定位到多智能体研究中的证据交接">本节链接</a></div>
-<h2>多智能体研究中的证据交接</h2><p class="asking">两份调查结果互相印证，就算两个独立来源吗？</p><p>Anthropic 介绍由主 Agent 分派任务、多个子 Agent 分工研究的架构。分工能够扩大检索范围，汇总者则需要知道每个结论来自哪份原始材料。</p>
+<h2>多智能体研究中的证据交接</h2>
+<p class="asking">两份调查结果互相印证，就算两个独立来源吗？</p><p>Anthropic 介绍由主 Agent 分派任务、多个子 Agent 分工研究的架构。分工能够扩大检索范围，汇总者则需要知道每个结论来自哪份原始材料。</p>
 <h3>举个例子</h3><p>两个助手各自找到一篇新闻，最后都引用同一份供应商公告。汇总时把来源归并为一个原始声明，再标记是否找到独立核查。</p>
 <div class="note-box"><b>证据边界</b><p>并行执行增加了工作路径。证据是否独立要按材料的实际出处判断，不能按回答者的人数计数。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -125,7 +133,8 @@
 </section>
 <section class="passage" id="node-a2a-foundation" tabindex="-1">
 <div class="passage-top"><time datetime="2025-06-23">2025.06.23</time>实践<a href="#node-a2a-foundation" aria-label="定位到Linux 基金会发起 A2A 项目">本节链接</a></div>
-<h2>Linux 基金会发起 A2A 项目</h2><p class="asking">当多个厂商依赖一套协议，谁决定下一版如何改变？</p><p>Linux 基金会宣布发起 Agent2Agent 协议项目，为多方协作维护共同接口提供组织安排。参与者除了检查服务实现，还要关注规范由谁维护和如何演进。</p>
+<h2>Linux 基金会发起 A2A 项目</h2>
+<p class="asking">当多个厂商依赖一套协议，谁决定下一版如何改变？</p><p>Linux 基金会宣布发起 Agent2Agent 协议项目，为多方协作维护共同接口提供组织安排。参与者除了检查服务实现，还要关注规范由谁维护和如何演进。</p>
 <h3>举个例子</h3><p>采购系统和物流系统由不同厂商开发。两边都参加同一项目，也要约定实际支持的版本、升级窗口和兼容性测试。</p>
 <div class="note-box"><b>证据边界</b><p>治理安排有助于跟踪变更过程。它不代替任何一家运行服务的身份验证、合同承诺或安全评估。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -136,7 +145,8 @@
 </section>
 <section class="passage" id="node-a2a-card" tabindex="-1">
 <div class="passage-top"><time datetime="2025-07-30">2025.07.30</time>规范<a href="#node-a2a-card" aria-label="定位到A2A 0.3 加入能力卡签名">本节链接</a></div>
-<h2>A2A 0.3 加入能力卡签名</h2><p class="asking">一张能力卡被转发了几次，怎么追溯它的发布者？</p><p>A2A 0.3.0 的更新说明列出 Agent Card 签名支持、扩展卡片获取方式及技能级安全设置。客户端可以把声明来自谁与某个技能需要何种认证分开处理。</p>
+<h2>A2A 0.3 加入能力卡签名</h2>
+<p class="asking">一张能力卡被转发了几次，怎么追溯它的发布者？</p><p>A2A 0.3.0 的更新说明列出 Agent Card 签名支持、扩展卡片获取方式及技能级安全设置。客户端可以把声明来自谁与某个技能需要何种认证分开处理。</p>
 <h3>举个例子</h3><p>目录缓存了合作方卡片。复核时先看签名关联的预期主体，再看服务地址、版本和该动作要求的凭据是否仍然适用。</p>
 <div class="note-box"><b>证据边界</b><p>支持签名不表示每一张卡都实际签过。即使卡片来源已确认，也要单独验证任务结果和当前授权。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -151,7 +161,8 @@
 </section>
 <section class="passage" id="node-skills" tabindex="-1">
 <div class="passage-top"><time datetime="2025-10-16">2025.10.16</time>发布<a href="#node-skills" aria-label="定位到Agent Skills 把经验装进目录">本节链接</a></div>
-<h2>Agent Skills 把经验装进目录</h2><p class="asking">安装一段工作说明，为什么还要检查同目录的脚本？</p><p>Anthropic 介绍 Agent Skills。系统先读名称与描述，需要时再载入 SKILL.md 正文，必要时访问脚本、参考资料和模板。决定行为的材料可以分几次进入环境。</p>
+<h2>Agent Skills 把经验装进目录</h2>
+<p class="asking">安装一段工作说明，为什么还要检查同目录的脚本？</p><p>Anthropic 介绍 Agent Skills。系统先读名称与描述，需要时再载入 SKILL.md 正文，必要时访问脚本、参考资料和模板。决定行为的材料可以分几次进入环境。</p>
 <h3>举个例子</h3><p>一项排版技能在目录页只写“整理报告”。实际执行时，它还读取模板并调用导出程序。归档应覆盖整个目录和程序依赖。</p>
 <div class="note-box"><b>证据边界</b><p>按需加载节省上下文，不会把后续脚本变成纯文本。允许读取说明与允许执行程序应由不同的控制决定。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -171,7 +182,8 @@
 </section>
 <section class="passage" id="node-aaif" tabindex="-1">
 <div class="passage-top"><time datetime="2025-12-09">2025.12.09</time>实践<a href="#node-aaif" aria-label="定位到Agentic AI Foundation 成立">本节链接</a></div>
-<h2>Agentic AI Foundation 成立</h2><p class="asking">协议、运行程序、项目说明，为什么会进入同一个基金会？</p><p>Linux 基金会宣布成立 Agentic AI Foundation，首批项目包括 MCP、goose 与 AGENTS.md。它们分别代表连接约定、运行软件和仓库中的工作说明，处在不同的交付层次。</p>
+<h2>Agentic AI Foundation 成立</h2>
+<p class="asking">协议、运行程序、项目说明，为什么会进入同一个基金会？</p><p>Linux 基金会宣布成立 Agentic AI Foundation，首批项目包括 MCP、goose 与 AGENTS.md。它们分别代表连接约定、运行软件和仓库中的工作说明，处在不同的交付层次。</p>
 <h3>举个例子</h3><p>同一个团队升级运行程序、保持原协议版本，却引入新仓库说明。检查变更时应保留三份各自的版本与维护来源。</p>
 <div class="note-box"><b>证据边界</b><p>共享治理平台不意味着项目发布节奏、兼容性与安全保证相同。具体发行物还要查各自的维护记录。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -182,7 +194,8 @@
 </section>
 <section class="passage" id="node-owasp-agentic" tabindex="-1">
 <div class="passage-top"><time datetime="2025-12-09">2025.12.09</time>实践<a href="#node-owasp-agentic" aria-label="定位到OWASP 归纳 Agent 应用风险">本节链接</a></div>
-<h2>OWASP 归纳 Agent 应用风险</h2><p class="asking">为什么逐个检查组件之后，还需要观察整个任务？</p><p>OWASP 发布面向 2026 年的 Agent 应用风险框架，讨论能够计划、行动和决策的系统。分析范围从单项依赖扩展到任务中多个组件共同产生的行为。</p>
+<h2>OWASP 归纳 Agent 应用风险</h2>
+<p class="asking">为什么逐个检查组件之后，还需要观察整个任务？</p><p>OWASP 发布面向 2026 年的 Agent 应用风险框架，讨论能够计划、行动和决策的系统。分析范围从单项依赖扩展到任务中多个组件共同产生的行为。</p>
 <h3>举个例子</h3><p>文档检索和邮件服务分别工作正常，但把两者串起来可能让原本仅供内部阅读的内容进入外发草稿。应单独检验这次交接。</p>
 <div class="note-box"><b>证据边界</b><p>年份是框架的版次，发布日期在 2025 年。风险清单用于组织检查，不能用作某个部署已经发生事故的证明。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -193,7 +206,8 @@
 </section>
 <section class="passage" id="node-skills-spec" tabindex="-1">
 <div class="passage-top"><time datetime="2025-12-18">2025.12.18</time>规范<a href="#node-skills-spec" aria-label="定位到技能格式走向跨平台复用">本节链接</a></div>
-<h2>技能格式走向跨平台复用</h2><p class="asking">把同一项技能带到第二个客户端，执行效果会相同吗？</p><p>Anthropic 公布组织级技能管理、合作方目录和开放格式。技能可携带指令、资源与可执行文件，在多个支持该形式的工具之间流转。</p>
+<h2>技能格式走向跨平台复用</h2>
+<p class="asking">把同一项技能带到第二个客户端，执行效果会相同吗？</p><p>Anthropic 公布组织级技能管理、合作方目录和开放格式。技能可携带指令、资源与可执行文件，在多个支持该形式的工具之间流转。</p>
 <h3>举个例子</h3><p>技能要生成一份 PDF。两端都能读说明，一端没有相应字体，另一端还允许访问外部服务。交付结果和数据去向都可能不同。</p>
 <div class="note-box"><b>证据边界</b><p>格式兼容只说明可以识别材料。运行库、工具可见性、文件权限与确认策略依赖各个宿主。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -206,9 +220,26 @@
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/skillstd">Agent 演进树 · Agent Skills 开放格式 ↗</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/skill-lift">Agent 评测与验证 · 技能增益与消融 ↗</a></div>
 </section>
+<section class="passage" id="node-toxicskills" tabindex="-1">
+<div class="passage-top"><time datetime="2026-02-05">2026.02.05</time>事件<a href="#node-toxicskills" aria-label="定位到ToxicSkills 调查中的恶意技能">本节链接</a></div>
+<h2>ToxicSkills 调查中的恶意技能</h2>
+<div class="risk-meta"><b>样本观测</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">技能扫描器的告警，哪些经过人工确认？</p><p>Snyk 在 ToxicSkills 研究中报告扫描了 3,984 个公开技能。团队通过人工参与的复核，确认其中 76 个技能的说明含有恶意内容。研究将一般安全问题和有明确恶意的样本分别报告。</p>
+<h3>举个例子</h3><p>一个技能索取过宽权限，另一个被证实包含恶意指令。统计时分别保留规则告警、人工结论和版本快照。</p>
+<div class="note-box"><b>证据边界</b><p>数字限于该次选样和判定方法。技能条目数不能当作受害人数，也不能直接外推整个 Agent 生态的恶意比例。</p></div>
+<div class="paired"><b>事件对读</b><p>批量观测反映取样范围，单个样本分析解释具体行为。只有明确样本重合时才能去重合并。</p><a class="arrow-link" href="agents.html#node-claw-sample">ClawHub 上冒充常用服务的技能　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[376]</span><a href="https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/" target="_blank" rel="noopener noreferrer">Snyk · ToxicSkills · A study of agent skills supply chain compromise ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/toxicskills">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-clawhub" tabindex="-1">
 <div class="passage-top"><time datetime="2026-02-07">2026.02.07</time>实践<a href="#node-clawhub" aria-label="定位到ClawHub 引入技能扫描">本节链接</a></div>
-<h2>ClawHub 引入技能扫描</h2><p class="asking">技能市场显示已扫描，用户还要做哪些判断？</p><p>OpenClaw 公布与 VirusTotal 合作，对 ClawHub 技能开展扫描。项目同时指出，指令文本引导的行为可能超出传统文件扫描能识别的范围。</p>
+<h2>ClawHub 引入技能扫描</h2>
+<p class="asking">技能市场显示已扫描，用户还要做哪些判断？</p><p>OpenClaw 公布与 VirusTotal 合作，对 ClawHub 技能开展扫描。项目同时指出，指令文本引导的行为可能超出传统文件扫描能识别的范围。</p>
 <h3>举个例子</h3><p>两项技能都没有触发文件告警。一项只做本地排版，另一项把文档交给远端转换。能否安装还要看组织是否允许这些文档外发。</p>
 <div class="note-box"><b>证据边界</b><p>扫描结论有对象、时间与规则范围。一次未发现问题不能替代对实际权限、文本意图和后续版本的检查。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -218,9 +249,27 @@
 <a href="../index.html#case/skill">案例 · 技能安装 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-claw-sample" tabindex="-1">
+<div class="passage-top"><time datetime="2026-02-10">2026.02.10</time>事件<a href="#node-claw-sample" aria-label="定位到ClawHub 上冒充常用服务的技能">本节链接</a></div>
+<h2>ClawHub 上冒充常用服务的技能</h2>
+<div class="risk-meta"><b>样本观测</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">一个技能看起来只是一份说明，为什么还要查它要求安装的组件？</p><p>Snyk 分析了 ClawHub 上一份声称能连接 Google 服务的第三方技能。研究团队发现，技能说明会把用户引向恶意软件。微软随后讨论了部署 OpenClaw 时应该隔离的身份、工具和运行环境。</p>
+<h3>举个例子</h3><p>审阅连接日历的技能时，团队把说明中引用的外部工具也列入清单，再核对其来源和所需权限。</p>
+<div class="note-box"><b>证据边界</b><p>样本来自第三方发布。名称不代表 Google 背书，发现技能也不能证明读过它的用户都安装了外部程序。</p></div>
+<div class="paired"><b>事件对读</b><p>一个风险存在于文字所指向的外部程序，另一个在邮件工具包内。技能和软件包都有自己的发布者。</p><a class="arrow-link" href="tools.html#node-postmark-mcp">postmark-mcp 的异常收件人　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[377]</span><a href="https://snyk.io/blog/clawhub-malicious-google-skill-openclaw-malware/" target="_blank" rel="noopener noreferrer">Snyk · How a Malicious Google Skill on ClawHub Tricks Users Into Installing Malware ↗</a></li>
+<li><span>[378]</span><a href="https://www.microsoft.com/en-us/security/blog/2026/02/19/running-openclaw-safely-identity-isolation-runtime-risk/" target="_blank" rel="noopener noreferrer">Microsoft · Running OpenClaw safely · Identity, isolation, and runtime risk ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/claw-sample">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-a2a-v1" tabindex="-1">
 <div class="passage-top"><time datetime="2026-03-12">2026.03.12</time>规范<a href="#node-a2a-v1" aria-label="定位到A2A 1.0 与任务产物">本节链接</a></div>
-<h2>A2A 1.0 与任务产物</h2><p class="asking">远端发来“处理完成”，应该验收哪一份结果？</p><p>A2A 1.0 发布。协议分别描述消息、任务状态与产物等对象。调用方可以用任务标识追踪进度，再对正式输出做独立验收，保留中间消息供解释。</p>
+<h2>A2A 1.0 与任务产物</h2>
+<p class="asking">远端发来“处理完成”，应该验收哪一份结果？</p><p>A2A 1.0 发布。协议分别描述消息、任务状态与产物等对象。调用方可以用任务标识追踪进度，再对正式输出做独立验收，保留中间消息供解释。</p>
 <h3>举个例子</h3><p>翻译 Agent 发来一条完成消息和两份附件。主系统还要核对任务号、目标语言、文档范围和附件内容，再决定交付哪一份。</p>
 <div class="note-box"><b>证据边界</b><p>协议状态反映服务一侧报告的进度。真实业务结果可能还在另一个系统中，验收条件应由调用方明确约定。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -239,7 +288,8 @@
 </section>
 <section class="passage" id="node-openclaw-release" tabindex="-1">
 <div class="passage-top"><time datetime="2026-05-05">2026.05.05</time>实践<a href="#node-openclaw-release" aria-label="定位到OpenClaw 的发行复盘">本节链接</a></div>
-<h2>OpenClaw 的发行复盘</h2><p class="asking">把可选功能移到扩展市场，维护工作会怎样改变？</p><p>OpenClaw 团队回顾四月下旬两次发布遇到的问题，并说明缩小核心、把部分可选功能移到 ClawHub 等方向。拆分会改变版本选择和更新职责落在哪里。</p>
+<h2>OpenClaw 的发行复盘</h2>
+<p class="asking">把可选功能移到扩展市场，维护工作会怎样改变？</p><p>OpenClaw 团队回顾四月下旬两次发布遇到的问题，并说明缩小核心、把部分可选功能移到 ClawHub 等方向。拆分会改变版本选择和更新职责落在哪里。</p>
 <h3>举个例子</h3><p>某项功能原先随主程序升级，拆出后需要单独安装。部署方要新增一条扩展版本记录，并检查主程序与扩展的兼容范围。</p>
 <div class="note-box"><b>证据边界</b><p>公告包含团队的调整计划。计划中的拆分是否完成、某一功能最终由谁发布，应以其实际版本为准。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -250,7 +300,8 @@
 </section>
 <section class="passage" id="node-skill-card" tabindex="-1">
 <div class="passage-top"><time datetime="2026-06-01">2026.06.01</time>实践<a href="#node-skill-card" aria-label="定位到ClawHub 展示技能卡">本节链接</a></div>
-<h2>ClawHub 展示技能卡</h2><p class="asking">一个技能做什么、从哪里来、需要什么，能否放在安装前看？</p><p>OpenClaw 介绍 ClawHub 的 Skill Card 与 SkillSpector 扫描，把来源、功能说明与额外审查信号放到技能选择过程。使用者可以在安装前核对这些信息与自己的任务是否相符。</p>
+<h2>ClawHub 展示技能卡</h2>
+<p class="asking">一个技能做什么、从哪里来、需要什么，能否放在安装前看？</p><p>OpenClaw 介绍 ClawHub 的 Skill Card 与 SkillSpector 扫描，把来源、功能说明与额外审查信号放到技能选择过程。使用者可以在安装前核对这些信息与自己的任务是否相符。</p>
 <h3>举个例子</h3><p>用户想把笔记转成表格。卡片显示该技能还依赖外部服务，就需要继续查明发送的数据类别与服务提供者。</p>
 <div class="note-box"><b>证据边界</b><p>卡片是摘要。文件内容、转交的参数和安装后获得的权限应分别核查，尤其要注意新版本增加的动作。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -263,7 +314,8 @@
 </section>
 <section class="passage" id="node-a2a-aaif" tabindex="-1">
 <div class="passage-top"><time datetime="2026-08-27">2026.08.27</time>实践<a href="#node-a2a-aaif" aria-label="定位到A2A 加入 AAIF">本节链接</a></div>
-<h2>A2A 加入 AAIF</h2><p class="asking">A2A 和 MCP 同属一个基金会，是否可以互相替代？</p><p>A2A 项目宣布以 Growth Stage 项目身份加入 AAIF。两项协议共享部分治理环境，却从不同对象出发，一项围绕 Agent 间的任务，另一项连接应用与工具、资源和提示。</p>
+<h2>A2A 加入 AAIF</h2>
+<p class="asking">A2A 和 MCP 同属一个基金会，是否可以互相替代？</p><p>A2A 项目宣布以 Growth Stage 项目身份加入 AAIF。两项协议共享部分治理环境，却从不同对象出发，一项围绕 Agent 间的任务，另一项连接应用与工具、资源和提示。</p>
 <h3>举个例子</h3><p>旅行助手把路线规划委托给另一个 Agent，受托方通过 MCP 查询时刻表。前一段交接的是任务，后一段访问的是具体工具。</p>
 <div class="note-box"><b>证据边界</b><p>这里展示一种可行的组合。A2A 不要求内部工具必须采用 MCP，同属基金会也不自动共享凭据和信任。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -275,7 +327,8 @@
 </section>
 <section class="passage" id="node-a2a-cli" tabindex="-1">
 <div class="passage-top"><time datetime="2026-10-01">2026.10.01</time>发布<a href="#node-a2a-cli" aria-label="定位到A2A 命令行客户端">本节链接</a></div>
-<h2>A2A 命令行客户端</h2><p class="asking">向 Agent 派任务的，必须是另一个模型吗？</p><p>A2A 项目介绍官方命令行客户端，让命令行、持续集成任务和其他程序都能通过统一入口发现 Agent、发送消息和管理任务。</p>
+<h2>A2A 命令行客户端</h2>
+<p class="asking">向 Agent 派任务的，必须是另一个模型吗？</p><p>A2A 项目介绍官方命令行客户端，让命令行、持续集成任务和其他程序都能通过统一入口发现 Agent、发送消息和管理任务。</p>
 <h3>举个例子</h3><p>构建系统委托文档 Agent 生成发布说明。请求来自流水线而非自然人，因此需要核对工作负载身份、允许交给远端的文件和回收的产物。</p>
 <div class="note-box"><b>证据边界</b><p>统一客户端简化了调用方式。执行它的程序仍受自己的权限与数据政策约束，任务成功也不能自动批准发布。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -287,7 +340,8 @@
 </section>
 <section class="passage" id="node-clawscan" tabindex="-1">
 <div class="passage-top"><time datetime="2026-10-02">2026.10.02</time>实践<a href="#node-clawscan" aria-label="定位到ClawScan 保留多种审查信号">本节链接</a></div>
-<h2>ClawScan 保留多种审查信号</h2><p class="asking">两个扫描器意见不同，应该只留下一个总分吗？</p><p>OpenClaw 介绍腾讯 AIG 加入 ClawScan，并讨论不同检查方式对同一技能可能给出不同判断。各项信号的差异本身能帮助维护者定位需要继续审阅的部分。</p>
+<h2>ClawScan 保留多种审查信号</h2>
+<p class="asking">两个扫描器意见不同，应该只留下一个总分吗？</p><p>OpenClaw 介绍腾讯 AIG 加入 ClawScan，并讨论不同检查方式对同一技能可能给出不同判断。各项信号的差异本身能帮助维护者定位需要继续审阅的部分。</p>
 <h3>举个例子</h3><p>一项检查只分析文件特征，另一项关注文字里的数据流向。团队应先看两边各自检查了哪个版本和哪段材料，再处理分歧。</p>
 <div class="note-box"><b>证据边界</b><p>扫描器的数量不能替代证据质量。多个结果可能共享规则或上游数据，简单投票会掩盖共同盲点。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -298,7 +352,8 @@
 </section>
 <section class="passage" id="node-skills-aaif" tabindex="-1">
 <div class="passage-top"><time datetime="2026-10-22">2026.10.22</time>实践<a href="#node-skills-aaif" aria-label="定位到Agent Skills 纳入基金会项目">本节链接</a></div>
-<h2>Agent Skills 纳入基金会项目</h2><p class="asking">谁维护技能格式，谁又维护装进电脑的那一份技能？</p><p>AAIF 发文介绍 Agent Skills 成为其托管项目。格式可以由社区共同演进，具体技能目录却仍由不同团队制作、打包、托管和更新。</p>
+<h2>Agent Skills 纳入基金会项目</h2>
+<p class="asking">谁维护技能格式，谁又维护装进电脑的那一份技能？</p><p>AAIF 发文介绍 Agent Skills 成为其托管项目。格式可以由社区共同演进，具体技能目录却仍由不同团队制作、打包、托管和更新。</p>
 <h3>举个例子</h3><p>采购清单里分别记录规范版本、客户端版本、具体技能修订与分发渠道。若市场中的一个技能改了脚本，不应把变化记到格式本身。</p>
 <div class="note-box"><b>证据边界</b><p>基金会托管的是项目与规范。符合目录结构的第三方技能，没有因此获得逐份审查或运行许可。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

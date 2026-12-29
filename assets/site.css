@@ -840,3 +840,204 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
  .era-guide h2{font-size:21px}
  .era-nodes{gap:8px 15px}
 }
+
+/* Risk history. The five shapes identify evidence, never a severity scale. */
+.hero-links,.risk-bar,.risk-selects,.risk-bar nav,.risk-types a,.risk-axis,.risk-cell,.risk-meta,.proof,.code-list,.risk-doors h3,.risk-period header>a{display:flex;align-items:center}
+.hero-links{gap:clamp(14px,2.2vw,33px);flex-wrap:wrap}
+.hero-links .begin+.begin{color:var(--teal);border-color:var(--rule)}
+.hero-links .begin:hover{color:var(--red);border-color:var(--red)}
+.risk-shelf{margin-top:26px}
+.risk-shelf+.areas{border-top:0;margin-top:16px}
+.risk-doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line);padding-block:21px}
+.risk-doors a{min-width:0;padding-inline:clamp(14px,1.7vw,28px);border-left:1px solid var(--line)}
+.risk-doors a:first-child{padding-left:0;border:0}
+.risk-doors a:last-child{padding-right:0}
+.risk-doors h3{color:var(--tone);gap:8px;font-size:clamp(18px,1.4vw,21px)}
+.risk-doors p{font-size:14px;color:var(--muted);margin-top:6px}
+.risk-doors a:hover h3,.risk-axis:hover,.risk-item :is(h2,h3) a:hover,.signals h2 a:hover,.risk-meta a:hover,.risk-period header>a:hover{color:var(--red);text-decoration:underline;text-underline-offset:.25em}
+.risk-bar{flex-wrap:wrap;gap:14px 20px;padding:17px 0;border-block:1px solid var(--rule)}
+.risk-selects{gap:10px}
+.risk-bar nav{flex-wrap:wrap;gap:8px 22px;margin-left:auto}
+.risk-bar .risk-types{width:100%;gap:6px;margin-left:-6px}
+.risk-types a{font-size:15px;gap:9px;padding:5px 12px;border:1px solid transparent;color:var(--green);border-radius:4px;line-height:1.6}
+.risk-types a:hover,.risk-axis[href]:hover,.risk-cell[href]:hover{background:var(--wash)}
+.risk-types a[aria-current]{border-color:var(--rule);background:var(--wash);font-weight:600}
+.risk-types small{font:12px var(--mono);color:var(--quiet)}
+[data-proof=advisory]{--color:#236785}
+[data-proof=attack]{--color:var(--red)}
+[data-proof=sample]{--color:#8e5a09}
+[data-proof=study]{--color:#775086}
+[data-proof=outage]{--color:#41645a}
+.risk-mark{display:inline-block;width:.72em;height:.72em;background:var(--color);flex:none}
+.risk-mark[data-proof=advisory]{background:none;border:2px solid var(--color);border-radius:50%}
+.risk-mark[data-proof=attack]{border-radius:2px}
+.risk-mark[data-proof=sample]{transform:rotate(45deg) scale(.81)}
+.risk-mark[data-proof=study]{clip-path:polygon(50% 0,100% 100%,0 100%);transform:scale(1.16)}
+.risk-mark[data-proof=outage]{height:.23em}
+.risk-chart{margin-top:10px}
+.risk-grid{display:grid;grid-template-columns:clamp(175px,20%,270px) repeat(var(--cols),minmax(0,1fr));border-bottom:1px solid var(--line)}
+.risk-axis{gap:11px;min-height:44px;color:var(--tone);font:620 17px/1.44 var(--serif)}
+.risk-axis .icon{width:15px}
+.risk-axis:has(time){justify-content:center;flex-direction:column;gap:4px;min-height:66px}
+.risk-axis:has(time) span{font:13px var(--sans);color:var(--muted)}
+.risk-axis em{display:none}
+.risk-axis:first-child{font:14px var(--sans);color:var(--quiet)}
+.risk-axis[data-book],.risk-cell{border-top:1px solid var(--faint)}
+.risk-cell{border-left:1px dotted var(--line);justify-content:center;gap:13px;font-size:17px}
+.risk-cell.empty:after{content:"";background:var(--line);width:3px;height:3px;border-radius:100%}
+.risk-chart figcaption{text-align:left;margin-top:12px;font-size:14px;color:var(--green);letter-spacing:0}
+.risk-note{font-size:14px;color:var(--quiet);margin:7px 0 12px}
+.risk-bar+.risk-note{margin-top:18px}
+.risk-total{border-bottom:1px solid var(--rule)}
+.risk-period,.signals article{display:grid;grid-template-columns:minmax(220px,27%) minmax(0,1fr);gap:clamp(34px,5.3vw,88px);border-bottom:1px solid var(--rule)}
+.risk-period header{align-self:start;position:sticky;top:calc(var(--nav) + 12px);padding:25px 0 32px}
+.risk-period header>a{font:560 clamp(24px,2.12vw,32px)/1.4 var(--serif);color:var(--red);gap:16px}
+.risk-period header h2{font-size:clamp(19px,1.64vw,25px);color:var(--green);margin:8px 0 13px;text-wrap:balance}
+.risk-period header p,.risk-item p,.risk-focus p,.signals p{font-size:15px;color:var(--muted);line-height:1.82}
+.risk-item{display:grid;grid-template-columns:114px minmax(0,1fr);padding:26px 0 23px}
+.risk-item+.risk-item{border-top:1px solid var(--line)}
+.risk-item time{font:560 18px/1.45 var(--serif);color:var(--tone)}
+.risk-item>div{min-width:0}
+.risk-item .risk-limit{margin-top:6px;color:var(--green)}
+.risk-item :is(h2,h3) .arrow-link,.signals h2 .arrow-link{font:630 clamp(19px,1.54vw,24px)/1.54 var(--serif);margin:6px 0 4px;overflow-wrap:anywhere}
+.risk-item .refs-inline,.signals .refs-inline{margin-top:10px;gap:5px 16px}
+.risk-meta{gap:5px 17px;flex-wrap:wrap;font-size:13px;color:var(--tone);line-height:1.7}
+.risk-meta a{border-bottom:1px solid var(--faint)}
+.proof{color:var(--color);gap:8px;white-space:nowrap;font-weight:550}
+.cve{font:13px/1.55 var(--mono);color:var(--muted);white-space:nowrap}
+.incident .risk-meta{margin-bottom:6px}
+.node-text .risk-meta{margin:11px 0 12px}
+.risk-focus{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,80px);padding:24px 0 22px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.risk-focus h2{font-size:20px;color:var(--tone);margin-bottom:8px}
+.risk-focus .row-links{gap:5px 18px;margin-top:10px}
+.code-list{gap:7px 13px;margin:18px 0;flex-wrap:wrap}
+.code-list .cve{padding:6px 9px;border-radius:3px;border:1px solid var(--line);background:var(--sheet)}
+.signals{border-top:1px solid var(--rule)}
+.signals article{padding:28px 0}
+.signals article>div:first-child{color:var(--tone);font-size:15px}
+.signals strong{display:block;font:610 clamp(27px,2.55vw,39px)/1.5 var(--serif);letter-spacing:-.015em;margin:8px 0 1px}
+.signals small{font-size:14px}
+.signals h2 a.arrow-link{margin:0 0 7px}
+.signals p+p{margin-top:8px}
+.signals p b{color:var(--tone)}
+@media(min-width:961px) and (max-width:1150px){
+  .tabs{gap:1.25vw}
+  .tools .search-btn kbd{display:none}
+}
+@media(max-width:1090px){
+  .risk-types a{font-size:14px;padding:5px 9px}
+  .risk-bar .risk-types{gap:3px}
+  .risk-doors a{padding-inline:12px}
+  .risk-item{grid-template-columns:100px minmax(0,1fr)}
+}
+@media(max-width:960px){
+  .tabs.open{grid-template-columns:repeat(4,1fr)}
+  .risk-doors{grid-template-columns:repeat(3,1fr);gap:18px 0}
+  .risk-doors a:nth-child(4){padding-left:0;border:0}
+  .risk-doors p{font-size:13px}
+  .risk-types a{gap:7px;padding-inline:6px}
+  .risk-bar nav{gap:6px 15px}
+  .risk-cell{gap:9px;font-size:15px}
+  .risk-item{grid-template-columns:1fr;gap:6px}
+  .risk-period,.signals article{gap:24px}
+  .hero-links{gap:18px}
+  .hero-links .begin{font-size:14px;gap:5px}
+}
+@media(max-width:760px){
+  .tabs.open{grid-template-columns:repeat(3,1fr)}
+  .risk-doors{grid-template-columns:1fr;padding:0;gap:0}
+  .risk-doors a,.risk-doors a:nth-child(4){display:grid;grid-template-columns:38% 1fr;gap:10px;align-items:center;padding:12px 0;border:0}
+  .risk-doors a+a,.risk-doors a:nth-child(4){border-top:1px solid var(--faint)}
+  .risk-doors p{margin:0}
+  .risk-doors h3{font-size:17px;gap:4px}
+  .risk-doors svg{width:15px}
+  .risk-grid{grid-template-columns:125px repeat(var(--cols),minmax(0,1fr))}
+  .risk-axis{font-size:15px;gap:0;min-height:45px}
+  .risk-axis .icon,.risk-axis:has(time) span{display:none}
+  .risk-axis:has(time){min-height:48px}
+  .risk-axis time{text-align:center;line-height:1.28;font-size:14px}
+  .risk-cell{gap:6px;font-size:14px}
+  .risk-bar{gap:10px;padding:13px 0}
+  .risk-bar nav{margin:0;gap:5px 18px}
+  .risk-bar nav a{font-size:13px;gap:5px}
+  .risk-bar .risk-types{order:-1;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .risk-types a{padding:6px 0;justify-content:center;border-color:var(--faint)}
+  .risk-selects{width:100%;display:grid;grid-template-columns:1.22fr 1fr}
+  .risk-selects select{width:100%;font-size:14px;padding:6px}
+  .risk-focus,.signals article,.risk-period{grid-template-columns:minmax(0,1fr);gap:15px}
+  .risk-period header{position:static;padding:18px 0 0}
+  .risk-period header h2{margin:4px 0 8px;font-size:20px}
+  .risk-period header p,.risk-focus p,.risk-note,.risk-chart figcaption{font-size:14px}
+  .risk-period>div{border-top:1px solid var(--line)}
+  .risk-item{padding:18px 0 17px}
+  .risk-meta{gap:5px 13px}
+  .risk-focus{padding:18px 0}
+  .risk-focus h2{font-size:18px}
+  .risk-focus .row-links{gap:4px 13px;font-size:13px}
+  .risk-note{margin-top:5px}
+  .risk-total{gap:9px 16px;padding:13px 0}
+  .risk-total a{font-size:13px}
+  .risk-total b{flex-basis:100%}
+  .signals article{padding:20px 0}
+  .signals strong{display:inline;font-size:26px;margin-right:8px}
+  .signals small{display:block}
+}
+@media(max-width:520px){
+  .hero-links{gap:23px}
+  .risk-shelf{margin-top:11px}
+  .risk-doors h3{font-size:16px}
+  .risk-doors p{font-size:12.5px}
+  .risk-bar .risk-types{gap:4px}
+  .risk-bar nav{gap:6px 16px}
+  .risk-bar nav .icon,.risk-doors .icon{display:none}
+  .risk-grid{grid-template-columns:92px repeat(var(--cols),minmax(0,1fr))}
+  .risk-axis{font-size:13px;line-height:1.35;padding-right:4px}
+  .risk-axis:has(time){padding-right:0}
+  .risk-axis[data-book] span{display:none}
+  .risk-axis em{display:block;font-style:normal}
+  .risk-axis:has(time) time{max-width:3em}
+  .risk-axis time{font-size:12px}
+  .risk-cell{gap:4px;font-size:12px}
+  .risk-mark[data-proof=advisory]{border-width:1.6px}
+  .risk-chart figcaption,.risk-note,.risk-focus .row-links .arrow-link{font-size:13px}
+  .risk-types a{gap:4px}
+  .risk-types small{font-size:11px}
+  .risk-focus .row-links{gap:8px 16px}
+  .code-list{gap:6px}
+  .code-list .cve{font-size:12px}
+  .risk-meta{font-size:12px}
+  .risk-item :is(h2,h3) .arrow-link{font-size:18px}
+}
+@media(max-width:374px){
+  .hero-links{gap:16px}
+  .hero-links .begin{font-size:13px}
+  .risk-types .risk-mark{font-size:11px}
+  .risk-bar nav a{font-size:12px}
+  .risk-axis{font-size:12px}
+  .risk-axis time{font-size:11px}
+  .risk-grid{grid-template-columns:74px repeat(var(--cols),minmax(0,1fr))}
+  .risk-cell{gap:3px;font-size:11px}
+  .risk-doors a,.risk-doors a:nth-child(4){grid-template-columns:35% 1fr}
+  .risk-doors h3{font-size:15px}
+}
+@media print{
+  .risk-period header{position:static}
+  .risk-item,.risk-focus,.signals article{break-inside:avoid}
+  .risk-mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+.risk-manual article>p.risk-explain{font-size:15px;line-height:1.85;margin:10px 0}
+.risk-manual article>p.risk-explain:last-of-type{margin-bottom:30px}
+.risk-manual .passage .row-links{margin:10px 0 22px}
+.risk-manual .passage .row-links a:last-child{margin-left:0}
+.risk-index{border-block:1px solid var(--line);margin-top:16px}
+.risk-index li{padding:13px 0 17px}
+.risk-index li+li{border-top:1px dotted var(--rule)}
+.risk-index small,.risk-index a{display:block;color:var(--tone)}
+.risk-index small{font-size:13px}
+.risk-index a{font-weight:600;margin-block:3px}
+.risk-index a:hover{text-decoration:underline}
+.risk-index p{font-size:15px;color:var(--muted);line-height:1.78}
+@media print{
+  .risk-manual .passage{break-inside:auto}
+  .risk-index li{break-inside:avoid}
+}

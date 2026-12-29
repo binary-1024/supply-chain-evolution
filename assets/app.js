@@ -50,11 +50,11 @@
     });
   });
   const events = [...eventIndex].sort(byDate);
-  const kinds = ['发布','实践','规范','论文','事件','政策'];
-  const kindIds = ['release','practice','spec','paper','event','policy'];
+  const kinds = ['发布','实践','规范','论文','事件','政策','报告'];
+  const kindIds = ['release','practice','spec','paper','event','policy','report'];
   const chronicle = p => events.filter(e => e.period === p.id);
   const bookEvents = b => events.filter(e => e.book === b.id);
-  const labels = {home:'全景', time:'演进年表', topics:'专题脉络', parallel:'双线并读', incidents:'事件档案', tour:'阅读路线', compare:'概念对照', case:'交互案例', sources:'资料索引', about:'编选说明'};
+  const labels = {home:'全景', time:'演进年表', topics:'专题脉络', parallel:'双线并读', risk:'风险演进', incidents:'事件档案', tour:'阅读路线', compare:'概念对照', case:'交互案例', sources:'资料索引', about:'编选说明'};
   let pageTitle = '', currentList = [], activePage = '', activeNode = null, originFocus = null;
   let searchOrigin = null, searchCursor = -1, toastTimer;
 
@@ -128,7 +128,7 @@
       <a href="#case/${c.id}" ${tone(c)}><span>${c.tag}</span><h3>${c.title}</h3>${art()}</a>`)}</div>`;
   }
   function home() {
-    return `${matrixSection()}
+    return `${matrixSection()}${riskShelf()}
       <section class="areas">${sectionHead('专题脉络','每条线独立标记所选年份，点越密集，收录的节点越多。',link('tour','按问题选读')+link('incidents','事件档案'))}${shelves()}</section>
       <section class="pick">${sectionHead('交互案例','改动一项条件，看看结论如何变化。',link('case','全部案例'))}${highlights()}</section>
       <div class="related"><span>同一书房</span>${link('companions','跨册对读')}${join(companions,b=>outside(b.url,b.title))}</div>`;
@@ -153,7 +153,7 @@
         <div><h2>${p.question}</h2><p>${p.intro}</p><p>${p.read}</p>
           <div class="era-nodes">${join(p.featured,k=>`<a href="#node/${k}" ${tone(node(k))}>${node(k).title}</a>`)}</div>
           ${link('time/'+p.id,'展开这一时期的 '+chronicle(p).length+' 个节点')}</div>
-        </article>`)}</div><div class="next-page">${link('home','回到全景')}${link('incidents','接着读事件档案')}</div>`;
+        </article>`)}</div><div class="next-page">${link('home','回到全景')}${link('risk','接着读风险演进')}</div>`;
   }
 
   function sidebar(title, entries, selected, mobileLabel='') {
@@ -180,7 +180,7 @@
       last=e.period;
       return cut+`<a href="#node/${e.id}" class="entry" ${tone(e)}>
         <time datetime="${e.date}">${stamp(e)}</time><div>
-          <div class="entry-tags">${topic(e.topic).title}<i></i>${e.kind}</div>
+          <div class="entry-tags">${topic(e.topic).title}<i></i>${e.kind}${riskIndex.has(e.id)?`<i></i>${proof(riskIndex.get(e.id)).name}`:""}</div>
           <h3>${e.title}</h3><p>${e.question}</p></div>${art()}</a>`;
     })}</div>`;
   }
@@ -200,7 +200,7 @@
     const header = p
       ? articleHeader('<a href="#time">演进年表</a>',span(p)+' · '+p.name,p.question)+`<div class="overview-text"><p>${p.intro}</p><p>${p.read}</p></div>`
       : articleHeader('演进年表','1955 – 2026','按史料所能支持的精度标注日期。选择一个时期，读当时的问题与变化。');
-    const tip = b||kind ? link(address(p?.id),'清除筛选') : link('history','年代导读')+link('parallel','双线并读');
+    const tip = b||kind ? link(address(p?.id),'清除筛选') : link('history','年代导读')+link('risk','风险演进')+link('parallel','双线并读');
     return `<div class="layout era-layout">${sidebar('选择时期',items,p?.id||'all')}
       <article>${header}${filter}<div class="result-label"><b>${filtered.length} 个节点</b>${tip}</div>${timelineRows(filtered,!p)}</article></div>`;
   }
@@ -245,18 +245,127 @@
         ${together(a.events.filter(e=>year(e)===y),'left')}<time>${y}</time>${together(b.events.filter(e=>year(e)===y),'right')}</div>`)}</div>
       <div class="duet end-duet"><div ${tone(a)}><p>${a.takeaway}</p></div><div ${tone(b)}><p>${b.takeaway}</p></div></div>`;
   }
+  // The atlas counts unique nodes. One record can belong to more than one track.
+  const {tracks, evidence, eras, records, signals} = db.risks;
+  const riskIndex = new Map(records.map(r=>[r.node,r]));
+  const proof = r => byId(evidence,r.evidence);
+  const track = id => byId(tracks,id);
+  const cves = [...new Set(records.filter(r=>r.cve).map(r=>r.cve))];
+  const isTrack = (r,id) => !id || (id==='cve' ? !!r.cve : r.tracks.includes(id) || r.cve?.toLowerCase()===id);
+  const riskPath = (id,kind,era) => 'risk'+(id||kind||era?'/'+(id||'all'):'')+(kind||era?'/'+(kind||'all'):'')+(era?'/'+era:'');
+  const riskMark = id => `<i class="risk-mark" data-proof="${id}" aria-hidden="true"></i>`;
+  const riskBadge = r => `<span class="proof" data-proof="${r.evidence}">${riskMark(r.evidence)}${proof(r).name}</span>`;
+  const cveLink = r => r.cve?`<a class="cve" href="#risk/${r.cve.toLowerCase()}">${r.cve}</a>`:'';
+
+  function riskMeta(r) {
+    return `<div class="risk-meta">${riskBadge(r)}${join(r.tracks,k=>`<a href="#risk/${k}">${track(k).name}</a>`)}${cveLink(r)}</div>`;
+  }
+  function riskShelf() {
+    const choices=[
+      ['vuln','组件漏洞','从 Struts 修复到 Equifax 泄露','delivery'],
+      ['all/attack','攻击事件','从镜像改动到更新渠道失守','delivery'],
+      ['oss','开源软件投毒','从维护权交接到连锁发布','origins'],
+      ['model','大模型投毒','从训练样本到权重后门','models'],
+      ['agent','Agent 风险','从知识库到工具和技能','agents']
+    ];
+    return `<section class="risk-shelf">${sectionHead('风险演进','沿交付过程，分清漏洞、恶意改动和实验结果。',link('risk','全部 '+records.length+' 条')+link('signals','报告数据'))}
+      <div class="risk-doors">${join(choices,([id,name,text,b])=>`<a data-book="${b}" href="#risk/${id}"><h3>${name}${art()}</h3><p>${text}</p></a>`)}</div></section>`;
+  }
+
+  function riskChart() {
+    return `<figure class="risk-chart"><div class="risk-grid" style="--cols:${eras.length}" role="group" aria-label="按风险和时期选择记录，符号表示该格收录的证据类型">
+      <span class="risk-axis">风险 / 时期</span>
+      ${join(eras,p=>`<a class="risk-axis" href="#${riskPath('','',p.id)}" title="${p.title}"><time>${span(p)}</time><span>${p.label}</span></a>`)}
+      ${join(tracks,t=>{
+        const rows = records.filter(r=>isTrack(r,t.id));
+        return `<a ${tone(t)} class="risk-axis" href="#risk/${t.id}" aria-label="${t.name}"><span>${t.name}</span><em>${t.short}</em>${art()}</a>`+
+          join(eras,p=>{
+            const part=rows.filter(r=>inPeriod(node(r.node),p));
+            if(!part.length)return '<span class="risk-cell empty" aria-label="未收录"></span>';
+            const types=evidence.filter(k=>part.some(r=>r.evidence===k.id));
+            const label=`${t.name} · ${span(p)} · ${part.length} 条 · ${types.map(k=>k.name).join('、')}`;
+            return `<a class="risk-cell" href="#${riskPath(t.id,'',p.id)}" title="${label}" aria-label="${label}">${join(types,k=>riskMark(k.id))}</a>`;
+          });
+      })}
+    </div><figcaption>每种符号在一格中只出现一次，代表该时期收录的证据类型。点行名、年份或符号筛选。</figcaption></figure>`;
+  }
+  function riskSignals() {
+    const lead=pageHead('四组报告数据','攻击事件、依赖包、恶意包和技能样本各有统计单位。先看收集时间和样本范围，再判断这些数据能回答哪个问题。','', '<a href="#risk">风险演进</a><span>/</span>报告数据');
+    currentList=signals.map(s=>s.node);
+    return lead+`<div class="signals">${join(signals,s=>{
+      const e=node(s.node);
+      return `<article ${tone(e)}><div><small>${esc(sourcesById.get(e.refs[0]).org)}　·　${s.window}</small><strong>${s.figure}</strong>${s.unit}</div>
+        <div><h2>${link('node/'+s.node,e.title)}</h2><p>${e.story}</p>
+        <p><b>解读边界</b>　${e.limit}</p><div class="refs-inline">${join(e.refs,refChip)}</div></div></article>`;
+    })}</div><div class="next-page">${link('risk','回到风险演进')}${link('tour/breach','从公告读到攻击')}</div>`;
+  }
+  function riskView([id,kind,when]) {
+    const t=track(id), cve=cves.find(c=>c.toLowerCase()===id);
+    if(!t && !cve && id!=='cve')id='';
+    const k=byId(evidence,kind), p=byId(eras,when);
+    const selected=records.filter(r=>isTrack(r,id) && (!p || inPeriod(node(r.node),p)));
+    const list=selected.filter(r=>!k || k.id===r.evidence);
+    currentList=list.map(r=>r.node);
+    const all=!id&&!k&&!p;
+    const title=t?.name || cve || (id==='cve'?'CVE 编号索引':k?.name || (p?span(p)+' · '+p.label:'风险演进'));
+    const lead=t?.question || (cve?'沿同一个编号对读公告和相关记录。核对日期时，请区分修复发布、事件发生和调查确认。':
+      id==='cve'?'本册收录 '+cves.length+' 个相关编号。编号可以关联组件缺陷，也可以关联恶意发布。选择编号查看对应记录。':
+      k?.note || (p?p.text:db.risks.intro));
+    const head=pageHead(title,lead,'',all?'风险演进':'<a href="#risk">风险演进</a><span>/</span>筛选记录');
+    if(!all) pageTitle=[title,k&&id?k.name:'',p&&(id||k)?span(p):'','风险演进'].filter(Boolean).join(' · ');
+    const select=(axis,label,options,value)=>`<select id="risk-${axis}" aria-label="${label}">${join(options,([name,v])=>`<option value="${v}" ${value===v?'selected':''}>${name}</option>`)}</select>`;
+    const toolbar=`<div class="risk-bar">
+      <div class="risk-selects">${select('track','风险类型',[['全部风险',''],...tracks.map(it=>[it.name,it.id]),['CVE 编号索引','cve'],...(cve?[[cve,id]]:[])],id)}
+      ${select('era','风险时期',[['全部时期',''],...eras.map(it=>[span(it)+'',it.id])],p?.id||'')}</div>
+      <nav aria-label="风险延伸阅读">${all?'':link('risk','清除筛选')}${link('risk/cve','CVE 索引')}${link('signals','报告数据')}<a class="arrow-link" href="${readBase}risks.html">连读手册${art()}</a></nav>
+      <nav class="risk-types" aria-label="证据类型">${join([{id:'',name:'全部证据'},...evidence],opt=>{
+        const n=opt.id?selected.filter(r=>r.evidence===opt.id).length:selected.length;
+        return `<a href="#${riskPath(id,opt.id,p?.id)}" ${(k?.id||'')===opt.id?'aria-current="true"':''} title="${opt.note||'查看全部证据'}">${opt.id?riskMark(opt.id):''}${opt.name}<small>${n}</small></a>`;
+      })}</nav></div>`;
+    let detail='';
+    if(t)detail=`<section class="risk-focus" ${tone(t)}><div><h2>变化在哪里</h2><p>${t.intro}</p>
+      <div class="row-links">${link('compare/'+t.compare,'概念对照')}${link('case/'+t.practice,'试做案例')}</div></div>
+      <div><h2>怎样核实</h2><p>${t.verify}</p>
+      <div class="row-links">${join(t.controls,key=>`<a href="#node/${key}">${node(key).title}</a>`)}</div></div></section>`;
+    if(id==='cve' && list.length){
+      const codes=[...new Set(list.map(r=>r.cve))];
+      detail=`<nav class="code-list" aria-label="所选范围内的漏洞编号">${join(codes,code=>`<a class="cve" href="#risk/${code.toLowerCase()}">${code}</a>`)}</nav>`;
+    }
+    const leadIn=`<div class="result-label risk-total"><b>${list.length} 条记录${k?' · '+k.name:''}</b>
+      ${link('tour/breach','从漏洞到攻击')}${link('tour/poison','投毒发生在哪一层')}</div>`;
+    const rows=group=>join(group,r=>{
+      const e=node(r.node), heading=cve?'h2':'h3';
+      return `<article class="risk-item" data-node="${r.node}" ${tone(e)}><time datetime="${e.date}">${stamp(e)}</time>
+        <div>${riskMeta(r)}<${heading}>${link('node/'+r.node,e.title)}</${heading}><p>${r.change}</p>
+        ${cve?`<p class="risk-limit">${e.limit}</p>`:''}
+        <div class="refs-inline">${join(e.refs,refChip)}</div></div></article>`;
+    });
+    const sections=cve ? rows(list) : join(p?[p]:eras,era=>{
+      const group=list.filter(r=>inPeriod(node(r.node),era));
+      if(!group.length)return '';
+      const label=span(era), turn=t?t.turns[era.id]:era;
+      return `<section class="risk-period"><header><a href="#${riskPath(id,k?.id,era.id)}"><time>${label}</time>${art()}</a>
+        <h2>${turn.title}</h2>${id||k||!p?`<p>${turn.text}</p>`:''}</header>
+        <div>${rows(group)}</div></section>`;
+    });
+    return head+toolbar+(all?riskChart():detail)+
+      (cve?'':`<p class="risk-note">${k && id ? k.note : db.risks.scope}</p>`)+leadIn+
+      (sections||`<div class="notice">所选范围没有收录这类证据。未收录不代表从未发生。 ${link(riskPath(id),'查看该类全部时期和证据')}</div>`)+
+      `<div class="next-page">${link(all?'home':'risk',all?'回到全景':'全部风险')}${link('incidents','按受影响环节读事件档案')}</div>`;
+  }
+
   function incidentView([id]) {
     const groups = [...new Set(incidents.map(x=>x.group))];
     const group = groups[Number(id)-1];
     const items = incidents.filter(x=>!group || group===x.group).sort((x,y)=>byDate(node(x.node),node(y.node)));
     currentList = items.map(i=>i.node);
-    return pageHead('事件档案','按公开材料追溯 '+incidents.length+' 起事件。共享组件的缺陷、分发中断和有意篡改分开记录。日期取事件发生或公开披露的时间，正文说明范围。')+
+    return pageHead('事件档案','按公开材料追溯 '+incidents.length+' 条档案。按受影响环节查看漏洞通报、攻击、恶意样本和交付中断。日期取事件发生或公开披露的时间。',link('risk','按风险类型读'))+
       `<div class="controls"><div class="filters">${join(['全部类型',...groups],(label,i)=>`
         <a href="#incidents${i?'/'+i:''}" ${(group||'全部类型')===label?'aria-current="true"':''}>${label} ${i?incidents.filter(x=>x.group===label).length:incidents.length}</a>`)}</div></div>
         <div class="files">${join(items,i=>{
           const e=node(i.node);
           return `<article class="incident" ${tone(e)}><div><time>${stamp(e)}</time><span>${i.group}</span></div>
-            <div><h2>${link('node/'+e.id,e.title)}</h2><p>${e.story}</p><div class="refs-inline">${join(e.refs,refChip)}</div></div>
+            <div>${riskMeta(riskIndex.get(e.id))}<h2>${link('node/'+e.id,e.title)}</h2><p>${e.story}</p><div class="refs-inline">${join(e.refs,refChip)}</div></div>
             <div><h3>${i.question}</h3><p>${i.evidence}</p><div class="row-links">${link('node/'+i.other,'对读另一事件')}${link('case/'+i.case,'试做案例')}</div></div>
           </article>`;
         })}</div>`;
@@ -314,7 +423,7 @@
   }
   function caseView([id,state]) {
     const c=byId(cases,id);
-    if(!c)return collection('交互案例','八个虚构场景。更换证据，观察哪些判断会随之改变。所有计算在本页完成，不会连接服务或发起真实操作。','case',cases,c=>c.context);
+    if(!c)return collection('交互案例',cases.length+' 个虚构场景。更换证据，观察哪些判断会随之改变。所有计算在本页完成，不会连接服务或发起真实操作。','case',cases,c=>c.context);
     const code=/^[0-2]{3}$/.test(state)?state:c.initial;
     currentList=c.nodes;
     return `<div class="layout">${series('case',cases,c.id,'交互案例')}<article ${tone(c)}>
@@ -385,6 +494,8 @@
       <h2>范围与时间</h2><p>本册是“人工智能书房”的第四册。材料选至 ${stamp(db)}，用 ${events.length} 个节点回看开源软件、构建交付、开放模型与 Agent 供应链。1955 年指 SHARE 用户组织的起点，早期协作归入前史。此后才有“开源”命名。</p>
       <p>时间以文献首次提交、版本、发布公告、事件披露或具体政策节点为锚。年份和月份没有补造日号，同年不同精度的排序仅用于阅读。规范页面和项目文档可能继续更新，正文会区分历史版本和解释机制所用的材料。</p>
       <h2>如何读图</h2><p>每个节点有一个主要归属。年表数字表示收录篇数，空白表示未选入，不代表当时没有研究。专题内的圆点按该主题起止年展开，同一年可有多篇。两条线并排或前后出现，不能据此推断因果或直接继承。</p>
+      <h2>风险演进的选材</h2><p>${db.risks.scope} 风险视图按变化发生的位置和机制组织，事件档案按受影响环节组织。年代分段用于对读，起始年不代表首例。</p>
+      ${join(evidence,k=>`<p><b>${k.name}</b>　${k.note}</p>`)}<div class="row-links">${link('risk','风险演进')}${link('signals','四组报告数据')}</div>
       <h2>资料与判断</h2><p>每篇分列历史记录、教学举例和证据边界。资料包括原始论文、项目文档、规范、官方通报与当事者回忆。平台自述的范围按原文归属，不把“尚未发现”改写成对全部资产的担保。政策节点用于理解历史，实际适用性请依现行文本与具体角色判断。</p>
       <p>所有交互案例都是编写的例题。三项条件由本题给定，结果只对这些条件负责。网页在本地计算，未向第三方发送查询或执行操作。外部资料、其他书册和勘误页面需要联网。</p>
       <h2>查找与引用</h2><p>按 / 或 Ctrl / ⌘ + K 搜索关键词、缩写、年份或 # 编号。篇目窗口可用左右键翻页，按 Esc 返回。复制链接会保留当前筛选或案例条件。资料页的篇名可反查对应节点。</p>
@@ -408,8 +519,17 @@
   tours.forEach(t=>record('tour/'+t.id,t.title,t.tag,t.intro,'路线'));
   cases.forEach(c=>record('case/'+c.id,c.title,c.tag,c.context,'案例'));
   comparisons.forEach(c=>record('compare/'+c.id,c.title,c.tag,c.rows.map(r=>r.cells[0]).join(' '),'对照'));
-  events.forEach(e=>record('node/'+e.id,e.title,stamp(e)+' · '+topic(e.topic).title,
-    [e.id,e.date,e.terms.join(' '),e.question,e.story,e.example,e.limit,e.kind].join(' '),e.kind));
+  record('risk','风险演进','按时期、风险和证据类型筛选','风向 风险趋势 漏洞 攻击 事件 开源投毒 大模型投毒','风险');
+  record('risk/cve','CVE 编号索引','按编号对读公告、事件与恶意改动','漏洞索引','风险');
+  record('signals','四组报告数据','攻击、依赖包、恶意包和技能样本','数量 统计 风向 态势','风险');
+  tracks.forEach(t=>record('risk/'+t.id,t.name,t.question,t.terms+' '+t.intro,'风险'));
+  evidence.forEach(k=>record('risk/all/'+k.id,k.name,k.note,'风险 事件','证据'));
+  events.forEach(e=>{
+    const r=riskIndex.get(e.id);
+    const extra=r?[proof(r).name,r.change,...r.tracks.map(k=>track(k).name)].join(' '):'';
+    record('node/'+e.id,e.title,stamp(e)+' · '+topic(e.topic).title+(r?' · '+proof(r).name:'')+(r?.cve?' · '+r.cve:''),
+      [e.id,e.date,e.terms.join(' '),e.question,e.story,e.example,e.limit,e.kind,extra].join(' '),e.kind);
+  });
   sources.forEach(s=>{
     const more=s.nodes.map(id=>node(id).title+' '+node(id).terms.join(' ')).join(' ');
     s.text=plain([s.org,s.title,s.no,more].join(' '));
@@ -421,13 +541,13 @@
     searchCursor=-1;
     if(!q) {
       info.textContent='常用检索';
-      hits.innerHTML=`<div class="suggestions">${join(['SBOM','XZ','开放权重','DeepSeek','MCP','技能','2026','#025'],v=>
+      hits.innerHTML=`<div class="suggestions">${join(['开源软件投毒','大模型投毒','攻击事件','CVE','XZ','SBOM','MCP','DeepSeek','技能','#025'],v=>
         `<button data-search="${v}">${v}</button>`)}</div>
         <p class="find-tip">用空格组合关键词。输入 # 和编号直达资料。</p>`;
       return;
     }
     const key=plain(q);
-    const rank=x=>x.name===key || x.url==='node/'+key ? -1 : x.name.includes(key)?0:plain(x.detail).includes(key)?1:x.cat==='资料'?3:2;
+    const rank=x=>x.name===key || x.url==='node/'+key ? -1 : x.name.includes(key) || (x.cat==='风险' && key.length>=3) ?0:plain(x.detail).includes(key)?1:x.cat==='资料'?3:2;
     const list=catalogue.filter(i=>match(i.text,q,i.categoryNo)).sort((x,y)=>rank(x)-rank(y));
     const limit=all?list.length:40;
     info.textContent=list.length?`找到 ${list.length} 项 · ↑ ↓ 选择，回车打开`:'没有匹配项，可试试较短的词或英文缩写。';
@@ -471,6 +591,7 @@
   function readNode(e) {
     const {i,prev,next,total}=neighbours(e);
     const incident=incidents.find(x=>x.node===e.id);
+    const risk=riskIndex.get(e.id);
     const companionLinks=companions.flatMap(b=>b.links.filter(x=>x.node===e.id)
       .map(x=>outside(b.url+'#node/'+x.target,b.title+' · '+x.name)));
     const connections=[
@@ -487,7 +608,8 @@
         ${copyButton()}<button class="square" data-action="close" aria-label="关闭篇目">${art('close')}</button></div>
       <article class="node-text">
       <div class="node-meta"><a href="#time/${e.period}">${stamp(e)}</a><i></i><a href="#topic/${e.topic}">${topic(e.topic).title}</a><i></i>${e.kind}</div>
-      <h2 id="node-title" tabindex="-1">${e.title}</h2><p class="node-question">${e.question}</p>
+      <h2 id="node-title" tabindex="-1">${e.title}</h2>
+      ${risk?riskMeta(risk):''}<p class="node-question">${e.question}</p>
       <p>${e.story}</p><h3>举个例子</h3><p>${e.example}</p>
       <div class="note-box"><b>证据边界</b><p>${e.limit}</p></div>
       ${incident?`<div class="paired"><b>事件对读</b><p>${incident.relation}</p>${link('node/'+incident.other,node(incident.other).title)}</div>`:''}
@@ -515,7 +637,7 @@
   function renderView(route) {
     const [path,query]=route.split('?');
     const [type,...args]=path.split('/');
-    const here=type==='topic'||type==='book'?'topics':type==='history'?'time':type;
+    const here=type==='topic'||type==='book'?'topics':type==='history'?'time':type==='signals'?'risk':type;
     activePage=here;
     currentList=[];
     pageTitle='';
@@ -524,7 +646,7 @@
       if(a.getAttribute('href')==='#'+here)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
-    const pages={home,topics:topicsView,time:timeView,parallel:parallelView,incidents:incidentView,case:caseView,
+    const pages={home,topics:topicsView,time:timeView,parallel:parallelView,risk:riskView,signals:riskSignals,incidents:incidentView,case:caseView,
       tour:tourView,compare:compareView,sources:sourceView,about,companions:companionView,history:eraView,
       book:()=>book(args[0])?bookView(book(args[0])):topicsView(),
       topic:()=>topic(args[0])?topicView(topic(args[0])):topicsView()};
@@ -546,7 +668,7 @@
     }
   }
   function updateRoute(path) {
-    history.replaceState(history.state,'','#'+path);
+    if(location.hash!=='#'+path)history.replaceState(history.state,'','#'+path);
     view.dataset.route=path;
   }
   function route() {
@@ -581,7 +703,9 @@
   function go(path,replace=false) {
     const isNode=path.startsWith('node/');
     if(!reader.open && isNode) originFocus=search.open?searchOrigin:document.activeElement;
-    if(!reader.open) history.replaceState({scroll:scrollY},'');
+    // WebKit limits history writes in a short interval. Save only changed positions.
+    if(!reader.open && !replace && location.hash!=='#'+path && scrollY!==(history.state?.scroll||0))
+      history.replaceState({scroll:scrollY},'');
     if(reader.open && isNode) {
       history.replaceState(history.state,'','#'+path);
     } else if(replace || location.hash==='#'+path) {
@@ -666,6 +790,12 @@
   document.addEventListener('change',e=>{
     const el=e.target;
     if(el.id==='kind')go(el.value.slice(1));
+    if(el.id==='risk-track'||el.id==='risk-era') {
+      const kind=view.dataset.route.split('/')[2];
+      const path=riskPath($('#risk-track').value,byId(evidence,kind)?.id,$('#risk-era').value);
+      go(path);
+      $('#'+el.id).focus({preventScroll:true});
+    }
     if(el.id==='line-0'||el.id==='line-1')go('parallel/'+$('#line-0').value+'/'+$('#line-1').value);
     if(el.closest('.experiment')&&el.matches('input'))reviseCase();
   });

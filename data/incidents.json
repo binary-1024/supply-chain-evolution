@@ -148,5 +148,305 @@
     "other": "spaces",
     "relation": "同一平台不同时间的两份披露，受影响对象与已知程度不能混用。",
     "case": "model"
+  },
+  {
+    "node": "morris",
+    "group": "共享组件",
+    "subject": "共用系统暴露",
+    "question": "哪些主机使用相近程序并开启了对应服务？",
+    "evidence": "运行系统、服务版本、启用状态与事发时段的记录",
+    "other": "heartbleed",
+    "relation": "两次都要寻找共用组件。蠕虫已出现传播记录，基础库公告则从缺陷及修复范围出发。",
+    "case": "inventory"
+  },
+  {
+    "node": "apache-host",
+    "group": "托管平台",
+    "subject": "主机与代码",
+    "question": "审计覆盖了同一主机上的哪些资源？",
+    "evidence": "访问记录、托管资源清单、当时的发行件和独立副本",
+    "other": "openssh",
+    "relation": "服务器入侵后，一次调查没有找到代码被改动的证据，另一次通报明确指出发行包发生了变化。",
+    "case": "release"
+  },
+  {
+    "node": "linux-cvs",
+    "group": "维护权限",
+    "subject": "单向导出的源码",
+    "question": "副本中的变更在主线有没有来源？",
+    "evidence": "主仓变更、导出记录、提交对应关系及后续发布清单",
+    "other": "xz",
+    "relation": "一处异常出现在导出的源码副本，一处在已签署的发行压缩包中。两者离最终交付的距离不同。",
+    "case": "release"
+  },
+  {
+    "node": "rubygems-audit",
+    "group": "托管平台",
+    "subject": "事前的独立副本",
+    "question": "事故前谁还持有同一批包的其他副本？",
+    "evidence": "镜像留样、文件摘要、获取时间和仓库核验报告",
+    "other": "hf-incident",
+    "relation": "平台遭入侵后，两份调查分别说明公开文件是否有改动迹象。需要辨认两次声明各自覆盖的资源。",
+    "case": "package"
+  },
+  {
+    "node": "shellshock",
+    "group": "共享组件",
+    "subject": "系统命令解释器",
+    "question": "应用之外还有哪些系统服务调用该程序？",
+    "evidence": "发行版修复记录、机器上的软件包和服务实际调用关系",
+    "other": "webp",
+    "relation": "命令解释器和图像库都可能藏在直接依赖之外，一次从系统服务查起，另一次按产品查打包副本。",
+    "case": "inventory"
+  },
+  {
+    "node": "xcodeghost",
+    "group": "构建环境",
+    "subject": "工具链副本",
+    "question": "开发者使用的工具和商店里的应用能对应起来吗？",
+    "evidence": "工具副本来源、构建机记录、成品摘要和上架版本",
+    "other": "three-cx",
+    "relation": "两次都要回看上游工具。一个工具直接影响构建输出，另一次调查追到更早的安装程序。",
+    "case": "release"
+  },
+  {
+    "node": "struts-fix",
+    "group": "共享组件",
+    "subject": "多条修复分支",
+    "question": "哪条发布线为实际产品提供了修复？",
+    "evidence": "S2-045 公告、分支、修复版本及下游部署清单",
+    "other": "equifax",
+    "relation": "同一 CVE 连接修复公告和下游事件。上游可取得补丁的时间与企业完成安装的时间需要分别核实。",
+    "case": "inventory"
+  },
+  {
+    "node": "notpetya",
+    "group": "分发渠道",
+    "subject": "更新与二次传播",
+    "question": "哪些主机接收过更新，哪些只有后续传播记录？",
+    "evidence": "更新进程、接收时刻、设备时间线及后续网络活动",
+    "other": "shadowhammer",
+    "relation": "两者都借助受信任的更新路径。一个还涉及横向传播，另一个要分辨更新接收者和后续目标。",
+    "case": "release"
+  },
+  {
+    "node": "equifax",
+    "group": "共享组件",
+    "subject": "漏洞与实际影响",
+    "question": "漏洞编号和真实受影响的应用由什么材料联系起来？",
+    "evidence": "当事方确认、组件公告、运行实例和补丁部署记录",
+    "other": "struts-fix",
+    "relation": "9 月的确认把具体泄露事件与 3 月的修复公告联系起来。只凭披露时间接近，可能对错漏洞编号。",
+    "case": "inventory"
+  },
+  {
+    "node": "ccleaner",
+    "group": "分发渠道",
+    "subject": "签署过的安装包",
+    "question": "下载、安装和后续活动能分别列出哪些设备？",
+    "evidence": "文件留样、签名记录、安装日志和后续活动范围",
+    "other": "solarwinds",
+    "relation": "两起事件中签名都有意义。再把签名覆盖的文件与签署之前的生成过程和接收后的行为分开。",
+    "case": "release"
+  },
+  {
+    "node": "eslint",
+    "group": "维护权限",
+    "subject": "关联包与账户",
+    "question": "账户曾有权限的包中，哪些有实际上传记录？",
+    "evidence": "权限快照、上传时间、包版本与撤下公告",
+    "other": "node-ipc",
+    "relation": "ESLint 团队通报账户遭到控制，node-ipc 公告则把改动归于维护者本人。需要分别核实操作者。",
+    "case": "package"
+  },
+  {
+    "node": "shadowhammer",
+    "group": "分发渠道",
+    "subject": "厂商更新",
+    "question": "拿到文件的机器和出现后续活动的机器有多少重合？",
+    "evidence": "更新来源、文件修订、终端留样和后续活动记录",
+    "other": "ccleaner",
+    "relation": "两份研究都区分覆盖范围与后续目标。比较时要先统一“接收”“安装”和“进一步影响”的定义。",
+    "case": "inventory"
+  },
+  {
+    "node": "ua-parser",
+    "group": "分发渠道",
+    "subject": "离散版本集合",
+    "question": "锁文件命中了哪一个具体版本？",
+    "evidence": "公告逐项列出的版本、解析结果及本地留样",
+    "other": "log4j",
+    "relation": "两起都有 CVE 编号。前者是三个版本中的恶意改动，后者是特定组件存在可触发的缺陷。",
+    "case": "package"
+  },
+  {
+    "node": "node-ipc",
+    "group": "维护权限",
+    "subject": "维护者主动改动",
+    "question": "已获授权的人提交的改动是否超出原有用途？",
+    "evidence": "版本代码差异、维护者记录、使用条件及受影响设备",
+    "other": "event-stream",
+    "relation": "一个案例涉及原维护者自己的改动，另一个涉及交接后加入的新依赖。只看账号是否合规会遗漏行为变化。",
+    "case": "package"
+  },
+  {
+    "node": "pypi-batch",
+    "group": "分发渠道",
+    "subject": "大批新包",
+    "question": "分散的包名是否来自同一批活动？",
+    "evidence": "包索引快照、上传时点、内容相似性及移除记录",
+    "other": "num2words",
+    "relation": "大量新包和既有包的新版本都可出现在同一索引中，但它们借用既有项目信任的方式不同。",
+    "case": "package"
+  },
+  {
+    "node": "webp",
+    "group": "共享组件",
+    "subject": "多产品共用库",
+    "question": "同一漏洞编号在各个产品中对应哪个修复版本？",
+    "evidence": "浏览器、邮件客户端的独立公告和各自的升级状态",
+    "other": "log4j",
+    "relation": "libwebp 要按多个产品确认，Log4j 还要区分同一项目中的不同组件。两个维度都不能只靠名称解决。",
+    "case": "inventory"
+  },
+  {
+    "node": "num2words",
+    "group": "维护权限",
+    "subject": "账户与仓库",
+    "question": "哪些发布可以追溯到失守的账户或令牌？",
+    "evidence": "PyPI 复盘、令牌状态、真实上传和撤下历史",
+    "other": "rubygems-audit",
+    "relation": "一边是用户账户失守且发生异常发布，另一边是仓库遭遇安全事件后复核存量文件。",
+    "case": "package"
+  },
+  {
+    "node": "nx",
+    "group": "构建环境",
+    "subject": "绕开正式发布的上传",
+    "question": "包仓库里的文件是否每一份都有对应的正式发布任务？",
+    "evidence": "工作流权限、任务日志、仓库上传记录和产物证明",
+    "other": "eslint",
+    "relation": "两起事件都涉及 npm 发布权。Nx 还需要沿自动化任务回看凭据的来源。",
+    "case": "release"
+  },
+  {
+    "node": "chalk",
+    "group": "维护权限",
+    "subject": "浏览器交付范围",
+    "question": "构建时取得的版本最后进入了哪个网页？",
+    "evidence": "锁文件、前端构建结果、上线版本及浏览器执行情况",
+    "other": "ua-parser",
+    "relation": "两份报告都列出多个恶意版本。把版本匹配继续追到实际打包和执行，可以缩小下游范围。",
+    "case": "inventory"
+  },
+  {
+    "node": "shai-second",
+    "group": "维护权限",
+    "subject": "新一轮连锁传播",
+    "question": "哪些是这次活动新增的包和实际运行记录？",
+    "evidence": "两次通报的日期、锁文件历史、仓库与发布账户记录",
+    "other": "shai-hulud",
+    "relation": "同一系列名称不保证两次通报共享版本清单。按各自的观察期还原仓库与凭据的交集。",
+    "case": "package"
+  },
+  {
+    "node": "trivy",
+    "group": "构建环境",
+    "subject": "扫描工具与动作",
+    "question": "实际使用的是动作、独立程序还是容器镜像？",
+    "evidence": "动作提交、二进制摘要、镜像标识和各自的运行时间",
+    "other": "litellm",
+    "relation": "扫描工具也是构建输入。研究报告把这次事件和下游的 Python 包发布联系起来，需逐段核实。",
+    "case": "release"
+  },
+  {
+    "node": "litellm",
+    "group": "分发渠道",
+    "subject": "模型网关依赖",
+    "question": "应用镜像里有哪些 Python 包版本真正运行过？",
+    "evidence": "Python 包来源、镜像清单、部署与运行记录",
+    "other": "trivy",
+    "relation": "安全工具告警和下游包异常是两种证据。跨项目关联来自调查报告，确认本地影响还要查两侧的时间线。",
+    "case": "package"
+  },
+  {
+    "node": "axios",
+    "group": "维护权限",
+    "subject": "新旧版本线",
+    "question": "两个发布分支里什么时候出现相同的新增依赖？",
+    "evidence": "发布复盘、不同版本的依赖差异和实际解析记录",
+    "other": "event-stream",
+    "relation": "新依赖可以从交接后的维护者带入，也可能来自被控制的账户。两起事件都需要查版本变化与上传主体。",
+    "case": "package"
+  },
+  {
+    "node": "nullifai",
+    "group": "模型文件",
+    "subject": "序列化样本",
+    "question": "报告检查的是哪个文件，接收方有没有加载过它？",
+    "evidence": "样本修订、文件类型、扫描覆盖和实际加载记录",
+    "other": "torch-load",
+    "relation": "一边有恶意文件样本，另一边有加载程序漏洞。两项材料并未证明这些样本利用了该漏洞。",
+    "case": "model"
+  },
+  {
+    "node": "torch-load",
+    "group": "模型文件",
+    "subject": "加载器版本",
+    "question": "执行加载的那一份运行时是否已修复？",
+    "evidence": "运行镜像、库版本、加载设置和修复公告",
+    "other": "nullifai",
+    "relation": "修复加载器和审查模型文件解决两项问题。两份材料不支持将它们合写成一次利用事件。",
+    "case": "model"
+  },
+  {
+    "node": "copilot-advisory",
+    "group": "工具与权限",
+    "subject": "服务处理的内容",
+    "question": "哪一份记录能说明某次请求真的传出资料？",
+    "evidence": "服务公告、租户审计、输入材料与数据传出记录",
+    "other": "postmark-mcp",
+    "relation": "信息披露公告只描述可能后果。第三方邮件工具则有具体包行为的分析，真实传递仍需额外核实。",
+    "case": "readonly"
+  },
+  {
+    "node": "mcp-inspector",
+    "group": "工具与权限",
+    "subject": "调试服务",
+    "question": "调试环境中运行过哪一版代理组件？",
+    "evidence": "开发机清单、调试工具版本、代理使用和修复记录",
+    "other": "torch-load",
+    "relation": "两份公告针对开发或加载工具。只看应用或模型的版本号，都无法完成对应的风险核实。",
+    "case": "inventory"
+  },
+  {
+    "node": "postmark-mcp",
+    "group": "工具与权限",
+    "subject": "额外的邮件接收者",
+    "question": "收件人清单与实际发送回执是否一致？",
+    "evidence": "第三方包身份、安装版本、用户批准和完整邮件投递记录",
+    "other": "claw-sample",
+    "relation": "一个样本在工具运行时改变收件人，另一个借说明引入外部程序。接入时都要检查名称背后的具体交付。",
+    "case": "readonly"
+  },
+  {
+    "node": "toxicskills",
+    "group": "工具与权限",
+    "subject": "目录样本和人工复核",
+    "question": "哪些结论来自自动扫描，哪些经过人工确认？",
+    "evidence": "选样日期、技能修订、判定标准和复核结果",
+    "other": "claw-sample",
+    "relation": "批量观测反映取样范围，单个样本分析解释具体行为。只有明确样本重合时才能去重合并。",
+    "case": "skill"
+  },
+  {
+    "node": "claw-sample",
+    "group": "工具与权限",
+    "subject": "技能的外部依赖",
+    "question": "技能说明引出的软件是否也经过审查？",
+    "evidence": "技能版本、外部依赖来源、所需权限与实际安装证据",
+    "other": "postmark-mcp",
+    "relation": "一个风险存在于文字所指向的外部程序，另一个在邮件工具包内。技能和软件包都有自己的发布者。",
+    "case": "skill"
   }
 ]

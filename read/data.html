@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/data.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -30,43 +30,56 @@
 <h2>09　数据来源</h2><ol>
 <li><a href="#node-uci"><time>1987</time>UCI 机器学习数据仓库</a></li>
 <li><a href="#node-mnist"><time>1998</time>MNIST 的数据加工</a></li>
+<li><a href="#node-spam-filter"><time>2008</time>垃圾邮件过滤器与训练数据投毒</a></li>
 <li><a href="#node-imagenet"><time>2010</time>ImageNet 大规模识别挑战</a></li>
+<li><a href="#node-svm-poison"><time>2012</time>支持向量机的投毒实验</a></li>
 <li><a href="#node-datasheets"><time>2018</time>给数据集写说明书</a></li>
 <li><a href="#node-pile"><time>2020</time>The Pile 汇集 22 个子集</a></li>
 <li><a href="#node-label-errors"><time>2021</time>评测标签也有版本</a></li>
+<li><a href="#node-nlp-poison"><time>2021</time>语言任务中的隐蔽训练集改动</a></li>
 <li><a href="#node-datasets"><time>2021</time>Datasets 统一数据读取</a></li>
 <li><a href="#node-laion"><time>2022</time>LAION-5B 与图文索引</a></li>
 <li><a href="#node-web-data"><time>2023</time>网页语料的时间差</a></li>
 <li><a href="#node-roots"><time>2023</time>ROOTS 记录 BLOOM 的多语来源</a></li>
+<li><a href="#node-instruction-poison"><time>2023</time>指令微调中的大模型投毒</a></li>
+<li><a href="#node-nightshade"><time>2023</time>Nightshade 与图文训练材料</a></li>
 <li><a href="#node-test-order"><time>2023</time>训练语料与测试集可能重叠</a></li>
 <li><a href="#node-dclm"><time>2024</time>DataComp-LM 控制数据实验</a></li>
 <li><a href="#node-data-audit"><time>2024</time>大规模语料许可溯源</a></li>
 <li><a href="#node-relaion"><time>2024</time>Re-LAION-5B 的下游修订</a></li>
+<li><a href="#node-llm-scale"><time>2025</time>大模型预训练投毒与数据规模</a></li>
 <li><a href="#node-nemotron-data"><time>2026</time>Nemotron 训练数据目录</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 09 章</div>
 <h1>数据来源</h1><p>训练用过的资料，今天还能找回同一份吗？</p></header>
 <p>数据从一批可以直接归档的文件，变成跨机构、跨语言、跨版本的组合。一个集合可能记录的是地址，也可能由另一代模型生成。名单、处理配方与最终样本分别留下不同证据。</p>
-<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 21 篇</summary><ol>
 <li><a href="#node-uci"><time>1987</time>UCI 机器学习数据仓库</a></li>
 <li><a href="#node-mnist"><time>1998.11</time>MNIST 的数据加工</a></li>
+<li><a href="#node-spam-filter"><time>2008</time>垃圾邮件过滤器与训练数据投毒</a></li>
 <li><a href="#node-imagenet"><time>2010</time>ImageNet 大规模识别挑战</a></li>
+<li><a href="#node-svm-poison"><time>2012.06.27</time>支持向量机的投毒实验</a></li>
 <li><a href="#node-datasheets"><time>2018.03.23</time>给数据集写说明书</a></li>
 <li><a href="#node-pile"><time>2020.12.31</time>The Pile 汇集 22 个子集</a></li>
 <li><a href="#node-label-errors"><time>2021.03.26</time>评测标签也有版本</a></li>
+<li><a href="#node-nlp-poison"><time>2021.06</time>语言任务中的隐蔽训练集改动</a></li>
 <li><a href="#node-datasets"><time>2021.09.07</time>Datasets 统一数据读取</a></li>
 <li><a href="#node-laion"><time>2022.10.16</time>LAION-5B 与图文索引</a></li>
 <li><a href="#node-web-data"><time>2023.02.20</time>网页语料的时间差</a></li>
 <li><a href="#node-roots"><time>2023.03.07</time>ROOTS 记录 BLOOM 的多语来源</a></li>
+<li><a href="#node-instruction-poison"><time>2023.05.01</time>指令微调中的大模型投毒</a></li>
+<li><a href="#node-nightshade"><time>2023.10.20</time>Nightshade 与图文训练材料</a></li>
 <li><a href="#node-test-order"><time>2023.10.26</time>训练语料与测试集可能重叠</a></li>
 <li><a href="#node-dclm"><time>2024.06.17</time>DataComp-LM 控制数据实验</a></li>
 <li><a href="#node-data-audit"><time>2024.08.30</time>大规模语料许可溯源</a></li>
 <li><a href="#node-relaion"><time>2024.08.30</time>Re-LAION-5B 的下游修订</a></li>
+<li><a href="#node-llm-scale"><time>2025.10.08</time>大模型预训练投毒与数据规模</a></li>
 <li><a href="#node-nemotron-data"><time>2026.12.10</time>Nemotron 训练数据目录</a></li>
 </ol></details>
 <section class="passage" id="node-uci" tabindex="-1">
 <div class="passage-top"><time datetime="1987">1987</time>实践<a href="#node-uci" aria-label="定位到UCI 机器学习数据仓库">本节链接</a></div>
-<h2>UCI 机器学习数据仓库</h2><p class="asking">两个实验室想比较方法，先要共享什么？</p><p>UCI 记载，David Aha 在 1987 年创建了一个 FTP 档案，用于共享机器学习数据。公开基准让不同机构能围绕相同资料讨论方法，也让实验开始依赖外部维护的数据对象。</p>
+<h2>UCI 机器学习数据仓库</h2>
+<p class="asking">两个实验室想比较方法，先要共享什么？</p><p>UCI 记载，David Aha 在 1987 年创建了一个 FTP 档案，用于共享机器学习数据。公开基准让不同机构能围绕相同资料讨论方法，也让实验开始依赖外部维护的数据对象。</p>
 <h3>举个例子</h3><p>研究者互换同一张分类表。若一方先删除了有缺失值的行，另一方保留并填补，两组结果就不再只反映算法差别。</p>
 <div class="note-box"><b>证据边界</b><p>仓库提供共同入口。实验是否用了相同的文件、字段解释和预处理，还要看具体记录。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -77,7 +90,8 @@
 </section>
 <section class="passage" id="node-mnist" tabindex="-1">
 <div class="passage-top"><time datetime="1998-11">1998.11</time>论文<a href="#node-mnist" aria-label="定位到MNIST 的数据加工">本节链接</a></div>
-<h2>MNIST 的数据加工</h2><p class="asking">一个广泛流传的基准，是怎样从原始记录变成样本的？</p><p>LeCun 等人在文档识别论文中描述如何从 NIST 数据重新组织手写数字，构造训练集和测试集，并处理图像尺寸与居中方式。派生数据集有了自己的身份。</p>
+<h2>MNIST 的数据加工</h2>
+<p class="asking">一个广泛流传的基准，是怎样从原始记录变成样本的？</p><p>LeCun 等人在文档识别论文中描述如何从 NIST 数据重新组织手写数字，构造训练集和测试集，并处理图像尺寸与居中方式。派生数据集有了自己的身份。</p>
 <h3>举个例子</h3><p>拿到原始扫描件后，先后采用两种居中方式。数字的标签没变，像素矩阵已经不同。复核时需要保存变换说明与最终样本。</p>
 <div class="note-box"><b>证据边界</b><p>日期取论文刊载时间。数据源相同并不能保证划分、顺序或预处理相同。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -86,9 +100,25 @@
 <a href="../index.html#node/mnist">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-spam-filter" tabindex="-1">
+<div class="passage-top"><time datetime="2008">2008</time>论文<a href="#node-spam-filter" aria-label="定位到垃圾邮件过滤器与训练数据投毒">本节链接</a></div>
+<h2>垃圾邮件过滤器与训练数据投毒</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">过滤器从过去的邮件学习，谁能影响这批学习材料？</p><p>Nelson 等人以 SpamBayes 为对象，在实验中研究恶意训练材料如何削弱过滤效果。系统会从接收的内容中继续学习，今天到达的邮件就可能影响明天对其他邮件的分类。</p>
+<h3>举个例子</h3><p>过滤策略没有改，误判却在一次重新训练后增加。复查者同时保留前后两版样本和同一批验收邮件。</p>
+<div class="note-box"><b>证据边界</b><p>这是传统机器学习的研究前史。实验没有报告某个真实邮件服务遭到入侵。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[349]</span><a href="https://www.usenix.org/legacy/event/leet08/tech/full_papers/nelson/nelson_html/" target="_blank" rel="noopener noreferrer">B. Nelson 等 · Exploiting Machine Learning to Subvert Your Spam Filter ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/spam-filter">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-imagenet" tabindex="-1">
 <div class="passage-top"><time datetime="2010">2010</time>实践<a href="#node-imagenet" aria-label="定位到ImageNet 大规模识别挑战">本节链接</a></div>
-<h2>ImageNet 大规模识别挑战</h2><p class="asking">一个排行榜怎样让许多模型共享同一个上游？</p><p>ILSVRC 从 2010 年开始举办。挑战把数据、类别和评测任务组织在一起，随后多项视觉工作都在这一体系下开发和比较。复用的对象从算法代码扩展到了标注与划分。</p>
+<h2>ImageNet 大规模识别挑战</h2>
+<p class="asking">一个排行榜怎样让许多模型共享同一个上游？</p><p>ILSVRC 从 2010 年开始举办。挑战把数据、类别和评测任务组织在一起，随后多项视觉工作都在这一体系下开发和比较。复用的对象从算法代码扩展到了标注与划分。</p>
 <h3>举个例子</h3><p>对照两个年份的成绩前，先核对任务是分类还是定位、所用类别和允许的训练数据。即使都是 ImageNet，也可能回答不同问题。</p>
 <div class="note-box"><b>证据边界</b><p>起点取挑战举办年份，并非 ImageNet 项目的创建时间。共享基准可以帮助比较，无法单独说明现实环境中的性能。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -98,9 +128,25 @@
 <a href="../index.html#node/imagenet">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-svm-poison" tabindex="-1">
+<div class="passage-top"><time datetime="2012-06-27">2012.06.27</time>论文<a href="#node-svm-poison" aria-label="定位到支持向量机的投毒实验">本节链接</a></div>
+<h2>支持向量机的投毒实验</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">当测试集保持不变，误差还能从哪里来？</p><p>Biggio 等人研究了训练数据被有意改动后，支持向量机的测试误差如何变化。论文把训练材料受干预和模型在独立样本上的表现联系起来，为比较两次训练提供了可观察的结果。</p>
+<h3>举个例子</h3><p>两份分类器用相同代码训练。复核者保留训练集差异，并用同一份独立测试集重看误差。</p>
+<div class="note-box"><b>证据边界</b><p>研究对象是特定分类器。实验效应不能直接推到大语言模型，误差升高本身也不能证明恶意。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[350]</span><a href="https://arxiv.org/abs/1206.6389" target="_blank" rel="noopener noreferrer">B. Biggio 等 · Poisoning Attacks against Support Vector Machines ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/svm-poison">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-datasheets" tabindex="-1">
 <div class="passage-top"><time datetime="2018-03-23">2018.03.23</time>论文<a href="#node-datasheets" aria-label="定位到给数据集写说明书">本节链接</a></div>
-<h2>给数据集写说明书</h2><p class="asking">数据离开采集者以后，要随它带走哪些背景？</p><p>《Datasheets for Datasets》建议系统记录建设动机、构成、采集过程、预处理、用途、分发和维护。下游能据此判断能否把数据从原任务迁往新任务。</p>
+<h2>给数据集写说明书</h2>
+<p class="asking">数据离开采集者以后，要随它带走哪些背景？</p><p>《Datasheets for Datasets》建议系统记录建设动机、构成、采集过程、预处理、用途、分发和维护。下游能据此判断能否把数据从原任务迁往新任务。</p>
 <h3>举个例子</h3><p>一组客服录音只来自工作日白天。把采集时段写进说明后，夜班团队就知道在部署前需要另行验证。</p>
 <div class="note-box"><b>证据边界</b><p>文档记载提供者的说明。要确认某次训练确实使用这一版数据，还要把文档与文件快照、采样记录相连。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -113,7 +159,8 @@
 </section>
 <section class="passage" id="node-pile" tabindex="-1">
 <div class="passage-top"><time datetime="2020-12-31">2020.12.31</time>论文<a href="#node-pile" aria-label="定位到The Pile 汇集 22 个子集">本节链接</a></div>
-<h2>The Pile 汇集 22 个子集</h2><p class="asking">给混合语料只写一个总名，丢失了什么？</p><p>The Pile 论文介绍由 22 个来源不同的子集组成的大型英语语料，既包括既有集合，也有为项目新建的部分。组合语料本身又成了其他任务的上游。</p>
+<h2>The Pile 汇集 22 个子集</h2>
+<p class="asking">给混合语料只写一个总名，丢失了什么？</p><p>The Pile 论文介绍由 22 个来源不同的子集组成的大型英语语料，既包括既有集合，也有为项目新建的部分。组合语料本身又成了其他任务的上游。</p>
 <h3>举个例子</h3><p>若其中一组文章需要撤回，团队必须知道其子集版本、混合比例和被哪些训练任务选中过。语料总容量无法回答这些问题。</p>
 <div class="note-box"><b>证据边界</b><p>按预印本首次提交日定位。一个集合的整体描述不能替代各子集的来源、许可和处理记录。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -125,19 +172,37 @@
 </section>
 <section class="passage" id="node-label-errors" tabindex="-1">
 <div class="passage-top"><time datetime="2021-03-26">2021.03.26</time>论文<a href="#node-label-errors" aria-label="定位到评测标签也有版本">本节链接</a></div>
-<h2>评测标签也有版本</h2><p class="asking">模型没变，为什么榜单名次会动？</p><p>Northcutt 等人研究了十个常用视觉、语言与音频数据集的测试标签错误，并分析纠正标签后模型比较可能发生的变化。评测材料也需要维护和版本控制。</p>
+<h2>评测标签也有版本</h2>
+<p class="asking">模型没变，为什么榜单名次会动？</p><p>Northcutt 等人研究了十个常用视觉、语言与音频数据集的测试标签错误，并分析纠正标签后模型比较可能发生的变化。评测材料也需要维护和版本控制。</p>
 <h3>举个例子</h3><p>两台分类器对同一张图片给出相反答案。若复核后修改了参考标签，变化的是计分依据，模型参数没有更新。</p>
 <div class="note-box"><b>证据边界</b><p>研究结论受所选数据集和复核方式限制。发现部分标签有错，不意味着所有成绩都无效。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
 <li><span>[141]</span><a href="https://arxiv.org/abs/2103.14749" target="_blank" rel="noopener noreferrer">C. Northcutt 等 · Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/label-errors">在图谱中打开 ↗</a>
+<a href="../index.html#case/poison">案例 · 投毒疑点 ↗</a>
 <a href="#top">章首 ↑</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/verified">Agent 评测与验证 · 人工复筛与再审计 ↗</a></div>
 </section>
+<section class="passage" id="node-nlp-poison" tabindex="-1">
+<div class="passage-top"><time datetime="2021-06">2021.06</time>论文<a href="#node-nlp-poison" aria-label="定位到语言任务中的隐蔽训练集改动">本节链接</a></div>
+<h2>语言任务中的隐蔽训练集改动</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">只看今天请求中的文字，能解释一组异常预测吗？</p><p>Wallace 等人在 NAACL 论文中区分了测试时修改输入与提前改变训练集。作者在语言任务中观察到，经过干预的训练数据会让模型对后续一类输入产生特定偏差。</p>
+<h3>举个例子</h3><p>客服分类器在相同的历史工单上得出不同结果。复核时固定请求内容，分别追踪训练材料和模型修订。</p>
+<div class="note-box"><b>证据边界</b><p>论文给出受控条件下的结果。真实业务中的分布变化、标注偏差和版本差异也会造成异常。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[354]</span><a href="https://aclanthology.org/2021.naacl-main.13/" target="_blank" rel="noopener noreferrer">E. Wallace 等 · Concealed Data Poisoning Attacks on NLP Models ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/nlp-poison">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-datasets" tabindex="-1">
 <div class="passage-top"><time datetime="2021-09-07">2021.09.07</time>论文<a href="#node-datasets" aria-label="定位到Datasets 统一数据读取">本节链接</a></div>
-<h2>Datasets 统一数据读取</h2><p class="asking">一行加载指令固定了哪些条件？</p><p>Hugging Face 团队介绍 Datasets 库，希望统一用户接口、版本管理与文档。调用者可以用相似的方式访问很不一样的材料，也更需要显式记录所选配置与划分。</p>
+<h2>Datasets 统一数据读取</h2>
+<p class="asking">一行加载指令固定了哪些条件？</p><p>Hugging Face 团队介绍 Datasets 库，希望统一用户接口、版本管理与文档。调用者可以用相似的方式访问很不一样的材料，也更需要显式记录所选配置与划分。</p>
 <h3>举个例子</h3><p>两次都填写同一数据集名称，一次读取英文训练集，一次读取多语验证集。保存仓库修订、配置与 split，才能解释样本差异。</p>
 <div class="note-box"><b>证据边界</b><p>便利接口会隐藏下载和准备过程。若数据指向外部资源，还要考虑那些资源是否可以稳定取得。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -149,7 +214,8 @@
 </section>
 <section class="passage" id="node-laion" tabindex="-1">
 <div class="passage-top"><time datetime="2022-10-16">2022.10.16</time>论文<a href="#node-laion" aria-label="定位到LAION-5B 与图文索引">本节链接</a></div>
-<h2>LAION-5B 与图文索引</h2><p class="asking">拿到几十亿条图文索引，是否就拥有原来的图片？</p><p>LAION-5B 论文描述用 CLIP 筛选的大规模图文对。项目发布的元数据把文本和图像链接联系起来。下游还要实际取得图片，记录链接当时对应的内容。</p>
+<h2>LAION-5B 与图文索引</h2>
+<p class="asking">拿到几十亿条图文索引，是否就拥有原来的图片？</p><p>LAION-5B 论文描述用 CLIP 筛选的大规模图文对。项目发布的元数据把文本和图像链接联系起来。下游还要实际取得图片，记录链接当时对应的内容。</p>
 <h3>举个例子</h3><p>半年后再次读取相同的地址表，有些图片已下线，有些内容换过。只有地址表相同，不能保证训练批次相同。</p>
 <div class="note-box"><b>证据边界</b><p>链接、实际取得的文件和使用这些内容的权利是不同问题。项目公开元数据不等于统一授予所有源文件的使用权。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -161,7 +227,11 @@
 </section>
 <section class="passage" id="node-web-data" tabindex="-1">
 <div class="passage-top"><time datetime="2023-02-20">2023.02.20</time>论文<a href="#node-web-data" aria-label="定位到网页语料的时间差">本节链接</a></div>
-<h2>网页语料的时间差</h2><p class="asking">为什么要同时记录整理索引和取得网页的时间？</p><p>Carlini 等人的研究分析了分布式网络数据集在收集、发布与再次获取之间的完整性风险。数据生产者和使用者在不同时间访问同一位置，可能读到不同内容。</p>
+<h2>网页语料的时间差</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">为什么要同时记录整理索引和取得网页的时间？</p><p>Carlini 等人的研究分析了分布式网络数据集在收集、发布与再次获取之间的完整性风险。数据生产者和使用者在不同时间访问同一位置，可能读到不同内容。</p>
 <h3>举个例子</h3><p>一批公开资料附着采集日期和内容摘要。重建时发现一小部分文件已经变化，把这些文件单列复核，避免与原快照混用。</p>
 <div class="note-box"><b>证据边界</b><p>论文揭示的是数据供应方式可能引入的风险。不能由此推定某个已发布模型的训练材料确实发生了异常变化。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -173,7 +243,8 @@
 </section>
 <section class="passage" id="node-roots" tabindex="-1">
 <div class="passage-top"><time datetime="2023-03-07">2023.03.07</time>论文<a href="#node-roots" aria-label="定位到ROOTS 记录 BLOOM 的多语来源">本节链接</a></div>
-<h2>ROOTS 记录 BLOOM 的多语来源</h2><p class="asking">“支持多种语言”怎样追溯到具体资料？</p><p>ROOTS 的论文描述一套跨 59 种语言、约 1.6 TB 的组合语料，用于训练 BLOOM。语料建设者需要在语种、来源、文档和筛选选择之间建立关系。</p>
+<h2>ROOTS 记录 BLOOM 的多语来源</h2>
+<p class="asking">“支持多种语言”怎样追溯到具体资料？</p><p>ROOTS 的论文描述一套跨 59 种语言、约 1.6 TB 的组合语料，用于训练 BLOOM。语料建设者需要在语种、来源、文档和筛选选择之间建立关系。</p>
 <h3>举个例子</h3><p>一份产品报告只列出模型总训练量。若要判断某种语言的数据基础，应继续问该语种来自哪些子集、分别经历了哪些处理。</p>
 <div class="note-box"><b>证据边界</b><p>论文在模型公开之后发表。这里标记的是语料文献的时间，不能据此断言语料晚于模型才建立。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -182,9 +253,43 @@
 <a href="../index.html#node/roots">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-instruction-poison" tabindex="-1">
+<div class="passage-top"><time datetime="2023-05-01">2023.05.01</time>论文<a href="#node-instruction-poison" aria-label="定位到指令微调中的大模型投毒">本节链接</a></div>
+<h2>指令微调中的大模型投毒</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">混合多个社区贡献集之后，能追到一批指令样本的来历吗？</p><p>Wan 等人研究了指令微调阶段的数据投毒。团队在实验中观察到，受干预的示例能改变微调后语言模型在多个任务上的行为。除底座外，收集、筛选和混合指令样本的过程也需要留档。</p>
+<h3>举个例子</h3><p>模型团队替换了一份问答集。发布说明应能指明哪些派生版本采用了这份材料，以及哪些任务重新做过验收。</p>
+<div class="note-box"><b>证据边界</b><p>研究场景中提及的产品不等于已受害产品。论文没有证实任何具名在线大模型遭到投毒。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[355]</span><a href="https://arxiv.org/abs/2305.00944" target="_blank" rel="noopener noreferrer">A. Wan 等 · Poisoning Language Models During Instruction Tuning ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/instruction-poison">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="../index.html#compare/poison">对照 · 投毒层次 ↗</a>
+<a href="../index.html#case/poison">案例 · 投毒疑点 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-nightshade" tabindex="-1">
+<div class="passage-top"><time datetime="2023-10-20">2023.10.20</time>论文<a href="#node-nightshade" aria-label="定位到Nightshade 与图文训练材料">本节链接</a></div>
+<h2>Nightshade 与图文训练材料</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">图文配对如何影响生成模型对一个概念的理解？</p><p>Shan 等人用 Nightshade 研究文生图模型的训练材料被有意改变后，部分概念的生成结果如何变化。研究把注意力放在特定概念上的表现，而整体生成质量可能掩盖这些差异。</p>
+<h3>举个例子</h3><p>一次数据更新涉及少数图像类别。评审时把这些类别单列，再与未改动类别和旧版模型对照。</p>
+<div class="note-box"><b>证据边界</b><p>这是文生图实验。作者讨论的创作者动机、实验结果和真实服务受影响情况需要分别取证。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[356]</span><a href="https://arxiv.org/abs/2310.13828" target="_blank" rel="noopener noreferrer">S. Shan 等 · Nightshade · Prompt-Specific Poisoning Attacks on Text-to-Image Generative Models ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/nightshade">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-test-order" tabindex="-1">
 <div class="passage-top"><time datetime="2023-10-26">2023.10.26</time>论文<a href="#node-test-order" aria-label="定位到训练语料与测试集可能重叠">本节链接</a></div>
-<h2>训练语料与测试集可能重叠</h2><p class="asking">模型以前见过这些题吗？</p><p>Oren 等研究了无法直接查看训练集时如何检验测试集污染。在满足特定统计假设时，模型对原始样本次序与重排次序的不同反应，可以提供一条关于训练暴露的线索。</p>
+<h2>训练语料与测试集可能重叠</h2>
+<p class="asking">模型以前见过这些题吗？</p><p>Oren 等研究了无法直接查看训练集时如何检验测试集污染。在满足特定统计假设时，模型对原始样本次序与重排次序的不同反应，可以提供一条关于训练暴露的线索。</p>
 <h3>举个例子</h3><p>接收模型时同时记录训练截止声明、评测集的公开时间和所用修订。再安排未公开的独立样本，检查原结论能否迁移。</p>
 <div class="note-box"><b>证据边界</b><p>方法依赖样本可交换性等条件。没有检出证据不能证明完全没有重叠，统计结果也不能单独定位某份训练文件的授权来源。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -197,7 +302,8 @@
 </section>
 <section class="passage" id="node-dclm" tabindex="-1">
 <div class="passage-top"><time datetime="2024-06-17">2024.06.17</time>论文<a href="#node-dclm" aria-label="定位到DataComp-LM 控制数据实验">本节链接</a></div>
-<h2>DataComp-LM 控制数据实验</h2><p class="asking">换了清洗流程以后，模型表现变好该归功于谁？</p><p>DataComp-LM 提供统一的候选语料、训练配方和评测条件，让研究者在相对可控的条件下比较数据筛选方法。数据处理流程本身成为需要版本记录的实验对象。</p>
+<h2>DataComp-LM 控制数据实验</h2>
+<p class="asking">换了清洗流程以后，模型表现变好该归功于谁？</p><p>DataComp-LM 提供统一的候选语料、训练配方和评测条件，让研究者在相对可控的条件下比较数据筛选方法。数据处理流程本身成为需要版本记录的实验对象。</p>
 <h3>举个例子</h3><p>甲乙两套去重逻辑使用相同的源快照、训练预算和评测集。保留筛选配置和输出样本标识，就能定位两次训练差异开始于哪里。</p>
 <div class="note-box"><b>证据边界</b><p>受控比较只能支持实验范围内的解释。换语言、预算或模型规模后，筛选效果可能不同。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -208,7 +314,8 @@
 </section>
 <section class="passage" id="node-data-audit" tabindex="-1">
 <div class="passage-top"><time datetime="2024-08-30">2024.08.30</time>论文<a href="#node-data-audit" aria-label="定位到大规模语料许可溯源">本节链接</a></div>
-<h2>大规模语料许可溯源</h2><p class="asking">托管页写着一种许可证，可以直接套给所有样本吗？</p><p>Longpre 等人在《Nature Machine Intelligence》发表对超过 1,800 个文本数据集的审计，追踪来源、创建者、许可和后续使用，报告了托管页面中的许可缺失与分类偏差。</p>
+<h2>大规模语料许可溯源</h2>
+<p class="asking">托管页写着一种许可证，可以直接套给所有样本吗？</p><p>Longpre 等人在《Nature Machine Intelligence》发表对超过 1,800 个文本数据集的审计，追踪来源、创建者、许可和后续使用，报告了托管页面中的许可缺失与分类偏差。</p>
 <h3>举个例子</h3><p>聚合页声明了整理脚本的许可。回到原资料后发现，各子集有自己的声明。把脚本许可和内容依据分列，才能看出哪些仍待核对。</p>
 <div class="note-box"><b>证据边界</b><p>研究统计针对特定样本与采集时间。对某一套正在使用的材料，仍需直接查对应版本和授权链。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -219,7 +326,8 @@
 </section>
 <section class="passage" id="node-relaion" tabindex="-1">
 <div class="passage-top"><time datetime="2024-08-30">2024.08.30</time>发布<a href="#node-relaion" aria-label="定位到Re-LAION-5B 的下游修订">本节链接</a></div>
-<h2>Re-LAION-5B 的下游修订</h2><p class="asking">上游修订数据后，旧副本会自动更新吗？</p><p>LAION 宣布在安全复核后发布修订版，并说明已有派生集合可以利用更新后的元数据进行差异核对。更正需要从上游索引继续传到本地副本和后续任务。</p>
+<h2>Re-LAION-5B 的下游修订</h2>
+<p class="asking">上游修订数据后，旧副本会自动更新吗？</p><p>LAION 宣布在安全复核后发布修订版，并说明已有派生集合可以利用更新后的元数据进行差异核对。更正需要从上游索引继续传到本地副本和后续任务。</p>
 <h3>举个例子</h3><p>一支团队已在本地建了搜索索引。更新源表以后，还要重建派生索引、核对缓存，并记录哪些历史任务使用过先前版本。</p>
 <div class="note-box"><b>证据边界</b><p>替换数据文件不会自动改变已经训练完成的权重。检查数据副本、评估既有模型和重新训练是不同工作。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -228,9 +336,27 @@
 <a href="../index.html#node/relaion">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-llm-scale" tabindex="-1">
+<div class="passage-top"><time datetime="2025-10-08">2025.10.08</time>论文<a href="#node-llm-scale" aria-label="定位到大模型预训练投毒与数据规模">本节链接</a></div>
+<h2>大模型预训练投毒与数据规模</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">把训练集扩大很多倍，能否仅靠稀释来消除投毒风险？</p><p>Souly 等人和 Anthropic 公布了跨模型规模的预训练实验。在所选行为与训练设置下，模型和训练数据规模增大时，造成该行为所需的异常文档数量没有按相同比例增长。只看异常材料的占比会漏掉一部分信息。</p>
+<h3>举个例子</h3><p>两次训练复用了同一批有争议的材料。即使它们在新语料中的占比降低，也应追踪具体来源、去重结果和重新评测记录。</p>
+<div class="note-box"><b>证据边界</b><p>论文考察有限的模型规模和行为目标，不能推导所有模型的通用阈值，也不能证明在用服务已受害。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[360]</span><a href="https://arxiv.org/abs/2510.07192" target="_blank" rel="noopener noreferrer">A. Souly 等 · Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples ↗</a></li>
+<li><span>[361]</span><a href="https://www.anthropic.com/research/small-samples-poison" target="_blank" rel="noopener noreferrer">Anthropic · A small number of samples can poison LLMs of any size ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/llm-scale">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-nemotron-data" tabindex="-1">
 <div class="passage-top"><time datetime="2026-12-10">2026.12.10</time>发布<a href="#node-nemotron-data" aria-label="定位到Nemotron 训练数据目录">本节链接</a></div>
-<h2>Nemotron 训练数据目录</h2><p class="asking">合成样本从哪个模型来，又进入了哪一代模型？</p><p>NVIDIA 团队在社区文章中整理 Nemotron 3 与 3.5 的部分公开训练材料，按预训练和后训练等用途介绍数据的生成方法、许可与所关联的模型。</p>
+<h2>Nemotron 训练数据目录</h2>
+<p class="asking">合成样本从哪个模型来，又进入了哪一代模型？</p><p>NVIDIA 团队在社区文章中整理 Nemotron 3 与 3.5 的部分公开训练材料，按预训练和后训练等用途介绍数据的生成方法、许可与所关联的模型。</p>
 <h3>举个例子</h3><p>训练清单中有一批由教师模型给出的回答。补记生成模型、筛选器和样本版本，才能区分人工原文、机器生成和人工复核的部分。</p>
 <div class="note-box"><b>证据边界</b><p>这是发布方对所公开材料的介绍。目录收录某个数据集，不能推定模型训练所用全部数据均已开放。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

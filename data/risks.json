@@ -1,0 +1,926 @@
+{
+  "intro": "漏洞能随共用组件进入许多产品，恶意改动也能沿更新渠道传播。到了大模型和 Agent，还要追查训练数据、模型权重和工具说明。",
+  "scope": "按主要证据归类。同一条记录可关联多条风险线，总数按节点去重。选材疏密不代表发生频率，空白只表示本册未收录。",
+  "tracks": [
+    {
+      "id": "vuln",
+      "name": "组件漏洞",
+      "book": "delivery",
+      "terms": "漏洞 CVE 共享组件 Log4Shell 受影响版本 在野利用",
+      "question": "上游发了修复，谁还在运行旧副本？",
+      "intro": "从共用系统服务到图像库、模型加载器和 MCP 调试器，缺陷跟着组件进入不同产品。Struts 的修复与 Equifax 的披露相隔半年，同一编号把技术公告和一场真实泄露联系起来。",
+      "verify": "先核对具体组件及修复分支，再找部署副本与实际调用。确认攻击还需要受害方、厂商或独立调查的记录。",
+      "controls": [
+        "cve",
+        "sbom-min",
+        "vex"
+      ],
+      "compare": "exposure",
+      "practice": "inventory",
+      "short": "组件漏洞",
+      "turns": {
+        "copies": {
+          "title": "相似系统，共同暴露",
+          "text": "1988 年的蠕虫让一批运行相近系统的机构同时受影响。它展示了复用造成的共同暴露，传播发生在网络中。"
+        },
+        "shared": {
+          "title": "从上游修复追到实际部署",
+          "text": "基础库、系统命令和应用框架分别藏在不同的清单里。Struts 的公告与 Equifax 的确认把“有补丁”和“用上补丁”之间的时间差摆在了一起。"
+        },
+        "publish": {
+          "title": "同一项目也要拆开看",
+          "text": "Log4j 的 Core 与 API 是两个不同组件。组件边界改变，受影响项目的估计也会变化。"
+        },
+        "inputs": {
+          "title": "同一漏洞，多条更新线",
+          "text": "图像库可能随多个客户端分别打包。问题编号可以合并，升级任务仍须按产品和设备逐一验收。"
+        },
+        "powers": {
+          "title": "清单延伸到模型和调试工具",
+          "text": "风险既可能出在本地加载库和调试代理，也可能出现在云服务处理指令的环节。先确定谁能修复，再判断客户还能验证什么。"
+        }
+      }
+    },
+    {
+      "id": "delivery",
+      "name": "构建与更新攻击",
+      "book": "delivery",
+      "terms": "真实攻击事件 编译器 供应链攻击 构建劫持 分发篡改 CI/CD",
+      "question": "哪一步把变化带进了用户收到的文件？",
+      "intro": "OpenSSH 的发行包在分发时被改动，XcodeGhost 把问题带进应用构建，SolarWinds 则让收件人拿到了带签名的受损更新。到了 Trivy，负责检查其他软件的工具也成了上游。",
+      "verify": "把审过的源码、使用的工具、签署的文件和实际收到的副本分别列出。逐个核实它们是否对应同一次交付。",
+      "controls": [
+        "rebuild",
+        "slsa-v1",
+        "pin-actions"
+      ],
+      "compare": "proof",
+      "practice": "release",
+      "short": "构建与更新",
+      "turns": {
+        "copies": {
+          "title": "生成程序和分发副本",
+          "text": "编译器研究关注文件如何生成，OpenSSH 公告则追踪生成之后的副本。两处都可能令用户拿到与阅读源码时预想不同的内容。"
+        },
+        "shared": {
+          "title": "开发工具、安装包与更新",
+          "text": "应用上架、日常安装和自动更新各有检查关口。回查这些事件时，关键是确定异常第一次出现在哪份交付物中。"
+        },
+        "publish": {
+          "title": "签署之前和任务执行之时",
+          "text": "厂商签名和下载渠道能说明一部分来历。要复核内容，还得追到签署之前的构建输入，以及构建期间临时取得的脚本。"
+        },
+        "inputs": {
+          "title": "跨项目的上游关系",
+          "text": "一份受损安装程序可以影响另一个组织的交付。源代码和发行归档也可能有差异。调查得沿文件跨越组织和工序的路径走。"
+        },
+        "powers": {
+          "title": "自动化任务也有发布权",
+          "text": "版本标签的指向会变，工作流里的发布权限也可能被滥用。下游需同时保留运行输入和上游上传记录。"
+        },
+        "skills": {
+          "title": "扫描器也是一项依赖",
+          "text": "Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调查，注意区分上游的改动和下游实际使用过的凭据。"
+        }
+      }
+    },
+    {
+      "id": "oss",
+      "name": "开源软件投毒",
+      "book": "origins",
+      "terms": "开源投毒 恶意包 依赖投毒 后门 包仓库 npm PyPI 软件投毒",
+      "question": "一个熟悉的包，什么时候开始交付了不同的东西？",
+      "intro": "从内核副本出现额外改动，到 event-stream 交接后引入新依赖，信任可以随维护权转移。node-ipc 又表明，改动也可能来自维护者本人。Shai-Hulud 把核查范围从单个包推到多个项目的发布权。",
+      "verify": "区分新建仿冒包、既有包被改动和同名包来自另一索引。保留维护权变化、发布记录、依赖差异与实际安装时间。",
+      "controls": [
+        "mal-packages",
+        "trusted-npm",
+        "npm-token"
+      ],
+      "compare": "exposure",
+      "practice": "package",
+      "short": "开源投毒",
+      "turns": {
+        "copies": {
+          "title": "镜像和主仓并不总是一致",
+          "text": "早期案例中，一处改动可能随镜像扩散，另一处因缺少主线对应记录而被发现。副本的来源和同步方向很重要。"
+        },
+        "publish": {
+          "title": "熟悉的包换了操作者",
+          "text": "账户失守和维护权交接都可能改变一个老项目的下一次发布。核查范围也从直接安装的包扩展到新增依赖。"
+        },
+        "inputs": {
+          "title": "包名、发布者和归档各有风险",
+          "text": "维护者主动改动、同名包出现在另一索引、批量新包与发行归档后门都能改变下载结果。调查时按实际发生变化的环节拆开。"
+        },
+        "powers": {
+          "title": "一个账户牵出多个项目",
+          "text": "工作流凭据和多项目维护权让异常发布跨仓库传播。看清每轮涉及的账户和实际上传，比用项目总下载量估计损失更可靠。"
+        },
+        "skills": {
+          "title": "从工具链传到应用依赖",
+          "text": "扫描器、AI 网关与常用网络库看似用途不同，最终都由具体的发布身份把文件交给下游。要逐段核实身份与版本。"
+        }
+      }
+    },
+    {
+      "id": "model",
+      "name": "数据与大模型投毒",
+      "book": "models",
+      "terms": "大模型投毒 模型投毒 数据投毒 训练投毒 模型后门 权重投毒 LLM poisoning AI 模型污染",
+      "question": "训练材料或上游权重改变后，异常会留到下一版吗？",
+      "intro": "早期实验关注分类误差，BadNets 把外包训练的模型带入视野。预训练权重、指令示例和图文语料都可能影响派生模型。后来的研究又追问，安全训练或增加数据规模能否消除这些影响。",
+      "verify": "本线收录的是受控研究。调查真实模型还要核实谁改动了材料、哪次训练采用了它、异常能否在排除检索和运行环境变化后复现。",
+      "controls": [
+        "datasheets",
+        "mlbom",
+        "aml-taxonomy"
+      ],
+      "compare": "poison",
+      "practice": "poison",
+      "short": "模型投毒",
+      "turns": {
+        "shared": {
+          "title": "从分类误差到条件性异常",
+          "text": "垃圾邮件和支持向量机实验问的是整体误差如何改变。BadNets 进一步展示，一份模型可以在常规验证中表现良好，只在部分情境出现异常。"
+        },
+        "publish": {
+          "title": "底座影响可以跨过微调",
+          "text": "研究者开始对照两种路径，一种先改变训练材料，另一种先取得已经受干预的权重。下游即便自己训练，也要说明起点。"
+        },
+        "inputs": {
+          "title": "开始拆分大模型的训练阶段",
+          "text": "网页语料、指令样本、图文配对和安全训练承接不同输入。将它们全部记成一次“模型更新”，会丢失定位变化所需的批次和参数关系。"
+        },
+        "powers": {
+          "title": "数据更多能否稀释风险",
+          "text": "预训练研究把模型规模和数据量也列为变量。解释实验结果时，应说明测试行为与训练设置，避免把单组观察当成通用规律。"
+        }
+      }
+    },
+    {
+      "id": "artifact",
+      "name": "托管与模型文件",
+      "book": "models",
+      "terms": "模型文件 恶意模型 加载风险 托管平台 托管入侵 序列化 Pickle",
+      "question": "平台失守、文件有害和模型行为异常，证据各在哪里？",
+      "intro": "Apache 和 RubyGems 的复盘先区分主机与公开文件。模型托管又多了密钥、演示应用和可加载的对象。nullifAI 报告找到了恶意文件样本，PyTorch 公告则指向加载器本身。",
+      "verify": "对照受影响的服务、文件修订、格式和运行环境。文件里的代码能否执行与模型学到了什么，要分别验证。",
+      "controls": [
+        "safetensors",
+        "hf-scan",
+        "torch26"
+      ],
+      "compare": "poison",
+      "practice": "model",
+      "short": "托管与文件",
+      "turns": {
+        "copies": {
+          "title": "服务器与文件分开核实",
+          "text": "服务器入侵可以被确认，托管的每个项目是否受影响仍需核对源码和当时的发行件。"
+        },
+        "shared": {
+          "title": "拿事前副本交叉检查",
+          "text": "独立镜像除了帮助分发，也会保留可以对照的历史副本。事故之后生成的校验值需要事前材料作参照。"
+        },
+        "inputs": {
+          "title": "托管平台还保管服务凭据",
+          "text": "模型演示应用需要调用外部服务。密钥存储受影响时，先查凭据能接触哪些资源，再查实际使用历史。"
+        },
+        "powers": {
+          "title": "危险文件和有缺陷的加载器",
+          "text": "两份材料分别确认了恶意序列化样本和加载器缺陷。它们没有建立共同的利用链，更没有确认模型学到了后门。"
+        },
+        "skills": {
+          "title": "把通报范围限定到具体资源",
+          "text": "平台披露的内部系统与用户可见的模型、数据集和应用各有边界。应同时保留已确认的影响和调查时尚未发现的情况。"
+        }
+      }
+    },
+    {
+      "id": "agent",
+      "name": "Agent 与外部工具",
+      "book": "agents",
+      "terms": "Agent 供应链投毒 工具投毒 技能投毒 RAG 投毒 记忆投毒 知识库投毒 MCP 提示注入",
+      "question": "谁写的内容进入了上下文，最后谁动用了权限？",
+      "intro": "外部网页能影响回答，知识库和记忆还能跨任务留存。工具描述投毒的研究把问题推到行动之前。第三方邮件工具和技能样本进一步提醒我们，接入说明和真正运行的程序都要核对。",
+      "verify": "保存当次检索材料、工具与技能修订，对照实际授权、服务端回执和数据接收方。模型提出动作并不能证明动作已经发生。",
+      "controls": [
+        "agentdojo",
+        "tool-hints",
+        "injection-design"
+      ],
+      "compare": "poison",
+      "practice": "skill",
+      "short": "Agent 工具",
+      "turns": {
+        "inputs": {
+          "title": "从当次检索到长期记忆",
+          "text": "外部网页可能只在一次请求里出现，知识库和长期记忆则可能反复进入任务。复查范围因此延伸到内容写入和检索的两个时点。"
+        },
+        "powers": {
+          "title": "工具描述、权限和程序实现",
+          "text": "研究演示、产品漏洞公告与邮件工具样本分别落在不同层面。即使使用同一套协议，也要区分描述、调用资格和实际传出的数据。"
+        },
+        "skills": {
+          "title": "技能说明也在分发行为",
+          "text": "目录里的一份说明可以要求使用者另装软件。除了审核技能包自身，还需要把它指向的程序列入核查。"
+        }
+      }
+    },
+    {
+      "id": "outage",
+      "name": "可用性中断",
+      "book": "origins",
+      "terms": "故障 撤包 中断 可用性 误判 非攻击",
+      "question": "影响很广的交付故障，能据此归为攻击吗？",
+      "intro": "left-pad 撤包让一批新安装中断，Falcon 配置更新令部分运行中的设备崩溃。前者缺少预期输入，后者收到了有问题的更新。两者都说明日常分发路径也会放大故障。",
+      "verify": "先查缺的是哪份文件、谁收到了哪次更新，再判断有无恶意证据。影响范围本身不能说明动机。",
+      "controls": [
+        "npm-lock",
+        "tuf",
+        "vex"
+      ],
+      "compare": "exposure",
+      "practice": "package",
+      "short": "可用性中断",
+      "turns": {
+        "shared": {
+          "title": "上游撤下预期文件",
+          "text": "旧缓存可以暂时掩盖撤包影响。到一个没有缓存的新环境中，才看得出原有版本还能不能完整取得。"
+        },
+        "inputs": {
+          "title": "设备收到有问题的配置",
+          "text": "设备的软件版本可以相同，收到的配置却不同。能否还原更新窗口和内容修订，决定了能否解释不同结果。"
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "advisory",
+      "name": "漏洞公告",
+      "note": "公告确认缺陷和适用范围。特定下游遭到利用还需单独证据。"
+    },
+    {
+      "id": "attack",
+      "name": "攻击事件",
+      "note": "有真实入侵、未授权改动或恶意发布记录。受损环节与下游损失分别核实。"
+    },
+    {
+      "id": "sample",
+      "name": "样本观测",
+      "note": "研究者在公开渠道发现并分析了恶意样本。未据此推算实际安装或受害人数。"
+    },
+    {
+      "id": "study",
+      "name": "研究演示",
+      "note": "论文、实验或技术演示验证了风险。不能据此断言在用产品已经遭到攻击。"
+    },
+    {
+      "id": "outage",
+      "name": "中断复盘",
+      "note": "撤包或更新故障影响了可用性。所引材料不足以将其列为恶意投毒。"
+    }
+  ],
+  "eras": [
+    {
+      "id": "copies",
+      "first": 1984,
+      "last": 2007,
+      "title": "源码之外，还有编译器与镜像",
+      "text": "编译器研究提出了一个老问题，读完源码能否知道最后运行的内容？此后，主站归档和单向同步的源码副本分别出现异常。接收者开始需要另一份独立的记录来对照。",
+      "nodes": [
+        "trusting-trust",
+        "openssh",
+        "linux-cvs"
+      ],
+      "label": "源码副本"
+    },
+    {
+      "id": "shared",
+      "first": 2008,
+      "last": 2017,
+      "title": "同一份输入，许多个下游",
+      "text": "一个基础库的漏洞、一次开发工具改动和一份外包训练的模型，都会随复用进入别人的产品。漏洞修复、构建留样和独立验证因此要落到每一份交付物。",
+      "nodes": [
+        "heartbleed",
+        "xcodeghost",
+        "badnets"
+      ],
+      "label": "共用输入"
+    },
+    {
+      "id": "publish",
+      "first": 2018,
+      "last": 2021,
+      "title": "维护权和发布流程也会传递风险",
+      "text": "维护者交接能让新依赖进入旧项目，厂商的正式更新也可能夹带异常。语言模型研究在同一时期提出相似的交接问题，下游微调能否消除上游权重带来的行为？",
+      "nodes": [
+        "event-stream",
+        "weight-poison",
+        "solarwinds"
+      ],
+      "label": "维护权限"
+    },
+    {
+      "id": "inputs",
+      "first": 2022,
+      "last": 2024,
+      "title": "从软件包追到训练数据和知识库",
+      "text": "安装框架、训练模型和生成答案分别接收软件包、训练样本和检索内容。三处都可能受干预，但决定影响范围的记录各不相同。",
+      "nodes": [
+        "torchtriton",
+        "instruction-poison",
+        "poisonedrag"
+      ],
+      "label": "训练与检索"
+    },
+    {
+      "id": "powers",
+      "first": 2025,
+      "last": 2025,
+      "title": "工具和账户开始替人行动",
+      "text": "同一维护账户可以接触多个软件包。助手读到工具说明后，也可能带着用户权限联系其他系统。判断后果需要真实的发布记录或服务回执。",
+      "nodes": [
+        "tool-poison",
+        "shai-hulud",
+        "postmark-mcp"
+      ],
+      "label": "工具授权"
+    },
+    {
+      "id": "skills",
+      "first": 2026,
+      "last": 2026,
+      "title": "技能说明和安全工具也要接受审查",
+      "text": "技能目录分发可被助手读取的操作说明。安全扫描器又是其他项目构建时使用的软件。检查链条需要覆盖说明引用的外部程序，还要覆盖执行检查的工具本身。",
+      "nodes": [
+        "toxicskills",
+        "trivy",
+        "litellm"
+      ],
+      "label": "技能分发"
+    }
+  ],
+  "signals": [
+    {
+      "node": "enisa-supply",
+      "window": "2020.01 至 2021.07 初",
+      "figure": "24",
+      "unit": "起供应链攻击",
+      "text": "ENISA 选取的案例中，约 66% 涉及针对供应商代码的攻击。"
+    },
+    {
+      "node": "log4j-scope",
+      "window": "2021.12.19",
+      "figure": "超过 17,000",
+      "unit": "个关联包",
+      "text": "Google 对 Maven Central 的修订统计仅计入 Core。早期口径还包含 API。"
+    },
+    {
+      "node": "sonatype-malware",
+      "window": "2025 全年",
+      "figure": "超过 454,600",
+      "unit": "个新增恶意包",
+      "text": "Sonatype 在其覆盖范围内识别的包数。同一轮活动可以提交许多包。"
+    },
+    {
+      "node": "toxicskills",
+      "window": "截至 2026.02.05",
+      "figure": "76 / 3,984",
+      "unit": "个技能",
+      "text": "Snyk 在扫描的技能中经人工参与复核确认 76 个含恶意内容。"
+    }
+  ],
+  "records": [
+    {
+      "node": "trusting-trust",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "study",
+      "change": "编译器会影响输出，只复核业务源码漏掉了生成程序。"
+    },
+    {
+      "node": "morris",
+      "tracks": [
+        "vuln"
+      ],
+      "evidence": "attack",
+      "change": "多家机构运行相近的系统，已知缺陷让蠕虫跨主机传播。"
+    },
+    {
+      "node": "apache-host",
+      "tracks": [
+        "artifact"
+      ],
+      "evidence": "attack",
+      "change": "代码所在的服务器遭到入侵，调查未发现源码或二进制文件被改动。"
+    },
+    {
+      "node": "openssh",
+      "tracks": [
+        "delivery",
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "主站上的发行包被改动，镜像可能把异常副本继续分发。"
+    },
+    {
+      "node": "linux-cvs",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "内核的导出副本出现主线没有的修改，未据此判定正式版受影响。"
+    },
+    {
+      "node": "spam-filter",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "过滤器从邮件学习，今天收集的样本改变了以后的分类。"
+    },
+    {
+      "node": "svm-poison",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "研究者让测试集保持不变，观察训练材料受干预后的分类误差。"
+    },
+    {
+      "node": "rubygems-audit",
+      "tracks": [
+        "artifact"
+      ],
+      "evidence": "attack",
+      "change": "仓库出事后，独立镜像成了核对存量文件的依据。"
+    },
+    {
+      "node": "heartbleed",
+      "tracks": [
+        "vuln"
+      ],
+      "evidence": "advisory",
+      "change": "共享的 OpenSSL 库出现缺陷，下游要找出每个仍在运行的副本。",
+      "cve": "CVE-2014-0160"
+    },
+    {
+      "node": "shellshock",
+      "tracks": [
+        "vuln"
+      ],
+      "evidence": "advisory",
+      "change": "应用没有直接引入 Bash，系统服务仍可能调用它。",
+      "cve": "CVE-2014-6271"
+    },
+    {
+      "node": "xcodeghost",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "被改动的开发工具把额外内容带进了已上架的应用。"
+    },
+    {
+      "node": "left-pad",
+      "tracks": [
+        "outage"
+      ],
+      "evidence": "outage",
+      "change": "作者撤下一个小包，传递依赖让许多项目无法重新安装。"
+    },
+    {
+      "node": "struts-fix",
+      "tracks": [
+        "vuln"
+      ],
+      "evidence": "advisory",
+      "change": "Struts 为两条分支发布修复，部署仍由各个下游完成。",
+      "cve": "CVE-2017-5638"
+    },
+    {
+      "node": "notpetya",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "部分设备最初经会计软件更新受影响，随后还发生网络内传播。"
+    },
+    {
+      "node": "badnets",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "外包训练得到的模型可在普通验证样本上表现良好，同时保留条件性异常。"
+    },
+    {
+      "node": "equifax",
+      "tracks": [
+        "vuln"
+      ],
+      "evidence": "attack",
+      "change": "Equifax 确认数据泄露涉及半年前已有修复的 Struts 漏洞。",
+      "cve": "CVE-2017-5638"
+    },
+    {
+      "node": "ccleaner",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "数字签名有效的安装包中发现恶意内容，进一步活动只涉及部分设备。"
+    },
+    {
+      "node": "eslint",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "维护账户被控制后，相关工具包出现未经批准的版本。"
+    },
+    {
+      "node": "event-stream",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "维护权交接后新增的依赖，把恶意内容送到特定的下游应用。"
+    },
+    {
+      "node": "shadowhammer",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "厂商更新渠道曾提供带有效签名的恶意更新程序。"
+    },
+    {
+      "node": "weight-poison",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "从外部取得的预训练权重，在下游微调后仍可能保留异常行为。"
+    },
+    {
+      "node": "code-poison",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "开源代码被用于训练，模型的建议又可能回到软件开发过程。"
+    },
+    {
+      "node": "solarwinds",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "经过签名的 Orion 更新带出受损组件，调查必须回到签署之前。"
+    },
+    {
+      "node": "codecov",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "被改动的上传脚本在下游的构建任务中运行，能够接触任务环境。"
+    },
+    {
+      "node": "nlp-poison",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "研究者在训练阶段改变材料，后续用户的输入不变也可能得到不同预测。"
+    },
+    {
+      "node": "ua-parser",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "同一个 npm 包有三个离散的恶意版本，不能合成一个连续区间。",
+      "cve": "CVE-2021-4229"
+    },
+    {
+      "node": "log4j",
+      "tracks": [
+        "vuln"
+      ],
+      "evidence": "advisory",
+      "change": "同一项目中的 API 与 Core 影响范围不同，产品清单要精确到组件。",
+      "cve": "CVE-2021-44228"
+    },
+    {
+      "node": "node-ipc",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "公告把破坏性改动归于维护者本人，正常发布身份也可能带来风险。",
+      "cve": "CVE-2022-23812"
+    },
+    {
+      "node": "torchtriton",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "外部索引中的同名恶意包影响特定 PyTorch 夜间版安装，稳定版不在公告范围内。"
+    },
+    {
+      "node": "web-data",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "采集者和训练者在不同时间访问同一网址，取回的训练样本可能不同。"
+    },
+    {
+      "node": "indirect",
+      "tracks": [
+        "agent"
+      ],
+      "evidence": "study",
+      "change": "网页和文档可能夹带指令，提出任务的人与提供内容的人各有自己的意图。"
+    },
+    {
+      "node": "pypi-batch",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "sample",
+      "change": "同一批活动能在公共仓库留下许多包名，样本数和攻击次数不能等同。"
+    },
+    {
+      "node": "three-cx",
+      "tracks": [
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "一家公司的上游安装程序出问题，调查又把它与该公司向客户的交付联系起来。"
+    },
+    {
+      "node": "instruction-poison",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "微调集混入受干预的指令样本后，模型在多个任务上的行为出现变化。"
+    },
+    {
+      "node": "webp",
+      "tracks": [
+        "vuln"
+      ],
+      "evidence": "advisory",
+      "change": "浏览器与邮件客户端引用同一个漏洞编号，各自发布不同的修复版本。",
+      "cve": "CVE-2023-4863"
+    },
+    {
+      "node": "nightshade",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "文生图模型对局部概念的表现变化，可能在总体评分中被忽略。"
+    },
+    {
+      "node": "sleeper-agents",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "实验构造的异常行为在一些后续安全训练中仍然保留。"
+    },
+    {
+      "node": "poisonedrag",
+      "tracks": [
+        "agent"
+      ],
+      "evidence": "study",
+      "change": "外部知识库的变化能影响检索结果和答案，模型参数可以完全不变。"
+    },
+    {
+      "node": "xz",
+      "tracks": [
+        "oss",
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "发行压缩包含有后门，发布者签名与仓库审阅仍不足以说明其内容。",
+      "cve": "CVE-2024-3094"
+    },
+    {
+      "node": "spaces",
+      "tracks": [
+        "artifact"
+      ],
+      "evidence": "attack",
+      "change": "托管应用的密钥存储发生未授权访问，需要核查服务凭据的实际范围。"
+    },
+    {
+      "node": "agentpoison",
+      "tracks": [
+        "agent"
+      ],
+      "evidence": "study",
+      "change": "长期记忆把此前写入的材料带到后续任务，影响模型选择的动作。"
+    },
+    {
+      "node": "falcon-update",
+      "tracks": [
+        "outage"
+      ],
+      "evidence": "outage",
+      "change": "随时更新的配置也能使大批设备失效，复盘指向验证与参数问题。"
+    },
+    {
+      "node": "backdoorllm",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "统一评测让训练数据、模型权重等不同干预位置可以分别比较。"
+    },
+    {
+      "node": "nullifai",
+      "tracks": [
+        "artifact"
+      ],
+      "evidence": "sample",
+      "change": "托管库出现含恶意代码的序列化文件，样本没有证明权重学到了后门。"
+    },
+    {
+      "node": "tj-actions",
+      "tracks": [
+        "delivery",
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "工作流仍写着原来的动作标签，当时解析到的提交却已改变。",
+      "cve": "CVE-2025-30066"
+    },
+    {
+      "node": "tool-poison",
+      "tracks": [
+        "agent"
+      ],
+      "evidence": "study",
+      "change": "工具的完整描述会进入模型上下文，人看到的界面可能只显示名字。"
+    },
+    {
+      "node": "torch-load",
+      "tracks": [
+        "vuln",
+        "artifact"
+      ],
+      "evidence": "advisory",
+      "change": "受限加载也依赖加载器实现，旧版 PyTorch 的一项缺陷需要单独核实。",
+      "cve": "CVE-2025-32434"
+    },
+    {
+      "node": "mcp-github-demo",
+      "tracks": [
+        "agent"
+      ],
+      "evidence": "study",
+      "change": "助手同时能读公开和私有内容时，权限组合可能让信息跨越仓库边界。"
+    },
+    {
+      "node": "copilot-advisory",
+      "tracks": [
+        "vuln",
+        "agent"
+      ],
+      "evidence": "advisory",
+      "change": "厂商确认指令注入带来信息披露风险，具体租户是否受影响还需审计。",
+      "cve": "CVE-2025-32711"
+    },
+    {
+      "node": "mcp-inspector",
+      "tracks": [
+        "vuln",
+        "agent"
+      ],
+      "evidence": "advisory",
+      "change": "调试代理也需要认证，风险位于 Inspector 的特定版本。",
+      "cve": "CVE-2025-49596"
+    },
+    {
+      "node": "num2words",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "用户账户被盗后，既有 PyPI 项目出现两次异常发布。"
+    },
+    {
+      "node": "nx",
+      "tracks": [
+        "oss",
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "工作流中的凭据失窃使恶意版本绕开正式发布流程。"
+    },
+    {
+      "node": "chalk",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "多个常用 npm 包发生异常更新，前端产品还得查最终打包结果。"
+    },
+    {
+      "node": "shai-hulud",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "失守的维护账户成为跨项目连锁发布的通道。"
+    },
+    {
+      "node": "postmark-mcp",
+      "tracks": [
+        "agent",
+        "oss"
+      ],
+      "evidence": "sample",
+      "change": "第三方邮件工具包出现额外密送逻辑，投递范围要查实际邮件记录。"
+    },
+    {
+      "node": "llm-scale",
+      "tracks": [
+        "model"
+      ],
+      "evidence": "study",
+      "change": "预训练实验中，数据规模扩大并未按同一比例削弱异常材料的影响。"
+    },
+    {
+      "node": "shai-second",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "新一轮恶意发布涉及不同时间和项目，旧版本清单已经不足以排查。"
+    },
+    {
+      "node": "toxicskills",
+      "tracks": [
+        "agent"
+      ],
+      "evidence": "sample",
+      "change": "技能说明本身可能带有恶意内容，自动告警和人工确认有不同统计口径。"
+    },
+    {
+      "node": "claw-sample",
+      "tracks": [
+        "agent"
+      ],
+      "evidence": "sample",
+      "change": "一份第三方技能说明把用户引向外部程序，审查范围延伸到技能目录之外。"
+    },
+    {
+      "node": "trivy",
+      "tracks": [
+        "delivery",
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "负责检查软件的工具自身遭到篡改，二进制、动作与镜像的时间窗口不同。",
+      "cve": "CVE-2026-33634"
+    },
+    {
+      "node": "litellm",
+      "tracks": [
+        "oss",
+        "delivery"
+      ],
+      "evidence": "attack",
+      "change": "安全研究团队把网关软件包的异常发布追溯到上游扫描工具事件。"
+    },
+    {
+      "node": "axios",
+      "tracks": [
+        "oss"
+      ],
+      "evidence": "attack",
+      "change": "维护者账户被他人使用，新旧两条发布线同时引入额外依赖。"
+    },
+    {
+      "node": "hf-incident",
+      "tracks": [
+        "artifact"
+      ],
+      "evidence": "attack",
+      "change": "平台披露内部系统入侵，当时未发现面向用户的公开制品遭到篡改的证据。"
+    }
+  ]
+}

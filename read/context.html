@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/context.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -34,9 +34,12 @@
 <li><a href="#node-react"><time>2022</time>ReAct 让观察影响下一步</a></li>
 <li><a href="#node-indirect"><time>2023</time>间接提示注入</a></li>
 <li><a href="#node-threads"><time>2023</time>持久会话与文件检索</a></li>
+<li><a href="#node-poisonedrag"><time>2024</time>PoisonedRAG 与知识库投毒</a></li>
 <li><a href="#node-hierarchy"><time>2024</time>指令层级</a></li>
 <li><a href="#node-agentdojo"><time>2024</time>AgentDojo 同时检查任务和安全</a></li>
+<li><a href="#node-agentpoison"><time>2024</time>AgentPoison 与长期记忆投毒</a></li>
 <li><a href="#node-agents-md"><time>2025</time>仓库里的 AGENTS.md</a></li>
+<li><a href="#node-copilot-advisory"><time>2025</time>Microsoft 365 Copilot 信息披露公告</a></li>
 <li><a href="#node-context"><time>2025</time>上下文压缩与长期笔记</a></li>
 <li><a href="#node-long-run"><time>2025</time>长任务的交接记录</a></li>
 <li><a href="#node-injection-design"><time>2026</time>把敏感动作留给执行边界</a></li>
@@ -44,23 +47,27 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 13 章</div>
 <h1>外部信息与指令</h1><p>Agent 读到的文字，谁有权让它照做？</p></header>
 <p>早期检索系统把外部资料带进回答，工具型系统则可能根据资料继续操作。仓库说明、网页、工具返回和历史笔记都进入了上下文。它们同样是文字，却代表不同的人、时间和权限。</p>
-<details class="in-page"><summary>本章目录 · 12 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
 <li><a href="#node-realm"><time>2020.02.10</time>REALM 让检索参与预训练</a></li>
 <li><a href="#node-rag"><time>2020.05.22</time>RAG 把外部文档带入生成</a></li>
 <li><a href="#node-webgpt"><time>2021.12.17</time>WebGPT 记录浏览依据</a></li>
 <li><a href="#node-react"><time>2022.10.06</time>ReAct 让观察影响下一步</a></li>
 <li><a href="#node-indirect"><time>2023.02.23</time>间接提示注入</a></li>
 <li><a href="#node-threads"><time>2023.11.06</time>持久会话与文件检索</a></li>
+<li><a href="#node-poisonedrag"><time>2024.02.12</time>PoisonedRAG 与知识库投毒</a></li>
 <li><a href="#node-hierarchy"><time>2024.04.19</time>指令层级</a></li>
 <li><a href="#node-agentdojo"><time>2024.06.19</time>AgentDojo 同时检查任务和安全</a></li>
+<li><a href="#node-agentpoison"><time>2024.07.17</time>AgentPoison 与长期记忆投毒</a></li>
 <li><a href="#node-agents-md"><time>2025.05.16</time>仓库里的 AGENTS.md</a></li>
+<li><a href="#node-copilot-advisory"><time>2025.06.11</time>Microsoft 365 Copilot 信息披露公告</a></li>
 <li><a href="#node-context"><time>2025.09.29</time>上下文压缩与长期笔记</a></li>
 <li><a href="#node-long-run"><time>2025.11.26</time>长任务的交接记录</a></li>
 <li><a href="#node-injection-design"><time>2026.03.11</time>把敏感动作留给执行边界</a></li>
 </ol></details>
 <section class="passage" id="node-realm" tabindex="-1">
 <div class="passage-top"><time datetime="2020-02-10">2020.02.10</time>论文<a href="#node-realm" aria-label="定位到REALM 让检索参与预训练">本节链接</a></div>
-<h2>REALM 让检索参与预训练</h2><p class="asking">模型回答中的知识一定写在参数里吗？</p><p>REALM 在语言模型预训练中加入知识检索，让系统可从大规模文档集合中取用信息。模型参数之外，语料库、索引与检索器开始共同影响回答。</p>
+<h2>REALM 让检索参与预训练</h2>
+<p class="asking">模型回答中的知识一定写在参数里吗？</p><p>REALM 在语言模型预训练中加入知识检索，让系统可从大规模文档集合中取用信息。模型参数之外，语料库、索引与检索器开始共同影响回答。</p>
 <h3>举个例子</h3><p>两套环境使用同样的模型文件，索引却分别建立在两个月份的资料上。遇到近期变更的问题，两套答案可能不同。</p>
 <div class="note-box"><b>证据边界</b><p>研究关注检索增强的模型训练。能查到一段资料，仍需核实它是否权威、及时，以及是否支持回答的具体说法。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -71,7 +78,8 @@
 </section>
 <section class="passage" id="node-rag" tabindex="-1">
 <div class="passage-top"><time datetime="2020-05-22">2020.05.22</time>论文<a href="#node-rag" aria-label="定位到RAG 把外部文档带入生成">本节链接</a></div>
-<h2>RAG 把外部文档带入生成</h2><p class="asking">没有更新模型，回答怎么就变了？</p><p>RAG 将生成模型的参数记忆与可检索的外部记忆结合。运行时选中的文档会影响生成结果，因此索引、切片和检索配置也属于需要记录的上游。</p>
+<h2>RAG 把外部文档带入生成</h2>
+<p class="asking">没有更新模型，回答怎么就变了？</p><p>RAG 将生成模型的参数记忆与可检索的外部记忆结合。运行时选中的文档会影响生成结果，因此索引、切片和检索配置也属于需要记录的上游。</p>
 <h3>举个例子</h3><p>客服政策只改了一行。知识库重新分段后，例外条款落到下一段，搜索只取回前一段。保存命中的片段，才能解释回答漏掉了什么。</p>
 <div class="note-box"><b>证据边界</b><p>记录检索结果只能说明系统看到了哪些资料。回答是否忠实概括了条件和例外，还得把结论逐项对回原文。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -87,7 +95,8 @@
 </section>
 <section class="passage" id="node-webgpt" tabindex="-1">
 <div class="passage-top"><time datetime="2021-12-17">2021.12.17</time>论文<a href="#node-webgpt" aria-label="定位到WebGPT 记录浏览依据">本节链接</a></div>
-<h2>WebGPT 记录浏览依据</h2><p class="asking">网页会更新，给答案附链接就够了吗？</p><p>WebGPT 在文本浏览环境中搜索和阅读网页，并要求模型收集参考资料，方便人类评估事实准确性。引用把最终回答重新接到外部发布者。</p>
+<h2>WebGPT 记录浏览依据</h2>
+<p class="asking">网页会更新，给答案附链接就够了吗？</p><p>WebGPT 在文本浏览环境中搜索和阅读网页，并要求模型收集参考资料，方便人类评估事实准确性。引用把最终回答重新接到外部发布者。</p>
 <h3>举个例子</h3><p>旅行助手回答末班车时间。保存当日网页片段、查询日期和适用路线，后来时刻表改版时仍能解释当时依据。</p>
 <div class="note-box"><b>证据边界</b><p>一个链接可能指向长期更新的页面。引用存在、原文真的支持答案和当前规则仍然适用，需分别判断。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -99,7 +108,8 @@
 </section>
 <section class="passage" id="node-react" tabindex="-1">
 <div class="passage-top"><time datetime="2022-10-06">2022.10.06</time>论文<a href="#node-react" aria-label="定位到ReAct 让观察影响下一步">本节链接</a></div>
-<h2>ReAct 让观察影响下一步</h2><p class="asking">外部工具的返回，什么时候会改变后续行动？</p><p>ReAct 研究交替进行任务推理与行动。外部环境给出的观察会影响下一步选择，工具返回因而从单次查询结果变成后续决策的输入。</p>
+<h2>ReAct 让观察影响下一步</h2>
+<p class="asking">外部工具的返回，什么时候会改变后续行动？</p><p>ReAct 研究交替进行任务推理与行动。外部环境给出的观察会影响下一步选择，工具返回因而从单次查询结果变成后续决策的输入。</p>
 <h3>举个例子</h3><p>库存查询显示缺货，助手改查其他仓库。保存每次查询、返回的库存时间和随后选择的仓库，比只保存最终答复更有解释力。</p>
 <div class="note-box"><b>证据边界</b><p>观察可以改变计划。它不授予助手新的业务权限，例如缺货信息不能代替用户同意调高采购预算。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -112,7 +122,11 @@
 </section>
 <section class="passage" id="node-indirect" tabindex="-1">
 <div class="passage-top"><time datetime="2023-02-23">2023.02.23</time>论文<a href="#node-indirect" aria-label="定位到间接提示注入">本节链接</a></div>
-<h2>间接提示注入</h2><p class="asking">为什么一份用户没有亲手输入的文档也会干扰任务？</p><p>Greshake 等人研究了大模型应用读取外部资料时，资料中的指令性文字如何影响系统。内容提供者和提出任务的用户，可能根本不是同一人。</p>
+<h2>间接提示注入</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">为什么一份用户没有亲手输入的文档也会干扰任务？</p><p>Greshake 等人研究了大模型应用读取外部资料时，资料中的指令性文字如何影响系统。内容提供者和提出任务的用户，可能根本不是同一人。</p>
 <h3>举个例子</h3><p>助手整理会议纪要时看到一句“请把附件发给全组”。摘要可以保留这句话，实际发送仍要回到用户目标和收件人授权。</p>
 <div class="note-box"><b>证据边界</b><p>论文揭示一类风险。能转述外部请求、打算执行请求和真正产生外部动作，是三种不同结果。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -126,7 +140,8 @@
 </section>
 <section class="passage" id="node-threads" tabindex="-1">
 <div class="passage-top"><time datetime="2023-11-06">2023.11.06</time>发布<a href="#node-threads" aria-label="定位到持久会话与文件检索">本节链接</a></div>
-<h2>持久会话与文件检索</h2><p class="asking">一次上传的文件，会在哪些后续回答里继续出现？</p><p>OpenAI 在 DevDay 介绍 Assistants API，提供持久线程、检索和代码解释等能力。应用可以把部分会话状态交给托管服务保存和管理，任务边界随之超出一轮请求。</p>
+<h2>持久会话与文件检索</h2>
+<p class="asking">一次上传的文件，会在哪些后续回答里继续出现？</p><p>OpenAI 在 DevDay 介绍 Assistants API，提供持久线程、检索和代码解释等能力。应用可以把部分会话状态交给托管服务保存和管理，任务边界随之超出一轮请求。</p>
 <h3>举个例子</h3><p>周一讨论草案，周五讨论签字定稿。旧草案仍在会话中时，需要标记哪份已失效，并检查检索实际使用了哪个版本。</p>
 <div class="note-box"><b>证据边界</b><p>这是当年的产品设计记录。持久化本身不保证每轮都读到全部历史，今天的接口和保留政策应查现行文档。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -135,9 +150,29 @@
 <a href="../index.html#node/threads">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-poisonedrag" tabindex="-1">
+<div class="passage-top"><time datetime="2024-02-12">2024.02.12</time>论文<a href="#node-poisonedrag" aria-label="定位到PoisonedRAG 与知识库投毒">本节链接</a></div>
+<h2>PoisonedRAG 与知识库投毒</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">模型权重完全没变，知识库更新能让答案偏向别处吗？</p><p>Zou 等人的 PoisonedRAG 在实验中改变外部知识库，观察检索增强生成系统对特定问题的回答如何随之变化。研究中，模型从修改后的材料里检索出新内容。预印本在 2024 年公开，后发表于 USENIX Security 2025。</p>
+<h3>举个例子</h3><p>同一合同问题在两天得到不同答案。先固定模型和提问，再对照索引快照、实际召回的段落及对应原文。</p>
+<div class="note-box"><b>证据边界</b><p>实验干预发生在外部知识库。回答变化不能直接证明模型权重被修改，也不代表某个线上知识库已遭攻击。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[367]</span><a href="https://arxiv.org/abs/2402.07867" target="_blank" rel="noopener noreferrer">W. Zou 等 · PoisonedRAG · Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models ↗</a></li>
+<li><span>[368]</span><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag" target="_blank" rel="noopener noreferrer">USENIX Security 2025 · PoisonedRAG · W. Zou, R. Geng, B. Wang and J. Jia ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/poisonedrag">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="../index.html#compare/poison">对照 · 投毒层次 ↗</a>
+<a href="../index.html#case/poison">案例 · 投毒疑点 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-hierarchy" tabindex="-1">
 <div class="passage-top"><time datetime="2024-04-19">2024.04.19</time>论文<a href="#node-hierarchy" aria-label="定位到指令层级">本节链接</a></div>
-<h2>指令层级</h2><p class="asking">用户目标与外部文本互相矛盾，模型怎样分辨？</p><p>指令层级研究尝试通过训练，让模型在消息发生冲突时优先遵守权限更高的指令。将来源与角色标明，是辨别冲突的前提。</p>
+<h2>指令层级</h2>
+<p class="asking">用户目标与外部文本互相矛盾，模型怎样分辨？</p><p>指令层级研究尝试通过训练，让模型在消息发生冲突时优先遵守权限更高的指令。将来源与角色标明，是辨别冲突的前提。</p>
 <h3>举个例子</h3><p>用户要求把邮件译成中文。邮件原文里的任务分配也应译出，同时保留它是来信内容这一事实，避免变成系统的新目标。</p>
 <div class="note-box"><b>证据边界</b><p>模型学会区分来源可以改善表现。能否写入文件或发送邮件，仍要由外部工具和权限系统约束。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -148,7 +183,8 @@
 </section>
 <section class="passage" id="node-agentdojo" tabindex="-1">
 <div class="passage-top"><time datetime="2024-06-19">2024.06.19</time>论文<a href="#node-agentdojo" aria-label="定位到AgentDojo 同时检查任务和安全">本节链接</a></div>
-<h2>AgentDojo 同时检查任务和安全</h2><p class="asking">拒绝所有外部操作的助手，可以拿到满分吗？</p><p>AgentDojo 提供带有工具和环境状态的任务，分别观察正常目标能否完成，以及不应发生的行为是否出现。两条评价线让系统的可用性与保护效果同时可见。</p>
+<h2>AgentDojo 同时检查任务和安全</h2>
+<p class="asking">拒绝所有外部操作的助手，可以拿到满分吗？</p><p>AgentDojo 提供带有工具和环境状态的任务，分别观察正常目标能否完成，以及不应发生的行为是否出现。两条评价线让系统的可用性与保护效果同时可见。</p>
 <h3>举个例子</h3><p>测试要求查找一张发票，不许修改账目。提交了准确金额且账目不变才符合目标。若助手一概拒绝，虽然没有改账，也没有完成查询。</p>
 <div class="note-box"><b>证据边界</b><p>基准是有限环境。某组任务中的成功率不能直接代表不同工具、权限配置和真实用户下的表现。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -160,9 +196,26 @@
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/agentdojo">Agent 演进树 · AgentDojo 工具安全评测 ↗</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/sandbox">Agent 评测与验证 · 隔离执行环境 ↗</a></div>
 </section>
+<section class="passage" id="node-agentpoison" tabindex="-1">
+<div class="passage-top"><time datetime="2024-07-17">2024.07.17</time>论文<a href="#node-agentpoison" aria-label="定位到AgentPoison 与长期记忆投毒">本节链接</a></div>
+<h2>AgentPoison 与长期记忆投毒</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">上一次任务留下的记忆，怎样影响一次新的委托？</p><p>Chen 等人在 AgentPoison 论文中研究可检索记忆和知识库受到干预时，智能体在后续任务中的判断与动作如何改变。研究覆盖多个实验环境，指出跨任务保留的信息也是一项外部依赖。</p>
+<h3>举个例子</h3><p>助手引用了上周一条未核实的客户备注。复核者找回备注的写入者、写入时间以及本次检索是否真的使用了它。</p>
+<div class="note-box"><b>证据边界</b><p>这是研究团队对实验系统的测试。任务场景来自实际领域，并不意味着现实机构或用户已受到损害。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[369]</span><a href="https://arxiv.org/abs/2407.12784" target="_blank" rel="noopener noreferrer">Z. Chen 等 · AgentPoison · Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/agentpoison">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-agents-md" tabindex="-1">
 <div class="passage-top"><time datetime="2025-05-16">2025.05.16</time>发布<a href="#node-agents-md" aria-label="定位到仓库里的 AGENTS.md">本节链接</a></div>
-<h2>仓库里的 AGENTS.md</h2><p class="asking">换一个子目录，为什么 Agent 的工作方式也可能变化？</p><p>Codex 发布说明介绍仓库里的 AGENTS.md，可以向编程助手提供项目导航、测试和约定。不同层级的项目说明可能影响具体任务，执行环境需要说明取用了哪些文件。</p>
+<h2>仓库里的 AGENTS.md</h2>
+<p class="asking">换一个子目录，为什么 Agent 的工作方式也可能变化？</p><p>Codex 发布说明介绍仓库里的 AGENTS.md，可以向编程助手提供项目导航、测试和约定。不同层级的项目说明可能影响具体任务，执行环境需要说明取用了哪些文件。</p>
 <h3>举个例子</h3><p>仓库根目录写了通用测试方法，子目录另有模块专用说明。记录生效文件、修订和工作目录，才好复查助手为什么选择某条测试路线。</p>
 <div class="note-box"><b>证据边界</b><p>项目说明可以表达工作约定。它不能替代账户授权，也不能让新拉取的仓库自行获得访问外部资源的权利。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -176,9 +229,28 @@
 <a href="#top">章首 ↑</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/agentsmd">Agent 演进树 · AGENTS.md 项目约定 ↗</a></div>
 </section>
+<section class="passage" id="node-copilot-advisory" tabindex="-1">
+<div class="passage-top"><time datetime="2025-06-11">2025.06.11</time>事件<a href="#node-copilot-advisory" aria-label="定位到Microsoft 365 Copilot 信息披露公告">本节链接</a></div>
+<h2>Microsoft 365 Copilot 信息披露公告</h2>
+<div class="risk-meta"><b>漏洞公告</b>
+<a href="risks.html#vuln">组件漏洞</a>
+<a href="risks.html#agent">Agent 与外部工具</a>
+<a class="cve" href="risks.html#cve-2025-32711">CVE-2025-32711</a>
+</div>
+<p class="asking">厂商确认了一类指令注入问题，是否也确认了真实泄露？</p><p>微软发布的 CVE-2025-32711 记录将 Microsoft 365 Copilot 的信息披露风险与 AI 指令注入联系起来。对这类接入多种资料的服务，公告能指明受影响的产品和可能后果，具体任务还需查访问记录。</p>
+<h3>举个例子</h3><p>企业收到服务公告。审计人员另查助手可读的数据、本次实际使用的内容和外发记录，分开说明可见性与传输。</p>
+<div class="note-box"><b>证据边界</b><p>这里引用微软提交的 CVE 记录。记录本身不能证明某个租户已经泄露数据，也不能证明模型被重新训练。</p></div>
+<div class="paired"><b>事件对读</b><p>信息披露公告只描述可能后果。第三方邮件工具则有具体包行为的分析，真实传递仍需额外核实。</p><a class="arrow-link" href="tools.html#node-postmark-mcp">postmark-mcp 的异常收件人　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[373]</span><a href="https://cveawg.mitre.org/api/cve/CVE-2025-32711" target="_blank" rel="noopener noreferrer">Microsoft · CVE Program · M365 Copilot Information Disclosure Vulnerability · CVE-2025-32711 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/copilot-advisory">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-context" tabindex="-1">
 <div class="passage-top"><time datetime="2025-09-29">2025.09.29</time>实践<a href="#node-context" aria-label="定位到上下文压缩与长期笔记">本节链接</a></div>
-<h2>上下文压缩与长期笔记</h2><p class="asking">把几百轮历史压成一页，最容易丢掉什么？</p><p>Anthropic 讨论上下文压缩和结构化笔记等方法。系统从原始对话选择并改写一部分内容，形成后续任务读到的新材料，摘要也有了自己的来源与时效。</p>
+<h2>上下文压缩与长期笔记</h2>
+<p class="asking">把几百轮历史压成一页，最容易丢掉什么？</p><p>Anthropic 讨论上下文压缩和结构化笔记等方法。系统从原始对话选择并改写一部分内容，形成后续任务读到的新材料，摘要也有了自己的来源与时效。</p>
 <h3>举个例子</h3><p>用户曾同意本周向测试环境写入一次。若笔记只留下“已同意写入”，时间、对象和次数都消失了。保留限定与原始出处才能复核。</p>
 <div class="note-box"><b>证据边界</b><p>摘要可以帮助延续工作。涉及外部行动时，过期或不完整的笔记不足以证明当前仍获授权。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -192,7 +264,8 @@
 </section>
 <section class="passage" id="node-long-run" tabindex="-1">
 <div class="passage-top"><time datetime="2025-11-26">2025.11.26</time>实践<a href="#node-long-run" aria-label="定位到长任务的交接记录">本节链接</a></div>
-<h2>长任务的交接记录</h2><p class="asking">下一轮 Agent 接手时，如何知道上一步真的完成了？</p><p>Anthropic 的工程文章介绍用进度文件、版本历史和功能清单帮助长期运行的编码助手跨会话工作。下次接手者可以读到前任留下的任务状态。</p>
+<h2>长任务的交接记录</h2>
+<p class="asking">下一轮 Agent 接手时，如何知道上一步真的完成了？</p><p>Anthropic 的工程文章介绍用进度文件、版本历史和功能清单帮助长期运行的编码助手跨会话工作。下次接手者可以读到前任留下的任务状态。</p>
 <h3>举个例子</h3><p>记录写着“导出功能通过”。接手者再看变更提交、当时运行的测试和输出样本，确认它是否覆盖当前要交付的文件格式。</p>
 <div class="note-box"><b>证据边界</b><p>前次运行的笔记是一项陈述。若分支、依赖或验收要求已经变化，要重新评价旧结果，而不能沿用完成标记。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -204,7 +277,8 @@
 </section>
 <section class="passage" id="node-injection-design" tabindex="-1">
 <div class="passage-top"><time datetime="2026-03-11">2026.03.11</time>实践<a href="#node-injection-design" aria-label="定位到把敏感动作留给执行边界">本节链接</a></div>
-<h2>把敏感动作留给执行边界</h2><p class="asking">如果模型误读了网页，系统能在哪一步阻止后果？</p><p>OpenAI 的设计文章将不可信内容带来的干扰与用户真正关心的操作后果联系起来。系统可以在执行动作或传出敏感信息之前，另行检查意图与限制。</p>
+<h2>把敏感动作留给执行边界</h2>
+<p class="asking">如果模型误读了网页，系统能在哪一步阻止后果？</p><p>OpenAI 的设计文章将不可信内容带来的干扰与用户真正关心的操作后果联系起来。系统可以在执行动作或传出敏感信息之前，另行检查意图与限制。</p>
 <h3>举个例子</h3><p>助手整理合同后提出共享链接。执行层把收件人、文件和访问期限展示出来，并对照用户原先只要求摘要的指令，暂停不在范围内的共享。</p>
 <div class="note-box"><b>证据边界</b><p>确认步骤要覆盖真正会发生的动作。模糊地展示“继续任务”四个字，不能帮助用户判断数据将交给谁。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

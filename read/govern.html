@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/govern.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -33,6 +33,7 @@
 <li><a href="#node-openchain-license"><time>2020</time>OpenChain 把许可合规落实到岗位</a></li>
 <li><a href="#node-scorecard"><time>2020</time>OpenSSF Scorecard 1.0</a></li>
 <li><a href="#node-eo-14028"><time>2021</time>美国行政令第 14028 号</a></li>
+<li><a href="#node-enisa-supply"><time>2021</time>ENISA 如何统计供应链攻击</a></li>
 <li><a href="#node-cn-vuln"><time>2021</time>中国《网络产品安全漏洞管理规定》施行</a></li>
 <li><a href="#node-ssdf"><time>2022</time>SSDF 1.1 把安全工作放回开发流程</a></li>
 <li><a href="#node-openchain-security"><time>2023</time>OpenChain 开源安全保障规范</a></li>
@@ -41,17 +42,20 @@
 <li><a href="#node-ai-profile"><time>2024</time>生成式 AI 风险框架追问上游集成</a></li>
 <li><a href="#node-cra"><time>2024</time>欧盟《网络韧性法案》生效</a></li>
 <li><a href="#node-osps"><time>2025</time>开源项目安全基线</a></li>
+<li><a href="#node-aml-taxonomy"><time>2025</time>对抗机器学习风险有了分层术语</a></li>
+<li><a href="#node-sonatype-malware"><time>2026</time>Sonatype 的年度恶意包观测</a></li>
 <li><a href="#node-cra-report"><time>2026</time>CRA 制造商报告义务开始适用</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 08 章</div>
 <h1>标准与治理</h1><p>供应商、维护者和使用者各自要说明什么？</p></header>
 <p>软件供应链跨越了组织边界。从采购、许可合规、容器部署和开发过程，到模型集成和产品支持，各类规范约束的对象不同。先看发布者、适用角色与生效时间，再判断具体责任。</p>
-<details class="in-page"><summary>本章目录 · 14 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 17 篇</summary><ol>
 <li><a href="#node-nist-161"><time>2015.04</time>NIST 把供应链纳入风险管理</a></li>
 <li><a href="#node-containers"><time>2017.09</time>容器安全指南把镜像放回运行环境</a></li>
 <li><a href="#node-openchain-license"><time>2020.12</time>OpenChain 把许可合规落实到岗位</a></li>
 <li><a href="#node-scorecard"><time>2020.12.08</time>OpenSSF Scorecard 1.0</a></li>
 <li><a href="#node-eo-14028"><time>2021.05.12</time>美国行政令第 14028 号</a></li>
+<li><a href="#node-enisa-supply"><time>2021.07.29</time>ENISA 如何统计供应链攻击</a></li>
 <li><a href="#node-cn-vuln"><time>2021.09.01</time>中国《网络产品安全漏洞管理规定》施行</a></li>
 <li><a href="#node-ssdf"><time>2022.02</time>SSDF 1.1 把安全工作放回开发流程</a></li>
 <li><a href="#node-openchain-security"><time>2023</time>OpenChain 开源安全保障规范</a></li>
@@ -60,11 +64,14 @@
 <li><a href="#node-ai-profile"><time>2024.07</time>生成式 AI 风险框架追问上游集成</a></li>
 <li><a href="#node-cra"><time>2024.12.10</time>欧盟《网络韧性法案》生效</a></li>
 <li><a href="#node-osps"><time>2025.02.25</time>开源项目安全基线</a></li>
+<li><a href="#node-aml-taxonomy"><time>2025.03</time>对抗机器学习风险有了分层术语</a></li>
+<li><a href="#node-sonatype-malware"><time>2026</time>Sonatype 的年度恶意包观测</a></li>
 <li><a href="#node-cra-report"><time>2026.09.11</time>CRA 制造商报告义务开始适用</a></li>
 </ol></details>
 <section class="passage" id="node-nist-161" tabindex="-1">
 <div class="passage-top"><time datetime="2015-04">2015.04</time>政策<a href="#node-nist-161" aria-label="定位到NIST 把供应链纳入风险管理">本节链接</a></div>
-<h2>NIST 把供应链纳入风险管理</h2><p class="asking">采购一个系统时，除了功能与价格还要了解什么？</p><p>NIST 发布 SP 800-161，讨论美国联邦信息系统和组织的供应链风险管理。指南把对供应链的了解、风险评估和控制引入组织决策，后续修订继续扩展这一框架。</p>
+<h2>NIST 把供应链纳入风险管理</h2>
+<p class="asking">采购一个系统时，除了功能与价格还要了解什么？</p><p>NIST 发布 SP 800-161，讨论美国联邦信息系统和组织的供应链风险管理。指南把对供应链的了解、风险评估和控制引入组织决策，后续修订继续扩展这一框架。</p>
 <h3>举个例子</h3><p>医院购买影像设备时，问清运行软件由谁维护、更新渠道保留多久、第三方停止支持时谁来接替。这些问题会影响整机的使用年限。</p>
 <div class="note-box"><b>证据边界</b><p>这里的时间定位在原版。2015 年文本已被后续修订取代，且指南有自身的适用背景。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -76,7 +83,8 @@
 </section>
 <section class="passage" id="node-containers" tabindex="-1">
 <div class="passage-top"><time datetime="2017-09">2017.09</time>规范<a href="#node-containers" aria-label="定位到容器安全指南把镜像放回运行环境">本节链接</a></div>
-<h2>容器安全指南把镜像放回运行环境</h2><p class="asking">镜像通过检查，部署时还有哪些输入？</p><p>NIST SP 800-190 分开讨论镜像、仓库、编排器、容器和宿主操作系统的风险。镜像携带软件与配置，工作负载在哪台机器上、以什么权限启动，还取决于部署环境。</p>
+<h2>容器安全指南把镜像放回运行环境</h2>
+<p class="asking">镜像通过检查，部署时还有哪些输入？</p><p>NIST SP 800-190 分开讨论镜像、仓库、编排器、容器和宿主操作系统的风险。镜像携带软件与配置，工作负载在哪台机器上、以什么权限启动，还取决于部署环境。</p>
 <h3>举个例子</h3><p>两套服务引用同一镜像，只有一套额外挂载宿主机目录。把镜像摘要、编排声明、实际挂载和运行身份放在同一张验收单里。</p>
 <div class="note-box"><b>证据边界</b><p>这是面向应用容器的指南。镜像检查能回答文件与配置的一部分问题，不能代替运行中主机和编排策略的核对。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -88,7 +96,8 @@
 </section>
 <section class="passage" id="node-openchain-license" tabindex="-1">
 <div class="passage-top"><time datetime="2020-12">2020.12</time>规范<a href="#node-openchain-license" aria-label="定位到OpenChain 把许可合规落实到岗位">本节链接</a></div>
-<h2>OpenChain 把许可合规落实到岗位</h2><p class="asking">清单查到一个许可，接下来由谁决定交付方式？</p><p>OpenChain 的开源许可合规规范成为 ISO/IEC 5230:2020。项目解释了在什么环节建立流程、如何安排职责，以及怎样持续运作。组织的交付能力本身也成为可以核查的对象。</p>
+<h2>OpenChain 把许可合规落实到岗位</h2>
+<p class="asking">清单查到一个许可，接下来由谁决定交付方式？</p><p>OpenChain 的开源许可合规规范成为 ISO/IEC 5230:2020。项目解释了在什么环节建立流程、如何安排职责，以及怎样持续运作。组织的交付能力本身也成为可以核查的对象。</p>
 <h3>举个例子</h3><p>团队引入一个新库。开发人员登记来源，指定人员判断发布条件，交付人员核实声明材料是否随版本提供。换人以后仍能找到处理记录。</p>
 <div class="note-box"><b>证据边界</b><p>组织采用流程可以让责任更清楚。判断一个具体版本是否履行了适用条款，还要检查对应的代码、交付方式与随附材料。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -99,7 +108,8 @@
 </section>
 <section class="passage" id="node-scorecard" tabindex="-1">
 <div class="passage-top"><time datetime="2020-12-08">2020.12.08</time>发布<a href="#node-scorecard" aria-label="定位到OpenSSF Scorecard 1.0">本节链接</a></div>
-<h2>OpenSSF Scorecard 1.0</h2><p class="asking">从公开仓库能观察到哪些维护习惯？</p><p>Scorecard 1.0 的说明列出可以自动检查的项，例如项目是否有安全政策、贡献者是否来自不同组织。原本逐个翻找的线索可以通过统一规则收集。</p>
+<h2>OpenSSF Scorecard 1.0</h2>
+<p class="asking">从公开仓库能观察到哪些维护习惯？</p><p>Scorecard 1.0 的说明列出可以自动检查的项，例如项目是否有安全政策、贡献者是否来自不同组织。原本逐个翻找的线索可以通过统一规则收集。</p>
 <h3>举个例子</h3><p>某库有清晰的报告渠道，却没有近期发布。另一库发布很频繁，安全联系信息难找。把各项结果分别展示，比只看总分更利于安排改进。</p>
 <div class="note-box"><b>证据边界</b><p>仓库可见信号受到检查版本、托管平台和采样时间影响。某一项得分不能证明具体文件中没有缺陷。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -111,7 +121,8 @@
 </section>
 <section class="passage" id="node-eo-14028" tabindex="-1">
 <div class="passage-top"><time datetime="2021-05-12">2021.05.12</time>政策<a href="#node-eo-14028" aria-label="定位到美国行政令第 14028 号">本节链接</a></div>
-<h2>美国行政令第 14028 号</h2><p class="asking">为什么一份采购要求会改变上游交付材料？</p><p>美国第 14028 号行政令第 4 节要求推进软件供应链安全指南，其中包括向购买者提供软件物料清单。面向联邦采购的需求，开始把透明度落实为供应商可以准备的材料。</p>
+<h2>美国行政令第 14028 号</h2>
+<p class="asking">为什么一份采购要求会改变上游交付材料？</p><p>美国第 14028 号行政令第 4 节要求推进软件供应链安全指南，其中包括向购买者提供软件物料清单。面向联邦采购的需求，开始把透明度落实为供应商可以准备的材料。</p>
 <h3>举个例子</h3><p>整机供应商要交一份清单，就必须先问模块提供方哪些部分来自第三方、哪些版本进入本批设备，再将记录汇总到具体产品。</p>
 <div class="note-box"><b>证据边界</b><p>日期取签署日，联邦公报随后刊载。此处说明历史要求的语境，不把它直接推为今天所有商业软件的统一义务。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -120,9 +131,23 @@
 <a href="../index.html#node/eo-14028">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-enisa-supply" tabindex="-1">
+<div class="passage-top"><time datetime="2021-07-29">2021.07.29</time>报告<a href="#node-enisa-supply" aria-label="定位到ENISA 如何统计供应链攻击">本节链接</a></div>
+<h2>ENISA 如何统计供应链攻击</h2>
+<p class="asking">把攻击记在供应商名下，还是记在每一个客户名下？</p><p>欧盟网络安全局分析了 2020 年 1 月至 2021 年 7 月初发现的 24 起供应链攻击。按报告口径，约 66% 的案例中，攻击者把供应商代码作为影响客户的切入点。报告分别观察供应商和客户两端。</p>
+<h3>举个例子</h3><p>同一软件更新送到许多单位。以攻击事件、客户组织或接收设备为单位，会得到三个不同的总数。</p>
+<div class="note-box"><b>证据边界</b><p>这是选取的公开案例。报告比例不能直接外推为所有组织遭遇攻击的概率。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[329]</span><a href="https://www.enisa.europa.eu/publications/threat-landscape-for-supply-chain-attacks" target="_blank" rel="noopener noreferrer">ENISA · Threat Landscape for Supply Chain Attacks · July 2021 ↗</a></li>
+<li><span>[330]</span><a href="https://www.enisa.europa.eu/news/enisa-news/understanding-the-increase-in-supply-chain-security-attacks" target="_blank" rel="noopener noreferrer">ENISA · Understanding the increase in Supply Chain Security Attacks ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/enisa-supply">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-cn-vuln" tabindex="-1">
 <div class="passage-top"><time datetime="2021-09-01">2021.09.01</time>政策<a href="#node-cn-vuln" aria-label="定位到中国《网络产品安全漏洞管理规定》施行">本节链接</a></div>
-<h2>中国《网络产品安全漏洞管理规定》施行</h2><p class="asking">一个产品的问题来自上游组件，信息该传给谁？</p><p>《网络产品安全漏洞管理规定》第七条规定了网络产品提供者的验证、评估、报送与修补等义务。其中对属于上游产品或者组件的问题，明确了通知相关产品提供者的要求。</p>
+<h2>中国《网络产品安全漏洞管理规定》施行</h2>
+<p class="asking">一个产品的问题来自上游组件，信息该传给谁？</p><p>《网络产品安全漏洞管理规定》第七条规定了网络产品提供者的验证、评估、报送与修补等义务。其中对属于上游产品或者组件的问题，明确了通知相关产品提供者的要求。</p>
 <h3>举个例子</h3><p>设备厂商收到用户报告，先确认本机型与版本范围，再定位到上游模块的提供者。记录上游通知和面向设备用户的修补进度，可以避免把两项工作混在一起。</p>
 <div class="note-box"><b>证据边界</b><p>日期取第十六条规定的施行时间。网络产品提供者、网络运营者等主体的具体责任，应按原文分别核对。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -133,7 +158,8 @@
 </section>
 <section class="passage" id="node-ssdf" tabindex="-1">
 <div class="passage-top"><time datetime="2022-02">2022.02</time>规范<a href="#node-ssdf" aria-label="定位到SSDF 1.1 把安全工作放回开发流程">本节链接</a></div>
-<h2>SSDF 1.1 把安全工作放回开发流程</h2><p class="asking">不同开发团队怎样讨论同一项安全工作？</p><p>NIST 发布安全软件开发框架 SSDF 1.1，用共同术语组织准备工作、软件保护、安全生产与响应等实践。团队可以把这些实践放入自己的开发生命周期。</p>
+<h2>SSDF 1.1 把安全工作放回开发流程</h2>
+<p class="asking">不同开发团队怎样讨论同一项安全工作？</p><p>NIST 发布安全软件开发框架 SSDF 1.1，用共同术语组织准备工作、软件保护、安全生产与响应等实践。团队可以把这些实践放入自己的开发生命周期。</p>
 <h3>举个例子</h3><p>一个团队按周发布，另一个随提交交付。采购方都可以询问发布物如何保护、证据留在哪里、出现问题后怎样响应，再看各自流程中的具体实现。</p>
 <div class="note-box"><b>证据边界</b><p>框架描述的是实践与目标。对照表中填了工具名称，仍须说明谁在何时使用、检查了什么，以及如何处理例外。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -144,7 +170,8 @@
 </section>
 <section class="passage" id="node-openchain-security" tabindex="-1">
 <div class="passage-top"><time datetime="2023">2023</time>规范<a href="#node-openchain-security" aria-label="定位到OpenChain 开源安全保障规范">本节链接</a></div>
-<h2>OpenChain 开源安全保障规范</h2><p class="asking">发现一项已知安全问题，谁负责把它追到已交付的软件？</p><p>OpenChain 将流程和职责的思路延伸到开源组件的已知安全问题。2022 年项目通过安全规范，随后形成 ISO/IEC 18974:2023。规范关注组织怎样建立并维持检查和处置流程。</p>
+<h2>OpenChain 开源安全保障规范</h2>
+<p class="asking">发现一项已知安全问题，谁负责把它追到已交付的软件？</p><p>OpenChain 将流程和职责的思路延伸到开源组件的已知安全问题。2022 年项目通过安全规范，随后形成 ISO/IEC 18974:2023。规范关注组织怎样建立并维持检查和处置流程。</p>
 <h3>举个例子</h3><p>供应商在发行后收到组件通知。值班团队先查适用产品，把判断交给责任人复核，记录处理决定和需要继续通知的下游。</p>
 <div class="note-box"><b>证据边界</b><p>年度取国际标准版号。符合某项组织流程不能证明具体制品没有缺陷，也不能取代产品版本与实际影响的判断。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -156,7 +183,8 @@
 </section>
 <section class="passage" id="node-cn-genai" tabindex="-1">
 <div class="passage-top"><time datetime="2023-08-15">2023.08.15</time>政策<a href="#node-cn-genai" aria-label="定位到中国生成式 AI 服务的来源要求">本节链接</a></div>
-<h2>中国生成式 AI 服务的来源要求</h2><p class="asking">为什么引入外部模型后，还要保存数据与模型两套来源？</p><p>《生成式人工智能服务管理暂行办法》施行。第七条涉及训练数据处理，要求使用具有合法来源的数据和基础模型，并对知识产权、个人信息等提出要求。</p>
+<h2>中国生成式 AI 服务的来源要求</h2>
+<p class="asking">为什么引入外部模型后，还要保存数据与模型两套来源？</p><p>《生成式人工智能服务管理暂行办法》施行。第七条涉及训练数据处理，要求使用具有合法来源的数据和基础模型，并对知识产权、个人信息等提出要求。</p>
 <h3>举个例子</h3><p>服务团队取得一份基础模型，随后用合作方语料微调。基础模型的取得依据与合作语料的授权分别归档，才便于在来源发生变化时独立复核。</p>
 <div class="note-box"><b>证据边界</b><p>第二条限定了适用范围，包括向境内公众提供相关服务的情形。不能把对服务提供者的要求直接等同于所有内部研究的规则。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -167,7 +195,8 @@
 </section>
 <section class="passage" id="node-ssdf-ai" tabindex="-1">
 <div class="passage-top"><time datetime="2024-07">2024.07</time>规范<a href="#node-ssdf-ai" aria-label="定位到SSDF 扩展到生成式 AI">本节链接</a></div>
-<h2>SSDF 扩展到生成式 AI</h2><p class="asking">传统软件流程里，训练数据应该放在哪一步检查？</p><p>NIST 的 SP 800-218A 以 SSDF 社区配置文件形式，补充生成式 AI 和双用途基础模型的开发实践。训练数据、模型权重和中间材料都需要考虑来源与完整性。</p>
+<h2>SSDF 扩展到生成式 AI</h2>
+<p class="asking">传统软件流程里，训练数据应该放在哪一步检查？</p><p>NIST 的 SP 800-218A 以 SSDF 社区配置文件形式，补充生成式 AI 和双用途基础模型的开发实践。训练数据、模型权重和中间材料都需要考虑来源与完整性。</p>
 <h3>举个例子</h3><p>训练团队保留代码审查记录，还为每次训练登记数据快照、基座和输出权重。使用方据此确认自己收到的是否就是评测过的组合。</p>
 <div class="note-box"><b>证据边界</b><p>这是对通用开发实践的扩充。具备来源记录，可以支持追踪与复核，仍需专门评估模型能力、失误和应用条件。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -179,7 +208,8 @@
 </section>
 <section class="passage" id="node-ai-profile" tabindex="-1">
 <div class="passage-top"><time datetime="2024-07">2024.07</time>规范<a href="#node-ai-profile" aria-label="定位到生成式 AI 风险框架追问上游集成">本节链接</a></div>
-<h2>生成式 AI 风险框架追问上游集成</h2><p class="asking">应用中途换了一个外部模型，原来的供应商评估还覆盖它吗？</p><p>NIST 在生成式 AI 风险管理框架配套文件中单列价值链与组件集成，讨论第三方材料不可追溯、数据取得或处理不当、供应商核查不足等风险。</p>
+<h2>生成式 AI 风险框架追问上游集成</h2>
+<p class="asking">应用中途换了一个外部模型，原来的供应商评估还覆盖它吗？</p><p>NIST 在生成式 AI 风险管理框架配套文件中单列价值链与组件集成，讨论第三方材料不可追溯、数据取得或处理不当、供应商核查不足等风险。</p>
 <h3>举个例子</h3><p>一个应用把检索、推理和内容过滤分别交给三家服务。更换推理服务时，重新核实数据去向、模型修订和旧评测适用范围。</p>
 <div class="note-box"><b>证据边界</b><p>框架帮助梳理风险。是否符合具体合同、法规或性能要求，需要结合服务所在地区、实际用途与约定判断。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -191,7 +221,8 @@
 </section>
 <section class="passage" id="node-cra" tabindex="-1">
 <div class="passage-top"><time datetime="2024-12-10">2024.12.10</time>政策<a href="#node-cra" aria-label="定位到欧盟《网络韧性法案》生效">本节链接</a></div>
-<h2>欧盟《网络韧性法案》生效</h2><p class="asking">开源项目被商业产品采用，维护者就成了制造商吗？</p><p>欧盟 CRA 针对带数字元素的产品设置要求。文本分别处理商业活动、自由和开源软件、制造商及开源软件管理机构等角色，并为不同条款安排了不同时间。</p>
+<h2>欧盟《网络韧性法案》生效</h2>
+<p class="asking">开源项目被商业产品采用，维护者就成了制造商吗？</p><p>欧盟 CRA 针对带数字元素的产品设置要求。文本分别处理商业活动、自由和开源软件、制造商及开源软件管理机构等角色，并为不同条款安排了不同时间。</p>
 <h3>举个例子</h3><p>社区作者发布库，企业把库嵌入对外销售的设备，另一个组织长期支持该项目。分析责任时应先列出各方实际活动，再匹配法规定义。</p>
 <div class="note-box"><b>证据边界</b><p>这里取法案生效日，主要义务的适用时间更晚。采用开源许可证这一项事实，无法独自决定某个主体的法律地位。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -203,7 +234,8 @@
 </section>
 <section class="passage" id="node-osps" tabindex="-1">
 <div class="passage-top"><time datetime="2025-02-25">2025.02.25</time>规范<a href="#node-osps" aria-label="定位到开源项目安全基线">本节链接</a></div>
-<h2>开源项目安全基线</h2><p class="asking">两个人维护的库和大型基金会项目，怎样比较安全实践？</p><p>OpenSSF 的 OSPS Baseline 按项目成熟度与类别组织控制项，覆盖访问控制、构建发布、文档和问题管理等。检查者可以逐项找到理由和适用要求。</p>
+<h2>开源项目安全基线</h2>
+<p class="asking">两个人维护的库和大型基金会项目，怎样比较安全实践？</p><p>OpenSSF 的 OSPS Baseline 按项目成熟度与类别组织控制项，覆盖访问控制、构建发布、文档和问题管理等。检查者可以逐项找到理由和适用要求。</p>
 <h3>举个例子</h3><p>先看谁能修改仓库设置，敏感操作是否采用多因素认证。项目扩大后，再按所选版本和成熟度复核更完整的流程要求。</p>
 <div class="note-box"><b>证据边界</b><p>基线会修订。对比两个项目时需写清所用日期版本、适用层级与检查依据，避免拿不同量表直接排序。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -213,9 +245,35 @@
 <a href="../index.html#node/osps">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-aml-taxonomy" tabindex="-1">
+<div class="passage-top"><time datetime="2025-03">2025.03</time>报告<a href="#node-aml-taxonomy" aria-label="定位到对抗机器学习风险有了分层术语">本节链接</a></div>
+<h2>对抗机器学习风险有了分层术语</h2>
+<p class="asking">训练阶段的改动与推理时读到的外部内容，应当怎样分别记账？</p><p>NIST 在 2025 年版对抗机器学习分类报告中按生命周期、目标和能力等条件整理风险。OWASP 的 2025 版 LLM04 专门讨论数据与模型投毒。两份材料提供了追问“谁能改动哪一层”的不同入口。</p>
+<h3>举个例子</h3><p>调查记录先写清语料、训练产物还是检索内容发生变化，然后再附对应术语和证据。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 NIST 发布月份。分类框架描述可能发生的风险，不能代替对具体产品的调查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[365]</span><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener noreferrer">NIST · AI 100-2 E2025 · Adversarial Machine Learning, A Taxonomy and Terminology of Attacks and Mitigations ↗</a></li>
+<li><span>[366]</span><a href="https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/" target="_blank" rel="noopener noreferrer">OWASP · LLM04 · 2025 Data and Model Poisoning ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/aml-taxonomy">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-sonatype-malware" tabindex="-1">
+<div class="passage-top"><time datetime="2026">2026</time>报告<a href="#node-sonatype-malware" aria-label="定位到Sonatype 的年度恶意包观测">本节链接</a></div>
+<h2>Sonatype 的年度恶意包观测</h2>
+<p class="asking">一年识别出的恶意包数量，能代表多少起独立攻击？</p><p>Sonatype 在 2026 年版供应链报告中称，其在 2025 年识别出超过 454,600 个新增恶意包。报告还区分对仓库的批量滥用、知名项目失守和跨项目传播等现象。</p>
+<h3>举个例子</h3><p>一次活动批量上传很多包，另一次只修改一个使用面广的包。如果只排包名数量，两者的下游影响就无从比较。</p>
+<div class="note-box"><b>证据边界</b><p>年份为报告版次，观察期为 2025 年。识别数量取决于该机构的覆盖范围与判定规则，不能换算为全球攻击总数。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[348]</span><a href="https://www.sonatype.com/state-of-the-software-supply-chain/2026/open-source-malware" target="_blank" rel="noopener noreferrer">Sonatype · 2026 State of the Software Supply Chain Report · Open Source Malware ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sonatype-malware">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-cra-report" tabindex="-1">
 <div class="passage-top"><time datetime="2026-09-11">2026.09.11</time>政策<a href="#node-cra-report" aria-label="定位到CRA 制造商报告义务开始适用">本节链接</a></div>
-<h2>CRA 制造商报告义务开始适用</h2><p class="asking">法案已经生效，为何报告要求还有单独的日期？</p><p>欧盟委员会说明，自 2026 年 9 月 11 日起，制造商对符合条件的已被积极利用的漏洞和严重事件负有报告义务。针对开源软件管理机构的特定报告义务另有适用时间。</p>
+<h2>CRA 制造商报告义务开始适用</h2>
+<p class="asking">法案已经生效，为何报告要求还有单独的日期？</p><p>欧盟委员会说明，自 2026 年 9 月 11 日起，制造商对符合条件的已被积极利用的漏洞和严重事件负有报告义务。针对开源软件管理机构的特定报告义务另有适用时间。</p>
 <h3>举个例子</h3><p>同一开源库进入多款联网设备。设备制造商先核实自己的产品、事件类别和知悉时点，再依相应条款处理，不能只沿用上游项目的时间表。</p>
 <div class="note-box"><b>证据边界</b><p>委员会页面将开源软件管理机构第 24 条第 3 款的适用时间列为 2027 年 12 月 11 日。具体期限、条件和例外请查法规原文。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

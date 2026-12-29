@@ -52,7 +52,7 @@ def check_data(a):
         assert sum(int(e['date'][:4]) in range(p['first'],p['last']+1) for p in db['periods'])==1
         assert e['refs'] and set(e['refs'])<=refs and len(e['refs'])==len(set(e['refs'])),e['id']
         assert all(e[k] for k in ['title','kind','terms','question','story','example','limit'])
-        assert e['kind'] in ('规范','政策','事件','论文','实践','发布')
+        assert e['kind'] in ('规范','政策','事件','论文','实践','发布','报告')
     assert set(a.cited)==refs,refs-set(a.cited)
     for r in a.refs.values():
         parts=urlsplit(r['url'])
@@ -79,6 +79,7 @@ def check_data(a):
     for table in db['comparisons']:
         assert table['book'] in books and len(table['cols'])==4
         assert all(row['node'] in nodes and len(row['cells'])==4 for row in table['rows'])
+    check_risks(a, events, nodes, cases)
     for book in db['companions']:
         assert book['url'].startswith('https://binary-1024.github.io/agent-evolution/')
         assert ids(book['links'],'node')<=nodes
@@ -86,7 +87,46 @@ def check_data(a):
     routes={group+'/'+key for group,keys in [('node',nodes),('book',books),('topic',topics),
         ('case',cases),('tour',ids(db['tours'])),('compare',ids(db['comparisons'])),('sources',refs)] for key in keys}
     print(f'Data OK · {len(books)} domains, {len(topics)} topics, {len(nodes)} nodes, {len(refs)} sources')
-    return routes|set('home view history time time/all topics parallel incidents tour compare case sources about companions'.split())
+    routes.update('risk/'+k for k in a.tracks)
+    return routes|set('home view history time time/all topics parallel incidents risk signals tour compare case sources about companions'.split())
+
+
+def check_risks(a, events, nodes, cases):
+    risk = a.risk
+    eras = ids(risk['eras'])
+    tracks, proofs = ids(risk['tracks']), ids(risk['evidence'])
+    assert not {'all','cve'} & tracks and 'all' not in proofs|eras
+    assert all(k['name'] and k['note'] for k in a.proofs.values())
+    keys = ids(risk['records'], 'node')
+    assert events <= keys <= nodes
+    assert ids(risk['signals'], 'node') <= nodes
+    assert all(s['window'] and s['figure'] and s['unit'] and s['text'] for s in risk['signals'])
+    dates = [a.by_id[k]['date'] for k in a.records]
+    assert dates==sorted(dates)
+    year = int(dates[0][:4])
+    for era in risk['eras']:
+        assert era['first']==year<=era['last'] and era['label'] and era['title'] and era['text']
+        year=era['last']+1
+        assert set(era['nodes']) <= keys & {e['id'] for e in a.in_period(era)}
+    assert year-1==int(a.db['date'][:4])
+    for key,r in a.records.items():
+        assert r['tracks'] and set(r['tracks'])<=tracks and len(set(r['tracks']))==len(r['tracks']),key
+        assert r['change'] and r['evidence'] in proofs
+        assert (key in events)==(r['evidence']!='study'),key
+        if 'cve' in r:
+            assert re.fullmatch(r'CVE-\d{4}-\d{4,}', r['cve'])
+            assert r['cve'] in a.by_id[key]['terms'], key
+    for key,t in a.tracks.items():
+        assert t['book'] in ids(a.books) and t['practice'] in cases
+        assert t['compare'] in ids(a.db['comparisons']) and set(t['controls'])<=nodes
+        assert all(t[k] for k in ('name','intro','question','verify','terms','short','controls'))
+        assert t['turns'] and set(t['turns'])<=eras
+        grouped=[]
+        for _,turn,rows in a.risk_sections(t):
+            assert turn['title'] and turn['text'] and rows, (key,turn)
+            grouped.extend(r['node'] for r in rows)
+        assert grouped==[k for k,r in a.records.items() if key in r['tracks']],key
+    print('Risk history OK ·', len(keys), 'unique records,',len(tracks),'tracks,',len(a.cves),'CVE IDs')
 
 
 class Document(HTMLParser):
@@ -123,7 +163,7 @@ class Document(HTMLParser):
 
 def check_pages(a,routes):
     handbooks=list((ROOT/'read').glob('*.html'))
-    assert {p.stem for p in handbooks}=={'index',*ids(a.topics)}
+    assert {p.stem for p in handbooks}=={'index','risks',*ids(a.topics)}
     docs={p:Document(p) for p in [ROOT/'index.html',ROOT/'downloads/atlas.html',*handbooks]}
     for path,doc in docs.items():
         if path in handbooks:
@@ -145,6 +185,9 @@ def check_pages(a,routes):
                     (dest not in handbooks and url.fragment in routes)),(path,target)
     for key,t in a.chapter.items():
         assert 'node-'+key in docs[ROOT/'read'/(t['id']+'.html')].anchors
+    risk_doc=docs[ROOT/'read/risks.html']
+    assert set(a.tracks)|{k.lower() for k in a.cves} <= risk_doc.anchors
+    assert {a.manual(k) for k in a.records} <= {link for _,link in risk_doc.links}
     print('HTML OK ·',len(docs),'pages,',sum(len(d.links) for d in docs.values()),'links and resources')
 
 
@@ -159,10 +202,15 @@ def check_files(a):
         assert len(links)==len(a.events)
         assert {e.attrib['url'] for e in links}=={SITE+'#node/'+key for key in a.by_id}
         assert all(e.attrib['_note'] for e in links)
+    risk_map=ET.parse(ROOT/'downloads/risks.opml')
+    indexed=Counter({SITE+'#node/'+k:len(r['tracks']) for k,r in a.records.items()})
+    assert Counter(e.attrib['url'] for e in risk_map.findall('.//outline[@type="link"]'))==indexed
     md=read('downloads/atlas.md')
     declared=set(re.findall(r'<a id="([a-z0-9-]+)">',md))
     assert set(re.findall(r'\]\(#([a-z0-9-]+)\)',md))<=declared
     assert all('node-'+key in declared for key in a.by_id)
+    assert all('risk-'+key in declared for key in a.tracks)
+    assert all(r['change'] in md for r in a.records.values())
     assert all('ref-'+key in declared and ref['url'] in md for key,ref in a.refs.items())
     with ZipFile(ROOT/ARCHIVE) as z:
         assert z.testzip() is None
@@ -171,6 +219,7 @@ def check_files(a):
         assert not any(n.endswith('.zip') for n in names)
         assert len(set(names))==len(names)
         assert 'supply-chain-atlas/index.html' in names
+        assert 'supply-chain-atlas/read/risks.html' in names
         for path,*_ in DOWNLOADS[1:]:
             assert z.read('supply-chain-atlas/'+path)==(ROOT/path).read_bytes()
     print('Downloads OK · HTML, PDF, Markdown, OPML, JSON, ZIP')

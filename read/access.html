@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/access.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -39,6 +39,7 @@
 <li><a href="#node-oauth-bcp"><time>2025</time>OAuth 安全实践更新</a></li>
 <li><a href="#node-agent-trace"><time>2025</time>把 Agent 的执行记录接到观测系统</a></li>
 <li><a href="#node-resource-meta"><time>2025</time>受保护资源发布元数据</a></li>
+<li><a href="#node-mcp-github-demo"><time>2025</time>GitHub MCP 演示中的跨仓库权限</a></li>
 <li><a href="#node-sandbox"><time>2025</time>文件系统与网络分开隔离</a></li>
 <li><a href="#node-mcp-auth"><time>2025</time>MCP 的令牌接收边界</a></li>
 <li><a href="#node-nist-agents"><time>2026</time>NIST 启动 AI Agent 标准倡议</a></li>
@@ -47,7 +48,7 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 15 章</div>
 <h1>身份与授权</h1><p>用户能做的事，Agent 可以全部代做吗？</p></header>
 <p>人、客户端、代理、资源服务与真正执行动作的后台，可能分属不同组织。早期访问控制研究提出按任务缩小权限，后来的委托协议把主体、受众和范围写进交换流程。Agent 让这些老问题在一次对话里同时出现。</p>
-<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 16 篇</summary><ol>
 <li><a href="#node-least"><time>1975</time>最小权限与完整仲裁</a></li>
 <li><a href="#node-rbac"><time>1992</time>基于角色的访问控制</a></li>
 <li><a href="#node-oauth"><time>2012.10</time>OAuth 2.0 的有限委托</a></li>
@@ -59,6 +60,7 @@
 <li><a href="#node-oauth-bcp"><time>2025.01</time>OAuth 安全实践更新</a></li>
 <li><a href="#node-agent-trace"><time>2025.03.06</time>把 Agent 的执行记录接到观测系统</a></li>
 <li><a href="#node-resource-meta"><time>2025.04</time>受保护资源发布元数据</a></li>
+<li><a href="#node-mcp-github-demo"><time>2025.05.26</time>GitHub MCP 演示中的跨仓库权限</a></li>
 <li><a href="#node-sandbox"><time>2025.10.20</time>文件系统与网络分开隔离</a></li>
 <li><a href="#node-mcp-auth"><time>2025.11.25</time>MCP 的令牌接收边界</a></li>
 <li><a href="#node-nist-agents"><time>2026.02.17</time>NIST 启动 AI Agent 标准倡议</a></li>
@@ -66,7 +68,8 @@
 </ol></details>
 <section class="passage" id="node-least" tabindex="-1">
 <div class="passage-top"><time datetime="1975">1975</time>论文<a href="#node-least" aria-label="定位到最小权限与完整仲裁">本节链接</a></div>
-<h2>最小权限与完整仲裁</h2><p class="asking">一项短任务为什么不应长期持有整个账户的权限？</p><p>Saltzer 与 Schroeder 在计算机系统保护论文中总结最小权限和完整仲裁等原则。程序与使用者只需持有完成任务所必需的权限，对对象的访问要接受授权检查。</p>
+<h2>最小权限与完整仲裁</h2>
+<p class="asking">一项短任务为什么不应长期持有整个账户的权限？</p><p>Saltzer 与 Schroeder 在计算机系统保护论文中总结最小权限和完整仲裁等原则。程序与使用者只需持有完成任务所必需的权限，对对象的访问要接受授权检查。</p>
 <h3>举个例子</h3><p>助手只需读取本月账单。给它一个能读取指定账单的入口，就不必同时交出修改收款账户的能力。执行每一次读取时仍要核对对象归属。</p>
 <div class="note-box"><b>证据边界</b><p>这是访问控制的历史原则。把它用于模型与工具是今天的应用举例，不能据此将当年的论文本身称为 Agent 研究。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -79,7 +82,8 @@
 </section>
 <section class="passage" id="node-rbac" tabindex="-1">
 <div class="passage-top"><time datetime="1992">1992</time>论文<a href="#node-rbac" aria-label="定位到基于角色的访问控制">本节链接</a></div>
-<h2>基于角色的访问控制</h2><p class="asking">换了值班人员，是否要重新列出所有操作权限？</p><p>Ferraiolo 与 Kuhn 在 1992 年形式化讨论角色访问控制。把权限同组织角色关联，再把用户分配给相应角色，可以简化人员变动时的权限管理。</p>
+<h2>基于角色的访问控制</h2>
+<p class="asking">换了值班人员，是否要重新列出所有操作权限？</p><p>Ferraiolo 与 Kuhn 在 1992 年形式化讨论角色访问控制。把权限同组织角色关联，再把用户分配给相应角色，可以简化人员变动时的权限管理。</p>
 <h3>举个例子</h3><p>项目中有维护者、构建者和发布审批者。轮值时只调整成员关系，再检查是否有人同时获得本应分开的角色。</p>
 <div class="note-box"><b>证据边界</b><p>角色一般覆盖一类活动。某人属于发布组，并不证明他已经批准今天这一个版本，也不意味着助手获得了代签权限。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -91,7 +95,8 @@
 </section>
 <section class="passage" id="node-oauth" tabindex="-1">
 <div class="passage-top"><time datetime="2012-10">2012.10</time>规范<a href="#node-oauth" aria-label="定位到OAuth 2.0 的有限委托">本节链接</a></div>
-<h2>OAuth 2.0 的有限委托</h2><p class="asking">让应用代查日历，需要把整个账户交给它吗？</p><p>OAuth 2.0 把资源所有者、客户端、授权服务器和资源服务器分开。第三方应用可以获得有限访问能力，资源端依据相应凭据判断请求。</p>
+<h2>OAuth 2.0 的有限委托</h2>
+<p class="asking">让应用代查日历，需要把整个账户交给它吗？</p><p>OAuth 2.0 把资源所有者、客户端、授权服务器和资源服务器分开。第三方应用可以获得有限访问能力，资源端依据相应凭据判断请求。</p>
 <h3>举个例子</h3><p>用户允许助手查看会议空闲时间。客户端申请查询所需的范围，日历服务另行核实具体请求是否可执行。创建会议则需要相应的写入授权。</p>
 <div class="note-box"><b>证据边界</b><p>OAuth 是授权框架。最终用户的身份认证、业务上允许代办的事项以及本次具体意图，仍有各自的判断依据。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -104,7 +109,8 @@
 </section>
 <section class="passage" id="node-oidc" tabindex="-1">
 <div class="passage-top"><time datetime="2014-02-25">2014.02.25</time>规范<a href="#node-oidc" aria-label="定位到OpenID Connect 说明身份">本节链接</a></div>
-<h2>OpenID Connect 说明身份</h2><p class="asking">知道谁登录了，为什么还要决定他能做什么？</p><p>OpenID Connect 在 OAuth 2.0 之上定义身份层，使客户端可以验证身份提供方关于主体的声明。类似的身份联合思路也被用于后来的自动发布流程。</p>
+<h2>OpenID Connect 说明身份</h2>
+<p class="asking">知道谁登录了，为什么还要决定他能做什么？</p><p>OpenID Connect 在 OAuth 2.0 之上定义身份层，使客户端可以验证身份提供方关于主体的声明。类似的身份联合思路也被用于后来的自动发布流程。</p>
 <h3>举个例子</h3><p>构建平台证明任务来自某个工作流。仓库还要检查项目此前登记的允许条件，决定是否把新版本的上传权限交给它。</p>
 <div class="note-box"><b>证据边界</b><p>身份声明与资源访问凭证有各自的接收者和用途。一个有效的身份声明不能直接充当所有服务的通行证。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -117,7 +123,8 @@
 </section>
 <section class="passage" id="node-token-exchange" tabindex="-1">
 <div class="passage-top"><time datetime="2020-01">2020.01</time>规范<a href="#node-token-exchange" aria-label="定位到令牌交换与代理关系">本节链接</a></div>
-<h2>令牌交换与代理关系</h2><p class="asking">代理继续转交任务后，日志里还看得到原发起人吗？</p><p>RFC 8693 定义 OAuth 令牌交换，讨论代表、委托及主体与行动者的表达。中间服务可以按受控策略取得适用于下一段调用的凭据。</p>
+<h2>令牌交换与代理关系</h2>
+<p class="asking">代理继续转交任务后，日志里还看得到原发起人吗？</p><p>RFC 8693 定义 OAuth 令牌交换，讨论代表、委托及主体与行动者的表达。中间服务可以按受控策略取得适用于下一段调用的凭据。</p>
 <h3>举个例子</h3><p>用户请报销助手查一张凭证，助手再请票据服务代查。日志同时记录业务主体和实际发起调用的服务，便于复核是谁代表谁操作。</p>
 <div class="note-box"><b>证据边界</b><p>是否保留完整委托链取决于部署的策略和字段。仅有服务自己的身份，不能证明它获得了用户对于这一笔请求的授权。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -130,7 +137,8 @@
 </section>
 <section class="passage" id="node-audience" tabindex="-1">
 <div class="passage-top"><time datetime="2020-02">2020.02</time>规范<a href="#node-audience" aria-label="定位到资源指示与令牌受众">本节链接</a></div>
-<h2>资源指示与令牌受众</h2><p class="asking">同一家公司签发的凭据，两个服务可以通用吗？</p><p>RFC 8707 允许客户端在 OAuth 流程中标明希望访问的目标资源。授权服务器可以据此限定凭据的预期接收者，资源服务器再检查是否发给自己。</p>
+<h2>资源指示与令牌受众</h2>
+<p class="asking">同一家公司签发的凭据，两个服务可以通用吗？</p><p>RFC 8707 允许客户端在 OAuth 流程中标明希望访问的目标资源。授权服务器可以据此限定凭据的预期接收者，资源服务器再检查是否发给自己。</p>
 <h3>举个例子</h3><p>相册和工单系统都支持 read。拿到能读相册的凭据，并不表示可以把它提交给工单系统。除了读写范围，还要对上目标服务。</p>
 <div class="note-box"><b>证据边界</b><p>受众限制解决凭据交给谁。能访问哪条业务记录、用户是否同意这次交付，还需资源端和应用层判断。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -144,7 +152,8 @@
 </section>
 <section class="passage" id="node-zero-trust" tabindex="-1">
 <div class="passage-top"><time datetime="2020-08">2020.08</time>规范<a href="#node-zero-trust" aria-label="定位到零信任架构关注资源访问">本节链接</a></div>
-<h2>零信任架构关注资源访问</h2><p class="asking">工具服务部署在内网，是否就可以省掉身份检查？</p><p>NIST SP 800-207 将防护重点放在资源上，避免仅凭网络位置或设备归属赋予隐含信任。主体、设备和请求上下文都可能影响访问决定。</p>
+<h2>零信任架构关注资源访问</h2>
+<p class="asking">工具服务部署在内网，是否就可以省掉身份检查？</p><p>NIST SP 800-207 将防护重点放在资源上，避免仅凭网络位置或设备归属赋予隐含信任。主体、设备和请求上下文都可能影响访问决定。</p>
 <h3>举个例子</h3><p>报表服务只在内网开放。员工桌面应用与代办助手都在网内，但面对同一张表仍应分别核对身份、资源和允许的操作。</p>
 <div class="note-box"><b>证据边界</b><p>这是一种架构思路。实际能否拦住越权请求，要看策略执行点是否覆盖目标服务和访问路径。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -155,7 +164,8 @@
 </section>
 <section class="passage" id="node-issuer" tabindex="-1">
 <div class="passage-top"><time datetime="2022-03">2022.03</time>规范<a href="#node-issuer" aria-label="定位到授权响应标明签发方">本节链接</a></div>
-<h2>授权响应标明签发方</h2><p class="asking">同一个客户端连接多个登录系统，返回结果属于哪一家？</p><p>RFC 9207 定义在授权响应里携带签发方标识的机制。客户端可以对照流程启动时记录的签发方，避免把不同授权服务器的回应混在一起。</p>
+<h2>授权响应标明签发方</h2>
+<p class="asking">同一个客户端连接多个登录系统，返回结果属于哪一家？</p><p>RFC 9207 定义在授权响应里携带签发方标识的机制。客户端可以对照流程启动时记录的签发方，避免把不同授权服务器的回应混在一起。</p>
 <h3>举个例子</h3><p>助手同时连接学校与企业的资料服务。页面上都显示同一姓名，仍应核对该次授权从哪个入口开始、由哪个签发方返回。</p>
 <div class="note-box"><b>证据边界</b><p>签发方回答谁发出了声明。声明交给哪个服务、覆盖什么动作、针对哪个租户，还需要核对其他条件。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -166,7 +176,8 @@
 </section>
 <section class="passage" id="node-oauth-bcp" tabindex="-1">
 <div class="passage-top"><time datetime="2025-01">2025.01</time>规范<a href="#node-oauth-bcp" aria-label="定位到OAuth 安全实践更新">本节链接</a></div>
-<h2>OAuth 安全实践更新</h2><p class="asking">实现了早年的授权协议，为什么仍要检查部署方式？</p><p>RFC 9700 汇总 OAuth 2.0 的安全实践，并更新较早的建议，其中包括限制访问凭据的目标和权限。协议保持兼容，不表示所有历史组合都适合新应用。</p>
+<h2>OAuth 安全实践更新</h2>
+<p class="asking">实现了早年的授权协议，为什么仍要检查部署方式？</p><p>RFC 9700 汇总 OAuth 2.0 的安全实践，并更新较早的建议，其中包括限制访问凭据的目标和权限。协议保持兼容，不表示所有历史组合都适合新应用。</p>
 <h3>举个例子</h3><p>一个工具平台只需要读一个项目。接入统一授权服务时，既限定凭据面向的资源，也把可用能力缩到当前任务需要的范围。</p>
 <div class="note-box"><b>证据边界</b><p>最佳实践面向不同类型的部署。客户端、授权服务器与资源服务器各有责任，不能只靠一端宣称“已启用 OAuth”。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -177,7 +188,8 @@
 </section>
 <section class="passage" id="node-agent-trace" tabindex="-1">
 <div class="passage-top"><time datetime="2025-03-06">2025.03.06</time>实践<a href="#node-agent-trace" aria-label="定位到把 Agent 的执行记录接到观测系统">本节链接</a></div>
-<h2>把 Agent 的执行记录接到观测系统</h2><p class="asking">一份多服务执行记录里，怎样找到真正执行动作的那一方？</p><p>OpenTelemetry 社区文章比较了不同 Agent 框架的观测做法，讨论如何用共同的语义约定记录指标、追踪和日志。服务之间怎样关联一次请求，也成为复核委托过程的一部分。</p>
+<h2>把 Agent 的执行记录接到观测系统</h2>
+<p class="asking">一份多服务执行记录里，怎样找到真正执行动作的那一方？</p><p>OpenTelemetry 社区文章比较了不同 Agent 框架的观测做法，讨论如何用共同的语义约定记录指标、追踪和日志。服务之间怎样关联一次请求，也成为复核委托过程的一部分。</p>
 <h3>举个例子</h3><p>助手把采购任务转给审批服务。用任务标识连接发起、转交与回执，另外查审批系统保存的结果。日志只记录必要字段，避免复制完整材料。</p>
 <div class="note-box"><b>证据边界</b><p>日期取社区文章发布日，文中讨论的是演进中的实践。追踪有采样和丢失的可能，完整业务结果还须由实际掌握状态的系统确认。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -190,7 +202,8 @@
 </section>
 <section class="passage" id="node-resource-meta" tabindex="-1">
 <div class="passage-top"><time datetime="2025-04">2025.04</time>规范<a href="#node-resource-meta" aria-label="定位到受保护资源发布元数据">本节链接</a></div>
-<h2>受保护资源发布元数据</h2><p class="asking">第一次接入一个工具，客户端怎样知道去哪里申请权限？</p><p>RFC 9728 定义受保护资源的元数据，使资源服务可以公布与授权有关的信息，包括适用的授权服务器。稍后的 MCP 修订将这套发现机制用于远程连接。</p>
+<h2>受保护资源发布元数据</h2>
+<p class="asking">第一次接入一个工具，客户端怎样知道去哪里申请权限？</p><p>RFC 9728 定义受保护资源的元数据，使资源服务可以公布与授权有关的信息，包括适用的授权服务器。稍后的 MCP 修订将这套发现机制用于远程连接。</p>
 <h3>举个例子</h3><p>日历服务说明由哪个身份系统为它签发访问凭据。客户端还要检查发现的服务是否符合自己的受信策略，再开始授权。</p>
 <div class="note-box"><b>证据边界</b><p>可自动发现降低了接入成本。服务自述的地址仍要核实，发现流程不应自行决定用户信任谁。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -200,9 +213,25 @@
 <a href="../index.html#node/resource-meta">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-mcp-github-demo" tabindex="-1">
+<div class="passage-top"><time datetime="2025-05-26">2025.05.26</time>报告<a href="#node-mcp-github-demo" aria-label="定位到GitHub MCP 演示中的跨仓库权限">本节链接</a></div>
+<h2>GitHub MCP 演示中的跨仓库权限</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">读公开讨论和读私有资料分别合规，放在一次任务里会怎样？</p><p>Invariant Labs 演示了一个接入 GitHub MCP 的助手在处理外部内容时，可能把原本只在私有仓库中可见的信息带到公开输出。关键条件包括任务读到的资料、令牌允许的范围和输出目的地。</p>
+<h3>举个例子</h3><p>汇总公开反馈时，助手也有内部工单的读取权限。审阅者要分别确认草稿引用了什么、是否允许对外以及有没有发布回执。</p>
+<div class="note-box"><b>证据边界</b><p>这是特定配置下的演示。它不等同于 GitHub 平台入侵，也不是一次已确认的真实仓库泄露通报。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[371]</span><a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs · GitHub MCP Exploited · Accessing private repositories via MCP ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-github-demo">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-sandbox" tabindex="-1">
 <div class="passage-top"><time datetime="2025-10-20">2025.10.20</time>实践<a href="#node-sandbox" aria-label="定位到文件系统与网络分开隔离">本节链接</a></div>
-<h2>文件系统与网络分开隔离</h2><p class="asking">工具无法改动源文件，还可能把资料传出去吗？</p><p>Anthropic 介绍 Claude Code 的沙箱设计，分别约束文件系统与网络访问。限制哪些目录可读写和限制可以连接哪些服务，解决的是两类问题。</p>
+<h2>文件系统与网络分开隔离</h2>
+<p class="asking">工具无法改动源文件，还可能把资料传出去吗？</p><p>Anthropic 介绍 Claude Code 的沙箱设计，分别约束文件系统与网络访问。限制哪些目录可读写和限制可以连接哪些服务，解决的是两类问题。</p>
 <h3>举个例子</h3><p>任务只需分析项目内的公开样本。运行环境允许读取该目录、写入临时输出，并只连接批准过的服务。多余的客户数据和网络目标都不参与任务。</p>
 <div class="note-box"><b>证据边界</b><p>隔离效果取决于具体运行方式、平台和例外范围。允许访问的服务也可能产生业务副作用，仍需审查具体请求。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -218,7 +247,8 @@
 </section>
 <section class="passage" id="node-mcp-auth" tabindex="-1">
 <div class="passage-top"><time datetime="2025-11-25">2025.11.25</time>规范<a href="#node-mcp-auth" aria-label="定位到MCP 的令牌接收边界">本节链接</a></div>
-<h2>MCP 的令牌接收边界</h2><p class="asking">MCP 服务还要调用别的 API，能直接转交收到的凭据吗？</p><p>MCP 授权规范要求服务器验证访问令牌确实面向自身。安全实践把未经正确验证、将上游凭据直接转交下游的做法列为反模式。不同服务需要各自的授权边界。</p>
+<h2>MCP 的令牌接收边界</h2>
+<p class="asking">MCP 服务还要调用别的 API，能直接转交收到的凭据吗？</p><p>MCP 授权规范要求服务器验证访问令牌确实面向自身。安全实践把未经正确验证、将上游凭据直接转交下游的做法列为反模式。不同服务需要各自的授权边界。</p>
 <h3>举个例子</h3><p>文档服务代查文件存储。先验证传给文档服务的用户授权，再按下游要求取得适用的访问资格。审计时保留两次决定各自针对的资源。</p>
 <div class="note-box"><b>证据边界</b><p>此处针对使用相应授权机制的远程服务。直接启动的本地工具可能继承进程权限，要通过本地隔离和显式配置另行核查。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -233,7 +263,8 @@
 </section>
 <section class="passage" id="node-nist-agents" tabindex="-1">
 <div class="passage-top"><time datetime="2026-02-17">2026.02.17</time>政策<a href="#node-nist-agents" aria-label="定位到NIST 启动 AI Agent 标准倡议">本节链接</a></div>
-<h2>NIST 启动 AI Agent 标准倡议</h2><p class="asking">智能体跨组织合作时，谁能解释它代表谁？</p><p>NIST 宣布 AI Agent 标准倡议，提出推动行业标准和开放协议、支持协议建设，并开展智能体安全与身份研究。互操作和可核验的主体关系一起进入公共讨论。</p>
+<h2>NIST 启动 AI Agent 标准倡议</h2>
+<p class="asking">智能体跨组织合作时，谁能解释它代表谁？</p><p>NIST 宣布 AI Agent 标准倡议，提出推动行业标准和开放协议、支持协议建设，并开展智能体安全与身份研究。互操作和可核验的主体关系一起进入公共讨论。</p>
 <h3>举个例子</h3><p>企业助手委托合作伙伴的订票服务。两边除了共享消息格式，还需约定发起者、委托范围、取消权限和回执保存方式。</p>
 <div class="note-box"><b>证据边界</b><p>这是倡议启动公告，所列方向不能当成已完成的技术标准、强制要求或对某个产品的认证。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -244,7 +275,8 @@
 </section>
 <section class="passage" id="node-mcp-issuer" tabindex="-1">
 <div class="passage-top"><time datetime="2026-07-28">2026.07.28</time>规范<a href="#node-mcp-issuer" aria-label="定位到MCP 授权流程复核签发方">本节链接</a></div>
-<h2>MCP 授权流程复核签发方</h2><p class="asking">授权页面回到工具客户端，最后还需要比对什么？</p><p>MCP 七月修订细化授权响应中的签发方检查。客户端在兑换授权码前，需要把响应中的签发方标识与先前记录相对照。对已声明支持该标识的授权服务器也有相应要求。</p>
+<h2>MCP 授权流程复核签发方</h2>
+<p class="asking">授权页面回到工具客户端，最后还需要比对什么？</p><p>MCP 七月修订细化授权响应中的签发方检查。客户端在兑换授权码前，需要把响应中的签发方标识与先前记录相对照。对已声明支持该标识的授权服务器也有相应要求。</p>
 <h3>举个例子</h3><p>用户同时打开两个工具的登录页。完成其中一个流程时，客户端应把返回结果连回对应的授权请求、资源和签发方，再继续下一步。</p>
 <div class="note-box"><b>证据边界</b><p>这里标记特定修订。确认签发方还不能说明操作对象与用户批准相符，执行端仍需核查范围和具体动作。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">

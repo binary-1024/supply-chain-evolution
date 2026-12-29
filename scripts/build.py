@@ -19,6 +19,7 @@ DOWNLOADS = [
  ('downloads/atlas.md','全书文字版','节点、史实、案例与出处，适合全文检索','MD'),
  ('downloads/timeline.opml','年代大纲','按时期展开全部历史节点','OPML'),
  ('downloads/topics.opml','专题大纲','按四个领域与十六条脉络组织','OPML'),
+ ('downloads/risks.opml','风险大纲','沿风险类型读漏洞、攻击、投毒研究与中断复盘','OPML'),
  ('data/atlas.json','结构化数据','原始条目、资料、年表和案例规则','JSON')
 ]
 
@@ -32,7 +33,7 @@ def get_data():
     db = dict(date=DATE,url=SITE,**load('guide'))
     for book in db['books']:
         book['topics']=load(book['id'])
-    for key in ('tours','cases','incidents','comparisons','sources','companions'):
+    for key in ('tours','cases','incidents','risks','comparisons','sources','companions'):
         db[key]=load(key)
     return db
 
@@ -77,7 +78,7 @@ def page(db,offline=False):
                       for path,name,text,kind in DOWNLOADS)
     if offline:
         downloads='<p>这是单文件版。以下下载、原始资料与独立研读手册需要联网。</p>'+downloads
-    description=f'从 1955 年的用户协作到 2026 年的智能体委托。沿 {len(events)} 个节点，追溯开源软件、构建交付、开放模型与 Agent 供应链的历史。附 {len(db["sources"])} 份资料和交互案例。'
+    description=f'从 1955 年的用户协作到 2026 年的智能体委托。沿 {len(events)} 个节点，追溯开源软件、构建交付、开放模型与 Agent 供应链的历史。对读组件漏洞、真实攻击、开源包与大模型投毒研究，附 {len(db["sources"])} 份资料。'
     return render(read('scripts/templates/index.html'),plate=read('assets/plate.svg'),data=packed,
                   periods=len(db['periods']),topics=len(topics),events=len(events),sources=len(db['sources']),
                   description=description,repo=REPO,site=SITE,date=DATE.replace('-','.'),mark=mark,

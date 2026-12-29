@@ -40,6 +40,25 @@ class Atlas:
             for key in e['refs']:
                 self.cited[key].append(e)
         self.incidents = {i['node']: i for i in db['incidents']}
+        self.risk = db['risks']
+        self.tracks = {t['id']:t for t in self.risk['tracks']}
+        self.proofs = {k['id']:k for k in self.risk['evidence']}
+        self.records = {r['node']:r for r in self.risk['records']}
+        self.cves = defaultdict(list)
+        for r in self.risk['records']:
+            if 'cve' in r:
+                self.cves[r['cve']].append(r['node'])
+
+    def risk_sections(self, track):
+        for era in self.risk['eras']:
+            if era['id'] in track['turns']:
+                rows = [self.records[e['id']] for e in self.in_period(era)
+                        if track['id'] in self.records.get(e['id'], {}).get('tracks', [])]
+                yield era, track['turns'][era['id']], rows
+
+    def risk_label(self, r):
+        return ' · '.join([self.proofs[r['evidence']]['name'], *[self.tracks[k]['name'] for k in r['tracks']],
+                           *([r['cve']] if 'cve' in r else [])])
 
     def in_period(self, p):
         return [e for e in self.events if p['first'] <= int(e['date'][:4]) <= p['last']]
@@ -64,7 +83,8 @@ class Atlas:
     def contents(self):
         yield '<header class="reading-title"><div class="crumb">Chain Atlas　 /　 研读手册</div>'
         yield f'<h1>{TITLE}</h1><p>{self.intro()}</p>'
-        yield '<a class="begin" href="share.html">从第一章读起　→</a></header>'
+        yield ('<div class="hero-links"><a class="begin" href="share.html">从第一章读起　→</a>'
+               '<a class="begin" href="risks.html">风险演进　→</a></div></header>')
         for i, b in enumerate(self.books, 1):
             yield f'<section class="shelf" data-book="{b["id"]}"><div>'
             yield f'<span>{i:02}　/　{b["name"]}</span><h2>{b["title"]}</h2><p>{b["lead"]}</p></div><ol>'
@@ -77,6 +97,52 @@ class Atlas:
         yield f'<p>{SCOPE}</p>'
         yield ('<p>各章都可在关闭脚本时阅读和打印。每一节给出史实、例子、证据边界与原文链接。'
                '资料编号与图谱、图册相同。使用离线资料包时，先解压再打开手册。访问原站需要联网。</p></section>')
+
+    def risk_manual(self):
+        def entry(key):
+            return f'<a href="{self.manual(key)}">{h(self.by_id[key]["title"])}</a>'
+
+        parts = [('eras', '六段历史'), ('signals', '四组报告数据'), ('cve', 'CVE 编号索引')]
+        parts.extend((k,t['name']) for k,t in self.tracks.items())
+        toc = ''.join(f'<li><a href="#{key}">{label}</a></li>' for key,label in parts)
+        yield ('<div class="reading risk-manual"><aside aria-label="风险索引"><a href="index.html">←　手册目录</a>'
+               f'<h2>风险演进</h2><ol>{toc}</ol></aside><article><header class="reading-title">'
+               f'<div class="crumb">研读手册　 /　 风险专题</div><h1>风险演进</h1><p>{self.risk["intro"]}</p></header>')
+        yield f'<details class="in-page" open><summary>专题目录</summary><ol>{toc}</ol></details>'
+        yield f'<p>{self.risk["scope"]}</p>'
+        for k in self.proofs.values():
+            yield f'<p class="risk-explain"><b>{k["name"]}</b>　{k["note"]}</p>'
+        yield '<section class="passage" id="eras"><h2>六段历史</h2>'
+        for era in self.risk['eras']:
+            yield f'<h3>{span(era)}　{era["title"]}</h3><p>{era["text"]}</p>'
+            yield '<div class="row-links">'+''.join(entry(k) for k in era['nodes'])+'</div>'
+        yield '</section><section class="passage" id="signals"><h2>四组报告数据</h2>'
+        yield '<p>每一组使用不同的时间窗口、样本与单位，彼此不能拼成一条增长曲线。点篇名核对原报告。</p>'
+        for s in self.risk['signals']:
+            e = self.by_id[s['node']]
+            yield f'<h3>{s["figure"]} {s["unit"]}　·　{s["window"]}</h3><p>{s["text"]}</p>'
+            yield f'<p>{e["limit"]}</p><div class="row-links">{entry(s["node"])}</div>'
+        yield '</section><section class="passage" id="cve"><h2>CVE 编号索引</h2>'
+        yield '<p>同一编号可关联多份材料。问题编号不能单独说明恶意、受害范围或实际损失。</p>'
+        for cve, keys in self.cves.items():
+            yield f'<div class="row-links" id="{cve.lower()}"><b class="cve">{cve}</b>'+''.join(entry(k) for k in keys)+'</div>'
+        yield '</section>'
+        for key, t in self.tracks.items():
+            yield (f'<section class="passage" data-book="{t["book"]}" id="{key}"><h2>{t["name"]}</h2>'
+                   f'<p class="asking">{t["question"]}</p><p>{t["intro"]}</p>')
+            for era,turn,rows in self.risk_sections(t):
+                yield f'<h3>{span(era)}　{turn["title"]}</h3><p>{turn["text"]}</p><ol class="risk-index">'
+                for r in rows:
+                    e = self.by_id[r['node']]
+                    info = self.proofs[r['evidence']]['name']+('　'+r['cve'] if 'cve' in r else '')
+                    yield (f'<li><small>{date(e)}　·　{info}</small>{entry(e["id"])}'
+                           f'<p>{r["change"]}</p></li>')
+                yield '</ol>'
+            yield f'<div class="note-box"><b>怎样核实</b><p>{t["verify"]}</p></div>'
+            yield '<div class="row-links">'+''.join(entry(k) for k in t['controls'])+'</div>'
+            yield (f'<div class="row-links"><a href="../index.html#risk/{key}">交互筛选 ↗</a>'
+                   '<a href="#top">章首 ↑</a></div></section>')
+        yield '</article></div>'
 
     def article(self, t):
         n = self.topics.index(t)
@@ -99,7 +165,16 @@ class Atlas:
             yield f'<section class="passage" id="node-{key}" tabindex="-1">'
             yield (f'<div class="passage-top"><time datetime="{e["date"]}">{date(e)}</time>{e["kind"]}'
                    f'<a href="#node-{key}" aria-label="定位到{h(e["title"])}">本节链接</a></div>')
-            yield f'<h2>{h(e["title"])}</h2><p class="asking">{h(e["question"])}</p><p>{h(e["story"])}</p>'
+            yield f'<h2>{h(e["title"])}</h2>'
+            if key in self.records:
+                r = self.records[key]
+                yield f'<div class="risk-meta"><b>{self.proofs[r["evidence"]]["name"]}</b>'
+                for k in r['tracks']:
+                    yield f'<a href="risks.html#{k}">{self.tracks[k]["name"]}</a>'
+                if 'cve' in r:
+                    yield f'<a class="cve" href="risks.html#{r["cve"].lower()}">{r["cve"]}</a>'
+                yield '</div>'
+            yield f'<p class="asking">{h(e["question"])}</p><p>{h(e["story"])}</p>'
             yield f'<h3>举个例子</h3><p>{h(e["example"])}</p>'
             yield f'<div class="note-box"><b>证据边界</b><p>{h(e["limit"])}</p></div>'
             inc = self.incidents.get(key)
@@ -149,7 +224,7 @@ class Atlas:
         for b in self.books:
             links = '　·　'.join(f'[{t["title"]}](#topic-{t["id"]})' for t in b['topics'])
             yield f'**{b["name"]}**　{links}'
-        yield '[年代导读](#periods)　·　[事件档案](#incidents)　·　[阅读路线](#tours)　·　[概念对照](#compare)　·　[教学案例](#cases)　·　[资料索引](#sources)'
+        yield '[年代导读](#periods)　·　[风险演进](#risks)　·　[事件档案](#incidents)　·　[阅读路线](#tours)　·　[概念对照](#compare)　·　[教学案例](#cases)　·　[资料索引](#sources)'
         yield '<a id="periods"></a>\n## 年代导读'
         for p in self.db['periods']:
             yield f'### {span(p)}　{p["name"]}'
@@ -167,6 +242,9 @@ class Atlas:
                 for e in t['events']:
                     key = e['id']
                     yield f'<a id="node-{key}"></a>\n#### {date(e)}　{e["title"]}'
+                    if key in self.records:
+                        r = self.records[key]
+                        yield f'[{self.risk_label(r)}](#risk-{r["tracks"][0]})'
                     yield f'**{e["question"]}**'
                     yield e['story']
                     yield f'**举个例子**　{e["example"]}'
@@ -174,6 +252,28 @@ class Atlas:
                     refs = '　·　'.join(f'[{self.refs[k]["no"]} {self.refs[k]["org"]}](#ref-{k})' for k in e['refs'])
                     yield f'[{e["kind"]}原页]({self.site}#node/{key})　·　{refs}'
                 yield f'**读完这一章**　{t["takeaway"]}'
+        yield '<a id="risks"></a>\n## 风险演进'
+        yield self.risk['intro']+self.risk['scope']
+        yield '　·　'.join(f'[{t["name"]}](#risk-{k})' for k,t in self.tracks.items())
+        yield '\n'.join(f'- **{k["name"]}**　{k["note"]}' for k in self.proofs.values())
+        for era in self.risk['eras']:
+            yield f'### {span(era)}　{era["title"]}'
+            yield era['text']
+            yield '　·　'.join(entry(k) for k in era['nodes'])
+        yield '### 四组报告数据'
+        for s in self.risk['signals']:
+            yield f'**{s["window"]}　·　{s["figure"]} {s["unit"]}**　{s["text"]} {self.by_id[s["node"]]["limit"]} 见{entry(s["node"])}。'
+        yield '### CVE 编号索引'
+        yield '\n'.join(f'- {cve}　'+'、'.join(entry(k) for k in keys) for cve,keys in self.cves.items())
+        for key,t in self.tracks.items():
+            yield f'<a id="risk-{key}"></a>\n### {t["name"]}'
+            yield f'**{t["question"]}**　{t["intro"]}'
+            for era,turn,rows in self.risk_sections(t):
+                yield f'#### {span(era)}　{turn["title"]}'
+                yield turn['text']
+                yield '\n'.join(f'- {date(self.by_id[r["node"]])}　{entry(r["node"])} · {self.proofs[r["evidence"]]["name"]}　{r["change"]}' for r in rows)
+            yield f'**怎样核实**　{t["verify"]}'
+            yield '　·　'.join(entry(k) for k in t['controls'])
         yield '<a id="incidents"></a>\n## 事件档案'
         for inc in self.incidents.values():
             yield f'### {entry(inc["node"])} · {inc["subject"]}'
@@ -218,20 +318,30 @@ class Atlas:
             yield (f'<a id="ref-{s["id"]}"></a>\n**{s["no"]}　{s["org"]}**　'
                    f'[{title}](<{s["url"]}>)　·　{related}')
 
-    def opml(self, chronological):
+    def opml(self, mode):
         root = ET.Element('opml', version='2.0')
         head = ET.SubElement(root, 'head')
-        ET.SubElement(head, 'title').text = TITLE+' · '+('年代' if chronological else '专题')
+        ET.SubElement(head, 'title').text = TITLE+' · '+{'timeline':'年代','topics':'专题','risks':'风险演进'}[mode]
         body = ET.SubElement(root, 'body')
 
         def event(parent, e):
             refs = [self.refs[k] for k in e['refs']]
             lines = [e['question'], e['story'], '举例　'+e['example'], '证据边界　'+e['limit']]
+            if e['id'] in self.records:
+                r = self.records[e['id']]
+                lines.insert(0, self.risk_label(r)+'　'+r['change'])
             lines.extend(f'[{s["no"]}] {s["org"]} · {s["title"]}　{s["url"]}' for s in refs)
             ET.SubElement(parent, 'outline', text=date(e)+'　'+e['title'], type='link',
                           url=self.site+'#node/'+e['id'], _note='\n\n'.join(lines))
 
-        if chronological:
+        if mode=='risks':
+            for t in self.tracks.values():
+                item = ET.SubElement(body, 'outline', text=t['name'], _note='\n'.join((t['question'],t['intro'],t['verify'])))
+                for era,turn,rows in self.risk_sections(t):
+                    part = ET.SubElement(item, 'outline', text=span(era)+'　'+turn['title'], _note=turn['text'])
+                    for r in rows:
+                        event(part, self.by_id[r['node']])
+        elif mode=='timeline':
             for p in self.db['periods']:
                 period = ET.SubElement(body, 'outline', text=span(p)+'　'+p['name'],
                                        _note='\n'.join((p['question'], p['intro'], p['read'])))
@@ -253,23 +363,25 @@ def editions(db, read, render, write, repo):
     atlas = Atlas(db)
     template = read('scripts/templates/read.html')
     rev = sha256(read('assets/site.css').encode()).hexdigest()[:10]
-    for t in [None, *atlas.topics]:
-        path = 'read/'+(t['id'] if t else 'index')+'.html'
-        body = atlas.article(t) if t else atlas.contents()
-        html = render(template, title=h(t['title'] if t else '研读手册'),
-                      description=h(t['question']+' '+t['intro'] if t else atlas.intro()),
+    def manual(slug, title, description, back, body):
+        path = 'read/'+slug+'.html'
+        html = render(template, title=h(title), description=h(description),
                       rev=rev, url=db['url']+path, site=db['url'], repo=repo, date=date(db),
-                      back='#topic/'+t['id'] if t else '', content='\n'.join(body))
+                      back=back, content='\n'.join(body))
         write(path, html)
+    manual('index', '研读手册', atlas.intro(), '', atlas.contents())
+    manual('risks', '风险演进', atlas.risk['intro'], '#risk', atlas.risk_manual())
+    for t in atlas.topics:
+        manual(t['id'], t['title'], t['question']+' '+t['intro'], '#topic/'+t['id'], atlas.article(t))
     write('downloads/atlas.md', '\n\n'.join(atlas.markdown())+'\n')
-    write('downloads/topics.opml', atlas.opml(False))
-    write('downloads/timeline.opml', atlas.opml(True))
+    for mode in ('topics','timeline','risks'):
+        write('downloads/'+mode+'.opml', atlas.opml(mode))
 
 
 def archive(db, root, write, embed_fonts):
     # Whitelist the public files. Avoid local projects, research caches and nested archives.
     files = ['index.html', 'data/atlas.json', PDF, 'downloads/atlas.html', 'downloads/atlas.md',
-             'downloads/timeline.opml', 'downloads/topics.opml', 'read/index.html']
+             'downloads/timeline.opml', 'downloads/topics.opml', 'downloads/risks.opml', 'read/index.html', 'read/risks.html']
     files += ['read/'+t['id']+'.html' for t in Atlas(db).topics]
     files += ['assets/'+name for name in ('site.css', 'app.js', 'plate.svg', 'mark.svg', 'cover.png')]
     files += [str(p.relative_to(root)) for p in (root/'assets/fonts').glob('*') if p.suffix == '.txt']

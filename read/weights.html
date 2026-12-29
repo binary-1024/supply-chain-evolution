@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/weights.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -31,13 +31,18 @@
 <li><a href="#node-caffe"><time>2014</time>Caffe 与模型共享目录</a></li>
 <li><a href="#node-distillation"><time>2015</time>知识蒸馏引入教师来源</a></li>
 <li><a href="#node-lfs"><time>2015</time>Git LFS 把大文件移出普通历史</a></li>
+<li><a href="#node-badnets"><time>2017</time>BadNets 追问外包训练的模型</a></li>
 <li><a href="#node-onnx"><time>2017</time>ONNX 1.0 的计算图交换</a></li>
 <li><a href="#node-transformers"><time>2019</time>Transformers 统一模型入口</a></li>
+<li><a href="#node-weight-poison"><time>2020</time>预训练语言模型的权重投毒</a></li>
+<li><a href="#node-code-poison"><time>2020</time>代码补全器把建议带回软件开发</a></li>
 <li><a href="#node-lora"><time>2021</time>LoRA 把适配器分开交付</a></li>
 <li><a href="#node-soups"><time>2022</time>模型汤合并多份权重</a></li>
 <li><a href="#node-qlora"><time>2023</time>QLoRA 的量化底座</a></li>
 <li><a href="#node-gguf"><time>2023</time>GGUF 合并进 llama.cpp</a></li>
+<li><a href="#node-sleeper-agents"><time>2024</time>Sleeper Agents 与安全训练后的后门</a></li>
 <li><a href="#node-mergekit"><time>2024</time>MergeKit 把合并写成配方</a></li>
+<li><a href="#node-backdoorllm"><time>2024</time>BackdoorLLM 分开评测多类后门</a></li>
 <li><a href="#node-deepseek-r1"><time>2025</time>DeepSeek-R1 蒸馏模型的两种来源</a></li>
 <li><a href="#node-xet"><time>2025</time>Hub 引入 Xet 分块存储</a></li>
 <li><a href="#node-harness-adapter"><time>2026</time>适配器与 Agent 执行环境</a></li>
@@ -45,24 +50,30 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 11 章</div>
 <h1>权重与派生</h1><p>微调、蒸馏、量化，哪一步改变了文件？</p></header>
 <p>一份模型可以继承底座参数，也可以从教师输出中学习，或由多份权重合并而成。转换成新的部署格式以后又有了新文件。每种关系传递的东西不同，用一条“来自”记录会抹掉关键信息。</p>
-<details class="in-page"><summary>本章目录 · 13 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 18 篇</summary><ol>
 <li><a href="#node-caffe"><time>2014</time>Caffe 与模型共享目录</a></li>
 <li><a href="#node-distillation"><time>2015.03.09</time>知识蒸馏引入教师来源</a></li>
 <li><a href="#node-lfs"><time>2015.04.08</time>Git LFS 把大文件移出普通历史</a></li>
+<li><a href="#node-badnets"><time>2017.08.22</time>BadNets 追问外包训练的模型</a></li>
 <li><a href="#node-onnx"><time>2017.12.06</time>ONNX 1.0 的计算图交换</a></li>
 <li><a href="#node-transformers"><time>2019.10.09</time>Transformers 统一模型入口</a></li>
+<li><a href="#node-weight-poison"><time>2020.07</time>预训练语言模型的权重投毒</a></li>
+<li><a href="#node-code-poison"><time>2020.07.05</time>代码补全器把建议带回软件开发</a></li>
 <li><a href="#node-lora"><time>2021.06.17</time>LoRA 把适配器分开交付</a></li>
 <li><a href="#node-soups"><time>2022.03.10</time>模型汤合并多份权重</a></li>
 <li><a href="#node-qlora"><time>2023.05.23</time>QLoRA 的量化底座</a></li>
 <li><a href="#node-gguf"><time>2023.08.21</time>GGUF 合并进 llama.cpp</a></li>
+<li><a href="#node-sleeper-agents"><time>2024.01.10</time>Sleeper Agents 与安全训练后的后门</a></li>
 <li><a href="#node-mergekit"><time>2024.03.20</time>MergeKit 把合并写成配方</a></li>
+<li><a href="#node-backdoorllm"><time>2024.08.23</time>BackdoorLLM 分开评测多类后门</a></li>
 <li><a href="#node-deepseek-r1"><time>2025.01.22</time>DeepSeek-R1 蒸馏模型的两种来源</a></li>
 <li><a href="#node-xet"><time>2025.03.18</time>Hub 引入 Xet 分块存储</a></li>
 <li><a href="#node-harness-adapter"><time>2026.12.18</time>适配器与 Agent 执行环境</a></li>
 </ol></details>
 <section class="passage" id="node-caffe" tabindex="-1">
 <div class="passage-top"><time datetime="2014">2014</time>论文<a href="#node-caffe" aria-label="定位到Caffe 与模型共享目录">本节链接</a></div>
-<h2>Caffe 与模型共享目录</h2><p class="asking">下载别人的视觉模型，除了参数还要拿到什么？</p><p>Caffe 论文把深度学习框架与参考模型一起介绍。项目的 Model Zoo 让人可以寻找现成的网络与参数，接收者也开始依赖模型作者提供的输入约定和类别解释。</p>
+<h2>Caffe 与模型共享目录</h2>
+<p class="asking">下载别人的视觉模型，除了参数还要拿到什么？</p><p>Caffe 论文把深度学习框架与参考模型一起介绍。项目的 Model Zoo 让人可以寻找现成的网络与参数，接收者也开始依赖模型作者提供的输入约定和类别解释。</p>
 <h3>举个例子</h3><p>同一张图先按两种通道顺序喂给网络，文件都能载入，分类却可能变化。归档时应连同网络定义、预处理说明和标签表一起保存。</p>
 <div class="note-box"><b>证据边界</b><p>论文对应框架和参考模型。目录中由不同参与者维护的模型可能有不同的训练来源与使用条件。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -74,7 +85,8 @@
 </section>
 <section class="passage" id="node-distillation" tabindex="-1">
 <div class="passage-top"><time datetime="2015-03-09">2015.03.09</time>论文<a href="#node-distillation" aria-label="定位到知识蒸馏引入教师来源">本节链接</a></div>
-<h2>知识蒸馏引入教师来源</h2><p class="asking">学生模型没有复制教师的文件，为什么也要记下教师？</p><p>Hinton 等人讨论了如何让较小模型学习大模型或集成模型提供的信号。经典做法会利用输出概率中的信息，教师通过训练目标影响学生，权重不必直接拷贝。</p>
+<h2>知识蒸馏引入教师来源</h2>
+<p class="asking">学生模型没有复制教师的文件，为什么也要记下教师？</p><p>Hinton 等人讨论了如何让较小模型学习大模型或集成模型提供的信号。经典做法会利用输出概率中的信息，教师通过训练目标影响学生，权重不必直接拷贝。</p>
 <h3>举个例子</h3><p>两次训练都从同一份小模型开始，却由两代教师生成学习信号。若结果有差异，训练档案中只留学生初始权重就无法解释来源。</p>
 <div class="note-box"><b>证据边界</b><p>教师和学生之间传递的可能是概率，也可能是其他形式的示范。具体项目使用哪种方法，需查训练说明。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -87,7 +99,8 @@
 </section>
 <section class="passage" id="node-lfs" tabindex="-1">
 <div class="passage-top"><time datetime="2015-04-08">2015.04.08</time>发布<a href="#node-lfs" aria-label="定位到Git LFS 把大文件移出普通历史">本节链接</a></div>
-<h2>Git LFS 把大文件移出普通历史</h2><p class="asking">已经归档模型仓库，为什么离线时仍打不开模型？</p><p>Git LFS 用小型文本指针替代 Git 历史中的大文件内容，真实对象另存于远端。文件名还在，权重本体却可能没有随源码一起下载。</p>
+<h2>Git LFS 把大文件移出普通历史</h2>
+<p class="asking">已经归档模型仓库，为什么离线时仍打不开模型？</p><p>Git LFS 用小型文本指针替代 Git 历史中的大文件内容，真实对象另存于远端。文件名还在，权重本体却可能没有随源码一起下载。</p>
 <h3>举个例子</h3><p>交付前查看每个分片的实际大小并核对内容标识。若预期数 GB 的文件只有几行文字，先确认保存的是指针还是对象本身。</p>
 <div class="note-box"><b>证据边界</b><p>提交可以固定指针所指向的内容，却不能保证托管服务永久保存对象。长期复现还需要可用的副本和相应权利。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -97,9 +110,26 @@
 <a href="../index.html#node/lfs">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-badnets" tabindex="-1">
+<div class="passage-top"><time datetime="2017-08-22">2017.08.22</time>论文<a href="#node-badnets" aria-label="定位到BadNets 追问外包训练的模型">本节链接</a></div>
+<h2>BadNets 追问外包训练的模型</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">普通验证集表现很好，能否排除模型在个别情境下偏离预期？</p><p>Gu 等人的 BadNets 论文把外包训练和复用神经网络放入供应链讨论。研究者在图像分类实验中展示，模型可以在常规验证集上表现良好，同时在特定条件下持续出现异常行为。</p>
+<h3>举个例子</h3><p>承包方只随模型交付一个总准确率。接收团队还会检查训练来源、分组结果和独立验收记录。</p>
+<div class="note-box"><b>证据边界</b><p>研究展示了模型后门的可能性，不能据此给某个公开发布的模型定性。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[351]</span><a href="https://arxiv.org/abs/1708.06733" target="_blank" rel="noopener noreferrer">T. Gu 等 · BadNets · Identifying Vulnerabilities in the Machine Learning Model Supply Chain ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/badnets">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-onnx" tabindex="-1">
 <div class="passage-top"><time datetime="2017-12-06">2017.12.06</time>规范<a href="#node-onnx" aria-label="定位到ONNX 1.0 的计算图交换">本节链接</a></div>
-<h2>ONNX 1.0 的计算图交换</h2><p class="asking">把模型换到另一种推理框架，交接了哪些语义？</p><p>ONNX 1.0 以可扩展的计算图、算子和数据类型描述模型。转换程序把训练框架里的表示写入交换文件，运行时再按自己支持的语义执行。</p>
+<h2>ONNX 1.0 的计算图交换</h2>
+<p class="asking">把模型换到另一种推理框架，交接了哪些语义？</p><p>ONNX 1.0 以可扩展的计算图、算子和数据类型描述模型。转换程序把训练框架里的表示写入交换文件，运行时再按自己支持的语义执行。</p>
 <h3>举个例子</h3><p>同一图像经过原框架和转换后的推理引擎。选定输入、精度和允许误差，比较两边的数值输出，可以发现某些转换差异。</p>
 <div class="note-box"><b>证据边界</b><p>格式符合规范只说明结构可解释。输入处理、算子版本、数值精度和硬件后端仍可能改变运行结果。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -111,7 +141,8 @@
 </section>
 <section class="passage" id="node-transformers" tabindex="-1">
 <div class="passage-top"><time datetime="2019-10-09">2019.10.09</time>论文<a href="#node-transformers" aria-label="定位到Transformers 统一模型入口">本节链接</a></div>
-<h2>Transformers 统一模型入口</h2><p class="asking">一行加载模型的调用，背后固定了几个版本？</p><p>Transformers 论文介绍统一接口和预训练模型集合。如今从模型仓库取文件时可以指定提交、标签等修订，应用还会使用配置、词表和具体版本的加载库。</p>
+<h2>Transformers 统一模型入口</h2>
+<p class="asking">一行加载模型的调用，背后固定了几个版本？</p><p>Transformers 论文介绍统一接口和预训练模型集合。如今从模型仓库取文件时可以指定提交、标签等修订，应用还会使用配置、词表和具体版本的加载库。</p>
 <h3>举个例子</h3><p>团队保存了一份权重，却在运行时从默认分支读取最新词表。要复现实验，把这些文件固定到对应修订，并记录所用库版本。</p>
 <div class="note-box"><b>证据边界</b><p>2019 年是论文时间。指定修订是配套文档中的用法，不能据此倒推所有早期版本都有相同接口。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -122,9 +153,43 @@
 <a href="../index.html#node/transformers">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-weight-poison" tabindex="-1">
+<div class="passage-top"><time datetime="2020-07">2020.07</time>论文<a href="#node-weight-poison" aria-label="定位到预训练语言模型的权重投毒">本节链接</a></div>
+<h2>预训练语言模型的权重投毒</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">下游用自己的干净数据微调，能消除上游权重的影响吗？</p><p>Kurita 等人在 ACL 论文中研究了不可信预训练权重。实验表明，研究者构造的异常行为在模型经过下游任务微调后仍可能保留。接收者需要知道微调是从哪份参数开始的。</p>
+<h3>举个例子</h3><p>两个模型使用相同的业务样本和训练代码，但初始权重来自不同修订。验收时把底座的差异单列出来。</p>
+<div class="note-box"><b>证据边界</b><p>日期为会议出版月份。实验验证的是指定模型和任务，无法据此认定某个模型仓库中的权重已经被改动。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[352]</span><a href="https://aclanthology.org/2020.acl-main.249/" target="_blank" rel="noopener noreferrer">K. Kurita 等 · Weight Poisoning Attacks on Pretrained Models ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/weight-poison">在图谱中打开 ↗</a>
+<a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="../index.html#compare/poison">对照 · 投毒层次 ↗</a>
+<a href="../index.html#case/poison">案例 · 投毒疑点 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-code-poison" tabindex="-1">
+<div class="passage-top"><time datetime="2020-07-05">2020.07.05</time>论文<a href="#node-code-poison" aria-label="定位到代码补全器把建议带回软件开发">本节链接</a></div>
+<h2>代码补全器把建议带回软件开发</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">开源代码进入训练集以后，还会怎样回到软件项目里？</p><p>Schuster 等人研究神经代码补全器，对比训练语料和模型本身受到干预时，不安全建议出现的变化。开源仓库既可能提供训练材料，又可能接收开发者采纳的补全结果。</p>
+<h3>举个例子</h3><p>审查时发现一段有问题的建议。区分模型生成、开发者采纳、代码合并和产品发布四步，才能追到最终影响。</p>
+<div class="note-box"><b>证据边界</b><p>论文观察的是实验中的建议。它没有证明某款商用编辑器曾把此类代码交付给用户。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[353]</span><a href="https://arxiv.org/abs/2007.02220" target="_blank" rel="noopener noreferrer">R. Schuster 等 · You Autocomplete Me · Poisoning Vulnerabilities in Neural Code Completion ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/code-poison">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-lora" tabindex="-1">
 <div class="passage-top"><time datetime="2021-06-17">2021.06.17</time>论文<a href="#node-lora" aria-label="定位到LoRA 把适配器分开交付">本节链接</a></div>
-<h2>LoRA 把适配器分开交付</h2><p class="asking">为什么一份几十兆的文件可以改变一个大模型？</p><p>LoRA 冻结原始权重，单独学习低秩增量。以 PEFT 保存格式为例，适配器参数和配置可以脱离完整底座发布，加载时再与相应的基础模型组合。</p>
+<h2>LoRA 把适配器分开交付</h2>
+<p class="asking">为什么一份几十兆的文件可以改变一个大模型？</p><p>LoRA 冻结原始权重，单独学习低秩增量。以 PEFT 保存格式为例，适配器参数和配置可以脱离完整底座发布，加载时再与相应的基础模型组合。</p>
 <h3>举个例子</h3><p>同一款客服适配器在新版底座上仍能载入。若底座内容已变，组合模型的行为仍需重新测试。保存底座修订才能找回旧结果。</p>
 <div class="note-box"><b>证据边界</b><p>参数形状兼容仅说明组合在结构上可行。增量文件没有独立包含全部底座信息，底座的许可与评测条件也不会被覆盖。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -140,7 +205,8 @@
 </section>
 <section class="passage" id="node-soups" tabindex="-1">
 <div class="passage-top"><time datetime="2022-03-10">2022.03.10</time>论文<a href="#node-soups" aria-label="定位到模型汤合并多份权重">本节链接</a></div>
-<h2>模型汤合并多份权重</h2><p class="asking">部署了一个模型文件，为什么会有多个直接来源？</p><p>Model soups 研究把同一预训练起点、不同微调配置所得的多个模型做参数平均。合并后推理可以只用一套参数，源头却有多条训练路径。</p>
+<h2>模型汤合并多份权重</h2>
+<p class="asking">部署了一个模型文件，为什么会有多个直接来源？</p><p>Model soups 研究把同一预训练起点、不同微调配置所得的多个模型做参数平均。合并后推理可以只用一套参数，源头却有多条训练路径。</p>
 <h3>举个例子</h3><p>三个实验分别侧重不同样本，最终按约定比例合并。保存每个父模型的修订与系数，才有可能复核这次平均。</p>
 <div class="note-box"><b>证据边界</b><p>研究有具体的模型与任务前提。合并后的能力和局限不能简单按父模型的标签相加，也不能假定任意权重都适合平均。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -153,7 +219,8 @@
 </section>
 <section class="passage" id="node-qlora" tabindex="-1">
 <div class="passage-top"><time datetime="2023-05-23">2023.05.23</time>论文<a href="#node-qlora" aria-label="定位到QLoRA 的量化底座">本节链接</a></div>
-<h2>QLoRA 的量化底座</h2><p class="asking">“用某个基座训练”和“训练时怎样表示它”有何不同？</p><p>QLoRA 在冻结的四位量化底座上训练低秩适配器，梯度穿过量化表示传到可训练参数。底座来源相同，训练时参与计算的表示也可能不同。</p>
+<h2>QLoRA 的量化底座</h2>
+<p class="asking">“用某个基座训练”和“训练时怎样表示它”有何不同？</p><p>QLoRA 在冻结的四位量化底座上训练低秩适配器，梯度穿过量化表示传到可训练参数。底座来源相同，训练时参与计算的表示也可能不同。</p>
 <h3>举个例子</h3><p>甲使用原精度底座微调，乙使用量化后的底座训练增量。两人交换结果时应附上量化配置、适配器目标和合并过程。</p>
 <div class="note-box"><b>证据边界</b><p>训练时的量化设置不自动等同于部署文件的量化方式。最终交付的对象需要另行标识与评测。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -168,7 +235,8 @@
 </section>
 <section class="passage" id="node-gguf" tabindex="-1">
 <div class="passage-top"><time datetime="2023-08-21">2023.08.21</time>发布<a href="#node-gguf" aria-label="定位到GGUF 合并进 llama.cpp">本节链接</a></div>
-<h2>GGUF 合并进 llama.cpp</h2><p class="asking">转换后的模型文件，还能沿用原权重摘要吗？</p><p>llama.cpp 合并 GGUF 支持。GGUF 以二进制形式组织张量及相关元数据，便于推理执行器读取。重新封装或量化会产生独立的交付文件。</p>
+<h2>GGUF 合并进 llama.cpp</h2>
+<p class="asking">转换后的模型文件，还能沿用原权重摘要吗？</p><p>llama.cpp 合并 GGUF 支持。GGUF 以二进制形式组织张量及相关元数据，便于推理执行器读取。重新封装或量化会产生独立的交付文件。</p>
 <h3>举个例子</h3><p>社区把上游分片合并并转成一份本地部署文件。为原始修订、转换工具、参数和输出各留记录，才能把下载件接回源头。</p>
 <div class="note-box"><b>证据边界</b><p>GGUF 是文件格式。仅凭扩展名不能断定量化精度、来源或质量，原始权重的摘要也不能直接验证转换后的字节。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -182,9 +250,26 @@
 <a href="#top">章首 ↑</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/gguf">人工智能演进图谱 · 模型容器与量化类型 ↗</a></div>
 </section>
+<section class="passage" id="node-sleeper-agents" tabindex="-1">
+<div class="passage-top"><time datetime="2024-01-10">2024.01.10</time>论文<a href="#node-sleeper-agents" aria-label="定位到Sleeper Agents 与安全训练后的后门">本节链接</a></div>
+<h2>Sleeper Agents 与安全训练后的后门</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">模型经过后续安全训练，原有异常行为还可能保留吗？</p><p>Hubinger 等人有意训练出具有条件性异常行为的语言模型，再用多种安全训练方法检验这些行为是否消失。团队报告，一些行为在所测试的后续训练中仍然保留。</p>
+<h3>举个例子</h3><p>一个派生模型通过了新一轮通用评测。验收人仍会检查上游曾出现异常的场景，并保留训练前后的结果。</p>
+<div class="note-box"><b>证据边界</b><p>题名中的 Agents 指这组模型实验。论文没有披露线上 Agent 遭到入侵，也没有证明此类行为会自然出现。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[357]</span><a href="https://arxiv.org/abs/2401.05566" target="_blank" rel="noopener noreferrer">E. Hubinger 等 · Sleeper Agents · Training Deceptive LLMs that Persist Through Safety Training ↗</a></li>
+<li><span>[358]</span><a href="https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training" target="_blank" rel="noopener noreferrer">Anthropic · Sleeper Agents · Training deceptive LLMs that persist through safety training ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sleeper-agents">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-mergekit" tabindex="-1">
 <div class="passage-top"><time datetime="2024-03-20">2024.03.20</time>论文<a href="#node-mergekit" aria-label="定位到MergeKit 把合并写成配方">本节链接</a></div>
-<h2>MergeKit 把合并写成配方</h2><p class="asking">一份合并配方可以替代父模型清单吗？</p><p>MergeKit 将多种权重合并方法整理为工具。合并过程可由配置描述，参数从哪些检查点取得、如何组合，成为需要同输出一起保存的输入。</p>
+<h2>MergeKit 把合并写成配方</h2>
+<p class="asking">一份合并配方可以替代父模型清单吗？</p><p>MergeKit 将多种权重合并方法整理为工具。合并过程可由配置描述，参数从哪些检查点取得、如何组合，成为需要同输出一起保存的输入。</p>
 <h3>举个例子</h3><p>一份配方引用两个会继续更新的模型仓库。半年后重新运行时，即使配置文件没改，父模型也可能已换版。先把每一项解析到确定的修订。</p>
 <div class="note-box"><b>证据边界</b><p>保存方法与系数提高了可追溯性。能否再分发组合结果以及性能是否稳定，仍要独立检查各来源的条件。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -194,9 +279,25 @@
 <a href="../index.html#node/mergekit">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-backdoorllm" tabindex="-1">
+<div class="passage-top"><time datetime="2024-08-23">2024.08.23</time>论文<a href="#node-backdoorllm" aria-label="定位到BackdoorLLM 分开评测多类后门">本节链接</a></div>
+<h2>BackdoorLLM 分开评测多类后门</h2>
+<div class="risk-meta"><b>研究演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">两篇论文都说评测了大模型后门，指标能放在一起比较吗？</p><p>Li 等人的 BackdoorLLM 将多种大语言模型后门研究放进统一评测流程，分别考察训练数据、权重等不同位置的干预和防护效果。比较结果之前，先要对齐模型、任务和干预位置。</p>
+<h3>举个例子</h3><p>两份评测一份假设能修改训练语料，另一份直接接收外部权重。把两种前提写在结果旁，才知道结论适用于哪条交付路径。</p>
+<div class="note-box"><b>证据边界</b><p>基准收录的方法和模型构成实验范围。基准用例的数量不代表现实攻击的发生次数。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[359]</span><a href="https://arxiv.org/abs/2408.12798" target="_blank" rel="noopener noreferrer">Y. Li 等 · BackdoorLLM · A Comprehensive Benchmark for Backdoor Attacks and Defenses on Large Language Models ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/backdoorllm">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-deepseek-r1" tabindex="-1">
 <div class="passage-top"><time datetime="2025-01-22">2025.01.22</time>论文<a href="#node-deepseek-r1" aria-label="定位到DeepSeek-R1 蒸馏模型的两种来源">本节链接</a></div>
-<h2>DeepSeek-R1 蒸馏模型的两种来源</h2><p class="asking">名字里同时有 R1 和 Qwen，谁提供了权重？</p><p>DeepSeek-R1 模型卡说明，Distill-Qwen 系列从 Qwen2.5 系列衍生，使用由 DeepSeek-R1 整理的样本微调。另一些 Distill-Llama 版本有自己的底座。教师信号和起始参数可以来自不同项目。</p>
+<h2>DeepSeek-R1 蒸馏模型的两种来源</h2>
+<p class="asking">名字里同时有 R1 和 Qwen，谁提供了权重？</p><p>DeepSeek-R1 模型卡说明，Distill-Qwen 系列从 Qwen2.5 系列衍生，使用由 DeepSeek-R1 整理的样本微调。另一些 Distill-Llama 版本有自己的底座。教师信号和起始参数可以来自不同项目。</p>
 <h3>举个例子</h3><p>登记 Distill-Qwen-7B 时，单列基座来源与训练样本来源，再给交付权重分配自己的文件标识。不能把“7B”理解成把 R1 文件直接压缩到这个规模。</p>
 <div class="note-box"><b>证据边界</b><p>日期取论文首次提交日。核查具体权利时要读该变体及上游所列许可，不能把系列总页的一行标签复制到所有来源。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -213,7 +314,8 @@
 </section>
 <section class="passage" id="node-xet" tabindex="-1">
 <div class="passage-top"><time datetime="2025-03-18">2025.03.18</time>发布<a href="#node-xet" aria-label="定位到Hub 引入 Xet 分块存储">本节链接</a></div>
-<h2>Hub 引入 Xet 分块存储</h2><p class="asking">新模型只传了一小部分字节，它还是一份新发布吗？</p><p>Hugging Face 介绍将 Xet 接入 Hub。相似的大文件能共享数据块，传输时可减少重复字节。存储系统复用的是块，研究者关心的通常是完整文件和仓库快照。</p>
+<h2>Hub 引入 Xet 分块存储</h2>
+<p class="asking">新模型只传了一小部分字节，它还是一份新发布吗？</p><p>Hugging Face 介绍将 Xet 接入 Hub。相似的大文件能共享数据块，传输时可减少重复字节。存储系统复用的是块，研究者关心的通常是完整文件和仓库快照。</p>
 <h3>举个例子</h3><p>两个检查点只在少数区域有变化。第二次上传很快，使用方仍需核对重组后的整份文件与目标修订，不能按上传流量估计变化的重要性。</p>
 <div class="note-box"><b>证据边界</b><p>共享数据块不能用来推断训练亲缘、许可关系或行为相似度。它首先描述存储方式。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
@@ -224,7 +326,8 @@
 </section>
 <section class="passage" id="node-harness-adapter" tabindex="-1">
 <div class="passage-top"><time datetime="2026-12-18">2026.12.18</time>实践<a href="#node-harness-adapter" aria-label="定位到适配器与 Agent 执行环境">本节链接</a></div>
-<h2>适配器与 Agent 执行环境</h2><p class="asking">换了工具说明后，原来训练的适配器还适用吗？</p><p>Hugging Face 的文章介绍在具体编程 Agent 执行环境中训练 Qwen4 适配器，底座冻结，LoRA 增量则接触这一环境给出的提示和工具。部署时模型文件之外又多出一组需要对齐的条件。</p>
+<h2>适配器与 Agent 执行环境</h2>
+<p class="asking">换了工具说明后，原来训练的适配器还适用吗？</p><p>Hugging Face 的文章介绍在具体编程 Agent 执行环境中训练 Qwen4 适配器，底座冻结，LoRA 增量则接触这一环境给出的提示和工具。部署时模型文件之外又多出一组需要对齐的条件。</p>
 <h3>举个例子</h3><p>适配器不变，把原来的文件工具换成参数结构不同的服务。重新验证参数选择、调用次数和最终结果，才能知道旧配置下的表现能否延续。</p>
 <div class="note-box"><b>证据边界</b><p>这是发布团队针对特定组合的实践。训练时接触过一个工具并没有赋予模型在其他环境调用它的权限。</p></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
