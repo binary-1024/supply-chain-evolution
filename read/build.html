@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>构建与证明 · 软件供应链安全演进史</title>
+  <meta name="description" content="审查过的源码，怎样变成手上的程序？ 编译器、脚本、托管任务和打包环境会共同决定最终文件。可复现构建让另一方尝试得到相同结果，构建证明则记录谁用什么输入完成了哪一次构建。两条路径在产物摘要处相遇。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/build.html">
+  <meta property="og:title" content="构建与证明 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="审查过的源码，怎样变成手上的程序？ 编译器、脚本、托管任务和打包环境会共同决定最终文件。可复现构建让另一方尝试得到相同结果，构建证明则记录谁用什么输入完成了哪一次构建。两条路径在产物摘要处相遇。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/build.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/build">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="delivery">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>05　构建与证明</h2><ol>
+<li><a href="#node-trusting-trust"><time>1984</time>编译器也在信任范围内</a></li>
+<li><a href="#node-rebuild"><time>2013</time>Debian 推进可复现构建</a></li>
+<li><a href="#node-epoch"><time>2015</time>让构建时间成为显式输入</a></li>
+<li><a href="#node-in-toto"><time>2019</time>in-toto 连接交付步骤</a></li>
+<li><a href="#node-actions"><time>2019</time>GitHub Actions 支持 CI/CD</a></li>
+<li><a href="#node-codecov"><time>2021</time>Codecov 上传脚本被改动</a></li>
+<li><a href="#node-slsa"><time>2021</time>SLSA 首次预览</a></li>
+<li><a href="#node-buildkit"><time>2023</time>BuildKit 为镜像附加构建材料</a></li>
+<li><a href="#node-slsa-v1"><time>2023</time>SLSA 1.0 的构建等级</a></li>
+<li><a href="#node-three-cx"><time>2023</time>3CX 披露两次软件供应链事件的联系</a></li>
+<li><a href="#node-attest"><time>2024</time>GitHub 制品证明公测</a></li>
+<li><a href="#node-tj-actions"><time>2025</time>changed-files 标签漂移</a></li>
+<li><a href="#node-pin-actions"><time>2025</time>工作流依赖固定到提交</a></li>
+<li><a href="#node-slsa-source"><time>2025</time>SLSA 1.2 另列源码轨道</a></li>
+<li><a href="#node-slsa-tools"><time>2026</time>证明工具也有维护周期</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 05 章</div>
+<h1>构建与证明</h1><p>审查过的源码，怎样变成手上的程序？</p></header>
+<p>编译器、脚本、托管任务和打包环境会共同决定最终文件。可复现构建让另一方尝试得到相同结果，构建证明则记录谁用什么输入完成了哪一次构建。两条路径在产物摘要处相遇。</p>
+<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
+<li><a href="#node-trusting-trust"><time>1984.08</time>编译器也在信任范围内</a></li>
+<li><a href="#node-rebuild"><time>2013</time>Debian 推进可复现构建</a></li>
+<li><a href="#node-epoch"><time>2015.09.01</time>让构建时间成为显式输入</a></li>
+<li><a href="#node-in-toto"><time>2019.08</time>in-toto 连接交付步骤</a></li>
+<li><a href="#node-actions"><time>2019.08.08</time>GitHub Actions 支持 CI/CD</a></li>
+<li><a href="#node-codecov"><time>2021.04</time>Codecov 上传脚本被改动</a></li>
+<li><a href="#node-slsa"><time>2021.06</time>SLSA 首次预览</a></li>
+<li><a href="#node-buildkit"><time>2023.01.19</time>BuildKit 为镜像附加构建材料</a></li>
+<li><a href="#node-slsa-v1"><time>2023.04.19</time>SLSA 1.0 的构建等级</a></li>
+<li><a href="#node-three-cx"><time>2023.04.20</time>3CX 披露两次软件供应链事件的联系</a></li>
+<li><a href="#node-attest"><time>2024.05.02</time>GitHub 制品证明公测</a></li>
+<li><a href="#node-tj-actions"><time>2025.03.15</time>changed-files 标签漂移</a></li>
+<li><a href="#node-pin-actions"><time>2025.08.15</time>工作流依赖固定到提交</a></li>
+<li><a href="#node-slsa-source"><time>2025.11.24</time>SLSA 1.2 另列源码轨道</a></li>
+<li><a href="#node-slsa-tools"><time>2026.11.02</time>证明工具也有维护周期</a></li>
+</ol></details>
+<section class="passage" id="node-trusting-trust" tabindex="-1">
+<div class="passage-top"><time datetime="1984-08">1984.08</time>论文<a href="#node-trusting-trust" aria-label="定位到编译器也在信任范围内">本节链接</a></div>
+<h2>编译器也在信任范围内</h2><p class="asking">源码已经逐行读过，为什么还要问编译器从哪来？</p><p>Ken Thompson 在《Reflections on Trusting Trust》中讨论了自举编译器。编译程序的工具本身也是早先的程序产生的。只阅读最终项目源码，会漏掉工具如何影响输出这一层。</p>
+<h3>举个例子</h3><p>两家机构审查同一份源码，随后都使用同一份预编译工具链。即使输出一致，它们关于这份工具链的假设仍然相同。</p>
+<div class="note-box"><b>证据边界</b><p>时间取论文刊载年月。论文阐明的是信任依赖，并未指称读者正在使用的某个编译器存在问题。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[052]</span><a href="https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf" target="_blank" rel="noopener noreferrer">K. Thompson · Reflections on Trusting Trust · Communications of the ACM ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/trusting-trust">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-rebuild" tabindex="-1">
+<div class="passage-top"><time datetime="2013">2013</time>实践<a href="#node-rebuild" aria-label="定位到Debian 推进可复现构建">本节链接</a></div>
+<h2>Debian 推进可复现构建</h2><p class="asking">两台机器生成的安装包，应该一样到什么程度？</p><p>DebConf13 上的讨论推动 Debian 系统地研究可复现构建。项目后来给出的定义要求，在相同的源代码、构建环境和指令下，其他人能重建出逐比特相同的指定产物。</p>
+<h3>举个例子</h3><p>两份压缩包解开后文件相同，整体摘要却不同。若交付目标包括压缩包，就要继续比较文件顺序、时间字段和压缩选项。</p>
+<div class="note-box"><b>证据边界</b><p>这是 Debian 社区组织工作的时间锚。更早已有类似实践。重建一致能支持对应关系，不能排除各方都使用了有缺陷的输入。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[053]</span><a href="https://reproducible-builds.org/docs/history/" target="_blank" rel="noopener noreferrer">Reproducible Builds · History of reproducible builds ↗</a></li>
+<li><span>[054]</span><a href="https://reproducible-builds.org/docs/definition/" target="_blank" rel="noopener noreferrer">Reproducible Builds · Definitions · When is a build reproducible? ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/rebuild">在图谱中打开 ↗</a>
+<a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#compare/proof">对照 · 交付证据 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/config">Agent 评测与验证 · 版本与随机性清单 ↗</a></div>
+</section>
+<section class="passage" id="node-epoch" tabindex="-1">
+<div class="passage-top"><time datetime="2015-09-01">2015.09.01</time>规范<a href="#node-epoch" aria-label="定位到让构建时间成为显式输入">本节链接</a></div>
+<h2>让构建时间成为显式输入</h2><p class="asking">为什么同一份源码过一晚就变了摘要？</p><p>SOURCE_DATE_EPOCH 规范 1.0 给不同构建工具约定了一个共同输入，让生成文件可以使用与源码有关、可重复取得的时间，减少读取当前时钟造成的差异。</p>
+<h3>举个例子</h3><p>手册封面自动印上生成日期。把它改为使用约定的源码时间后，周一与周五重建的封面就能相同。实际构建时间另存到日志里。</p>
+<div class="note-box"><b>证据边界</b><p>日期取修订史中的第一版。只有遵循约定的工具才会使用这个变量，路径、语言环境和文件排序仍可能影响结果。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[055]</span><a href="https://reproducible-builds.org/specs/source-date-epoch/" target="_blank" rel="noopener noreferrer">Reproducible Builds · SOURCE_DATE_EPOCH specification · Revision history ↗</a></li>
+<li><span>[054]</span><a href="https://reproducible-builds.org/docs/definition/" target="_blank" rel="noopener noreferrer">Reproducible Builds · Definitions · When is a build reproducible? ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/epoch">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-in-toto" tabindex="-1">
+<div class="passage-top"><time datetime="2019-08">2019.08</time>论文<a href="#node-in-toto" aria-label="定位到in-toto 连接交付步骤">本节链接</a></div>
+<h2>in-toto 连接交付步骤</h2><p class="asking">怎样看出送去打包的文件就是刚才测过的文件？</p><p>in-toto 在 USENIX Security 论文中讨论端到端的软件交付。项目负责人可以在布局中指定步骤及获准执行者，各环节生成带有材料与产物信息的记录，验证者检查它们能否接上。</p>
+<h3>举个例子</h3><p>测试记录写的是文件甲，打包记录写的输入却是文件乙。即使两条记录都由合格执行者签署，仍需解释交接中发生的变化。</p>
+<div class="note-box"><b>证据边界</b><p>规则必须写出需要检查的关系。若布局从未要求记录测试输入，就不能事后从签名推断测试覆盖了哪份产物。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[057]</span><a href="https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias" target="_blank" rel="noopener noreferrer">USENIX · in-toto · Providing farm-to-table guarantees for bits and bytes ↗</a></li>
+<li><span>[058]</span><a href="https://in-toto.io/docs/getting-started/" target="_blank" rel="noopener noreferrer">in-toto · Getting started · Layouts and link metadata ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/in-toto">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="../index.html#compare/framework">对照 · 保障机制 ↗</a>
+<a href="../index.html#case/release">案例 · 发布验收 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-actions" tabindex="-1">
+<div class="passage-top"><time datetime="2019-08-08">2019.08.08</time>发布<a href="#node-actions" aria-label="定位到GitHub Actions 支持 CI/CD">本节链接</a></div>
+<h2>GitHub Actions 支持 CI/CD</h2><p class="asking">代码库里多了一份工作流，供应链增加了什么？</p><p>GitHub 宣布 Actions 支持持续集成与持续交付。仓库事件可以触发任务，执行者按工作流取用环境、脚本和第三方动作。交付流程本身成了可版本化的软件。</p>
+<h3>举个例子</h3><p>一个订单服务只引用十个运行库，发布时还请三个动作编译、上传和通知。只数运行库，会漏掉能接触产物的三个参与方。</p>
+<div class="note-box"><b>证据边界</b><p>此处定位 CI/CD 能力的公告。工作流文本描述预期步骤，实际执行还要核查运行记录、权限和当时解析的引用。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[056]</span><a href="https://github.blog/news-insights/product-news/github-actions-now-supports-ci-cd/" target="_blank" rel="noopener noreferrer">GitHub · GitHub Actions now supports CI/CD ↗</a></li>
+<li><span>[068]</span><a href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener noreferrer">GitHub · Secure use reference · Actions ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/actions">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-codecov" tabindex="-1">
+<div class="passage-top"><time datetime="2021-04">2021.04</time>事件<a href="#node-codecov" aria-label="定位到Codecov 上传脚本被改动">本节链接</a></div>
+<h2>Codecov 上传脚本被改动</h2><p class="asking">一项只负责上报覆盖率的服务，为何会影响发布环境？</p><p>Codecov 披露其 Bash Uploader 曾在未经授权的情况下被修改，并说明了可能涉及的环境信息。脚本虽是辅助工具，执行时却位于用户自己的持续集成任务里。</p>
+<h3>举个例子</h3><p>测试任务和发布任务共用一个环境时，统计工具可能看到超出任务所需的信息。将两者拆开，再逐项列出各自需要的输入和权限。</p>
+<div class="note-box"><b>证据边界</b><p>接入服务只是排查起点。是否使用涉事上传器、运行时间和当时可见的信息决定后续调查范围。</p></div>
+<div class="paired"><b>事件对读</b><p>把两次事件并排看。主项目源码没有变化，辅助步骤仍可能引入新行为。</p><a class="arrow-link" href="build.html#node-tj-actions">changed-files 标签漂移　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[059]</span><a href="https://about.codecov.io/security-update/" target="_blank" rel="noopener noreferrer">Codecov · Bash Uploader Security Update ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/codecov">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-slsa" tabindex="-1">
+<div class="passage-top"><time datetime="2021-06">2021.06</time>规范<a href="#node-slsa" aria-label="定位到SLSA 首次预览">本节链接</a></div>
+<h2>SLSA 首次预览</h2><p class="asking">团队从哪里开始改进构建流程？</p><p>SLSA v0.1 用分级要求描述供应链完整性，把生成来源记录、提高记录可信度和加强构建环境等工作拆开。团队可以先弄清现状，再决定下一项改动。</p>
+<h3>举个例子</h3><p>流水线已经能产出日志，但日志和文件之间没有稳定标识。第一步可以先为每件交付物保存与之对应的来源记录。</p>
+<div class="note-box"><b>证据边界</b><p>预览版的分级后来发生变化。讨论某个项目达到几级时，必须带上规范版本和具体范围。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[060]</span><a href="https://slsa.dev/spec/v0.1/" target="_blank" rel="noopener noreferrer">SLSA · Introduction · v0.1 ↗</a></li>
+<li><span>[061]</span><a href="https://slsa.dev/blog/2023/02/slsa-v1-rc" target="_blank" rel="noopener noreferrer">SLSA · Announcing SLSA v1.0 Release Candidate ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/slsa">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-buildkit" tabindex="-1">
+<div class="passage-top"><time datetime="2023-01-19">2023.01.19</time>发布<a href="#node-buildkit" aria-label="定位到BuildKit 为镜像附加构建材料">本节链接</a></div>
+<h2>BuildKit 为镜像附加构建材料</h2><p class="asking">一份容器镜像，怎样随包交出构建记录和成分清单？</p><p>Docker 在 BuildKit 0.11 的发布介绍中展示了两种证明材料。来源记录说明镜像怎样构建，软件物料清单则列出识别到的组件。两者都可以随镜像分发。</p>
+<h3>举个例子</h3><p>同一仓库中一份记录列出构建入口，另一份列出基础层中的库。先对齐两者所指的镜像摘要和平台，再问扫描是否覆盖了应用自身的依赖。</p>
+<div class="note-box"><b>证据边界</b><p>具体会生成、保留哪些字段，受构建选项和导出方式影响。不能只凭工具版本断言某次发布保留了完整清单。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[297]</span><a href="https://www.docker.com/blog/highlights-buildkit-v0-11-release/" target="_blank" rel="noopener noreferrer">Docker · Highlights from the BuildKit v0.11 Release ↗</a></li>
+<li><span>[298]</span><a href="https://docs.docker.com/build/metadata/attestations/slsa-provenance/" target="_blank" rel="noopener noreferrer">Docker · Provenance attestations ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/buildkit">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-slsa-v1" tabindex="-1">
+<div class="passage-top"><time datetime="2023-04-19">2023.04.19</time>规范<a href="#node-slsa-v1" aria-label="定位到SLSA 1.0 的构建等级">本节链接</a></div>
+<h2>SLSA 1.0 的构建等级</h2><p class="asking">有了一份来源证明，还要分等级吗？</p><p>SLSA 1.0 的构建轨道区分有来源记录、使用托管构建平台、进一步加固构建等保证。证明中可标识产物、构建者及构建定义，验证方据此同自己的预期比对。</p>
+<h3>举个例子</h3><p>两个安装包都附有声明。一份由发布脚本自行填写，另一份由受控平台独立生成。两份 JSON 外形类似，篡改它们所需的权限却不同。</p>
+<div class="note-box"><b>证据边界</b><p>构建等级针对这一构建过程。它不评价业务逻辑是否正确，也不直接覆盖所有上游依赖的构建。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[062]</span><a href="https://slsa.dev/blog/2023/04/slsa-v1-final" target="_blank" rel="noopener noreferrer">SLSA · SLSA v1.0 is now final! ↗</a></li>
+<li><span>[063]</span><a href="https://slsa.dev/spec/v1.0/levels" target="_blank" rel="noopener noreferrer">SLSA · Security levels · v1.0 ↗</a></li>
+<li><span>[064]</span><a href="https://slsa.dev/spec/v1.0/provenance" target="_blank" rel="noopener noreferrer">SLSA · Provenance · v1.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/slsa-v1">在图谱中打开 ↗</a>
+<a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#compare/proof">对照 · 交付证据 ↗</a>
+<a href="../index.html#case/release">案例 · 发布验收 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/provenance">Agent 评测与验证 · 来源与证据独立性 ↗</a></div>
+</section>
+<section class="passage" id="node-three-cx" tabindex="-1">
+<div class="passage-top"><time datetime="2023-04-20">2023.04.20</time>事件<a href="#node-three-cx" aria-label="定位到3CX 披露两次软件供应链事件的联系">本节链接</a></div>
+<h2>3CX 披露两次软件供应链事件的联系</h2><p class="asking">一家供应商遇到的问题，怎样成为下一家供应商的上游事件？</p><p>3CX 与 Mandiant 公布调查进展，将 3CX 软件分发事件追溯到更早的一次软件供应链事件，涉及一份被改动的 X_TRADER 安装程序。一个软件的接收方，同时也是另一批客户的发布方。</p>
+<h3>举个例子</h3><p>评估供应商时，除了让它列出最终产品中的库，也要问哪些工作站与外部工具能影响发布环境。两张清单覆盖的对象可能几乎没有重合。</p>
+<div class="note-box"><b>证据边界</b><p>日期取两方公开联系的调查更新。不能据此推断两家公司的全部产品、每个历史版本或每台客户设备均受到同样影响。</p></div>
+<div class="paired"><b>事件对读</b><p>两次事件都提醒人们追到发布之前。3CX 调查进一步追到另一份上游软件的分发过程。</p><a class="arrow-link" href="delivery.html#node-solarwinds">SolarWinds Orion 更新事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[305]</span><a href="https://www.3cx.com/blog/news/mandiant-security-update/" target="_blank" rel="noopener noreferrer">3CX · Security Update Thursday 20 April 2023 · Initial Intrusion Vector Found ↗</a></li>
+<li><span>[306]</span><a href="https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise" target="_blank" rel="noopener noreferrer">Mandiant · 3CX Software Supply Chain Compromise Initiated by a Prior Software Supply Chain Compromise ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/three-cx">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/incident">Agent 评测与验证 · 事故分级与证据保全 ↗</a></div>
+</section>
+<section class="passage" id="node-attest" tabindex="-1">
+<div class="passage-top"><time datetime="2024-05-02">2024.05.02</time>发布<a href="#node-attest" aria-label="定位到GitHub 制品证明公测">本节链接</a></div>
+<h2>GitHub 制品证明公测</h2><p class="asking">从下载目录里的一份文件，能找回生成它的任务吗？</p><p>GitHub 发布 Artifact Attestations 公测。工作流可以把产物摘要与仓库、构建环境等信息写进可验证声明，接收方再检查这些值是否符合自己认可的发布路径。</p>
+<h3>举个例子</h3><p>同名文件一份来自正式工作流，一份是个人试编。验证者从本地文件算出摘要，并检查关联的仓库和工作流身份，避免只比文件名。</p>
+<div class="note-box"><b>证据边界</b><p>声明匹配支持特定来源主张。谁批准这次发布、工作流中用了哪些受信输入，仍是单独的问题。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[065]</span><a href="https://github.blog/news-insights/product-news/introducing-artifact-attestations-now-in-public-beta/" target="_blank" rel="noopener noreferrer">GitHub · Introducing Artifact Attestations · public beta ↗</a></li>
+<li><span>[064]</span><a href="https://slsa.dev/spec/v1.0/provenance" target="_blank" rel="noopener noreferrer">SLSA · Provenance · v1.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/attest">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-tj-actions" tabindex="-1">
+<div class="passage-top"><time datetime="2025-03-15">2025.03.15</time>事件<a href="#node-tj-actions" aria-label="定位到changed-files 标签漂移">本节链接</a></div>
+<h2>changed-files 标签漂移</h2><p class="asking">工作流一行都没改，运行的动作为什么变了？</p><p>GitHub 公告记载，tj-actions/changed-files 的多个版本标签曾被重新指向其他提交，相关任务的日志可能暴露敏感信息。使用者自己的工作流仍显示原来的版本标签。</p>
+<h3>举个例子</h3><p>周四和周五的配置都写着同一个标签。调取两次运行时实际解析的提交后，才能判断两次执行的代码是否一致。</p>
+<div class="note-box"><b>证据边界</b><p>日期取公告入库日。仅凭今天标签的指向，无法还原过去每次运行，也不能据此认定所有使用者都发生了信息泄露。</p></div>
+<div class="paired"><b>事件对读</b><p>辅助动作更新路径不同，共同问题是能否还原执行当时的输入。</p><a class="arrow-link" href="build.html#node-codecov">Codecov 上传脚本被改动　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[066]</span><a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener noreferrer">GitHub · Reviewed advisory · GHSA-mrrh-fwg8-r2c3 ↗</a></li>
+<li><span>[068]</span><a href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener noreferrer">GitHub · Secure use reference · Actions ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/tj-actions">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pin-actions" tabindex="-1">
+<div class="passage-top"><time datetime="2025-08-15">2025.08.15</time>发布<a href="#node-pin-actions" aria-label="定位到工作流依赖固定到提交">本节链接</a></div>
+<h2>工作流依赖固定到提交</h2><p class="asking">如何让一条依赖审查结论在下一次运行仍然有效？</p><p>GitHub Actions 策略加入显式阻止和按完整提交标识固定动作的选项。管理员可以把原本靠评审者记住的约束交给平台执行。</p>
+<h3>举个例子</h3><p>团队审查动作的一个提交后，把该标识写进工作流。更新机器人下一次提出新提交时，评审者能看到明确的差异区间。</p>
+<div class="note-box"><b>证据边界</b><p>固定了动作的源码引用，仍要看动作执行时还下载哪些东西。平台对可复用工作流和动作的策略范围也要分开核对。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[067]</span><a href="https://github.blog/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/" target="_blank" rel="noopener noreferrer">GitHub · Actions policy now supports blocking and SHA pinning ↗</a></li>
+<li><span>[068]</span><a href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener noreferrer">GitHub · Secure use reference · Actions ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pin-actions">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-slsa-source" tabindex="-1">
+<div class="passage-top"><time datetime="2025-11-24">2025.11.24</time>规范<a href="#node-slsa-source" aria-label="定位到SLSA 1.2 另列源码轨道">本节链接</a></div>
+<h2>SLSA 1.2 另列源码轨道</h2><p class="asking">构建平台很严格，进入平台的改动由谁批准？</p><p>SLSA 1.2 增加源码轨道，关注版本管理、历史与来源、持续技术控制以及双人审查等要求。源码如何形成与产物如何构建，可以分别陈述。</p>
+<h3>举个例子</h3><p>正式包来自团队认可的加固构建器。现在再向前追一站，检查这次提交是否沿项目规定的评审路线进入发布分支。</p>
+<div class="note-box"><b>证据边界</b><p>源码与构建各有自己的保证范围。只写一个没有轨道名称的等级，会让读者误以为两边都经过同样的验证。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[069]</span><a href="https://slsa.dev/blog/2025/11/announce-slsa-v1.2" target="_blank" rel="noopener noreferrer">SLSA · Announcing SLSA v1.2 ↗</a></li>
+<li><span>[070]</span><a href="https://slsa.dev/spec/v1.2/source-requirements" target="_blank" rel="noopener noreferrer">SLSA · Source requirements · v1.2 ↗</a></li>
+<li><span>[071]</span><a href="https://slsa.dev/spec/v1.2/build-requirements" target="_blank" rel="noopener noreferrer">SLSA · Build requirements · v1.2 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/slsa-source">在图谱中打开 ↗</a>
+<a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#compare/framework">对照 · 保障机制 ↗</a>
+<a href="../index.html#case/release">案例 · 发布验收 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-slsa-tools" tabindex="-1">
+<div class="passage-top"><time datetime="2026-11-02">2026.11.02</time>实践<a href="#node-slsa-tools" aria-label="定位到证明工具也有维护周期">本节链接</a></div>
+<h2>证明工具也有维护周期</h2><p class="asking">验证发布物的工具退役后，旧证据还读得出来吗？</p><p>SLSA 项目宣布逐步弃用 slsa-github-generator 与 slsa-verifier，并说明后续工具分层。标准、生成器、验证器与接入平台各有独立的维护周期。</p>
+<h3>举个例子</h3><p>迁移前保存一组历史产物、声明和预期结果。让新旧验证工具分别检查这组材料，核对不一致究竟来自格式支持还是策略变化。</p>
+<div class="note-box"><b>证据边界</b><p>工具停止活跃维护不等于既有声明自动作废。旧材料能否继续使用，还取决于证明格式、信任材料和验证政策。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[072]</span><a href="https://slsa.dev/blog/2026/11/slsa-tooling-next-chapter" target="_blank" rel="noopener noreferrer">SLSA · The Next Chapter · What comes after slsa-github-generator and slsa-verifier ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/slsa-tools">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>先从手上文件反查构建记录，再从被审查的源码独立重建。两边对不上时，保留环境与输入差异。两边对得上时，继续核查共同依赖的工具和批准流程。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="resolve.html">←　版本与依赖</a>
+<a class="arrow-link" href="delivery.html">签名与更新　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

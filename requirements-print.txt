@@ -1,0 +1,7 @@
+# The normal site build has no third-party dependencies.
+fonttools==4.62.1
+Brotli>=1.0.9
+Pillow>=10.4
+reportlab==4.4.10
+playwright>=1.58
+PyMuPDF>=1.26

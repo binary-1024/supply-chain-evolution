@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>工具与协议 · 软件供应链安全演进史</title>
+  <meta name="description" content="同名工具换了服务端，原来的批准还算数吗？ 从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/tools.html">
+  <meta property="og:title" content="工具与协议 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="同名工具换了服务端，原来的批准还算数吗？ 从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/tools.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/tools">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="agents">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>14　工具与协议</h2><ol>
+<li><a href="#node-toolformer"><time>2023</time>Toolformer 学习调用时机</a></li>
+<li><a href="#node-plugins"><time>2023</time>ChatGPT 插件试验</a></li>
+<li><a href="#node-function"><time>2023</time>函数调用给出结构化参数</a></li>
+<li><a href="#node-computer-use"><time>2024</time>通过图形界面使用电脑</a></li>
+<li><a href="#node-mcp"><time>2024</time>模型上下文协议公开</a></li>
+<li><a href="#node-mcp-march"><time>2025</time>MCP 加入工具注解与授权框架</a></li>
+<li><a href="#node-mcp-june"><time>2025</time>MCP 区分资源服务与授权服务</a></li>
+<li><a href="#node-mcp-registry"><time>2025</time>MCP 官方注册表预览</a></li>
+<li><a href="#node-mcp-code"><time>2025</time>让代码组合 MCP 工具</a></li>
+<li><a href="#node-mcp-nov"><time>2025</time>MCP 引入增量同意与实验性任务</a></li>
+<li><a href="#node-mcp-apps"><time>2026</time>MCP Apps 把界面带进对话</a></li>
+<li><a href="#node-tool-hints"><time>2026</time>工具自称只读，能信到哪一步</a></li>
+<li><a href="#node-mcp-stateless"><time>2026</time>MCP 转向无状态核心</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 14 章</div>
+<h1>工具与协议</h1><p>同名工具换了服务端，原来的批准还算数吗？</p></header>
+<p>从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。</p>
+<details class="in-page"><summary>本章目录 · 13 篇</summary><ol>
+<li><a href="#node-toolformer"><time>2023.02.09</time>Toolformer 学习调用时机</a></li>
+<li><a href="#node-plugins"><time>2023.03.23</time>ChatGPT 插件试验</a></li>
+<li><a href="#node-function"><time>2023.06.13</time>函数调用给出结构化参数</a></li>
+<li><a href="#node-computer-use"><time>2024.10.22</time>通过图形界面使用电脑</a></li>
+<li><a href="#node-mcp"><time>2024.11.25</time>模型上下文协议公开</a></li>
+<li><a href="#node-mcp-march"><time>2025.03.26</time>MCP 加入工具注解与授权框架</a></li>
+<li><a href="#node-mcp-june"><time>2025.06.18</time>MCP 区分资源服务与授权服务</a></li>
+<li><a href="#node-mcp-registry"><time>2025.09.08</time>MCP 官方注册表预览</a></li>
+<li><a href="#node-mcp-code"><time>2025.11.04</time>让代码组合 MCP 工具</a></li>
+<li><a href="#node-mcp-nov"><time>2025.11.25</time>MCP 引入增量同意与实验性任务</a></li>
+<li><a href="#node-mcp-apps"><time>2026.01.26</time>MCP Apps 把界面带进对话</a></li>
+<li><a href="#node-tool-hints"><time>2026.03.16</time>工具自称只读，能信到哪一步</a></li>
+<li><a href="#node-mcp-stateless"><time>2026.07.28</time>MCP 转向无状态核心</a></li>
+</ol></details>
+<section class="passage" id="node-toolformer" tabindex="-1">
+<div class="passage-top"><time datetime="2023-02-09">2023.02.09</time>论文<a href="#node-toolformer" aria-label="定位到Toolformer 学习调用时机">本节链接</a></div>
+<h2>Toolformer 学习调用时机</h2><p class="asking">什么时候把问题交给计算器，由谁来选？</p><p>Toolformer 研究让模型学习什么时候调用哪个 API、传入什么参数，以及怎样利用返回结果。模型开始参与选择外部依赖，应用仍需提供可以实际调用的工具。</p>
+<h3>举个例子</h3><p>助手处理一个含税价格问题。模型可以选择计算器，也可以依赖自己的估算。保存实际调用记录才能说明数字从何而来。</p>
+<div class="note-box"><b>证据边界</b><p>学会了选择工具，不意味着模型已核验工具的实现来源、输入敏感性或用户是否批准这次调用。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[223]</span><a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener noreferrer">T. Schick 等 · Toolformer · Language Models Can Teach Themselves to Use Tools ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/toolformer">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/toolformer">Agent 演进树 · Toolformer 自监督用工具 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/toolformer">人工智能演进图谱 · 自监督工具学习 ↗</a></div>
+</section>
+<section class="passage" id="node-plugins" tabindex="-1">
+<div class="passage-top"><time datetime="2023-03-23">2023.03.23</time>发布<a href="#node-plugins" aria-label="定位到ChatGPT 插件试验">本节链接</a></div>
+<h2>ChatGPT 插件试验</h2><p class="asking">给对话接入外部服务，谁会收到问题中的内容？</p><p>OpenAI 发布 ChatGPT 插件试验，允许产品从外部服务获取信息、进行计算或使用第三方功能。服务提供者由此可能接收从用户请求中提取的参数。</p>
+<h3>举个例子</h3><p>助手查询附近的书店。城市和街区可能足够，完整联系人列表却与这次查询无关。调用前应明确服务端点和必要字段。</p>
+<div class="note-box"><b>证据边界</b><p>这是历史发布公告，原文已标注过时。具体产品今天支持的接口与数据处理方式应以当前说明为准。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[224]</span><a href="https://openai.com/index/chatgpt-plugins/" target="_blank" rel="noopener noreferrer">OpenAI · ChatGPT plugins · Launch post ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/plugins">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-function" tabindex="-1">
+<div class="passage-top"><time datetime="2023-06-13">2023.06.13</time>发布<a href="#node-function" aria-label="定位到函数调用给出结构化参数">本节链接</a></div>
+<h2>函数调用给出结构化参数</h2><p class="asking">模型返回了一段格式正确的 JSON，订单已经提交了吗？</p><p>OpenAI 的函数调用公告介绍由开发者提供函数定义，模型生成包含参数的结构化结果。应用收到结果后，还要自行决定是否执行，以及如何处理服务返回。</p>
+<h3>举个例子</h3><p>函数需要订单号和数量。模型输出两个字段后，应用检查数量、订单归属和提交权限，随后才可能得到一张真实的处理回执。</p>
+<div class="note-box"><b>证据边界</b><p>格式检查能发现缺字段或类型错误。它无法确认用户意图，也不能证明远端已经产生了预期效果。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[225]</span><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener noreferrer">OpenAI · Function calling and other API updates ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/function">在图谱中打开 ↗</a>
+<a href="../index.html#tour/toolchain">路线 · 工具接入 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/function">Agent 演进树 · Function Calling 函数调用 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/function">人工智能演进图谱 · 函数调用与参数生成 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/bfcl">Agent 评测与验证 · 函数调用的结构与执行 ↗</a></div>
+</section>
+<section class="passage" id="node-computer-use" tabindex="-1">
+<div class="passage-top"><time datetime="2024-10-22">2024.10.22</time>发布<a href="#node-computer-use" aria-label="定位到通过图形界面使用电脑">本节链接</a></div>
+<h2>通过图形界面使用电脑</h2><p class="asking">没有工具接口的页面，也会影响 Agent 的行为吗？</p><p>Anthropic 发布计算机使用能力测试版。模型可以观察屏幕、移动指针、点击和输入，许多原本只面向人的应用由此也成为行动环境。</p>
+<h3>举个例子</h3><p>助手准备下载财务报表。弹出的提示把原按钮挡住了，操作前需要重新识别页面、当前账户和目标文件，完成后还要核实下载对象。</p>
+<div class="note-box"><b>证据边界</b><p>看见按钮不等于理解结果。网页文字可以解释界面，却不能自行扩大用户授权。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[226]</span><a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener noreferrer">Anthropic · Introducing computer use and a new Claude 3.5 Sonnet ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/computer-use">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mcp" tabindex="-1">
+<div class="passage-top"><time datetime="2024-11-25">2024.11.25</time>发布<a href="#node-mcp" aria-label="定位到模型上下文协议公开">本节链接</a></div>
+<h2>模型上下文协议公开</h2><p class="asking">统一接头之后，谁来判断另一端是否合适？</p><p>Anthropic 宣布开放模型上下文协议 MCP。协议让应用按共同约定连接数据源和工具，服务端可提供资源、提示与工具等能力，客户端负责接入与交互。</p>
+<h3>举个例子</h3><p>同一台助手能连接本地文档服务和远程日历。它们使用相似的协议消息，读取文档与改写日程却需要各自的身份和权限。</p>
+<div class="note-box"><b>证据边界</b><p>这里取公开公告日。早期规范使用 11 月 5 日的修订标识。兼容协议说明能相互通信，不代表已经信任服务端。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[227]</span><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">Anthropic · Introducing the Model Context Protocol ↗</a></li>
+<li><span>[228]</span><a href="https://modelcontextprotocol.io/specification/2024-11-05" target="_blank" rel="noopener noreferrer">MCP · Specification · 2024-11-05 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp">在图谱中打开 ↗</a>
+<a href="../index.html#compare/protocol">对照 · 接入方式 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/mcp">Agent 演进树 · MCP 模型上下文协议 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/mcp">人工智能演进图谱 · 模型上下文协议 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/mcp-eval">Agent 评测与验证 · 跨服务工具编排 ↗</a></div>
+</section>
+<section class="passage" id="node-mcp-march" tabindex="-1">
+<div class="passage-top"><time datetime="2025-03-26">2025.03.26</time>规范<a href="#node-mcp-march" aria-label="定位到MCP 加入工具注解与授权框架">本节链接</a></div>
+<h2>MCP 加入工具注解与授权框架</h2><p class="asking">工具能否事先告诉客户端，它会不会修改数据？</p><p>MCP 三月修订引入更完整的授权框架、Streamable HTTP 传输和工具注解。服务可以给出是否只读、是否可能造成破坏等行为提示，客户端能据此改善展示。</p>
+<h3>举个例子</h3><p>两个工具都叫“同步”。一个只比较差异，另一个会覆盖记录。界面可以展示声明的差别，再让权限和执行策略约束实际调用。</p>
+<div class="note-box"><b>证据边界</b><p>注解由工具提供者提交。仅凭提示不能建立强制的只读环境，特别是首次接入尚未核实的服务时。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[229]</span><a href="https://modelcontextprotocol.io/specification/2025-03-26/changelog" target="_blank" rel="noopener noreferrer">MCP · Key changes · 2025-03-26 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-march">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/mcpcap">Agent 演进树 · Tools、Resources 与 Prompts ↗</a></div>
+</section>
+<section class="passage" id="node-mcp-june" tabindex="-1">
+<div class="passage-top"><time datetime="2025-06-18">2025.06.18</time>规范<a href="#node-mcp-june" aria-label="定位到MCP 区分资源服务与授权服务">本节链接</a></div>
+<h2>MCP 区分资源服务与授权服务</h2><p class="asking">去哪个服务拿授权，拿到的授权又可以交给谁？</p><p>MCP 六月修订把服务端作为 OAuth 资源服务器处理，加入资源指示要求，同时支持结构化工具输出。接收调用的服务与签发访问凭据的服务有了更清楚的角色区分。</p>
+<h3>举个例子</h3><p>公司的日历和工单服务共享登录入口。登录主体一样，访问日历的凭据也不能自动拿去操作工单，需核对凭据面向的目标资源。</p>
+<div class="note-box"><b>证据边界</b><p>协议规定和实现效果需要分别验证。结构化输出便于程序读取，其中包含的外部文字仍然需要按来源判断。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[230]</span><a href="https://modelcontextprotocol.io/specification/2025-06-18/changelog" target="_blank" rel="noopener noreferrer">MCP · Key changes · 2025-06-18 ↗</a></li>
+<li><span>[248]</span><a href="https://www.rfc-editor.org/rfc/rfc8707.html" target="_blank" rel="noopener noreferrer">IETF · RFC 8707 · Resource Indicators for OAuth 2.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-june">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/mcpauth">Agent 演进树 · MCP 授权与传输 ↗</a></div>
+</section>
+<section class="passage" id="node-mcp-registry" tabindex="-1">
+<div class="passage-top"><time datetime="2025-09-08">2025.09.08</time>发布<a href="#node-mcp-registry" aria-label="定位到MCP 官方注册表预览">本节链接</a></div>
+<h2>MCP 官方注册表预览</h2><p class="asking">在官方目录里找到服务，意味着代码审查过了吗？</p><p>MCP 注册表以公开目录和 API 帮助发现服务。它主要保存元数据和取得服务的线索。管理政策提醒使用方，登记与内容审核的保证有限。</p>
+<h3>举个例子</h3><p>两个搜索结果都能导出表格。先核对发布命名空间、实际软件包或远程地址，再看版本和访问范围，避免只按名称选择。</p>
+<div class="note-box"><b>证据边界</b><p>目录可达与服务可信是两个判断。安装后的实际版本、运行时行为和数据去向仍需自行复核。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[231]</span><a href="https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/" target="_blank" rel="noopener noreferrer">MCP · Introducing the MCP Registry ↗</a></li>
+<li><span>[232]</span><a href="https://modelcontextprotocol.io/registry/about" target="_blank" rel="noopener noreferrer">MCP · About the MCP Registry ↗</a></li>
+<li><span>[233]</span><a href="https://modelcontextprotocol.io/registry/moderation-policy" target="_blank" rel="noopener noreferrer">MCP · Registry Moderation Policy ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-registry">在图谱中打开 ↗</a>
+<a href="../index.html#tour/toolchain">路线 · 工具接入 ↗</a>
+<a href="../index.html#case/readonly">案例 · 只读查询 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/registry">Agent 演进树 · MCP Registry 服务发现 ↗</a></div>
+</section>
+<section class="passage" id="node-mcp-code" tabindex="-1">
+<div class="passage-top"><time datetime="2025-11-04">2025.11.04</time>实践<a href="#node-mcp-code" aria-label="定位到让代码组合 MCP 工具">本节链接</a></div>
+<h2>让代码组合 MCP 工具</h2><p class="asking">让程序代替模型处理一千行数据，信任边界移到了哪里？</p><p>Anthropic 讨论用代码按需加载、组合 MCP 工具，并在执行环境中处理结果。这样可以减少进入模型上下文的原始数据，同时增加一个处理数据和执行程序的环节。</p>
+<h3>举个例子</h3><p>程序读取报表并只把合计送回对话。模型没有看到每一行，运行程序的环境却接触了整份报表。两处都要记录访问范围。</p>
+<div class="note-box"><b>证据边界</b><p>上下文变短不等于敏感数据从未离开来源系统。还需核查执行器、网络、缓存和日志的边界。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[234]</span><a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Anthropic · Code execution with MCP · Building more efficient agents ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-code">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/mcpcode">Agent 演进树 · MCP 与代码执行 ↗</a></div>
+</section>
+<section class="passage" id="node-mcp-nov" tabindex="-1">
+<div class="passage-top"><time datetime="2025-11-25">2025.11.25</time>规范<a href="#node-mcp-nov" aria-label="定位到MCP 引入增量同意与实验性任务">本节链接</a></div>
+<h2>MCP 引入增量同意与实验性任务</h2><p class="asking">查阅以后又要写入，用户能否只在需要时扩大授权？</p><p>MCP 十一月修订增强增量权限同意，并加入用于持久请求追踪的实验性任务支持。调用可以先请求最少权限，后续动作需要更多范围时再走相应流程。</p>
+<h3>举个例子</h3><p>助手先读可用会议室，用户选定后才申请预订。若任务转入后台，状态记录要能关联到原请求及当时批准的对象。</p>
+<div class="note-box"><b>证据边界</b><p>实验性能力不必然被所有客户端支持。任务标识可以追踪进度，却不能让一项已撤回或已过期的权限重新生效。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[235]</span><a href="https://modelcontextprotocol.io/specification/2025-11-25/changelog" target="_blank" rel="noopener noreferrer">MCP · Key changes · 2025-11-25 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-nov">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mcp-apps" tabindex="-1">
+<div class="passage-top"><time datetime="2026-01-26">2026.01.26</time>发布<a href="#node-mcp-apps" aria-label="定位到MCP Apps 把界面带进对话">本节链接</a></div>
+<h2>MCP Apps 把界面带进对话</h2><p class="asking">对话框里出现了一张交互表格，界面来自谁？</p><p>MCP Apps 扩展允许工具提供交互界面资源，宿主在沙箱化的内嵌页面中展示。应用需要处理界面代码、宿主转交的上下文与工具调用之间的关系。</p>
+<h3>举个例子</h3><p>图表服务提供一个可点击的地图。把地图所需的聚合值传进去即可，原始地址簿应留在权限更严格的服务端。</p>
+<div class="note-box"><b>证据边界</b><p>界面嵌在同一窗口不代表与宿主属于同一信任域。实际隔离效果取决于宿主授予的接口和资源权限。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[237]</span><a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">MCP · MCP Apps · Bringing UI capabilities to MCP clients ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-apps">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/mcpapps">Agent 演进树 · MCP Apps 交互视图 ↗</a></div>
+</section>
+<section class="passage" id="node-tool-hints" tabindex="-1">
+<div class="passage-top"><time datetime="2026-03-16">2026.03.16</time>实践<a href="#node-tool-hints" aria-label="定位到工具自称只读，能信到哪一步">本节链接</a></div>
+<h2>工具自称只读，能信到哪一步</h2><p class="asking">工具自称只读，Agent 就能直接调用吗？</p><p>MCP 维护者解释，只读、破坏性、幂等性和是否与外部世界交互等注解，是服务提供的行为提示。客户端要先考虑来源是否可信，并另行评估实际动作的后果。</p>
+<h3>举个例子</h3><p>查询工具不改本地记录，却可能把客户编号送到第三方。检查它的读写权限之外，还要核对接收方和用户允许传出的字段。</p>
+<div class="note-box"><b>证据边界</b><p>只读声明不能强制限制后端。即使实现确实不写入，读取权限与数据传出仍要分别判断。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[238]</span><a href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/" target="_blank" rel="noopener noreferrer">MCP · Tool annotations as risk vocabulary · What hints can and can’t do ↗</a></li>
+<li><span>[236]</span><a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools" target="_blank" rel="noopener noreferrer">MCP · Tools · 2025-11-25 ↗</a></li>
+<li><span>[241]</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener noreferrer">MCP · Tools · 2026-07-28 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/tool-hints">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="../index.html#tour/toolchain">路线 · 工具接入 ↗</a>
+<a href="../index.html#compare/authorization">对照 · 权限判断 ↗</a>
+<a href="../index.html#case/readonly">案例 · 只读查询 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/audit">Agent 演进树 · 授权、执行与审计证据 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/correlate">Agent 评测与验证 · 动作与回执配对 ↗</a></div>
+</section>
+<section class="passage" id="node-mcp-stateless" tabindex="-1">
+<div class="passage-top"><time datetime="2026-07-28">2026.07.28</time>规范<a href="#node-mcp-stateless" aria-label="定位到MCP 转向无状态核心">本节链接</a></div>
+<h2>MCP 转向无状态核心</h2><p class="asking">没有协议级会话，跨多次调用的状态放在哪里？</p><p>七月修订取消协议层的会话与初始化握手，改由请求携带版本和客户端能力。需要跨调用保存状态的服务可以通过显式句柄关联具体对象。</p>
+<h3>举个例子</h3><p>一次查询生成一份暂存报表。下一次请求携带对应的报表引用，服务仍要核实调用者是否有权读取该报表，并检查引用是否仍有效。</p>
+<div class="note-box"><b>证据边界</b><p>协议核心无状态不代表应用没有历史、凭据或缓存。旧实现可能仍按旧版握手，排查时先记录实际协商和使用的版本。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[239]</span><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">MCP · The 2026-07-28 Specification ↗</a></li>
+<li><span>[240]</span><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">MCP · Key changes · 2026-07-28 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mcp-stateless">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/mcp26">Agent 演进树 · MCP 2026-07-28 版本 ↗</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>把发现入口、服务身份、工具定义、授权范围和实际回执分开保存。名称相同只能帮助人找到工具，不能证明这些条件都没变。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="context.html">←　外部信息与指令</a>
+<a class="arrow-link" href="access.html">身份与授权　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

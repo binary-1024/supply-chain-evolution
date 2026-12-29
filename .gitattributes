@@ -1,0 +1,9 @@
+*.pdf binary
+*.woff2 binary
+*.zip binary
+*.png binary
+data/atlas.json linguist-generated=true
+index.html linguist-generated=true
+read/*.html linguist-generated=true
+downloads/** linguist-generated=true
+output/** linguist-generated=true

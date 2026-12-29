@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <meta name="color-scheme" content="light">
+  <title>软件供应链安全演进史 · Chain Atlas</title>
+  <meta name="description" content="@@description@@">
+  <link rel="canonical" href="@@site@@">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="软件供应链安全演进史 · Chain Atlas">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="@@site@@">
+  <meta property="og:image" content="@@site@@assets/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="从开源软件到 Agent，传送带上的源代码、发布包、模型与机械臂">
+  <meta property="og:description" content="@@description@@">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="@@mark@@" type="image/svg+xml">
+  @@style@@
+</head>
+<body>
+  <a class="skip" href="#view">跳到图谱正文</a>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="shelf" viewBox="0 0 24 24"><path d="M3 5h4v15H3zM8 3h5v17H8zM14 6l4-1 4 14-4 1zM3 16h4M8 8h5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M2 7h19l-4-4M22 17H3l4 4"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="#home" class="brand" aria-label="Chain Atlas 图谱首页"><img src="@@mark@@" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav class="tabs" aria-label="图谱视图" id="tabs">
+        <a href="#home">全景</a>
+        <a href="#time">年表</a>
+        <a href="#topics">专题</a>
+        <a href="#parallel">双线</a>
+        <a href="#incidents">事件</a>
+        <a href="#tour">路线</a>
+        <a href="#compare">对照</a>
+        <a href="#case">案例</a>
+        <a href="#sources">资料</a>
+        <a href="@@root@@read/index.html">研读手册</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search-btn" data-action="search" aria-label="搜索图谱" aria-keyshortcuts="Meta+K Control+K /"><svg class="icon" aria-hidden="true"><use href="#glass"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+        <button type="button" class="download-btn" data-action="downloads" aria-label="下载图谱"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>下载</span></button>
+        <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="tabs" data-action="menu" aria-label="图谱导航"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero" id="hero">
+      <div class="copy">
+        <div class="overline">
+          <span>1955</span><i></i><span>2026</span>
+          <a href="https://binary-1024.github.io/"><svg class="icon" aria-hidden="true"><use href="#shelf"/></svg>人工智能书房 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <h1>软件供应链安全演进史</h1>
+        <p>从一卷源码磁带，到会调用工具的 Agent，<br>每一次交付，我们凭什么相信它？</p>
+        <a class="begin" href="#tour/first">沿十二个转折读起 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <nav class="stats" aria-label="图谱概览">
+          <a href="#time"><b>@@periods@@</b>个时期</a><a href="#topics"><b>@@topics@@</b>条脉络</a><a href="#time/all"><b>@@events@@</b>个节点</a><a href="#sources"><b>@@sources@@</b>份资料</a>
+        </nav>
+      </div>
+      <figure>
+        @@plate@@
+        <figcaption><span>图 01</span> 点选图中物件，读四条交织的历史</figcaption>
+      </figure>
+    </div>
+    <div id="view" tabindex="-1">
+      <div class="fallback"><h2>从开源协作到智能体委托</h2>
+        <p>交互图谱需要 JavaScript。也可以直接打开<a href="@@root@@read/index.html">研读手册</a>，或阅读<a href="@@root@@output/pdf/supply-chain-atlas.pdf">完整图册</a>。</p>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <div><a href="#home" class="colophon"><img src="@@mark@@" alt="" width="24" height="24">Chain Atlas</a><span>选材截至 @@date@@</span></div>
+    <nav aria-label="相关链接">
+      <a href="#about">编选说明</a><a href="https://binary-1024.github.io/">人工智能书房 ↗</a>
+      <a href="@@repo@@">GitHub 仓库 ↗</a><a href="@@repo@@/issues/new">提交勘误 ↗</a>
+      <button data-action="top">回到顶部 ↑</button>
+    </nav>
+  </footer>
+  <dialog id="search" aria-label="搜索图谱">
+    <form class="find" role="search" autocomplete="off">
+      <svg class="icon" aria-hidden="true"><use href="#glass"/></svg>
+      <input id="query" type="search" aria-label="搜索关键词" autocomplete="off" placeholder="输入关键词、年份或资料编号" autofocus>
+      <button type="button" data-action="close">取消</button>
+    </form>
+    <div id="found" role="status"></div><div id="matches"></div>
+  </dialog>
+  <dialog id="reader" aria-labelledby="node-title"><div id="paper"></div></dialog>
+  <dialog id="downloads" aria-labelledby="downloads-title">
+    <div class="dialog-top"><h2 id="downloads-title">下载图谱</h2><button type="button" class="square" data-action="close" aria-label="关闭下载窗口"><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button></div>
+    <div class="download-list">@@downloads@@</div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="application/json" id="db">@@data@@</script>
+  @@script@@
+</body>
+</html>

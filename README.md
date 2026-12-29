@@ -1,0 +1,60 @@
+[![软件供应链安全演进史 · 1955 至 2026 年](assets/cover.png)](https://binary-1024.github.io/supply-chain-evolution/)
+
+# 软件供应链安全演进史
+
+[**在线图谱**](https://binary-1024.github.io/supply-chain-evolution/)　·　[年代导读](https://binary-1024.github.io/supply-chain-evolution/#history)　·　[研读手册](https://binary-1024.github.io/supply-chain-evolution/read/)　·　[PDF](https://binary-1024.github.io/supply-chain-evolution/output/pdf/supply-chain-atlas.pdf)　·　[离线资料包](https://binary-1024.github.io/supply-chain-evolution/downloads/supply-chain-atlas.zip)　·　[人工智能书房](https://binary-1024.github.io/)
+
+一位财务同事请助手查本月差旅总额。工具目录写着“只读统计”，它就能直接查吗？
+
+试着在[这道题](https://binary-1024.github.io/supply-chain-evolution/#case/readonly)里把权限换成“受限账号只能读本部门月报”。如果返回结果附送员工明细，为什么还要暂停？删去明细以后，再把端点换成同名的外部服务，结论又会怎样变？
+
+在程序靠磁带流转的年代，接收者先要弄清谁能分发、哪些部分允许修改。包管理器替人选择版本以后，要继续问“实际取回了什么”。模型把数据、权重、适配器和加载代码带进交付。到了 Agent，同一份软件可以在不同人的授权下采取不同的行动。
+
+[从一卷磁带到一次工具调用](https://binary-1024.github.io/supply-chain-evolution/#tour/first)用十二个转折串起这段历史。
+
+## 四个领域，十六条脉络
+
+| 领域 | 节点 | 从一条线开始 |
+| --- | ---: | --- |
+| [开源软件](https://binary-1024.github.io/supply-chain-evolution/#book/origins) | 44 | [共享与许可](https://binary-1024.github.io/supply-chain-evolution/#topic/share)　·　[社区与维护权](https://binary-1024.github.io/supply-chain-evolution/#topic/maintain)　·　[软件包与仓库](https://binary-1024.github.io/supply-chain-evolution/#topic/registry)　·　[版本与依赖](https://binary-1024.github.io/supply-chain-evolution/#topic/resolve) |
+| [构建与交付](https://binary-1024.github.io/supply-chain-evolution/#book/delivery) | 66 | [构建与证明](https://binary-1024.github.io/supply-chain-evolution/#topic/build)　·　[签名与更新](https://binary-1024.github.io/supply-chain-evolution/#topic/delivery)　·　[清单与响应](https://binary-1024.github.io/supply-chain-evolution/#topic/inventory)　·　[标准与治理](https://binary-1024.github.io/supply-chain-evolution/#topic/govern) |
+| [开放模型](https://binary-1024.github.io/supply-chain-evolution/#book/models) | 52 | [数据来源](https://binary-1024.github.io/supply-chain-evolution/#topic/data)　·　[大模型开放与许可](https://binary-1024.github.io/supply-chain-evolution/#topic/models)　·　[权重与派生](https://binary-1024.github.io/supply-chain-evolution/#topic/weights)　·　[加载与验证](https://binary-1024.github.io/supply-chain-evolution/#topic/loading) |
+| [Agent 供应链](https://binary-1024.github.io/supply-chain-evolution/#book/agents) | 58 | [外部信息与指令](https://binary-1024.github.io/supply-chain-evolution/#topic/context)　·　[工具与协议](https://binary-1024.github.io/supply-chain-evolution/#topic/tools)　·　[身份与授权](https://binary-1024.github.io/supply-chain-evolution/#topic/access)　·　[技能与多方协作](https://binary-1024.github.io/supply-chain-evolution/#topic/agents) |
+
+- [演进年表](https://binary-1024.github.io/supply-chain-evolution/#time)按 11 个时期组织 220 个代表节点。点击全景中的数字，可以限定时期和领域。例如[2024 年开放模型](https://binary-1024.github.io/supply-chain-evolution/#time/boundaries/models)。
+- [双线并读](https://binary-1024.github.io/supply-chain-evolution/#parallel/build/loading)把两条历史按年份对齐。试读[源码许可和模型开放](https://binary-1024.github.io/supply-chain-evolution/#parallel/share/models)，或[包仓库与技能目录](https://binary-1024.github.io/supply-chain-evolution/#parallel/registry/agents)。16 条脉络可以组成 120 对。
+- [事件档案](https://binary-1024.github.io/supply-chain-evolution/#incidents)区分 15 起事件的性质、范围和复核材料。例如把 [left-pad 撤包](https://binary-1024.github.io/supply-chain-evolution/#node/left-pad)、[XZ 发行压缩包](https://binary-1024.github.io/supply-chain-evolution/#node/xz)和 [Falcon 内容配置更新](https://binary-1024.github.io/supply-chain-evolution/#node/falcon-update)放在一起看，三者影响交付的方式各不相同。
+- [跨册对读](https://binary-1024.github.io/supply-chain-evolution/#companions)有 76 个入口，连接同一书房的 [AI Agent 演进树](https://binary-1024.github.io/agent-evolution/)、[人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/)和 [Agent 评测与验证](https://binary-1024.github.io/agent-evolution/evals/)。
+
+## 沿一个问题读历史
+
+除了 [8 条路线](https://binary-1024.github.io/supply-chain-evolution/#tour)，还有 [12 张对照表](https://binary-1024.github.io/supply-chain-evolution/#compare)和 [8 个交互案例](https://binary-1024.github.io/supply-chain-evolution/#case)。
+
+| 想弄清的事 | 沿历史回看 | 改变一项证据 |
+| --- | --- | --- |
+| 为什么同一条命令装出的东西会变 | [版本与解析](https://binary-1024.github.io/supply-chain-evolution/#tour/install) | [同名包来自另一处仓库](https://binary-1024.github.io/supply-chain-evolution/#case/package) |
+| 签名有效之后还缺什么 | [文件与构建](https://binary-1024.github.io/supply-chain-evolution/#tour/release) | [把构建记录换成另一份文件的](https://binary-1024.github.io/supply-chain-evolution/#case/release) |
+| 公告能否覆盖手上这台设备 | [SBOM、VEX 与产品](https://binary-1024.github.io/supply-chain-evolution/#tour/impact) | [把桌面版换成服务器版](https://binary-1024.github.io/supply-chain-evolution/#case/inventory) |
+| 权重可以下载，哪些材料仍需核实 | [开源 AI 与开放权重](https://binary-1024.github.io/supply-chain-evolution/#tour/open) | [对照三种开放范围](https://binary-1024.github.io/supply-chain-evolution/#compare/license) |
+| 适配器没变能否沿用评测 | [模型谱系](https://binary-1024.github.io/supply-chain-evolution/#tour/lineage) | [换掉底座](https://binary-1024.github.io/supply-chain-evolution/#case/model) |
+| 哪些外部内容能作为行动依据 | [工具与授权](https://binary-1024.github.io/supply-chain-evolution/#tour/toolchain) | [改变检索材料的时效](https://binary-1024.github.io/supply-chain-evolution/#case/rag) |
+| 安装一个技能和委托一次任务有什么区别 | [技能与委托](https://binary-1024.github.io/supply-chain-evolution/#tour/handoff) | [技能目录](https://binary-1024.github.io/supply-chain-evolution/#case/skill)或[关单回执](https://binary-1024.github.io/supply-chain-evolution/#case/handoff) |
+
+案例为虚构情境。每题只判断题设的三项条件，任一项冲突时暂停采纳，缺少依据时保留待核，全部满足才通过。计算在浏览器中完成。复制案例链接会保留所选条件。
+
+## 查证与引用
+
+选材截至 **2026 年 12 月 29 日**。1955 年指 SHARE 用户组织的起点。早期数据仓库与权限原则按技术前史编入相应领域。各时期的取样密度不同，空白表示本册未收录。前后出现、并列展示或交叉引用均不足以推断直接因果。
+
+每篇分列史实、教学举例、证据边界与出处。[312 份资料](https://binary-1024.github.io/supply-chain-evolution/#sources)涵盖原始论文、规范、发布记录、当事人回忆和机构披露。日期按原始材料支持的粒度记录。论文、公告、事件发生和规范生效可能相隔多年。项目文档与调查范围也会更新，核对时请留意版本与发布方。
+
+按 `/`、`⌘ K` 或 `Ctrl K` 搜索，例如 `DeepSeek R1`、`MCP` 或 `#025`。篇目窗口中用左右方向键翻篇，按 `Esc` 返回。引用时建议保留[节点固定地址](https://binary-1024.github.io/supply-chain-evolution/#node/deepseek-r1)、原始资料和版本日期。
+
+## 离线阅读与维护
+
+- [完整资料包](https://binary-1024.github.io/supply-chain-evolution/downloads/supply-chain-atlas.zip)解压后打开 `index.html`。图谱、手册、案例和图册均可断网阅读。[单文件版](downloads/atlas.html)内含交互图谱，独立手册与下载入口指向在线地址。外部原文与跨册跳转需要联网。
+- [195 页图册](output/pdf/supply-chain-atlas.pdf)有分级书签、目录和引用互跳。第 4 页为年表，第 11 页起读正文，第 143 页起看事件，第 165 页起做案例，第 173 页起查出处。
+- [文字版](downloads/atlas.md)、[年代大纲](downloads/timeline.opml)、[专题大纲](downloads/topics.opml)和 [JSON](data/atlas.json)使用同一组编号。OPML 的条目备注保留史实、举例和来源。
+- 本地预览可运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 [本地首页](http://127.0.0.1:8000/)。运行 `python3 scripts/check.py` 核对数据与生成文件。更多步骤见[维护与校验](CONTRIBUTING.md)。
+
+[提交勘误](https://github.com/binary-1024/supply-chain-evolution/issues/new)时，请附篇名、具体表述、建议改法和可核对的公开材料。字体子集采用 [Newsreader](assets/fonts/newsreader-OFL.txt)、[Noto Serif SC](assets/fonts/notoserifsc-OFL.txt) 和 [Noto Sans SC](assets/fonts/notosanssc-OFL.txt)，遵循 SIL Open Font License 1.1。

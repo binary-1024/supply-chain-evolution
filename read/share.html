@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>共享与许可 · 软件供应链安全演进史</title>
+  <meta name="description" content="拿到源码，能把它交给谁？ 一卷磁带能从一间机房寄往另一间机房，收件人却未必有权再寄出去。早期用户组织解决了知识交流，软件许可逐步写清复制、修改、再分发的条件。读这段历史，先看收到的是哪一份，再看条款允许对它做什么。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/share.html">
+  <meta property="og:title" content="共享与许可 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="拿到源码，能把它交给谁？ 一卷磁带能从一间机房寄往另一间机房，收件人却未必有权再寄出去。早期用户组织解决了知识交流，软件许可逐步写清复制、修改、再分发的条件。读这段历史，先看收到的是哪一份，再看条款允许对它做什么。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/share.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/share">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="origins">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>01　共享与许可</h2><ol>
+<li><a href="#node-share"><time>1955</time>SHARE 用户组织</a></li>
+<li><a href="#node-unix"><time>1969</time>Unix 从实验室走向大学</a></li>
+<li><a href="#node-bsd"><time>1977</time>伯克利整理软件磁带</a></li>
+<li><a href="#node-gnu"><time>1983</time>GNU 的公开招募</a></li>
+<li><a href="#node-gpl"><time>1989</time>GNU GPL 第一版</a></li>
+<li><a href="#node-net1"><time>1989</time>BSD Networking Release 1</a></li>
+<li><a href="#node-linux"><time>1991</time>Linux 0.01 的分发条件</a></li>
+<li><a href="#node-dfsg"><time>1997</time>Debian 社会契约与 DFSG</a></li>
+<li><a href="#node-osi"><time>1998</time>“开源”名称与定义</a></li>
+<li><a href="#node-apache-license"><time>2004</time>Apache License 2.0</a></li>
+<li><a href="#node-gpl3"><time>2007</time>GPL 第三版与设备里的软件</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 01 章</div>
+<h1>共享与许可</h1><p>拿到源码，能把它交给谁？</p></header>
+<p>一卷磁带能从一间机房寄往另一间机房，收件人却未必有权再寄出去。早期用户组织解决了知识交流，软件许可逐步写清复制、修改、再分发的条件。读这段历史，先看收到的是哪一份，再看条款允许对它做什么。</p>
+<details class="in-page"><summary>本章目录 · 11 篇</summary><ol>
+<li><a href="#node-share"><time>1955</time>SHARE 用户组织</a></li>
+<li><a href="#node-unix"><time>1969</time>Unix 从实验室走向大学</a></li>
+<li><a href="#node-bsd"><time>1977</time>伯克利整理软件磁带</a></li>
+<li><a href="#node-gnu"><time>1983.09.27</time>GNU 的公开招募</a></li>
+<li><a href="#node-gpl"><time>1989.02</time>GNU GPL 第一版</a></li>
+<li><a href="#node-net1"><time>1989.06</time>BSD Networking Release 1</a></li>
+<li><a href="#node-linux"><time>1991</time>Linux 0.01 的分发条件</a></li>
+<li><a href="#node-dfsg"><time>1997.07.05</time>Debian 社会契约与 DFSG</a></li>
+<li><a href="#node-osi"><time>1998.02.03</time>“开源”名称与定义</a></li>
+<li><a href="#node-apache-license"><time>2004.01</time>Apache License 2.0</a></li>
+<li><a href="#node-gpl3"><time>2007.06.29</time>GPL 第三版与设备里的软件</a></li>
+</ol></details>
+<section class="passage" id="node-share" tabindex="-1">
+<div class="passage-top"><time datetime="1955">1955</time>实践<a href="#node-share" aria-label="定位到SHARE 用户组织">本节链接</a></div>
+<h2>SHARE 用户组织</h2><p class="asking">厂商手册没写的经验，能从哪里得到？</p><p>1955 年，IBM 计算机用户组成 SHARE。使用同类机器的机构交换技术细节，彼此甚至可能是商业对手。供应关系由此多了一条横向联系，用户也能成为其他用户的知识来源。</p>
+<h3>举个例子</h3><p>两家机构都要把同一种设备接进机房。第二家拿到第一家的处理笔记后，仍要确认设备型号、配置和笔记的修改日期。</p>
+<div class="note-box"><b>证据边界</b><p>这里记录的是用户协作的前史。一次经验交流不能证明程序已经公开，更不能据此授予再分发权。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[001]</span><a href="https://www.share.org/About/History" target="_blank" rel="noopener noreferrer">SHARE · History of SHARE ↗</a></li>
+<li><span>[002]</span><a href="https://www.computerhistory.org/timeline/1955/" target="_blank" rel="noopener noreferrer">计算机历史博物馆 · First meeting of IBM users group SHARE · 1955 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/share">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-unix" tabindex="-1">
+<div class="passage-top"><time datetime="1969">1969</time>实践<a href="#node-unix" aria-label="定位到Unix 从实验室走向大学">本节链接</a></div>
+<h2>Unix 从实验室走向大学</h2><p class="asking">大学收到的系统，怎样成为下一代软件的起点？</p><p>计算机历史博物馆把 Unix 的早期开发记在 1969 年。McKusick 回忆，伯克利在 1974 年 1 月收到第四版磁带，随后围绕这个系统开展教学、修改与工具开发。接收方逐渐也成了贡献者。</p>
+<h3>举个例子</h3><p>把一套本地维护的工具交给另一所大学时，既要说明自己增加的部分，也要写清对方需要先取得哪一版系统，哪些材料可以随包分发。</p>
+<div class="note-box"><b>证据边界</b><p>起点是 Unix 的早期开发。磁带的跨机构流动早于“开源”这一名称，不宜据此认定当时的全部源码享有今天的开源许可。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[051]</span><a href="https://www.computerhistory.org/timeline/1969/" target="_blank" rel="noopener noreferrer">计算机历史博物馆 · Thompson and Ritchie develop UNIX · 1969 ↗</a></li>
+<li><span>[003]</span><a href="https://www.oreilly.com/openbook/opensources/book/kirkmck.html" target="_blank" rel="noopener noreferrer">M. K. McKusick · Twenty Years of Berkeley Unix · From AT&amp;T-Owned to Freely Redistributable ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/unix">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-bsd" tabindex="-1">
+<div class="passage-top"><time datetime="1977">1977</time>实践<a href="#node-bsd" aria-label="定位到伯克利整理软件磁带">本节链接</a></div>
+<h2>伯克利整理软件磁带</h2><p class="asking">散落在不同人手里的工具，谁来配成一套？</p><p>据 McKusick 回忆，1977 年初 Bill Joy 把 Pascal 系统与编辑器 ex 等整理为 Berkeley Software Distribution，并亲自处理最初的磁带。选择哪些程序一起交付，已经是一项独立工作。</p>
+<h3>举个例子</h3><p>实验室留下了一卷标着 BSD 的磁带。要重建其中的开发环境，需要知道收录的工具版本和当时依赖的 Unix 环境。</p>
+<div class="note-box"><b>证据边界</b><p>年份取回忆录所述的整理时间。早期磁带依赖已有系统，后来的自由再分发条件不能倒推到这一批软件。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[003]</span><a href="https://www.oreilly.com/openbook/opensources/book/kirkmck.html" target="_blank" rel="noopener noreferrer">M. K. McKusick · Twenty Years of Berkeley Unix · From AT&amp;T-Owned to Freely Redistributable ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/bsd">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-gnu" tabindex="-1">
+<div class="passage-top"><time datetime="1983-09-27">1983.09.27</time>发布<a href="#node-gnu" aria-label="定位到GNU 的公开招募">本节链接</a></div>
+<h2>GNU 的公开招募</h2><p class="asking">分散的贡献怎样组成一套完整系统？</p><p>GNU 最初的公告提出编写一套兼容 Unix 的自由系统，列出了编译器、编辑器、内核等工作，并邀请贡献程序、设备和时间。共同交付的目标把不同作者的工具联系起来。</p>
+<h3>举个例子</h3><p>一位作者贡献编辑器，另一位作者维护编译器。发行时要把两份来源、各自的变更和它们的组合方式写清。</p>
+<div class="note-box"><b>证据边界</b><p>这是项目计划的公布日期。公告自己也提醒，实际启动时间和后来采用的具体做法与原计划有所不同。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[004]</span><a href="https://www.gnu.org/gnu/initial-announcement.html" target="_blank" rel="noopener noreferrer">R. Stallman · Initial Announcement of the GNU Project ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/gnu">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-gpl" tabindex="-1">
+<div class="passage-top"><time datetime="1989-02">1989.02</time>规范<a href="#node-gpl" aria-label="定位到GNU GPL 第一版">本节链接</a></div>
+<h2>GNU GPL 第一版</h2><p class="asking">交付可执行文件时，收件人如何取得源码？</p><p>GPL 第一版把复制、修改和分发写进通用许可证。第 3 条列出了分发目标码或可执行形式时提供相应源码的几条路径，其中包括在规定条件下提供书面要约。</p>
+<h3>举个例子</h3><p>保留安装光盘时，同时登记对应源码包和交付方式。网页上最新的一份源码可能已经与光盘中的二进制文件相差数个版本。</p>
+<div class="note-box"><b>证据边界</b><p>许可约定了分发条件。要验证给出的源码能否构建出这份二进制文件，还需要构建信息与复核。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[005]</span><a href="https://www.gnu.org/licenses/old-licenses/gpl-1.0.html" target="_blank" rel="noopener noreferrer">FSF · GNU General Public License · version 1 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/gpl">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-net1" tabindex="-1">
+<div class="passage-top"><time datetime="1989-06">1989.06</time>发布<a href="#node-net1" aria-label="定位到BSD Networking Release 1">本节链接</a></div>
+<h2>BSD Networking Release 1</h2><p class="asking">一个操作系统里，哪部分能单独送出去？</p><p>伯克利把自己开发的网络代码与配套工具单独整理，发布 Networking Release 1。McKusick 将它记为伯克利首批可自由再分发的 BSD 代码，接收者可以在保留规定声明的条件下继续分发。</p>
+<h3>举个例子</h3><p>厂商只选用网络工具，就为这批文件单列来源和许可，再查产品其余部分的条件。整机名称不足以代替文件清单。</p>
+<div class="note-box"><b>证据边界</b><p>范围限于这批可分发代码。同期完整 Unix 系统中的其他代码可能受不同约束。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[003]</span><a href="https://www.oreilly.com/openbook/opensources/book/kirkmck.html" target="_blank" rel="noopener noreferrer">M. K. McKusick · Twenty Years of Berkeley Unix · From AT&amp;T-Owned to Freely Redistributable ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/net1">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-linux" tabindex="-1">
+<div class="passage-top"><time datetime="1991">1991</time>发布<a href="#node-linux" aria-label="定位到Linux 0.01 的分发条件">本节链接</a></div>
+<h2>Linux 0.01 的分发条件</h2><p class="asking">为什么要保存项目早期的许可文本？</p><p>Linux 0.01 的发布说明允许有条件再分发，同时禁止收费，连手续费也包括在内。到了 0.12，发布说明提出取消收费限制，改向 GNU copyleft。只看今天的项目首页就会漏掉这段变化。</p>
+<h3>举个例子</h3><p>档案里有两张同名内核磁盘。给每张磁盘分别登记版本、随附说明和分发时间，才能解释两份许可记录为什么不同。</p>
+<div class="note-box"><b>证据边界</b><p>时间定位在 0.01 的说明。0.12 文件用于对读后续提议，不能据此统一判定每个历史文件的许可。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[006]</span><a href="https://www.kernel.org/pub/linux/kernel/Historic/old-versions/RELNOTES-0.01" target="_blank" rel="noopener noreferrer">Linux · Notes for Linux release 0.01 · Copyrights ↗</a></li>
+<li><span>[007]</span><a href="https://www.kernel.org/pub/linux/kernel/Historic/old-versions/RELNOTES-0.12" target="_blank" rel="noopener noreferrer">Linux · Release notes for Linux v0.12 · Copyright ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/linux">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-dfsg" tabindex="-1">
+<div class="passage-top"><time datetime="1997-07-05">1997.07.05</time>规范<a href="#node-dfsg" aria-label="定位到Debian 社会契约与 DFSG">本节链接</a></div>
+<h2>Debian 社会契约与 DFSG</h2><p class="asking">一个发行版如何决定哪些软件可以收入主仓库？</p><p>Debian 社会契约 1.0 同时列出对用户的承诺和自由软件指导方针。自由再分发、源码、派生作品等条款为不同维护者提供了共同的分类依据，项目还承诺公开问题记录。</p>
+<h3>举个例子</h3><p>两个包都能免费下载。一个允许修改后再分发，另一个限制用途。维护者据此复核它们在发行版中的归类。</p>
+<div class="note-box"><b>证据边界</b><p>这份历史版本用来解释当时的准入思路。今天实际收包还要查看现行政策和具体许可。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[011]</span><a href="https://www.debian.org/social_contract.1.0" target="_blank" rel="noopener noreferrer">Debian · Debian Social Contract 1.0 · Debian Free Software Guidelines ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/dfsg">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-osi" tabindex="-1">
+<div class="passage-top"><time datetime="1998-02-03">1998.02.03</time>实践<a href="#node-osi" aria-label="定位到“开源”名称与定义">本节链接</a></div>
+<h2>“开源”名称与定义</h2><p class="asking">公开一个仓库，为什么还要读许可证？</p><p>OSI 记载，1998 年 2 月的讨论提出了 open source 这一名称。开源定义从 Debian 指导方针发展而来，把源码可得、允许派生、不得歧视使用领域等条件用于判断软件许可。</p>
+<h3>举个例子</h3><p>一个项目公布了全部代码，却只允许大学课堂使用。可以浏览代码这一点，并不能满足开放源代码定义中的使用领域要求。</p>
+<div class="note-box"><b>证据边界</b><p>这里的日期标记名称讨论。软件开源定义与后来针对 AI 系统的定义，各自有明确的判断对象。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[012]</span><a href="https://opensource.org/history" target="_blank" rel="noopener noreferrer">OSI · History of the Open Source Initiative ↗</a></li>
+<li><span>[013]</span><a href="https://opensource.org/osd" target="_blank" rel="noopener noreferrer">OSI · The Open Source Definition ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/osi">在图谱中打开 ↗</a>
+<a href="../index.html#tour/open">路线 · 开放材料 ↗</a>
+<a href="../index.html#compare/license">对照 · 开放范围 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/open">人工智能演进图谱 · 开放权重与开源定义 ↗</a></div>
+</section>
+<section class="passage" id="node-apache-license" tabindex="-1">
+<div class="passage-top"><time datetime="2004-01">2004.01</time>规范<a href="#node-apache-license" aria-label="定位到Apache License 2.0">本节链接</a></div>
+<h2>Apache License 2.0</h2><p class="asking">复制了几段代码，还要带走哪些说明？</p><p>Apache 2.0 分列版权与专利许可。第 4 条说明再分发时如何交付许可证、标注改动、保留相关声明，以及原作带有 NOTICE 时如何处理需要保留的署名信息。</p>
+<h3>举个例子</h3><p>团队把一个库并进产品。打包脚本除了复制库文件，也保留适用的声明，并给改动过的文件加上显著说明。</p>
+<div class="note-box"><b>证据边界</b><p>这里讨论的是许可证中列明的条件。产品是否符合全部义务，还要结合具体文件、修改和分发方式判断。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[015]</span><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache · Apache License 2.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/apache-license">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-gpl3" tabindex="-1">
+<div class="passage-top"><time datetime="2007-06-29">2007.06.29</time>规范<a href="#node-gpl3" aria-label="定位到GPL 第三版与设备里的软件">本节链接</a></div>
+<h2>GPL 第三版与设备里的软件</h2><p class="asking">带着程序交付一台设备，还要给使用者留下什么？</p><p>GPLv3 第六节讨论以目标代码形式交付作品。对符合条文定义的用户产品，在特定交付情形下，除相应源码外还要求提供安装信息，使接收者能安装、运行修改后的版本。</p>
+<h3>举个例子</h3><p>采购一台带固件的家用设备，验收时把固件版本、适用许可、源码取得方式与安装条件分列。即使程序能从网站下载，也要核实它是否对应这批设备。</p>
+<div class="note-box"><b>证据边界</b><p>条款对用户产品、交付方式和能否安装修改版都有条件与例外。不能把这一要求套到所有硬件或所有开源许可上。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[284]</span><a href="https://opensource.org/license/gpl-3-0" target="_blank" rel="noopener noreferrer">Open Source Initiative · GNU General Public License version 3 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/gpl3">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>沿着 BSD 与 GNU 两条路往回读。它们都让协作成为可能，对交付修改版的要求却各有安排。今天核查开放模型也要逐项读代码、权重和数据的条款。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="index.html">←　手册目录</a>
+<a class="arrow-link" href="maintain.html">社区与维护权　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

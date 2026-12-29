@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>清单与响应 · 软件供应链安全演进史</title>
+  <meta name="description" content="清单里出现一个名字，产品就受影响吗？ 成分清单描述装了什么，公共编号帮助多方对齐同一个问题，产品状态声明还要解释问题是否适用于特定交付物。把三件事接在一起，才知道下一通电话应该打给谁。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/inventory.html">
+  <meta property="og:title" content="清单与响应 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="清单里出现一个名字，产品就受影响吗？ 成分清单描述装了什么，公共编号帮助多方对齐同一个问题，产品状态声明还要解释问题是否适用于特定交付物。把三件事接在一起，才知道下一通电话应该打给谁。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/inventory.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/inventory">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="delivery">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>07　清单与响应</h2><ol>
+<li><a href="#node-first"><time>1990</time>FIRST 连接响应团队</a></li>
+<li><a href="#node-cve"><time>1999</time>CVE 公开列表</a></li>
+<li><a href="#node-cpe"><time>2011</time>CPE 2.3 描述产品类</a></li>
+<li><a href="#node-spdx"><time>2011</time>SPDX 1.0 描述软件包</a></li>
+<li><a href="#node-sca"><time>2013</time>Dependency-Check 与成分识别</a></li>
+<li><a href="#node-dependency-graph"><time>2017</time>依赖图接上安全提醒</a></li>
+<li><a href="#node-cyclonedx"><time>2018</time>CycloneDX 1.0</a></li>
+<li><a href="#node-sbom"><time>2019</time>多方协商 SBOM 的共同内容</a></li>
+<li><a href="#node-osv"><time>2021</time>OSV 连接提交与发行版本</a></li>
+<li><a href="#node-sbom-min"><time>2021</time>美国商务部公布 SBOM 最小要素</a></li>
+<li><a href="#node-vex"><time>2021</time>VEX 记录产品影响状态</a></li>
+<li><a href="#node-log4j"><time>2021</time>Log4j 的组件边界</a></li>
+<li><a href="#node-csaf"><time>2022</time>CSAF 2.0 的产品状态</a></li>
+<li><a href="#node-cdx-ecma"><time>2024</time>CycloneDX 成为 ECMA-424</a></li>
+<li><a href="#node-swhid"><time>2025</time>为源码对象保留持久标识</a></li>
+<li><a href="#node-purl"><time>2025</time>Package URL 成为 ECMA-427</a></li>
+<li><a href="#node-malware-advisory"><time>2026</time>恶意包通报扩展到多个生态</a></li>
+<li><a href="#node-purl-2"><time>2026</time>ECMA-427 第二版与类型定义</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 07 章</div>
+<h1>清单与响应</h1><p>清单里出现一个名字，产品就受影响吗？</p></header>
+<p>成分清单描述装了什么，公共编号帮助多方对齐同一个问题，产品状态声明还要解释问题是否适用于特定交付物。把三件事接在一起，才知道下一通电话应该打给谁。</p>
+<details class="in-page"><summary>本章目录 · 18 篇</summary><ol>
+<li><a href="#node-first"><time>1990</time>FIRST 连接响应团队</a></li>
+<li><a href="#node-cve"><time>1999.09</time>CVE 公开列表</a></li>
+<li><a href="#node-cpe"><time>2011.08</time>CPE 2.3 描述产品类</a></li>
+<li><a href="#node-spdx"><time>2011.08</time>SPDX 1.0 描述软件包</a></li>
+<li><a href="#node-sca"><time>2013.08</time>Dependency-Check 与成分识别</a></li>
+<li><a href="#node-dependency-graph"><time>2017.11.16</time>依赖图接上安全提醒</a></li>
+<li><a href="#node-cyclonedx"><time>2018.03</time>CycloneDX 1.0</a></li>
+<li><a href="#node-sbom"><time>2019.11.12</time>多方协商 SBOM 的共同内容</a></li>
+<li><a href="#node-osv"><time>2021.02.05</time>OSV 连接提交与发行版本</a></li>
+<li><a href="#node-sbom-min"><time>2021.07.12</time>美国商务部公布 SBOM 最小要素</a></li>
+<li><a href="#node-vex"><time>2021.09.27</time>VEX 记录产品影响状态</a></li>
+<li><a href="#node-log4j"><time>2021.12.10</time>Log4j 的组件边界</a></li>
+<li><a href="#node-csaf"><time>2022.11.18</time>CSAF 2.0 的产品状态</a></li>
+<li><a href="#node-cdx-ecma"><time>2024.06</time>CycloneDX 成为 ECMA-424</a></li>
+<li><a href="#node-swhid"><time>2025.04.23</time>为源码对象保留持久标识</a></li>
+<li><a href="#node-purl"><time>2025.12</time>Package URL 成为 ECMA-427</a></li>
+<li><a href="#node-malware-advisory"><time>2026.08.06</time>恶意包通报扩展到多个生态</a></li>
+<li><a href="#node-purl-2"><time>2026.12</time>ECMA-427 第二版与类型定义</a></li>
+</ol></details>
+<section class="passage" id="node-first" tabindex="-1">
+<div class="passage-top"><time datetime="1990">1990</time>实践<a href="#node-first" aria-label="定位到FIRST 连接响应团队">本节链接</a></div>
+<h2>FIRST 连接响应团队</h2><p class="asking">一个问题牵涉多家机构，谁来协调消息？</p><p>FIRST 回顾了 1988 年互联网蠕虫事件后响应团队之间的信息协调难题。1990 年论坛成立，为不同组织的事件响应和安全团队提供合作渠道。</p>
+<h3>举个例子</h3><p>一个库由大学维护，厂商把它装进设备，多家医院又在使用设备。三方要交换的内容分别涉及修补、产品适用性和实际部署。</p>
+<div class="note-box"><b>证据边界</b><p>这一节点记录的是协调机制的形成。参加协作网络并不自动意味着某项修补已经交到所有使用者手里。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[095]</span><a href="https://www.first.org/about/history" target="_blank" rel="noopener noreferrer">FIRST · FIRST History ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/first">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-cve" tabindex="-1">
+<div class="passage-top"><time datetime="1999-09">1999.09</time>发布<a href="#node-cve" aria-label="定位到CVE 公开列表">本节链接</a></div>
+<h2>CVE 公开列表</h2><p class="asking">同一问题被几家机构报告，应算几次？</p><p>CVE 项目历史记载，列表于 1999 年 9 月向公众推出。共同标识让不同描述与数据库有了可对齐的引用，减少只靠标题猜测是否为同一问题的需要。</p>
+<h3>举个例子</h3><p>两家供应商分别给出设备公告。它们引用同一个 CVE，可以把技术问题放在一起追踪，同时保留两套产品版本和修补进度。</p>
+<div class="note-box"><b>证据边界</b><p>CVE 标识用于指代问题。严重程度、组件身份、装机数量和具体用户是否受影响，都需要额外信息。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[096]</span><a href="https://github.com/CVEProject/cve-website/blob/main/src/views/About/History.vue" target="_blank" rel="noopener noreferrer">CVE Program · History of the CVE Program · 官网历史页原文 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/cve">在图谱中打开 ↗</a>
+<a href="../index.html#tour/impact">路线 · 产品影响 ↗</a>
+<a href="../index.html#compare/naming">对照 · 身份标识 ↗</a>
+<a href="../index.html#case/inventory">案例 · 成分清单 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-cpe" tabindex="-1">
+<div class="passage-top"><time datetime="2011-08">2011.08</time>规范<a href="#node-cpe" aria-label="定位到CPE 2.3 描述产品类">本节链接</a></div>
+<h2>CPE 2.3 描述产品类</h2><p class="asking">清单里把厂商、产品和版本连成一个名字，有什么代价？</p><p>NISTIR 7695 描述 CPE 2.3 的名称逻辑结构与机器编码，用属性表达 IT 产品类。厂商、产品和版本等属性可以用于一致地交换标识。</p>
+<h3>举个例子</h3><p>一套桌面产品内部包含十几个包。资产目录中的产品名称能帮助找到这套产品，却不能直接指出其中每个库的生态坐标。</p>
+<div class="note-box"><b>证据边界</b><p>产品与包的粒度可能不同。名称相近只能提供候选关系，映射须有独立的产品与组件身份证据，不能靠共有问题反推。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[097]</span><a href="https://csrc.nist.gov/pubs/ir/7695/final" target="_blank" rel="noopener noreferrer">NIST · IR 7695 · Common Platform Enumeration Naming Specification 2.3 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/cpe">在图谱中打开 ↗</a>
+<a href="../index.html#compare/naming">对照 · 身份标识 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-spdx" tabindex="-1">
+<div class="passage-top"><time datetime="2011-08">2011.08</time>规范<a href="#node-spdx" aria-label="定位到SPDX 1.0 描述软件包">本节链接</a></div>
+<h2>SPDX 1.0 描述软件包</h2><p class="asking">交付一堆软件时，怎样把许可信息一并传下去？</p><p>SPDX 项目在 2011 年 8 月发布 1.0，最初以软件包描述为中心。2015 年的 2.0 扩展到多个包、包与文件之间的关系及注释，后来继续发展为多种信息的交换格式。</p>
+<h3>举个例子</h3><p>发行商从两个供应者购买组件。统一记录包名、版本和许可，再写明哪份文件属于哪个包，下一家集成商就能沿记录复核。</p>
+<div class="note-box"><b>证据边界</b><p>字段可以交换，并不意味着字段内容已经核实。声明许可与逐文件分析所得结论可能不同，应保留各自依据。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[100]</span><a href="https://spdx.dev/about/overview/" target="_blank" rel="noopener noreferrer">SPDX · SPDX continuously improves · 版本沿革 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/spdx">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-sca" tabindex="-1">
+<div class="passage-top"><time datetime="2013-08">2013.08</time>实践<a href="#node-sca" aria-label="定位到Dependency-Check 与成分识别">本节链接</a></div>
+<h2>Dependency-Check 与成分识别</h2><p class="asking">只有一个二进制包，怎么知道它从哪来？</p><p>Maven Central 留有 2013 年 8 月的 Dependency-Check Core 1.0.0 记录。项目的机制说明把从文件收集的线索分成厂商、产品和版本等证据，用于推断可能的组件身份。</p>
+<h3>举个例子</h3><p>文件被重命名后，仍可查看随附清单和构建元数据。若两个线索指向不同项目，先查原始坐标和上游发布记录，再决定如何归类。</p>
+<div class="note-box"><b>证据边界</b><p>时间取仓库记录，机制取项目文档。自动识别可能误配或漏认，尤其要留意重新打包、分叉和多个项目共享的通用名称。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[098]</span><a href="https://repo.maven.apache.org/maven2/org/owasp/dependency-check-core/" target="_blank" rel="noopener noreferrer">Maven Central · OWASP dependency-check-core · 发行目录 ↗</a></li>
+<li><span>[099]</span><a href="https://jeremylong.github.io/DependencyCheck/general/internals.html" target="_blank" rel="noopener noreferrer">OWASP · How does Dependency-Check work? ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sca">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-dependency-graph" tabindex="-1">
+<div class="passage-top"><time datetime="2017-11-16">2017.11.16</time>发布<a href="#node-dependency-graph" aria-label="定位到依赖图接上安全提醒">本节链接</a></div>
+<h2>依赖图接上安全提醒</h2><p class="asking">知道某个库有问题，怎样找到需要看消息的人？</p><p>GitHub 在依赖图基础上推出安全提醒。平台从支持的项目文件建立依赖关系，结合公开问题记录通知相关仓库。最初的公告明确列出当时可支持的生态。</p>
+<h3>举个例子</h3><p>一个公共库发出更新通知。维护三个服务的团队可先查看哪些仓库声明了依赖，再查这些服务是否已部署，以及哪个版本进入生产环境。</p>
+<div class="note-box"><b>证据边界</b><p>仓库所见的图可能缺少动态下载、手工复制和镜像中的文件。告警是查证入口，无法直接充当产品现场结论。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[101]</span><a href="https://github.blog/news-insights/product-news/introducing-security-alerts-on-github/" target="_blank" rel="noopener noreferrer">GitHub · Introducing security alerts on GitHub ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/dependency-graph">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-cyclonedx" tabindex="-1">
+<div class="passage-top"><time datetime="2018-03">2018.03</time>规范<a href="#node-cyclonedx" aria-label="定位到CycloneDX 1.0">本节链接</a></div>
+<h2>CycloneDX 1.0</h2><p class="asking">安全团队拿到一份软件，怎样连续追踪它的构成？</p><p>CycloneDX 的历史记录把 1.0 定位在 2018 年 3 月，以面向安全的物料描述为起点。2019 年的 1.1 进一步加入谱系支持，可记录派生以及相关修改。</p>
+<h3>举个例子</h3><p>原版库被设备厂商维护成一个分支。单列原项目与本地派生版，再保留两者的关系，读者才知道同名条目为何有不同修补状态。</p>
+<div class="note-box"><b>证据边界</b><p>这里区分初版目标和后续扩展。使用清单前应核对实际规范版本、字段覆盖以及清单针对的那次交付。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[102]</span><a href="https://cyclonedx.org/about/history/" target="_blank" rel="noopener noreferrer">OWASP · CycloneDX History ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/cyclonedx">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-sbom" tabindex="-1">
+<div class="passage-top"><time datetime="2019-11-12">2019.11.12</time>实践<a href="#node-sbom" aria-label="定位到多方协商 SBOM 的共同内容">本节链接</a></div>
+<h2>多方协商 SBOM 的共同内容</h2><p class="asking">两个供应商各交一张表，集成商怎样把它们拼起来？</p><p>NTIA 多方工作组把软件组件透明度整理为共同框架，讨论基本字段、组件关系、标识和已有格式。成分表需要说明组件之间怎样嵌套，而非只罗列名称。</p>
+<h3>举个例子</h3><p>设备由网关与管理端组成，两边都使用同一库的不同版本。若只留下去重后的名称，响应人员无法判断需要升级哪一端。</p>
+<div class="note-box"><b>证据边界</b><p>这是跨组织交换的框架讨论。可用程度还依赖上游交付深度、标识一致性以及未知部分是否被明确标出。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[103]</span><a href="https://www.ntia.gov/sites/default/files/publications/framingsbom_20191112_0.pdf" target="_blank" rel="noopener noreferrer">NTIA · Framing Software Component Transparency · Establishing a Common SBOM ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sbom">在图谱中打开 ↗</a>
+<a href="../index.html#tour/impact">路线 · 产品影响 ↗</a>
+<a href="../index.html#compare/manifests">对照 · 安装记录 ↗</a>
+<a href="../index.html#case/inventory">案例 · 成分清单 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-osv" tabindex="-1">
+<div class="passage-top"><time datetime="2021-02-05">2021.02.05</time>发布<a href="#node-osv" aria-label="定位到OSV 连接提交与发行版本">本节链接</a></div>
+<h2>OSV 连接提交与发行版本</h2><p class="asking">上游修的是一次提交，用户装的却是一个包，怎么对应？</p><p>Google 发布 OSV，希望更精确地表达问题何时引入、何时修复。后续通用格式能分别表示 Git 提交区间、包生态中的版本范围和具体版本列表。</p>
+<h3>举个例子</h3><p>修补已进入主分支，稳定分支还在维护旧版。把各分支的发布点与修补记录分开核对，才能判断哪个安装包已包含改动。</p>
+<div class="note-box"><b>证据边界</b><p>提交拓扑和版本序号是两种排序依据。分叉或回移补丁可能打破简单的版本比较，缺失的关联仍需核实。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[104]</span><a href="https://security.googleblog.com/2021/02/launching-osv-better-vulnerability.html" target="_blank" rel="noopener noreferrer">Google · Launching OSV · Better vulnerability triage for open source ↗</a></li>
+<li><span>[105]</span><a href="https://ossf.github.io/osv-schema/" target="_blank" rel="noopener noreferrer">OpenSSF · Open Source Vulnerability schema ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/osv">在图谱中打开 ↗</a>
+<a href="../index.html#compare/response">对照 · 产品状态 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-sbom-min" tabindex="-1">
+<div class="passage-top"><time datetime="2021-07-12">2021.07.12</time>政策<a href="#node-sbom-min" aria-label="定位到美国商务部公布 SBOM 最小要素">本节链接</a></div>
+<h2>美国商务部公布 SBOM 最小要素</h2><p class="asking">“没有下游依赖”和“没查到下游依赖”怎么区分？</p><p>NTIA 报告把最小要素分为数据字段、自动化支持和实践流程三类。其中除了供应商、名称、版本与依赖关系，还讨论深度、频率和已知的未知项。</p>
+<h3>举个例子</h3><p>供应商交了一张只覆盖直接依赖的表。对第二层标为未提供，接收者就知道应该继续索取材料，而非把第一层误当成所有叶节点。</p>
+<div class="note-box"><b>证据边界</b><p>这是 2021 年报告的口径。它提供交换起点，不能替代现行合同、特定行业规范或对文件完整性的核验。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[106]</span><a href="https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom" target="_blank" rel="noopener noreferrer">NTIA · The Minimum Elements for an SBOM · 发布说明 ↗</a></li>
+<li><span>[107]</span><a href="https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf" target="_blank" rel="noopener noreferrer">NTIA · The Minimum Elements for a Software Bill of Materials ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sbom-min">在图谱中打开 ↗</a>
+<a href="../index.html#compare/response">对照 · 产品状态 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-vex" tabindex="-1">
+<div class="passage-top"><time datetime="2021-09-27">2021.09.27</time>规范<a href="#node-vex" aria-label="定位到VEX 记录产品影响状态">本节链接</a></div>
+<h2>VEX 记录产品影响状态</h2><p class="asking">产品含有某个组件，为什么供应商还要再写一份声明？</p><p>NTIA 的 VEX 概览讨论如何说明某个产品是否受组件中的特定问题影响，以及必要时应采取什么行动。产品标识、问题标识和状态一起限定结论。</p>
+<h3>举个例子</h3><p>桌面版和服务器版共用组件。供应商只对桌面版给出带理由的“不受影响”声明。服务器版在获得独立材料前仍要保留待查状态。</p>
+<div class="note-box"><b>证据边界</b><p>声明的适用范围取决于产品、版本、配置、发布主体和时间。把一个状态复制给整个产品家族，会丢失关键限定。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[108]</span><a href="https://www.ntia.gov/files/ntia/publications/vex_one-page_summary.pdf" target="_blank" rel="noopener noreferrer">NTIA · Vulnerability-Exploitability eXchange · An Overview ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/vex">在图谱中打开 ↗</a>
+<a href="../index.html#tour/impact">路线 · 产品影响 ↗</a>
+<a href="../index.html#compare/response">对照 · 产品状态 ↗</a>
+<a href="../index.html#case/inventory">案例 · 成分清单 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-log4j" tabindex="-1">
+<div class="passage-top"><time datetime="2021-12-10">2021.12.10</time>事件<a href="#node-log4j" aria-label="定位到Log4j 的组件边界">本节链接</a></div>
+<h2>Log4j 的组件边界</h2><p class="asking">清单里写着 Log4j，就可以判定产品受影响吗？</p><p>针对 CVE-2021-44228，Apache 在公告中明确区分 log4j-core 和 log4j-api。仅使用 API 包且不含 Core 包的应用不受这一问题影响。模糊的项目名称不足以完成判断。</p>
+<h3>举个例子</h3><p>甲清单只有一行“Log4j”，乙记录了 API 包并核实部署制品不含 Core。甲还要补查构成，乙才具备引用公告中这一排除条件的材料。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 GitHub 公告记录。结论仅针对指定问题，还需留意嵌套、重新打包和实际运行版本，不能扩展到所有 Log4j 公告。</p></div>
+<div class="paired"><b>事件对读</b><p>对照基础库事件，观察上游一条公告怎样转成多个产品范围。</p><a class="arrow-link" href="maintain.html#node-heartbleed">Heartbleed 与公共基础设施　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[109]</span><a href="https://logging.apache.org/log4j/2.x/security.html" target="_blank" rel="noopener noreferrer">Apache · Log4j Security · CVE-2021-44228 ↗</a></li>
+<li><span>[110]</span><a href="https://github.com/advisories/GHSA-jfh8-c2jp-5v3q" target="_blank" rel="noopener noreferrer">GitHub · Reviewed advisory · GHSA-jfh8-c2jp-5v3q ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/log4j">在图谱中打开 ↗</a>
+<a href="../index.html#tour/impact">路线 · 产品影响 ↗</a>
+<a href="../index.html#case/inventory">案例 · 成分清单 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-csaf" tabindex="-1">
+<div class="passage-top"><time datetime="2022-11-18">2022.11.18</time>规范<a href="#node-csaf" aria-label="定位到CSAF 2.0 的产品状态">本节链接</a></div>
+<h2>CSAF 2.0 的产品状态</h2><p class="asking">安全公告的表格有几百行，机器怎样读对每一行？</p><p>OASIS 发布 CSAF 2.0 标准。产品树为产品赋予标识，问题记录可以引用这些标识表达状态，标准另设 VEX 文档配置文件。</p>
+<h3>举个例子</h3><p>同一个公告里，旧版设备需要更新，新版已经修复。自动系统把状态和产品 ID 一起保存，网页换版后仍能区分两行。</p>
+<div class="note-box"><b>证据边界</b><p>机器可读可以减少抄写错误。产品目录若未能与本地资产建立可靠对应，结构化状态也可能套错对象。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[111]</span><a href="https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html" target="_blank" rel="noopener noreferrer">OASIS · Common Security Advisory Framework 2.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/csaf">在图谱中打开 ↗</a>
+<a href="../index.html#tour/impact">路线 · 产品影响 ↗</a>
+<a href="../index.html#compare/response">对照 · 产品状态 ↗</a>
+<a href="../index.html#case/inventory">案例 · 成分清单 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-cdx-ecma" tabindex="-1">
+<div class="passage-top"><time datetime="2024-06">2024.06</time>规范<a href="#node-cdx-ecma" aria-label="定位到CycloneDX 成为 ECMA-424">本节链接</a></div>
+<h2>CycloneDX 成为 ECMA-424</h2><p class="asking">采购条款只写“提供一份 CycloneDX”，两边理解一致吗？</p><p>Ecma 发布 ECMA-424 第一版，为 CycloneDX 提供正式标准文本。清单可以表达多类对象和关系，交换双方仍需约定版本、交付对象、编码与必要字段。</p>
+<h3>举个例子</h3><p>一方输出只含组件的文件，另一方期待完整依赖关系。两边即使采用同一标准，仍须在验收规则里写清需要的覆盖深度。</p>
+<div class="note-box"><b>证据边界</b><p>标准版本给出能表达什么。某份文件实际表达了多少、能否追到对应交付物，要检查具体内容。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[117]</span><a href="https://ecma-international.org/publications-and-standards/standards/ecma-424/" target="_blank" rel="noopener noreferrer">Ecma · ECMA-424 · Editions and scope ↗</a></li>
+<li><span>[112]</span><a href="https://ecma-international.org/wp-content/uploads/ECMA-424_1st_edition_june_2024.pdf" target="_blank" rel="noopener noreferrer">Ecma · ECMA-424 · CycloneDX Bill of materials specification, first edition ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/cdx-ecma">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-swhid" tabindex="-1">
+<div class="passage-top"><time datetime="2025-04-23">2025.04.23</time>规范<a href="#node-swhid" aria-label="定位到为源码对象保留持久标识">本节链接</a></div>
+<h2>为源码对象保留持久标识</h2><p class="asking">项目搬家以后，怎样说明当初审查的是哪棵源码树？</p><p>SWHID 项目记录其软件制品标识方式获采纳为 ISO/IEC 18670:2025。文件、目录树和版本控制中的修订可以按内容及对象类型获得内在标识，独立于某一处托管地址。</p>
+<h3>举个例子</h3><p>研究报告同时留下仓库地址、所看目录与对应的目录标识。仓库迁移后，拿另一处保存的副本核对源码内容，再查发布记录。</p>
+<div class="note-box"><b>证据边界</b><p>对象标识回答内容对应关系。哪位作者有权发布、归档还能否取得、它是否进入某次构建，都有各自的证据要求。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[300]</span><a href="https://www.swhid.org/" target="_blank" rel="noopener noreferrer">SWHID · International Standard for Software Artifact Identification ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/swhid">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-purl" tabindex="-1">
+<div class="passage-top"><time datetime="2025-12">2025.12</time>规范<a href="#node-purl" aria-label="定位到Package URL 成为 ECMA-427">本节链接</a></div>
+<h2>Package URL 成为 ECMA-427</h2><p class="asking">不同生态都有一个叫 core 的包，怎样让清单说清对象？</p><p>ECMA-427 第一版把 Package URL 的语法和类型定义模式写入标准。类型决定其余字段的生态含义，名称、命名空间、版本和限定信息可共同表达软件包坐标。</p>
+<h3>举个例子</h3><p>同一个名称出现在 Python 与 npm 中。把生态和版本补全，再按各自类型规则核对规范名称，两个候选就能分别追踪。</p>
+<div class="note-box"><b>证据边界</b><p>这是标准出版时间，Package URL 的实践更早。坐标并不自动绑定到某个二进制文件，也不能直接推导产品级 CPE。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[113]</span><a href="https://ecma-international.org/wp-content/uploads/ECMA-427_1st_edition_december_2025.pdf" target="_blank" rel="noopener noreferrer">Ecma · ECMA-427 · Package-URL specification, first edition ↗</a></li>
+<li><span>[114]</span><a href="https://ecma-international.org/publications-and-standards/standards/ecma-427/" target="_blank" rel="noopener noreferrer">Ecma · ECMA-427 · Editions and scope ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/purl">在图谱中打开 ↗</a>
+<a href="../index.html#tour/impact">路线 · 产品影响 ↗</a>
+<a href="../index.html#compare/naming">对照 · 身份标识 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-malware-advisory" tabindex="-1">
+<div class="passage-top"><time datetime="2026-08-06">2026.08.06</time>实践<a href="#node-malware-advisory" aria-label="定位到恶意包通报扩展到多个生态">本节链接</a></div>
+<h2>恶意包通报扩展到多个生态</h2><p class="asking">普通缺陷和刻意发布的恶意包，应该共用一套处置结论吗？</p><p>GitHub 介绍如何把 OpenSSF 的恶意包数据接入公告数据库，从 npm 扩展到更多生态。共享入口方便使用者发现问题，记录所描述的对象与处置方式仍有区别。</p>
+<h3>举个例子</h3><p>普通缺陷公告可能建议升级到修复版。对已撤下的恶意发行物，团队还需确认哪些环境曾取得那一份文件，以及它是否实际运行过。</p>
+<div class="note-box"><b>证据边界</b><p>通报覆盖范围由来源与收录策略决定。没有找到通报，只能说明本次查询未命中。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[116]</span><a href="https://github.blog/security/supply-chain-security/how-we-took-malware-advisories-beyond-npm/" target="_blank" rel="noopener noreferrer">GitHub · How we took malware advisories beyond npm ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/malware-advisory">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-purl-2" tabindex="-1">
+<div class="passage-top"><time datetime="2026-12">2026.12</time>规范<a href="#node-purl-2" aria-label="定位到ECMA-427 第二版与类型定义">本节链接</a></div>
+<h2>ECMA-427 第二版与类型定义</h2><p class="asking">有了统一语法，为什么还要记录类型规则的版本？</p><p>ECMA-427 第二版说明，通用标准定义 PURL 语法及类型定义文件的模式。各生态的具体类型定义持续维护，未逐项固化在标准文本中。</p>
+<h3>举个例子</h3><p>两套资产平台都能读懂同一条 PURL，却使用不同日期的类型定义。对照类型规则后，再判断规范化差异来自输入还是实现。</p>
+<div class="note-box"><b>证据边界</b><p>这一节点标记新版标准，未将上述分工作为该版独创。标准文本、具体类型规则与解析库版本应分别留档。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[114]</span><a href="https://ecma-international.org/publications-and-standards/standards/ecma-427/" target="_blank" rel="noopener noreferrer">Ecma · ECMA-427 · Editions and scope ↗</a></li>
+<li><span>[115]</span><a href="https://ecma-international.org/wp-content/uploads/ECMA-427_2nd_edition_-december_2026.pdf" target="_blank" rel="noopener noreferrer">Ecma · ECMA-427 · Package-URL specification, second edition ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/purl-2">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>先按产品版本和文件证据确认组件身份，再关联问题记录。保留供应商的判断依据、适用配置和更新时间。缺少证据的部分留作待查，避免把空白当成肯定或否定。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="delivery.html">←　签名与更新</a>
+<a class="arrow-link" href="govern.html">标准与治理　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

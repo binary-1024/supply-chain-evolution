@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>加载与验证 · 软件供应链安全演进史</title>
+  <meta name="description" content="读入一份模型时，机器还会执行什么？ 复现实验时，硬件、软件、权重与脚本缺一不可。今天，下载来的模型还可能携带自定义代码。沿加载路径核实每份输入，再把成分清单、签名与实际运行记录对照。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/loading.html">
+  <meta property="og:title" content="加载与验证 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="读入一份模型时，机器还会执行什么？ 复现实验时，硬件、软件、权重与脚本缺一不可。今天，下载来的模型还可能携带自定义代码。沿加载路径核实每份输入，再把成分清单、签名与实际运行记录对照。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/loading.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/loading">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="models">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>12　加载与验证</h2><ol>
+<li><a href="#node-mlperf"><time>2019</time>MLPerf 把训练系统放在一起比较</a></li>
+<li><a href="#node-ml-reproduce"><time>2020</time>NeurIPS 复现计划的经验</a></li>
+<li><a href="#node-safetensors"><time>2022</time>Safetensors 的早期发行</a></li>
+<li><a href="#node-safe-audit"><time>2023</time>Safetensors 公布外部审计结果</a></li>
+<li><a href="#node-mlbom"><time>2023</time>CycloneDX 1.5 引入 ML-BOM</a></li>
+<li><a href="#node-spdx-ai"><time>2024</time>SPDX 3.0 区分模型与数据集</a></li>
+<li><a href="#node-spaces"><time>2024</time>Spaces 凭据事件</a></li>
+<li><a href="#node-remote-code"><time>2024</time>自定义模型代码的信任选择</a></li>
+<li><a href="#node-torch26"><time>2025</time>PyTorch 2.6 收紧默认加载行为</a></li>
+<li><a href="#node-model-signing"><time>2025</time>Sigstore 走到模型文件</a></li>
+<li><a href="#node-hf-incident"><time>2026</time>Hugging Face 平台披露</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 12 章</div>
+<h1>加载与验证</h1><p>读入一份模型时，机器还会执行什么？</p></header>
+<p>复现实验时，硬件、软件、权重与脚本缺一不可。今天，下载来的模型还可能携带自定义代码。沿加载路径核实每份输入，再把成分清单、签名与实际运行记录对照。</p>
+<details class="in-page"><summary>本章目录 · 11 篇</summary><ol>
+<li><a href="#node-mlperf"><time>2019.10.02</time>MLPerf 把训练系统放在一起比较</a></li>
+<li><a href="#node-ml-reproduce"><time>2020.03.27</time>NeurIPS 复现计划的经验</a></li>
+<li><a href="#node-safetensors"><time>2022.09</time>Safetensors 的早期发行</a></li>
+<li><a href="#node-safe-audit"><time>2023.05.23</time>Safetensors 公布外部审计结果</a></li>
+<li><a href="#node-mlbom"><time>2023.06.26</time>CycloneDX 1.5 引入 ML-BOM</a></li>
+<li><a href="#node-spdx-ai"><time>2024.04</time>SPDX 3.0 区分模型与数据集</a></li>
+<li><a href="#node-spaces"><time>2024.05.31</time>Spaces 凭据事件</a></li>
+<li><a href="#node-remote-code"><time>2024.12.17</time>自定义模型代码的信任选择</a></li>
+<li><a href="#node-torch26"><time>2025.01.29</time>PyTorch 2.6 收紧默认加载行为</a></li>
+<li><a href="#node-model-signing"><time>2025.04.04</time>Sigstore 走到模型文件</a></li>
+<li><a href="#node-hf-incident"><time>2026.07.16</time>Hugging Face 平台披露</a></li>
+</ol></details>
+<section class="passage" id="node-mlperf" tabindex="-1">
+<div class="passage-top"><time datetime="2019-10-02">2019.10.02</time>论文<a href="#node-mlperf" aria-label="定位到MLPerf 把训练系统放在一起比较">本节链接</a></div>
+<h2>MLPerf 把训练系统放在一起比较</h2><p class="asking">换了硬件和训练栈，速度数字还能直接比较吗？</p><p>MLPerf 训练基准论文指出，吞吐量提高未必缩短完成训练的时间，训练也有随机性。不同硬件和软件栈很难共享完全相同的代码与参数，公平比较需要明确任务和测量规则。</p>
+<h3>举个例子</h3><p>接收一套加速后的训练软件，分别记录设备、框架、配置和达到目标质量所需时间。单列每秒处理样本数，避免把它直接写成完成训练的时间收益。</p>
+<div class="note-box"><b>证据边界</b><p>日期取论文初次提交。基准的表现只覆盖规定任务和条件，不能据此认定某个模型制品的来源可靠或适合上线。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[309]</span><a href="https://arxiv.org/abs/1910.01500" target="_blank" rel="noopener noreferrer">P. Mattson 等 · MLPerf Training Benchmark ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mlperf">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-ml-reproduce" tabindex="-1">
+<div class="passage-top"><time datetime="2020-03-27">2020.03.27</time>论文<a href="#node-ml-reproduce" aria-label="定位到NeurIPS 复现计划的经验">本节链接</a></div>
+<h2>NeurIPS 复现计划的经验</h2><p class="asking">论文中的数字要交给另一组人复核，需要连同什么一起交付？</p><p>Pineau 等总结 NeurIPS 2019 年的复现计划，将代码提交政策、复现挑战与作者填写的清单放在一起观察。材料是否齐备、他人能否运行、结果是否一致，需要分别记录。</p>
+<h3>举个例子</h3><p>研究团队交出脚本和权重，下游却缺少预处理版本。先记录能够运行到哪一步，再核对样本划分与评价指标，避免把启动成功当成复现成功。</p>
+<div class="note-box"><b>证据边界</b><p>这是一次研究社区实践的总结。公开代码、复现实验结论与逐字节重建文件分属不同目标。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[310]</span><a href="https://arxiv.org/abs/2003.12206" target="_blank" rel="noopener noreferrer">J. Pineau 等 · Improving Reproducibility in Machine Learning Research · A Report from the NeurIPS 2019 Reproducibility Program ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/ml-reproduce">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/paperbench">Agent 评测与验证 · 论文复现的分层验收 ↗</a></div>
+</section>
+<section class="passage" id="node-safetensors" tabindex="-1">
+<div class="passage-top"><time datetime="2022-09">2022.09</time>发布<a href="#node-safetensors" aria-label="定位到Safetensors 的早期发行">本节链接</a></div>
+<h2>Safetensors 的早期发行</h2><p class="asking">为什么要专门为一组数字设计文件格式？</p><p>PyPI 记录了 Safetensors 在 2022 年 9 月的早期版本。它专门存储张量，把名称、形状、数据类型与对应字节组织起来，减少读取权重时对通用对象反序列化机制的依赖。</p>
+<h3>举个例子</h3><p>一张价目表只需要名称和数字。若接收流程也允许恢复任意程序对象，就给了远超读表所需的能力。张量专用格式收窄了这一层的解释范围。</p>
+<div class="note-box"><b>证据边界</b><p>格式选择不能证明张量内容符合预期。目录中另附的 Python 文件、模板和依赖仍需独立审查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[192]</span><a href="https://pypi.org/pypi/safetensors/json" target="_blank" rel="noopener noreferrer">PyPI · Safetensors · Distribution and release metadata (JSON) ↗</a></li>
+<li><span>[193]</span><a href="https://huggingface.co/docs/safetensors/index" target="_blank" rel="noopener noreferrer">Hugging Face · Safetensors documentation ↗</a></li>
+<li><span>[194]</span><a href="https://docs.python.org/3/library/pickle.html" target="_blank" rel="noopener noreferrer">Python · pickle · Serialization security warning ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/safetensors">在图谱中打开 ↗</a>
+<a href="../index.html#compare/load">对照 · 加载路径 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-safe-audit" tabindex="-1">
+<div class="passage-top"><time datetime="2023-05-23">2023.05.23</time>实践<a href="#node-safe-audit" aria-label="定位到Safetensors 公布外部审计结果">本节链接</a></div>
+<h2>Safetensors 公布外部审计结果</h2><p class="asking">格式目标写着“安全”，怎样把目标交给第三方复核？</p><p>Hugging Face 公布由 Trail of Bits 执行的审计摘要，说明审计关注的加载风险、发现的格式描述问题及后续处理。受检对象由设计说明落到具体实现。</p>
+<h3>举个例子</h3><p>团队引入一个加载库。先记录审计覆盖的组件与版本，再检查实际部署的库和绑定是否在相同范围内。</p>
+<div class="note-box"><b>证据边界</b><p>审计是特定时间和范围内的一次检查。新版本、其他语言实现和调用方额外执行的逻辑，并不会自动继承这份结果。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[195]</span><a href="https://huggingface.co/blog/safetensors-security-audit" target="_blank" rel="noopener noreferrer">Hugging Face · Safetensors security audit · Report and scope ↗</a></li>
+<li><span>[193]</span><a href="https://huggingface.co/docs/safetensors/index" target="_blank" rel="noopener noreferrer">Hugging Face · Safetensors documentation ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/safe-audit">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mlbom" tabindex="-1">
+<div class="passage-top"><time datetime="2023-06-26">2023.06.26</time>规范<a href="#node-mlbom" aria-label="定位到CycloneDX 1.5 引入 ML-BOM">本节链接</a></div>
+<h2>CycloneDX 1.5 引入 ML-BOM</h2><p class="asking">普通软件清单里写了推理框架，为何还原不了服务？</p><p>CycloneDX 1.5 宣布支持机器学习透明度，允许描述模型、数据集以及训练方法等信息。软件库之外，改变推理结果的输入也有了结构化记录位置。</p>
+<h3>举个例子</h3><p>两个容器的系统包完全一样，但分别挂载了不同的模型卷。把外置模型、版本以及与服务的关系补进清单，才能看出服务差异。</p>
+<div class="note-box"><b>证据边界</b><p>格式能容纳某个字段，不代表供应商实际提供了它。清单没有写训练数据时，使用者不能据此假设没有外部数据。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[196]</span><a href="https://cyclonedx.org/news/cyclonedx-v1.5-released/" target="_blank" rel="noopener noreferrer">OWASP · Introducing CycloneDX v1.5 · Machine Learning transparency ↗</a></li>
+<li><span>[197]</span><a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener noreferrer">OWASP · Machine Learning Bill of Materials (AI/ML-BOM) ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mlbom">在图谱中打开 ↗</a>
+<a href="../index.html#compare/model-files">对照 · 模型材料 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-spdx-ai" tabindex="-1">
+<div class="passage-top"><time datetime="2024-04">2024.04</time>规范<a href="#node-spdx-ai" aria-label="定位到SPDX 3.0 区分模型与数据集">本节链接</a></div>
+<h2>SPDX 3.0 区分模型与数据集</h2><p class="asking">模型和数据一起打包，怎样保留各自的说明？</p><p>SPDX 3.0 发布时引入 AI 与数据集等配置。以 3.0.1 为例，AIPackage 可以说明训练和局限，DatasetPackage 可以说明采集流程等信息，两者不必挤进同一个备注字段。</p>
+<h3>举个例子</h3><p>一个语音数据集同时训练了两个模型。把数据集登记一次，让两份模型记录分别关联它，就能从上游修订找到需要复核的下游对象。</p>
+<div class="note-box"><b>证据边界</b><p>这里用 3.0.1 的字段解释 3.0 系列。来源关系并不代表原作者已同意某种具体用途，授权依据仍需要核查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[100]</span><a href="https://spdx.dev/about/overview/" target="_blank" rel="noopener noreferrer">SPDX · SPDX continuously improves · 版本沿革 ↗</a></li>
+<li><span>[198]</span><a href="https://spdx.github.io/spdx-spec/v3.0.1/model/AI/Classes/AIPackage/" target="_blank" rel="noopener noreferrer">SPDX · AIPackage · SPDX 3.0.1 ↗</a></li>
+<li><span>[199]</span><a href="https://spdx.github.io/spdx-spec/v3.0.1/model/Dataset/Classes/DatasetPackage/" target="_blank" rel="noopener noreferrer">SPDX · DatasetPackage · SPDX 3.0.1 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/spdx-ai">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-spaces" tabindex="-1">
+<div class="passage-top"><time datetime="2024-05-31">2024.05.31</time>事件<a href="#node-spaces" aria-label="定位到Spaces 凭据事件">本节链接</a></div>
+<h2>Spaces 凭据事件</h2><p class="asking">托管演示程序时，谁还能接触服务凭据？</p><p>Hugging Face 披露 Spaces 相关密钥存储出现未经授权的访问，并说明撤销部分令牌、通知用户和推进细粒度权限等措施。模型演示应用还依赖外部服务和平台配置。</p>
+<h3>举个例子</h3><p>一个展示界面只提供问答，后台却连接文件仓库与数据服务。盘点时分别列出令牌可访问的资源，才能确定需要复核哪些记录。</p>
+<div class="note-box"><b>证据边界</b><p>公告说明访问与处置范围。它不能作为所有模型文件已被更改的证据，也不能代替各账户的使用记录。</p></div>
+<div class="paired"><b>事件对读</b><p>把服务凭据暴露、内部资料访问和公开文件篡改分列，各自找证据。</p><a class="arrow-link" href="loading.html#node-hf-incident">Hugging Face 平台披露　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[200]</span><a href="https://huggingface.co/blog/space-secrets-disclosure" target="_blank" rel="noopener noreferrer">Hugging Face · Space secrets security update ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/spaces">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-remote-code" tabindex="-1">
+<div class="passage-top"><time datetime="2024-12-17">2024.12.17</time>实践<a href="#node-remote-code" aria-label="定位到自定义模型代码的信任选择">本节链接</a></div>
+<h2>自定义模型代码的信任选择</h2><p class="asking">权重采用张量专用格式，还需要审查仓库代码吗？</p><p>Transformers 4.47.1 的文档介绍自定义架构的加载方式，提醒使用者在信任仓库代码时可以指定提交。加载器采用仓库中的实现，会把这份实现带入本地执行环境。</p>
+<h3>举个例子</h3><p>团队核对了所有权重分片。上线清单中还要列出是否使用自定义实现、实际导入的代码修订与能访问的资源，才能覆盖启动过程。</p>
+<div class="note-box"><b>证据边界</b><p>时间取所引文档版本的发布日，并非该功能首次出现。固定提交能减少意外更新，无法替代审查代码和限制权限。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[201]</span><a href="https://github.com/huggingface/transformers/releases/tag/v4.47.1" target="_blank" rel="noopener noreferrer">Transformers · Version 4.47.1 · Release notes ↗</a></li>
+<li><span>[202]</span><a href="https://huggingface.co/docs/transformers/v4.47.1/en/custom_models" target="_blank" rel="noopener noreferrer">Hugging Face · Building custom models · Transformers 4.47.1 ↗</a></li>
+<li><span>[191]</span><a href="https://huggingface.co/docs/transformers/en/models" target="_blank" rel="noopener noreferrer">Hugging Face · Transformers · Loading models and custom code ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/remote-code">在图谱中打开 ↗</a>
+<a href="../index.html#compare/load">对照 · 加载路径 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-torch26" tabindex="-1">
+<div class="passage-top"><time datetime="2025-01-29">2025.01.29</time>发布<a href="#node-torch26" aria-label="定位到PyTorch 2.6 收紧默认加载行为">本节链接</a></div>
+<h2>PyTorch 2.6 收紧默认加载行为</h2><p class="asking">同一份旧检查点，为什么升级后不再直接打开？</p><p>PyTorch 2.6 文档说明，在未传入 pickle_module 等默认条件下，torch.load 改用 weights_only=True。受限加载器只接受有限类型，减少恢复通用 Python 对象时隐含的执行能力。</p>
+<h3>举个例子</h3><p>旧工程把整个模型对象与参数一起保存。迁移时先确认来源和保存方式，优先使用可信渠道提供的参数与经过审查的结构定义。</p>
+<div class="note-box"><b>证据边界</b><p>默认行为有调用条件。应用可能显式更改参数，其他读取路径也有自己的行为，因此仅有框架版本号不足以判断所有加载操作。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[203]</span><a href="https://pytorch.org/blog/pytorch2-6/" target="_blank" rel="noopener noreferrer">PyTorch · PyTorch 2.6 Release Blog ↗</a></li>
+<li><span>[204]</span><a href="https://docs.pytorch.org/docs/2.6/notes/serialization.html" target="_blank" rel="noopener noreferrer">PyTorch · Serialization semantics · PyTorch 2.6 ↗</a></li>
+<li><span>[205]</span><a href="https://github.com/pytorch/pytorch/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">PyTorch · Security policy · Using PyTorch securely ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/torch26">在图谱中打开 ↗</a>
+<a href="../index.html#compare/load">对照 · 加载路径 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-model-signing" tabindex="-1">
+<div class="passage-top"><time datetime="2025-04-04">2025.04.04</time>实践<a href="#node-model-signing" aria-label="定位到Sigstore 走到模型文件">本节链接</a></div>
+<h2>Sigstore 走到模型文件</h2><p class="asking">怎样证明下载到的模型就是发布方签过的那份？</p><p>Sigstore Model Transparency 项目以模型签署和训练过程中的来源记录为两个方向。以 0.3.0 的项目资料为例，接收者可以复核某个模型版本的完整性及其签署来源。</p>
+<h3>举个例子</h3><p>交付包包含权重、词表和额外模板。验收方要核查签署范围覆盖了哪些文件，并将签署身份与预期发布者比对。</p>
+<div class="note-box"><b>证据边界</b><p>版本号标记所引工具快照。模型签名无法证明训练样本合法、模型行为安全，或者未被覆盖的运行脚本也来自同一发布者。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[206]</span><a href="https://github.com/sigstore/model-transparency/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Sigstore · Model Transparency v0.3.0 · Release ↗</a></li>
+<li><span>[207]</span><a href="https://github.com/sigstore/model-transparency/blob/v0.3.0/README.md" target="_blank" rel="noopener noreferrer">Sigstore · Model Transparency · Model signing and SLSA for ML ↗</a></li>
+<li><span>[086]</span><a href="https://docs.sigstore.dev/about/overview/" target="_blank" rel="noopener noreferrer">Sigstore · Overview · Signing and verification ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/model-signing">在图谱中打开 ↗</a>
+<a href="../index.html#tour/lineage">路线 · 模型谱系 ↗</a>
+<a href="../index.html#compare/model-files">对照 · 模型材料 ↗</a>
+<a href="../index.html#case/model">案例 · 模型换版 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-hf-incident" tabindex="-1">
+<div class="passage-top"><time datetime="2026-07-16">2026.07.16</time>事件<a href="#node-hf-incident" aria-label="定位到Hugging Face 平台披露">本节链接</a></div>
+<h2>Hugging Face 平台披露</h2><p class="asking">平台披露内部入侵，是否意味着所有公开模型都被改过？</p><p>Hugging Face 披露部分生产基础设施受到入侵，涉及内部数据与服务凭据。公告同时表示，当时未发现面向用户的公开模型、数据集或 Spaces 遭到篡改的证据。</p>
+<h3>举个例子</h3><p>收到平台通知后，先列出自己用过的服务、时间和凭据，再按留存的模型修订和摘要复核文件。账户处置与文件核验可以同时进行。</p>
+<div class="note-box"><b>证据边界</b><p>这里转述平台在披露时给出的调查范围。未发现篡改证据与独立证明每份资产完好有别，后续调查可能更新结论。</p></div>
+<div class="paired"><b>事件对读</b><p>同一平台不同时间的两份披露，受影响对象与已知程度不能混用。</p><a class="arrow-link" href="loading.html#node-spaces">Spaces 凭据事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[208]</span><a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener noreferrer">Hugging Face · Security incident disclosure · July 2026 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/hf-incident">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>先区分纯数据与需要执行的代码，列清各自来源，再把模型级证明和实际启动记录对齐。若要判断行为，还须用与部署条件相同的组合做评测。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="weights.html">←　权重与派生</a>
+<a class="arrow-link" href="context.html">外部信息与指令　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

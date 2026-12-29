@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>数据来源 · 软件供应链安全演进史</title>
+  <meta name="description" content="训练用过的资料，今天还能找回同一份吗？ 数据从一批可以直接归档的文件，变成跨机构、跨语言、跨版本的组合。一个集合可能记录的是地址，也可能由另一代模型生成。名单、处理配方与最终样本分别留下不同证据。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/data.html">
+  <meta property="og:title" content="数据来源 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="训练用过的资料，今天还能找回同一份吗？ 数据从一批可以直接归档的文件，变成跨机构、跨语言、跨版本的组合。一个集合可能记录的是地址，也可能由另一代模型生成。名单、处理配方与最终样本分别留下不同证据。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/data.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/data">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="models">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>09　数据来源</h2><ol>
+<li><a href="#node-uci"><time>1987</time>UCI 机器学习数据仓库</a></li>
+<li><a href="#node-mnist"><time>1998</time>MNIST 的数据加工</a></li>
+<li><a href="#node-imagenet"><time>2010</time>ImageNet 大规模识别挑战</a></li>
+<li><a href="#node-datasheets"><time>2018</time>给数据集写说明书</a></li>
+<li><a href="#node-pile"><time>2020</time>The Pile 汇集 22 个子集</a></li>
+<li><a href="#node-label-errors"><time>2021</time>评测标签也有版本</a></li>
+<li><a href="#node-datasets"><time>2021</time>Datasets 统一数据读取</a></li>
+<li><a href="#node-laion"><time>2022</time>LAION-5B 与图文索引</a></li>
+<li><a href="#node-web-data"><time>2023</time>网页语料的时间差</a></li>
+<li><a href="#node-roots"><time>2023</time>ROOTS 记录 BLOOM 的多语来源</a></li>
+<li><a href="#node-test-order"><time>2023</time>训练语料与测试集可能重叠</a></li>
+<li><a href="#node-dclm"><time>2024</time>DataComp-LM 控制数据实验</a></li>
+<li><a href="#node-data-audit"><time>2024</time>大规模语料许可溯源</a></li>
+<li><a href="#node-relaion"><time>2024</time>Re-LAION-5B 的下游修订</a></li>
+<li><a href="#node-nemotron-data"><time>2026</time>Nemotron 训练数据目录</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 09 章</div>
+<h1>数据来源</h1><p>训练用过的资料，今天还能找回同一份吗？</p></header>
+<p>数据从一批可以直接归档的文件，变成跨机构、跨语言、跨版本的组合。一个集合可能记录的是地址，也可能由另一代模型生成。名单、处理配方与最终样本分别留下不同证据。</p>
+<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
+<li><a href="#node-uci"><time>1987</time>UCI 机器学习数据仓库</a></li>
+<li><a href="#node-mnist"><time>1998.11</time>MNIST 的数据加工</a></li>
+<li><a href="#node-imagenet"><time>2010</time>ImageNet 大规模识别挑战</a></li>
+<li><a href="#node-datasheets"><time>2018.03.23</time>给数据集写说明书</a></li>
+<li><a href="#node-pile"><time>2020.12.31</time>The Pile 汇集 22 个子集</a></li>
+<li><a href="#node-label-errors"><time>2021.03.26</time>评测标签也有版本</a></li>
+<li><a href="#node-datasets"><time>2021.09.07</time>Datasets 统一数据读取</a></li>
+<li><a href="#node-laion"><time>2022.10.16</time>LAION-5B 与图文索引</a></li>
+<li><a href="#node-web-data"><time>2023.02.20</time>网页语料的时间差</a></li>
+<li><a href="#node-roots"><time>2023.03.07</time>ROOTS 记录 BLOOM 的多语来源</a></li>
+<li><a href="#node-test-order"><time>2023.10.26</time>训练语料与测试集可能重叠</a></li>
+<li><a href="#node-dclm"><time>2024.06.17</time>DataComp-LM 控制数据实验</a></li>
+<li><a href="#node-data-audit"><time>2024.08.30</time>大规模语料许可溯源</a></li>
+<li><a href="#node-relaion"><time>2024.08.30</time>Re-LAION-5B 的下游修订</a></li>
+<li><a href="#node-nemotron-data"><time>2026.12.10</time>Nemotron 训练数据目录</a></li>
+</ol></details>
+<section class="passage" id="node-uci" tabindex="-1">
+<div class="passage-top"><time datetime="1987">1987</time>实践<a href="#node-uci" aria-label="定位到UCI 机器学习数据仓库">本节链接</a></div>
+<h2>UCI 机器学习数据仓库</h2><p class="asking">两个实验室想比较方法，先要共享什么？</p><p>UCI 记载，David Aha 在 1987 年创建了一个 FTP 档案，用于共享机器学习数据。公开基准让不同机构能围绕相同资料讨论方法，也让实验开始依赖外部维护的数据对象。</p>
+<h3>举个例子</h3><p>研究者互换同一张分类表。若一方先删除了有缺失值的行，另一方保留并填补，两组结果就不再只反映算法差别。</p>
+<div class="note-box"><b>证据边界</b><p>仓库提供共同入口。实验是否用了相同的文件、字段解释和预处理，还要看具体记录。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[135]</span><a href="https://archive.ics.uci.edu/about" target="_blank" rel="noopener noreferrer">UC Irvine · About the UCI Machine Learning Repository ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/uci">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mnist" tabindex="-1">
+<div class="passage-top"><time datetime="1998-11">1998.11</time>论文<a href="#node-mnist" aria-label="定位到MNIST 的数据加工">本节链接</a></div>
+<h2>MNIST 的数据加工</h2><p class="asking">一个广泛流传的基准，是怎样从原始记录变成样本的？</p><p>LeCun 等人在文档识别论文中描述如何从 NIST 数据重新组织手写数字，构造训练集和测试集，并处理图像尺寸与居中方式。派生数据集有了自己的身份。</p>
+<h3>举个例子</h3><p>拿到原始扫描件后，先后采用两种居中方式。数字的标签没变，像素矩阵已经不同。复核时需要保存变换说明与最终样本。</p>
+<div class="note-box"><b>证据边界</b><p>日期取论文刊载时间。数据源相同并不能保证划分、顺序或预处理相同。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[136]</span><a href="https://vision.stanford.edu/cs598_spring07/papers/Lecun98.pdf" target="_blank" rel="noopener noreferrer">Y. LeCun 等 · Gradient-Based Learning Applied to Document Recognition ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mnist">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-imagenet" tabindex="-1">
+<div class="passage-top"><time datetime="2010">2010</time>实践<a href="#node-imagenet" aria-label="定位到ImageNet 大规模识别挑战">本节链接</a></div>
+<h2>ImageNet 大规模识别挑战</h2><p class="asking">一个排行榜怎样让许多模型共享同一个上游？</p><p>ILSVRC 从 2010 年开始举办。挑战把数据、类别和评测任务组织在一起，随后多项视觉工作都在这一体系下开发和比较。复用的对象从算法代码扩展到了标注与划分。</p>
+<h3>举个例子</h3><p>对照两个年份的成绩前，先核对任务是分类还是定位、所用类别和允许的训练数据。即使都是 ImageNet，也可能回答不同问题。</p>
+<div class="note-box"><b>证据边界</b><p>起点取挑战举办年份，并非 ImageNet 项目的创建时间。共享基准可以帮助比较，无法单独说明现实环境中的性能。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[137]</span><a href="https://arxiv.org/abs/1409.0575" target="_blank" rel="noopener noreferrer">O. Russakovsky 等 · ImageNet Large Scale Visual Recognition Challenge ↗</a></li>
+<li><span>[138]</span><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener noreferrer">A. Krizhevsky 等 · ImageNet Classification with Deep Convolutional Neural Networks ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/imagenet">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-datasheets" tabindex="-1">
+<div class="passage-top"><time datetime="2018-03-23">2018.03.23</time>论文<a href="#node-datasheets" aria-label="定位到给数据集写说明书">本节链接</a></div>
+<h2>给数据集写说明书</h2><p class="asking">数据离开采集者以后，要随它带走哪些背景？</p><p>《Datasheets for Datasets》建议系统记录建设动机、构成、采集过程、预处理、用途、分发和维护。下游能据此判断能否把数据从原任务迁往新任务。</p>
+<h3>举个例子</h3><p>一组客服录音只来自工作日白天。把采集时段写进说明后，夜班团队就知道在部署前需要另行验证。</p>
+<div class="note-box"><b>证据边界</b><p>文档记载提供者的说明。要确认某次训练确实使用这一版数据，还要把文档与文件快照、采样记录相连。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[139]</span><a href="https://arxiv.org/abs/1803.09010" target="_blank" rel="noopener noreferrer">T. Gebru 等 · Datasheets for Datasets ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/datasheets">在图谱中打开 ↗</a>
+<a href="../index.html#compare/model-files">对照 · 模型材料 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/datasheet">人工智能演进图谱 · 数据说明与来源记录 ↗</a></div>
+</section>
+<section class="passage" id="node-pile" tabindex="-1">
+<div class="passage-top"><time datetime="2020-12-31">2020.12.31</time>论文<a href="#node-pile" aria-label="定位到The Pile 汇集 22 个子集">本节链接</a></div>
+<h2>The Pile 汇集 22 个子集</h2><p class="asking">给混合语料只写一个总名，丢失了什么？</p><p>The Pile 论文介绍由 22 个来源不同的子集组成的大型英语语料，既包括既有集合，也有为项目新建的部分。组合语料本身又成了其他任务的上游。</p>
+<h3>举个例子</h3><p>若其中一组文章需要撤回，团队必须知道其子集版本、混合比例和被哪些训练任务选中过。语料总容量无法回答这些问题。</p>
+<div class="note-box"><b>证据边界</b><p>按预印本首次提交日定位。一个集合的整体描述不能替代各子集的来源、许可和处理记录。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[140]</span><a href="https://arxiv.org/abs/2101.00027" target="_blank" rel="noopener noreferrer">L. Gao 等 · The Pile · An 800GB Dataset of Diverse Text for Language Modeling ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pile">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/pile">人工智能演进图谱 · 多来源语料与 The Pile ↗</a></div>
+</section>
+<section class="passage" id="node-label-errors" tabindex="-1">
+<div class="passage-top"><time datetime="2021-03-26">2021.03.26</time>论文<a href="#node-label-errors" aria-label="定位到评测标签也有版本">本节链接</a></div>
+<h2>评测标签也有版本</h2><p class="asking">模型没变，为什么榜单名次会动？</p><p>Northcutt 等人研究了十个常用视觉、语言与音频数据集的测试标签错误，并分析纠正标签后模型比较可能发生的变化。评测材料也需要维护和版本控制。</p>
+<h3>举个例子</h3><p>两台分类器对同一张图片给出相反答案。若复核后修改了参考标签，变化的是计分依据，模型参数没有更新。</p>
+<div class="note-box"><b>证据边界</b><p>研究结论受所选数据集和复核方式限制。发现部分标签有错，不意味着所有成绩都无效。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[141]</span><a href="https://arxiv.org/abs/2103.14749" target="_blank" rel="noopener noreferrer">C. Northcutt 等 · Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/label-errors">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/verified">Agent 评测与验证 · 人工复筛与再审计 ↗</a></div>
+</section>
+<section class="passage" id="node-datasets" tabindex="-1">
+<div class="passage-top"><time datetime="2021-09-07">2021.09.07</time>论文<a href="#node-datasets" aria-label="定位到Datasets 统一数据读取">本节链接</a></div>
+<h2>Datasets 统一数据读取</h2><p class="asking">一行加载指令固定了哪些条件？</p><p>Hugging Face 团队介绍 Datasets 库，希望统一用户接口、版本管理与文档。调用者可以用相似的方式访问很不一样的材料，也更需要显式记录所选配置与划分。</p>
+<h3>举个例子</h3><p>两次都填写同一数据集名称，一次读取英文训练集，一次读取多语验证集。保存仓库修订、配置与 split，才能解释样本差异。</p>
+<div class="note-box"><b>证据边界</b><p>便利接口会隐藏下载和准备过程。若数据指向外部资源，还要考虑那些资源是否可以稳定取得。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[142]</span><a href="https://arxiv.org/abs/2109.02846" target="_blank" rel="noopener noreferrer">Q. Lhoest 等 · Datasets · A Community Library for Natural Language Processing ↗</a></li>
+<li><span>[143]</span><a href="https://huggingface.co/docs/huggingface_hub/en/guides/download" target="_blank" rel="noopener noreferrer">Hugging Face · Download files from the Hub · Revisions and snapshots ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/datasets">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-laion" tabindex="-1">
+<div class="passage-top"><time datetime="2022-10-16">2022.10.16</time>论文<a href="#node-laion" aria-label="定位到LAION-5B 与图文索引">本节链接</a></div>
+<h2>LAION-5B 与图文索引</h2><p class="asking">拿到几十亿条图文索引，是否就拥有原来的图片？</p><p>LAION-5B 论文描述用 CLIP 筛选的大规模图文对。项目发布的元数据把文本和图像链接联系起来。下游还要实际取得图片，记录链接当时对应的内容。</p>
+<h3>举个例子</h3><p>半年后再次读取相同的地址表，有些图片已下线，有些内容换过。只有地址表相同，不能保证训练批次相同。</p>
+<div class="note-box"><b>证据边界</b><p>链接、实际取得的文件和使用这些内容的权利是不同问题。项目公开元数据不等于统一授予所有源文件的使用权。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[144]</span><a href="https://arxiv.org/abs/2210.08402" target="_blank" rel="noopener noreferrer">C. Schuhmann 等 · LAION-5B · An open large-scale dataset ↗</a></li>
+<li><span>[149]</span><a href="https://laion.ai/blog/relaion-5b/" target="_blank" rel="noopener noreferrer">LAION · Releasing Re-LAION-5B · Transparent iteration with additional safety fixes ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/laion">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-web-data" tabindex="-1">
+<div class="passage-top"><time datetime="2023-02-20">2023.02.20</time>论文<a href="#node-web-data" aria-label="定位到网页语料的时间差">本节链接</a></div>
+<h2>网页语料的时间差</h2><p class="asking">为什么要同时记录整理索引和取得网页的时间？</p><p>Carlini 等人的研究分析了分布式网络数据集在收集、发布与再次获取之间的完整性风险。数据生产者和使用者在不同时间访问同一位置，可能读到不同内容。</p>
+<h3>举个例子</h3><p>一批公开资料附着采集日期和内容摘要。重建时发现一小部分文件已经变化，把这些文件单列复核，避免与原快照混用。</p>
+<div class="note-box"><b>证据边界</b><p>论文揭示的是数据供应方式可能引入的风险。不能由此推定某个已发布模型的训练材料确实发生了异常变化。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[145]</span><a href="https://arxiv.org/abs/2302.10149" target="_blank" rel="noopener noreferrer">N. Carlini 等 · Poisoning Web-Scale Training Datasets is Practical ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/web-data">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/freshness">Agent 评测与验证 · 证据时效与版本 ↗</a></div>
+</section>
+<section class="passage" id="node-roots" tabindex="-1">
+<div class="passage-top"><time datetime="2023-03-07">2023.03.07</time>论文<a href="#node-roots" aria-label="定位到ROOTS 记录 BLOOM 的多语来源">本节链接</a></div>
+<h2>ROOTS 记录 BLOOM 的多语来源</h2><p class="asking">“支持多种语言”怎样追溯到具体资料？</p><p>ROOTS 的论文描述一套跨 59 种语言、约 1.6 TB 的组合语料，用于训练 BLOOM。语料建设者需要在语种、来源、文档和筛选选择之间建立关系。</p>
+<h3>举个例子</h3><p>一份产品报告只列出模型总训练量。若要判断某种语言的数据基础，应继续问该语种来自哪些子集、分别经历了哪些处理。</p>
+<div class="note-box"><b>证据边界</b><p>论文在模型公开之后发表。这里标记的是语料文献的时间，不能据此断言语料晚于模型才建立。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[146]</span><a href="https://arxiv.org/abs/2303.03915" target="_blank" rel="noopener noreferrer">H. Laurençon 等 · The BigScience ROOTS Corpus · A 1.6TB Composite Multilingual Dataset ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/roots">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-test-order" tabindex="-1">
+<div class="passage-top"><time datetime="2023-10-26">2023.10.26</time>论文<a href="#node-test-order" aria-label="定位到训练语料与测试集可能重叠">本节链接</a></div>
+<h2>训练语料与测试集可能重叠</h2><p class="asking">模型以前见过这些题吗？</p><p>Oren 等研究了无法直接查看训练集时如何检验测试集污染。在满足特定统计假设时，模型对原始样本次序与重排次序的不同反应，可以提供一条关于训练暴露的线索。</p>
+<h3>举个例子</h3><p>接收模型时同时记录训练截止声明、评测集的公开时间和所用修订。再安排未公开的独立样本，检查原结论能否迁移。</p>
+<div class="note-box"><b>证据边界</b><p>方法依赖样本可交换性等条件。没有检出证据不能证明完全没有重叠，统计结果也不能单独定位某份训练文件的授权来源。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[311]</span><a href="https://arxiv.org/abs/2310.17623" target="_blank" rel="noopener noreferrer">Y. Oren 等 · Proving Test Set Contamination in Black Box Language Models ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/test-order">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/contamination">人工智能演进图谱 · 训练与评测污染 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/contamination">Agent 评测与验证 · 污染与反复调题 ↗</a></div>
+</section>
+<section class="passage" id="node-dclm" tabindex="-1">
+<div class="passage-top"><time datetime="2024-06-17">2024.06.17</time>论文<a href="#node-dclm" aria-label="定位到DataComp-LM 控制数据实验">本节链接</a></div>
+<h2>DataComp-LM 控制数据实验</h2><p class="asking">换了清洗流程以后，模型表现变好该归功于谁？</p><p>DataComp-LM 提供统一的候选语料、训练配方和评测条件，让研究者在相对可控的条件下比较数据筛选方法。数据处理流程本身成为需要版本记录的实验对象。</p>
+<h3>举个例子</h3><p>甲乙两套去重逻辑使用相同的源快照、训练预算和评测集。保留筛选配置和输出样本标识，就能定位两次训练差异开始于哪里。</p>
+<div class="note-box"><b>证据边界</b><p>受控比较只能支持实验范围内的解释。换语言、预算或模型规模后，筛选效果可能不同。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[147]</span><a href="https://arxiv.org/abs/2406.11794" target="_blank" rel="noopener noreferrer">J. Li 等 · DataComp-LM · In search of the next generation of training sets ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/dclm">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-data-audit" tabindex="-1">
+<div class="passage-top"><time datetime="2024-08-30">2024.08.30</time>论文<a href="#node-data-audit" aria-label="定位到大规模语料许可溯源">本节链接</a></div>
+<h2>大规模语料许可溯源</h2><p class="asking">托管页写着一种许可证，可以直接套给所有样本吗？</p><p>Longpre 等人在《Nature Machine Intelligence》发表对超过 1,800 个文本数据集的审计，追踪来源、创建者、许可和后续使用，报告了托管页面中的许可缺失与分类偏差。</p>
+<h3>举个例子</h3><p>聚合页声明了整理脚本的许可。回到原资料后发现，各子集有自己的声明。把脚本许可和内容依据分列，才能看出哪些仍待核对。</p>
+<div class="note-box"><b>证据边界</b><p>研究统计针对特定样本与采集时间。对某一套正在使用的材料，仍需直接查对应版本和授权链。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[148]</span><a href="https://www.nature.com/articles/s42256-024-00878-8" target="_blank" rel="noopener noreferrer">S. Longpre 等 · A large-scale audit of dataset licensing and attribution in AI ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/data-audit">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-relaion" tabindex="-1">
+<div class="passage-top"><time datetime="2024-08-30">2024.08.30</time>发布<a href="#node-relaion" aria-label="定位到Re-LAION-5B 的下游修订">本节链接</a></div>
+<h2>Re-LAION-5B 的下游修订</h2><p class="asking">上游修订数据后，旧副本会自动更新吗？</p><p>LAION 宣布在安全复核后发布修订版，并说明已有派生集合可以利用更新后的元数据进行差异核对。更正需要从上游索引继续传到本地副本和后续任务。</p>
+<h3>举个例子</h3><p>一支团队已在本地建了搜索索引。更新源表以后，还要重建派生索引、核对缓存，并记录哪些历史任务使用过先前版本。</p>
+<div class="note-box"><b>证据边界</b><p>替换数据文件不会自动改变已经训练完成的权重。检查数据副本、评估既有模型和重新训练是不同工作。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[149]</span><a href="https://laion.ai/blog/relaion-5b/" target="_blank" rel="noopener noreferrer">LAION · Releasing Re-LAION-5B · Transparent iteration with additional safety fixes ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/relaion">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-nemotron-data" tabindex="-1">
+<div class="passage-top"><time datetime="2026-12-10">2026.12.10</time>发布<a href="#node-nemotron-data" aria-label="定位到Nemotron 训练数据目录">本节链接</a></div>
+<h2>Nemotron 训练数据目录</h2><p class="asking">合成样本从哪个模型来，又进入了哪一代模型？</p><p>NVIDIA 团队在社区文章中整理 Nemotron 3 与 3.5 的部分公开训练材料，按预训练和后训练等用途介绍数据的生成方法、许可与所关联的模型。</p>
+<h3>举个例子</h3><p>训练清单中有一批由教师模型给出的回答。补记生成模型、筛选器和样本版本，才能区分人工原文、机器生成和人工复核的部分。</p>
+<div class="note-box"><b>证据边界</b><p>这是发布方对所公开材料的介绍。目录收录某个数据集，不能推定模型训练所用全部数据均已开放。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[150]</span><a href="https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models" target="_blank" rel="noopener noreferrer">NVIDIA · The Open Data Behind Nemotron Models ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/nemotron-data">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>给每批数据分配可追溯的版本。采集、筛选、标注、去重、混合和删除都应有记录。授权和质量也要单独核查，不能从数据集的下载次数推断。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="govern.html">←　标准与治理</a>
+<a class="arrow-link" href="models.html">大模型开放与许可　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

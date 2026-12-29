@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>社区与维护权 · 软件供应链安全演进史</title>
+  <meta name="description" content="谁有权把下一版交给用户？ 项目扩大之后，写代码、接收贡献、维护旧分支和向用户发布逐渐由不同的人承担。维护者更替、支持期结束、凭据转移和平台规则改变，都会改变下游能依赖的承诺。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/maintain.html">
+  <meta property="og:title" content="社区与维护权 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="谁有权把下一版交给用户？ 项目扩大之后，写代码、接收贡献、维护旧分支和向用户发布逐渐由不同的人承担。维护者更替、支持期结束、凭据转移和平台规则改变，都会改变下游能依赖的承诺。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/maintain.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/maintain">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="origins">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>02　社区与维护权</h2><ol>
+<li><a href="#node-debian"><time>1993</time>Debian 组织发行版</a></li>
+<li><a href="#node-apache"><time>1995</time>Apache HTTP Server 首次公开发布</a></li>
+<li><a href="#node-mozilla"><time>1998</time>Netscape 公开浏览器源码</a></li>
+<li><a href="#node-dco"><time>2004</time>贡献者的来源声明</a></li>
+<li><a href="#node-git"><time>2005</time>Git 与分布式历史</a></li>
+<li><a href="#node-github"><time>2008</time>GitHub 正式上线</a></li>
+<li><a href="#node-heartbleed"><time>2014</time>Heartbleed 与公共基础设施</a></li>
+<li><a href="#node-debian-lts"><time>2014</time>Debian 6 转入长期支持</a></li>
+<li><a href="#node-event-stream"><time>2018</time>event-stream 的维护权交接</a></li>
+<li><a href="#node-python-end"><time>2020</time>Python 2 结束官方支持</a></li>
+<li><a href="#node-openssf"><time>2020</time>OpenSSF 成立</a></li>
+<li><a href="#node-xz"><time>2024</time>XZ Utils 发布压缩包事件</a></li>
+<li><a href="#node-shai-hulud"><time>2025</time>npm 维护账户与连锁发布</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 02 章</div>
+<h1>社区与维护权</h1><p>谁有权把下一版交给用户？</p></header>
+<p>项目扩大之后，写代码、接收贡献、维护旧分支和向用户发布逐渐由不同的人承担。维护者更替、支持期结束、凭据转移和平台规则改变，都会改变下游能依赖的承诺。</p>
+<details class="in-page"><summary>本章目录 · 13 篇</summary><ol>
+<li><a href="#node-debian"><time>1993.08.16</time>Debian 组织发行版</a></li>
+<li><a href="#node-apache"><time>1995.04</time>Apache HTTP Server 首次公开发布</a></li>
+<li><a href="#node-mozilla"><time>1998</time>Netscape 公开浏览器源码</a></li>
+<li><a href="#node-dco"><time>2004</time>贡献者的来源声明</a></li>
+<li><a href="#node-git"><time>2005</time>Git 与分布式历史</a></li>
+<li><a href="#node-github"><time>2008.04.10</time>GitHub 正式上线</a></li>
+<li><a href="#node-heartbleed"><time>2014.04.07</time>Heartbleed 与公共基础设施</a></li>
+<li><a href="#node-debian-lts"><time>2014.06.16</time>Debian 6 转入长期支持</a></li>
+<li><a href="#node-event-stream"><time>2018.11</time>event-stream 的维护权交接</a></li>
+<li><a href="#node-python-end"><time>2020.01.01</time>Python 2 结束官方支持</a></li>
+<li><a href="#node-openssf"><time>2020.08.03</time>OpenSSF 成立</a></li>
+<li><a href="#node-xz"><time>2024.03.29</time>XZ Utils 发布压缩包事件</a></li>
+<li><a href="#node-shai-hulud"><time>2025.09</time>npm 维护账户与连锁发布</a></li>
+</ol></details>
+<section class="passage" id="node-debian" tabindex="-1">
+<div class="passage-top"><time datetime="1993-08-16">1993.08.16</time>实践<a href="#node-debian" aria-label="定位到Debian 组织发行版">本节链接</a></div>
+<h2>Debian 组织发行版</h2><p class="asking">上游项目已经发布，发行版还做什么？</p><p>Ian Murdock 发起 Debian，把 Linux 发行版的设计与维护向社区开放。项目宣言强调共同设计、质量与维护。上游作者之外，用户还依赖一群选择、打包和整合软件的人。</p>
+<h3>举个例子</h3><p>上游发布 2.0 后，某发行版可能继续维护 1.9，并附带自己的修补。用户报错时要写清系统来源和完整包版本。</p>
+<div class="note-box"><b>证据边界</b><p>不同发行版可能采用不同修补策略。上游版本号相同，无法单独证明交付内容相同。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[008]</span><a href="https://www.debian.org/doc/manuals/project-history/intro.en.html" target="_blank" rel="noopener noreferrer">Debian · A Brief History of Debian · Introduction ↗</a></li>
+<li><span>[009]</span><a href="https://www.debian.org/doc/manuals/project-history/manifesto.en.html" target="_blank" rel="noopener noreferrer">Debian · The Debian Manifesto ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/debian">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-apache" tabindex="-1">
+<div class="passage-top"><time datetime="1995-04">1995.04</time>发布<a href="#node-apache" aria-label="定位到Apache HTTP Server 首次公开发布">本节链接</a></div>
+<h2>Apache HTTP Server 首次公开发布</h2><p class="asking">原作者离开后，谁来收拢散落的补丁？</p><p>NCSA HTTPd 的开发放缓后，多位站点管理员手中各有修补。大家建立邮件列表和共享空间，汇集修改、测试后在 1995 年 4 月公开发布 Apache 0.6.2。</p>
+<h3>举个例子</h3><p>甲修了兼容性问题，乙调整了缓存。两个站点各自运行正常，放到同一个发行包里仍要检查它们是否相互影响。</p>
+<div class="note-box"><b>证据边界</b><p>这个案例说明整合者承担的工作。共同维护能分担劳动，实际审查深度还得看每次改动的记录。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[010]</span><a href="https://httpd.apache.org/ABOUT_APACHE.html" target="_blank" rel="noopener noreferrer">Apache · About the Apache HTTP Server Project · How Apache Came to Be ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/apache">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mozilla" tabindex="-1">
+<div class="passage-top"><time datetime="1998">1998</time>实践<a href="#node-mozilla" aria-label="定位到Netscape 公开浏览器源码">本节链接</a></div>
+<h2>Netscape 公开浏览器源码</h2><p class="asking">代码从公司走向社区以后，发布工作如何继续？</p><p>1998 年，Netscape 浏览器套件源码公开，Mozilla 项目由此成立。项目历史记录了社区建设、后续版本以及基金会的形成，展示了开放源码之后仍需长期投入的组织工作。</p>
+<h3>举个例子</h3><p>发布日收到的源码可以归档。若要跟进一年后的修补，还要知道哪个分支被维护、由谁发布，以及更新从哪里取得。</p>
+<div class="note-box"><b>证据边界</b><p>公开当日只提供了一个时间截面。项目持续性需要用后续发布、维护记录和责任安排来判断。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[014]</span><a href="https://www.mozilla.org/en-US/about/history/" target="_blank" rel="noopener noreferrer">Mozilla · History of the Mozilla Project ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mozilla">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-dco" tabindex="-1">
+<div class="passage-top"><time datetime="2004">2004</time>实践<a href="#node-dco" aria-label="定位到贡献者的来源声明">本节链接</a></div>
+<h2>贡献者的来源声明</h2><p class="asking">补丁末尾的一行署名承诺了什么？</p><p>Developer Certificate of Origin 要求提交者确认自己有权贡献这份改动，或从符合条件的路径接收了它。Linux 提交流程通过 Signed-off-by 记录这一声明。这里以 DCO 文本标示的早期版权年份为锚。</p>
+<h3>举个例子</h3><p>同事转交了一份补丁。接手者应保留原贡献路径，并确认自己符合适用的声明条款，而非随手代替原作者签名。</p>
+<div class="note-box"><b>证据边界</b><p>文字署名、密码学签名与技术审查分别回答不同问题。现引文本为 1.1 版，不能拿 2004 年当作该版的确切发布日期。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[016]</span><a href="https://developercertificate.org/" target="_blank" rel="noopener noreferrer">DCO · Developer Certificate of Origin 1.1 ↗</a></li>
+<li><span>[017]</span><a href="https://www.kernel.org/doc/html/latest/process/submitting-patches.html" target="_blank" rel="noopener noreferrer">Linux · Submitting patches · Sign your work ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/dco">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-git" tabindex="-1">
+<div class="passage-top"><time datetime="2005">2005</time>发布<a href="#node-git" aria-label="定位到Git 与分布式历史">本节链接</a></div>
+<h2>Git 与分布式历史</h2><p class="asking">拿到一个源码目录，怎样指明审过的那一份？</p><p>Linux 内核社区在 2005 年发展出 Git。分布式仓库存有提交历史，提交标识可以指向具体快照及其父提交。发布者还可为标签或提交签名，把指定对象同签名身份联系起来。</p>
+<h3>举个例子</h3><p>评审时记录分支名和提交标识。第二天分支又前进了三次，构建任务仍可明确选择昨天审过的提交。</p>
+<div class="note-box"><b>证据边界</b><p>提交标识不表达审查质量。即使标签签名有效，也要知道预期由谁签署，以及打包时究竟取了哪个对象。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[018]</span><a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git" target="_blank" rel="noopener noreferrer">Pro Git · A Short History of Git ↗</a></li>
+<li><span>[019]</span><a href="https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work" target="_blank" rel="noopener noreferrer">Pro Git · Signing Your Work ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/git">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-github" tabindex="-1">
+<div class="passage-top"><time datetime="2008-04-10">2008.04.10</time>发布<a href="#node-github" aria-label="定位到GitHub 正式上线">本节链接</a></div>
+<h2>GitHub 正式上线</h2><p class="asking">每个人都有仓库副本，为何还要确认官方地址？</p><p>GitHub 宣布网站正式开放。分布式 Git 使复制历史很方便，团队也能选定一个共同的远端，把该地址作为协作入口。相同的历史可以出现在不同所有者名下。</p>
+<h3>举个例子</h3><p>原项目和分叉昨天还指向同一提交。今天两边各自接受改动，文档里的下载地址就会决定用户跟随哪一条线。</p>
+<div class="note-box"><b>证据边界</b><p>这里标记托管平台上线。分支保护、自动构建等后来出现的能力要按各自的发布记录考察。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[020]</span><a href="https://github.blog/news-insights/company-news/we-launched/" target="_blank" rel="noopener noreferrer">GitHub · We Launched ↗</a></li>
+<li><span>[018]</span><a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git" target="_blank" rel="noopener noreferrer">Pro Git · A Short History of Git ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/github">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-heartbleed" tabindex="-1">
+<div class="passage-top"><time datetime="2014-04-07">2014.04.07</time>事件<a href="#node-heartbleed" aria-label="定位到Heartbleed 与公共基础设施">本节链接</a></div>
+<h2>Heartbleed 与公共基础设施</h2><p class="asking">一个基础库出问题，维护成本落在谁身上？</p><p>OpenSSL 公布 Heartbleed 安全公告。Linux 基金会后来的回顾把 Core Infrastructure Initiative 的成立与这次事件联系起来。大量下游共同依赖一个库，维护资源却未必随使用范围增长。</p>
+<h3>举个例子</h3><p>业务系统、设备固件和发行版各自带了一份库。即便上游已经修补，三个团队仍要各自确认部署对象、替换范围和后续处理。</p>
+<div class="note-box"><b>证据边界</b><p>这是共享组件缺陷造成的广泛影响。公开公告没有把它归为有人篡改上游发布物的事件。</p></div>
+<div class="paired"><b>事件对读</b><p>共享组件会让大量产品需要复核，核查时都要进一步定位到实际交付物。</p><a class="arrow-link" href="inventory.html#node-log4j">Log4j 的组件边界　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[021]</span><a href="https://www.openssl.org/news/secadv/20140407.txt" target="_blank" rel="noopener noreferrer">OpenSSL · Security Advisory · 7 April 2014 ↗</a></li>
+<li><span>[022]</span><a href="https://www.linuxfoundation.org/press/press-release/technology-and-enterprise-leaders-combine-efforts-to-improve-open-source-security" target="_blank" rel="noopener noreferrer">Linux Foundation · Technology and Enterprise Leaders Combine Efforts to Improve Open Source Security ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/heartbleed">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-debian-lts" tabindex="-1">
+<div class="passage-top"><time datetime="2014-06-16">2014.06.16</time>实践<a href="#node-debian-lts" aria-label="定位到Debian 6 转入长期支持">本节链接</a></div>
+<h2>Debian 6 转入长期支持</h2><p class="asking">常规支持结束，旧系统怎样继续收到修订？</p><p>Debian 宣布为第六版 Squeeze 延长安全更新至 2016 年 2 月的基础设施已经就绪。项目列出参与的志愿者和机构，并请受益组织加入，以覆盖更多软件包。</p>
+<h3>举个例子</h3><p>仓库中有两台同版本主机。只有一台按长期支持安排接收后续更新。核对时，先看维护渠道与软件包覆盖，再读取实际安装记录。</p>
+<div class="note-box"><b>证据边界</b><p>公告记录当时的支持安排。发行版延长支持与每个包都能持续收到更新，是两个不同层次的问题。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[285]</span><a href="https://chronicles.debian.org/www/News/2014/20140616" target="_blank" rel="noopener noreferrer">Debian · Debian 6 debuts its long term support period ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/debian-lts">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-event-stream" tabindex="-1">
+<div class="passage-top"><time datetime="2018-11">2018.11</time>事件<a href="#node-event-stream" aria-label="定位到event-stream 的维护权交接">本节链接</a></div>
+<h2>event-stream 的维护权交接</h2><p class="asking">包名和安装命令都没变，信任关系变了吗？</p><p>npm 的复盘记录，新维护者在 event-stream 3.3.6 中加入了一项直接依赖。该依赖中的恶意内容针对特定下游应用。此前积累的使用量没有反映新维护者带来的发布变化。</p>
+<h3>举个例子</h3><p>把前后两版依赖图叠起来看。顶层仍叫原名，新增的一条边却把另一个发布者的代码带进构建流程。</p>
+<div class="note-box"><b>证据边界</b><p>记录中出现这项依赖与实际受到影响是两个判断。要结合具体版本、目标应用和使用路径缩小范围。</p></div>
+<div class="paired"><b>事件对读</b><p>两起事件都要回看维护权限，但新增依赖与账户遭到滥用是不同的事实。</p><a class="arrow-link" href="maintain.html#node-shai-hulud">npm 维护账户与连锁发布　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[023]</span><a href="https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident" target="_blank" rel="noopener noreferrer">npm · Details about the event-stream incident ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/event-stream">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-python-end" tabindex="-1">
+<div class="passage-top"><time datetime="2020-01-01">2020.01.01</time>实践<a href="#node-python-end" aria-label="定位到Python 2 结束官方支持">本节链接</a></div>
+<h2>Python 2 结束官方支持</h2><p class="asking">还能下载旧版本，就能继续等修复吗？</p><p>Python 团队将 2020 年 1 月 1 日定为 Python 2 的支持终点。最后一个发行版 2.7.18 到 4 月 20 日才发布。下载页仍保留旧文件并标出停止支持的状态。</p>
+<h3>举个例子</h3><p>一台生产设备使用供应商修改过的解释器。保存版本号以外，还要询问谁继续维护、维护到哪天，最近一次修订对应哪份文件。</p>
+<div class="note-box"><b>证据边界</b><p>上游时间表说明上游承诺。发行版或商业供应商另行提供的维护，需要查其自己的合同和修订记录。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[286]</span><a href="https://www.python.org/doc/sunset-python-2/" target="_blank" rel="noopener noreferrer">Python Software Foundation · Sunsetting Python 2 ↗</a></li>
+<li><span>[287]</span><a href="https://www.python.org/downloads/release/python-2718/" target="_blank" rel="noopener noreferrer">Python Software Foundation · Python 2.7.18 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/python-end">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-openssf" tabindex="-1">
+<div class="passage-top"><time datetime="2020-08-03">2020.08.03</time>实践<a href="#node-openssf" aria-label="定位到OpenSSF 成立">本节链接</a></div>
+<h2>OpenSSF 成立</h2><p class="asking">各家公司反复检查同一批上游，哪些工作能共用？</p><p>Linux 基金会宣布成立 Open Source Security Foundation，整合已有的开源安全协作力量。识别关键项目、共享工具和安全实践由多个组织共同推进。</p>
+<h3>举个例子</h3><p>三家厂商都依赖同一个解析库，可以共同出资改进上游测试。每家仍须核对自己究竟交付了哪一个版本。</p>
+<div class="note-box"><b>证据边界</b><p>加入基金会、采用某个工具或参与工作组，都不能直接证明某次发布的安全性。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[022]</span><a href="https://www.linuxfoundation.org/press/press-release/technology-and-enterprise-leaders-combine-efforts-to-improve-open-source-security" target="_blank" rel="noopener noreferrer">Linux Foundation · Technology and Enterprise Leaders Combine Efforts to Improve Open Source Security ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/openssf">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-xz" tabindex="-1">
+<div class="passage-top"><time datetime="2024-03-29">2024.03.29</time>事件<a href="#node-xz" aria-label="定位到XZ Utils 发布压缩包事件">本节链接</a></div>
+<h2>XZ Utils 发布压缩包事件</h2><p class="asking">为什么核对了仓库，还要再看发行压缩包？</p><p>XZ 项目维护者确认，5.6.0 与 5.6.1 的发行压缩包含有后门，且由制作这些包的发布者签名。Red Hat 同日发布范围说明。源码仓库、发行包和发行版采用的构建输入需要分别取证。</p>
+<h3>举个例子</h3><p>同一版本留了两份材料，一份从仓库导出，一份来自发布下载区。记录两份摘要，再查发行版实际使用的那一份。</p>
+<div class="note-box"><b>证据边界</b><p>有效签名可以帮助识别发布来源。是否含有问题、哪些构建受影响，还取决于内容、构建条件与下游采用情况。</p></div>
+<div class="paired"><b>事件对读</b><p>两者都提醒接收方继续查签署前的材料。公开记录的具体经过各不相同。</p><a class="arrow-link" href="delivery.html#node-solarwinds">SolarWinds Orion 更新事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[024]</span><a href="https://tukaani.org/xz-backdoor/" target="_blank" rel="noopener noreferrer">XZ Utils · XZ Utils backdoor · Facts ↗</a></li>
+<li><span>[025]</span><a href="https://www.redhat.com/en/blog/urgent-security-alert-fedora-40-and-rawhide-users" target="_blank" rel="noopener noreferrer">Red Hat · Urgent security alert for Fedora Linux 40 and Fedora Rawhide users ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/xz">在图谱中打开 ↗</a>
+<a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#case/release">案例 · 发布验收 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/incident">Agent 评测与验证 · 事故分级与证据保全 ↗</a></div>
+</section>
+<section class="passage" id="node-shai-hulud" tabindex="-1">
+<div class="passage-top"><time datetime="2025-09">2025.09</time>事件<a href="#node-shai-hulud" aria-label="定位到npm 维护账户与连锁发布">本节链接</a></div>
+<h2>npm 维护账户与连锁发布</h2><p class="asking">一个维护账户的影响范围有多大？</p><p>GitHub 在 9 月的复盘中描述了 Shai-Hulud 事件，受损维护账户关联的包发生了连锁传播。平台随后公布加强认证、缩短凭据寿命和推动可信发布的计划。</p>
+<h3>举个例子</h3><p>某位维护者负责十个项目，其中三个还共用自动发布配置。响应时既要核对哪些包发布了新版本，也要盘点它们共享的授权。</p>
+<div class="note-box"><b>证据边界</b><p>账户具备的权限给出了潜在范围。真正发生的发布要用仓库日志与版本记录确认，计划中的控制措施也需另查落地时间。</p></div>
+<div class="paired"><b>事件对读</b><p>先圈出维护权限的潜在范围，再用发行记录缩小到实际范围。</p><a class="arrow-link" href="maintain.html#node-event-stream">event-stream 的维护权交接　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[026]</span><a href="https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/" target="_blank" rel="noopener noreferrer">GitHub · Our plan for a more secure npm supply chain ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/shai-hulud">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>复盘一次交接，可以把贡献声明、合并记录和实际发布凭据排在同一条时间线上。若缺了其中一段，就把缺口留在记录里。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="share.html">←　共享与许可</a>
+<a class="arrow-link" href="registry.html">软件包与仓库　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

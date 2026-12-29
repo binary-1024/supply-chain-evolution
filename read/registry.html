@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>软件包与仓库 · 软件供应链安全演进史</title>
+  <meta name="description" content="同名的包，来自同一个地方吗？ 仓库先帮人找到软件，再替机器回答哪些文件可以下载。索引、文件托管与发布者身份是三层信息。包名可以相同，登记它的服务、实际返回的文件和维护它的人都可能不同。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/registry.html">
+  <meta property="og:title" content="软件包与仓库 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="同名的包，来自同一个地方吗？ 仓库先帮人找到软件，再替机器回答哪些文件可以下载。索引、文件托管与发布者身份是三层信息。包名可以相同，登记它的服务、实际返回的文件和维护它的人都可能不同。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/registry.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/registry">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="origins">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>03　软件包与仓库</h2><ol>
+<li><a href="#node-cpan"><time>1995</time>CPAN 上线</a></li>
+<li><a href="#node-pypi"><time>2002</time>Python 包索引提案</a></li>
+<li><a href="#node-pep438"><time>2013</time>从站外链接到集中托管</a></li>
+<li><a href="#node-simple"><time>2015</time>Python 简单仓库接口</a></li>
+<li><a href="#node-left-pad"><time>2016</time>left-pad 撤包</a></li>
+<li><a href="#node-gh-package"><time>2019</time>GitHub Package Registry 测试版</a></li>
+<li><a href="#node-torchtriton"><time>2022</time>PyTorch 夜间版依赖事件</a></li>
+<li><a href="#node-pypi-ui"><time>2026</time>PyPI 把来源提示放上项目页</a></li>
+<li><a href="#node-pypi-archives"><time>2026</time>PyPI 收紧归档格式检查</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 03 章</div>
+<h1>软件包与仓库</h1><p>同名的包，来自同一个地方吗？</p></header>
+<p>仓库先帮人找到软件，再替机器回答哪些文件可以下载。索引、文件托管与发布者身份是三层信息。包名可以相同，登记它的服务、实际返回的文件和维护它的人都可能不同。</p>
+<details class="in-page"><summary>本章目录 · 9 篇</summary><ol>
+<li><a href="#node-cpan"><time>1995.10</time>CPAN 上线</a></li>
+<li><a href="#node-pypi"><time>2002.10.24</time>Python 包索引提案</a></li>
+<li><a href="#node-pep438"><time>2013.03.15</time>从站外链接到集中托管</a></li>
+<li><a href="#node-simple"><time>2015.09.04</time>Python 简单仓库接口</a></li>
+<li><a href="#node-left-pad"><time>2016.03.22</time>left-pad 撤包</a></li>
+<li><a href="#node-gh-package"><time>2019.05.10</time>GitHub Package Registry 测试版</a></li>
+<li><a href="#node-torchtriton"><time>2022.12.31</time>PyTorch 夜间版依赖事件</a></li>
+<li><a href="#node-pypi-ui"><time>2026.11.06</time>PyPI 把来源提示放上项目页</a></li>
+<li><a href="#node-pypi-archives"><time>2026.11.18</time>PyPI 收紧归档格式检查</a></li>
+</ol></details>
+<section class="passage" id="node-cpan" tabindex="-1">
+<div class="passage-top"><time datetime="1995-10">1995.10</time>发布<a href="#node-cpan" aria-label="定位到CPAN 上线">本节链接</a></div>
+<h2>CPAN 上线</h2><p class="asking">想复用一个陌生作者的模块，要去哪里找？</p><p>CPAN 从 1995 年 10 月起在线提供 Perl 资源。分发包、模块与作者有各自的组织方式，镜像让更多用户能取得归档。集中查找和分散下载可以同时存在。</p>
+<h3>举个例子</h3><p>一个分发包里可能有几个模块。排查某个模块的来源时，先定位包含它的发行包，再找到上传记录与取得文件的镜像。</p>
+<div class="note-box"><b>证据边界</b><p>模块名、发行包名和作者标识的粒度不同。搜索返回第一个同名结果，仍需核对具体文件。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[027]</span><a href="https://www.cpan.org/" target="_blank" rel="noopener noreferrer">CPAN · The Comprehensive Perl Archive Network ↗</a></li>
+<li><span>[028]</span><a href="https://www.cpan.org/misc/cpan-faq.html" target="_blank" rel="noopener noreferrer">CPAN · Frequently Asked Questions ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/cpan">在图谱中打开 ↗</a>
+<a href="../index.html#tour/install">路线 · 安装来源 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi" tabindex="-1">
+<div class="passage-top"><time datetime="2002-10-24">2002.10.24</time>规范<a href="#node-pypi" aria-label="定位到Python 包索引提案">本节链接</a></div>
+<h2>Python 包索引提案</h2><p class="asking">登记一项软件和保存一份文件有什么差别？</p><p>PEP 301 提出用中心索引登记 Distutils 的包元数据，描述了项目、版本、用户角色和注册命令。用户可以从一处查询许多作者维护的软件。</p>
+<h3>举个例子</h3><p>登记表记载项目作者和下载地址。假如作者迁移网站，索引仍会告诉你这个版本曾经存在，地址却未必还能取到文件。</p>
+<div class="note-box"><b>证据边界</b><p>日期取提案创建日。登记元数据不能代替保存发行物，也不等于后来 PyPI 的完整实现。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[029]</span><a href="https://peps.python.org/pep-0301/" target="_blank" rel="noopener noreferrer">Python · PEP 301 · Package Index and Metadata for Distutils ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi">在图谱中打开 ↗</a>
+<a href="../index.html#tour/install">路线 · 安装来源 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pep438" tabindex="-1">
+<div class="passage-top"><time datetime="2013-03-15">2013.03.15</time>规范<a href="#node-pep438" aria-label="定位到从站外链接到集中托管">本节链接</a></div>
+<h2>从站外链接到集中托管</h2><p class="asking">安装工具跟着链接离开索引时，多信任了谁？</p><p>PEP 438 讨论 Python 包文件散落在外站的问题，提出分阶段调整索引和安装器对外部链接的处理。项目索引页面、托管服务与实际下载端点由此被明确区分。</p>
+<h3>举个例子</h3><p>两个安装任务都查询同一个索引。一个文件直接从索引托管处取得，另一个还访问作者网站，后者多依赖了一个站点的可用性与控制权。</p>
+<div class="note-box"><b>证据边界</b><p>这份历史方案后来被 PEP 470 取代。它解释当时的迁移讨论，不能当作今天安装器行为的说明书。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[034]</span><a href="https://peps.python.org/pep-0438/" target="_blank" rel="noopener noreferrer">Python · PEP 438 · Transitioning to release-file hosting on PyPI ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pep438">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-simple" tabindex="-1">
+<div class="passage-top"><time datetime="2015-09-04">2015.09.04</time>规范<a href="#node-simple" aria-label="定位到Python 简单仓库接口">本节链接</a></div>
+<h2>Python 简单仓库接口</h2><p class="asking">包名换了大小写，就成了新项目吗？</p><p>PEP 503 记录了简单仓库接口。规范化名称时将字母转成小写，并把连续的点、下划线和连字符折为一个连字符。每个项目页面再列出可选文件。</p>
+<h3>举个例子</h3><p>在这套规则里，Blue_Tea 与 blue.tea 会得到同一个查询名 blue-tea。审计表应保留原始拼写，并用规范化值辅助关联。</p>
+<div class="note-box"><b>证据边界</b><p>规则有生态边界。同一个规范化名字出现在两个独立仓库中，不能据此推断两边发布者相同。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[038]</span><a href="https://peps.python.org/pep-0503/" target="_blank" rel="noopener noreferrer">Python · PEP 503 · Simple Repository API ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/simple">在图谱中打开 ↗</a>
+<a href="../index.html#tour/install">路线 · 安装来源 ↗</a>
+<a href="../index.html#case/package">案例 · 同名依赖 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-left-pad" tabindex="-1">
+<div class="passage-top"><time datetime="2016-03-22">2016.03.22</time>事件<a href="#node-left-pad" aria-label="定位到left-pad 撤包">本节链接</a></div>
+<h2>left-pad 撤包</h2><p class="asking">少了一个小包，为什么很多项目同时构建失败？</p><p>npm 记录了作者撤下多个包后，依赖 left-pad 的项目和它们的下游出现大量安装失败。直接引用者只占传播路径的一部分，仓库后来恢复了相关版本。</p>
+<h3>举个例子</h3><p>同一项目在保留缓存的电脑上构建成功，在全新机器上失败。对照安装日志后发现，两台机器需要同一个文件，只有后者尝试重新下载。</p>
+<div class="note-box"><b>证据边界</b><p>这里发生的是可用性中断。锁定版本能指明缺少哪一份，无法让已撤下的文件自动重新出现。</p></div>
+<div class="paired"><b>事件对读</b><p>一边缺少预期文件，另一边出现非预期候选。只保留包名都会丢失关键条件。</p><a class="arrow-link" href="registry.html#node-torchtriton">PyTorch 夜间版依赖事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[039]</span><a href="https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm" target="_blank" rel="noopener noreferrer">npm · kik, left-pad, and npm ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/left-pad">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-gh-package" tabindex="-1">
+<div class="passage-top"><time datetime="2019-05-10">2019.05.10</time>发布<a href="#node-gh-package" aria-label="定位到GitHub Package Registry 测试版">本节链接</a></div>
+<h2>GitHub Package Registry 测试版</h2><p class="asking">代码和包放在同一个平台，身份就能对应吗？</p><p>GitHub 宣布测试包托管服务，把代码协作与软件分发放在同一平台。仓库协作人员可以在相近的界面管理源码和包，用户也更容易找到项目上下文。</p>
+<h3>举个例子</h3><p>团队允许所有成员读源码，只允许发布工作流写入包仓库。检查时分别列出两处的读写主体，确认实际权限符合设计。</p>
+<div class="note-box"><b>证据边界</b><p>项目页面上的关联有助于导航。要证明某个包确实由该仓库的某次提交构建，还需要能对应到文件的构建记录。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[042]</span><a href="https://github.blog/news-insights/product-news/introducing-github-package-registry/" target="_blank" rel="noopener noreferrer">GitHub · Introducing GitHub Package Registry ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/gh-package">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-torchtriton" tabindex="-1">
+<div class="passage-top"><time datetime="2022-12-31">2022.12.31</time>事件<a href="#node-torchtriton" aria-label="定位到PyTorch 夜间版依赖事件">本节链接</a></div>
+<h2>PyTorch 夜间版依赖事件</h2><p class="asking">都是 PyTorch，为什么只追查一部分安装？</p><p>PyTorch 公告把范围限定在 12 月 25 日至 30 日间，Linux 上经 pip 安装的特定夜间版。外部索引出现了与其依赖同名的包。公告同时明确，稳定版用户不在这次影响范围内。</p>
+<h3>举个例子</h3><p>两份训练环境清单都只写了 PyTorch。一份记录稳定版，另一份保留夜间版安装日志。后者还要对照实际解析到的文件与索引来源。</p>
+<div class="note-box"><b>证据边界</b><p>不能从框架名称推断全部模型受影响。训练环境暴露、权重发生变化和部署端受影响，分别需要独立证据。</p></div>
+<div class="paired"><b>事件对读</b><p>两个案例都从安装失败或异常开始。核对文件是否能取得之后，还要核对是否取得了预期文件。</p><a class="arrow-link" href="registry.html#node-left-pad">left-pad 撤包　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[046]</span><a href="https://pytorch.org/blog/compromised-nightly-dependency/" target="_blank" rel="noopener noreferrer">PyTorch · Compromised PyTorch-nightly dependency chain ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/torchtriton">在图谱中打开 ↗</a>
+<a href="../index.html#tour/install">路线 · 安装来源 ↗</a>
+<a href="../index.html#case/package">案例 · 同名依赖 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi-ui" tabindex="-1">
+<div class="passage-top"><time datetime="2026-11-06">2026.11.06</time>发布<a href="#node-pypi-ui" aria-label="定位到PyPI 把来源提示放上项目页">本节链接</a></div>
+<h2>PyPI 把来源提示放上项目页</h2><p class="asking">包页面上没有来源证明，说明了什么？</p><p>PyPI 更新项目页面，把不同文件的来源信息和警告放在更容易找到的位置。界面将缺少可验证来源与某些异常的发布情形分开提示。</p>
+<h3>举个例子</h3><p>同一版本先上传源码包，再补发适配某个平台的 wheel。只看版本页的项目名称，会漏掉两个文件的上传时间与证明差别。</p>
+<div class="note-box"><b>证据边界</b><p>缺少证明的直接含义是无法借这份材料核实来源。是否存在恶意内容，要另行检查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[049]</span><a href="https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/" target="_blank" rel="noopener noreferrer">PyPI · Redesigned project pages with clearer security signals ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-ui">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi-archives" tabindex="-1">
+<div class="passage-top"><time datetime="2026-11-18">2026.11.18</time>发布<a href="#node-pypi-archives" aria-label="定位到PyPI 收紧归档格式检查">本节链接</a></div>
+<h2>PyPI 收紧归档格式检查</h2><p class="asking">同一份文件，两个解包工具看到的内容会相同吗？</p><p>PyPI 说明其逐步拒收部分旧式 V7 tar 源码包，以及带有可能造成解析歧义的归档注释的 wheel。仓库开始在上传环节缩小不同解析器可能产生分歧的空间。</p>
+<h3>举个例子</h3><p>仓库检查器与安装器拿到相同字节。若两者对目录边界的解释不同，检查器列出的文件表就不能完整说明安装结果。</p>
+<div class="note-box"><b>证据边界</b><p>摘要一致只解决字节是否一致的问题。这次规则收紧针对特定格式，不保证所有解析器对所有输入都一致。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[050]</span><a href="https://blog.pypi.org/posts/2026-11-18-stricter-checks-for-uploaded-sdists/" target="_blank" rel="noopener noreferrer">PyPI · Stricter checks for uploaded distributions on PyPI ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-archives">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>给一次安装留下仓库地址、规范化后的名称、版本、实际文件和摘要。读 PyTorch 夜间版事件时，再加上平台和安装时间。</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="maintain.html">←　社区与维护权</a>
+<a class="arrow-link" href="resolve.html">版本与依赖　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>签名与更新 · 软件供应链安全演进史</title>
+  <meta name="description" content="文件有签名，为什么仍可能送错？ 签名让接收方能把文件与某个签署身份联系起来。更新系统还要回答这位签署者有没有发布权，文件是否仍然有效，多份索引能否组合，以及谁能让新版本对外可见。">
+  <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/delivery.html">
+  <meta property="og:title" content="签名与更新 · 软件供应链安全演进史">
+  <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
+  <meta property="og:description" content="文件有签名，为什么仍可能送错？ 签名让接收方能把文件与某个签署身份联系起来。更新系统还要回答这位签署者有没有发布权，文件是否仍然有效，多份索引能否组合，以及谁能让新版本对外可见。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/delivery.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=76fd826fdf">
+</head>
+<body class="manual" id="top">
+  <a class="skip" href="#content">跳到手册正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="../index.html" class="brand" aria-label="回到交互图谱"><img src="../assets/mark.svg" alt="" width="36" height="36"><span>Chain <em lang="en">Atlas</em></span></a>
+      <nav aria-label="手册导航"><a href="index.html">手册目录</a><a href="../index.html#topic/delivery">交互图谱</a><a href="../output/pdf/supply-chain-atlas.pdf">PDF</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+<div class="reading" data-book="delivery">
+<aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
+<h2>06　签名与更新</h2><ol>
+<li><a href="#node-openpgp"><time>1998</time>OpenPGP 消息格式</a></li>
+<li><a href="#node-openssh"><time>2002</time>OpenSSH 镜像分发事件</a></li>
+<li><a href="#node-apt"><time>2003</time>APT 验证仓库索引</a></li>
+<li><a href="#node-mirrors"><time>2008</time>镜像与更新时效</a></li>
+<li><a href="#node-tuf"><time>2010</time>TUF 分离更新职责</a></li>
+<li><a href="#node-sri"><time>2016</time>网页子资源完整性</a></li>
+<li><a href="#node-oci"><time>2017</time>OCI 镜像描述符</a></li>
+<li><a href="#node-solarwinds"><time>2020</time>SolarWinds Orion 更新事件</a></li>
+<li><a href="#node-sigstore"><time>2021</time>Sigstore 公共签名服务计划</a></li>
+<li><a href="#node-oci-dist"><time>2021</time>OCI 统一镜像分发接口</a></li>
+<li><a href="#node-k8s-sign"><time>2022</time>Kubernetes 签署发行制品</a></li>
+<li><a href="#node-npm-provenance"><time>2023</time>npm 包来源证明</a></li>
+<li><a href="#node-trusted-pypi"><time>2023</time>PyPI 可信发布者</a></li>
+<li><a href="#node-oci-referrers"><time>2024</time>OCI 1.1 关联附属制品</a></li>
+<li><a href="#node-falcon-update"><time>2024</time>Falcon 内容配置更新故障</a></li>
+<li><a href="#node-pypi-attest"><time>2024</time>PyPI 提供文件级证明</a></li>
+<li><a href="#node-trusted-npm"><time>2025</time>npm 可信发布正式可用</a></li>
+<li><a href="#node-npm-stage"><time>2026</time>npm 分阶段发布</a></li>
+<li><a href="#node-dct-retire"><time>2026</time>镜像信任服务也会退役</a></li>
+</ol></aside><article>
+<header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 06 章</div>
+<h1>签名与更新</h1><p>文件有签名，为什么仍可能送错？</p></header>
+<p>签名让接收方能把文件与某个签署身份联系起来。更新系统还要回答这位签署者有没有发布权，文件是否仍然有效，多份索引能否组合，以及谁能让新版本对外可见。</p>
+<details class="in-page"><summary>本章目录 · 19 篇</summary><ol>
+<li><a href="#node-openpgp"><time>1998.11</time>OpenPGP 消息格式</a></li>
+<li><a href="#node-openssh"><time>2002.08.01</time>OpenSSH 镜像分发事件</a></li>
+<li><a href="#node-apt"><time>2003</time>APT 验证仓库索引</a></li>
+<li><a href="#node-mirrors"><time>2008.10</time>镜像与更新时效</a></li>
+<li><a href="#node-tuf"><time>2010.10</time>TUF 分离更新职责</a></li>
+<li><a href="#node-sri"><time>2016.06.23</time>网页子资源完整性</a></li>
+<li><a href="#node-oci"><time>2017.07.19</time>OCI 镜像描述符</a></li>
+<li><a href="#node-solarwinds"><time>2020.12</time>SolarWinds Orion 更新事件</a></li>
+<li><a href="#node-sigstore"><time>2021.03.09</time>Sigstore 公共签名服务计划</a></li>
+<li><a href="#node-oci-dist"><time>2021.05.04</time>OCI 统一镜像分发接口</a></li>
+<li><a href="#node-k8s-sign"><time>2022.05.03</time>Kubernetes 签署发行制品</a></li>
+<li><a href="#node-npm-provenance"><time>2023.04.19</time>npm 包来源证明</a></li>
+<li><a href="#node-trusted-pypi"><time>2023.04.20</time>PyPI 可信发布者</a></li>
+<li><a href="#node-oci-referrers"><time>2024.02.15</time>OCI 1.1 关联附属制品</a></li>
+<li><a href="#node-falcon-update"><time>2024.07.19</time>Falcon 内容配置更新故障</a></li>
+<li><a href="#node-pypi-attest"><time>2024.11.14</time>PyPI 提供文件级证明</a></li>
+<li><a href="#node-trusted-npm"><time>2025.07.31</time>npm 可信发布正式可用</a></li>
+<li><a href="#node-npm-stage"><time>2026.05</time>npm 分阶段发布</a></li>
+<li><a href="#node-dct-retire"><time>2026.06.16</time>镜像信任服务也会退役</a></li>
+</ol></details>
+<section class="passage" id="node-openpgp" tabindex="-1">
+<div class="passage-top"><time datetime="1998-11">1998.11</time>规范<a href="#node-openpgp" aria-label="定位到OpenPGP 消息格式">本节链接</a></div>
+<h2>OpenPGP 消息格式</h2><p class="asking">下载站给了文件和签名，还缺什么？</p><p>RFC 2440 记录了 OpenPGP 消息和签名格式。以 Linux 内核发行物为例，签名可以与被签署的文件分开取得，验证方还要确认自己认可哪位发布者及其公钥。</p>
+<h3>举个例子</h3><p>同一个站点提供压缩文件和签名。先查发布说明确定签名覆盖的对象，再用已核实的发布者身份作比对，避免认错文件或认错人。</p>
+<div class="note-box"><b>证据边界</b><p>这里选择早期 RFC 作为历史锚点。今天采用何种格式和验证工具应查现行规范。签名本身不评价内容质量。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[073]</span><a href="https://www.rfc-editor.org/rfc/rfc2440" target="_blank" rel="noopener noreferrer">IETF · RFC 2440 · OpenPGP Message Format ↗</a></li>
+<li><span>[074]</span><a href="https://www.kernel.org/signature.html" target="_blank" rel="noopener noreferrer">kernel.org · Linux kernel releases PGP signatures ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/openpgp">在图谱中打开 ↗</a>
+<a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#compare/proof">对照 · 交付证据 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-openssh" tabindex="-1">
+<div class="passage-top"><time datetime="2002-08-01">2002.08.01</time>事件<a href="#node-openssh" aria-label="定位到OpenSSH 镜像分发事件">本节链接</a></div>
+<h2>OpenSSH 镜像分发事件</h2><p class="asking">主站已经换回原文件，所有下载者就都安全了吗？</p><p>OpenSSH 公告说明，OpenBSD 文件服务器上的若干发行包曾被更改，并可能随正常镜像同步传播。主站恢复原文件后，不同镜像与本地缓存仍可能保留不同副本。</p>
+<h3>举个例子</h3><p>两位使用者当天都下载了相同版本。其中一人经过镜像，另一人直接访问主站。复核时要比对取得时点、实际文件与独立的发行签名。</p>
+<div class="note-box"><b>证据边界</b><p>公告给出的是可能传播的范围。不能由镜像存在就推定它一定同步了相关文件，历史公告中的校验方式也不作为今天的实践建议。</p></div>
+<div class="paired"><b>事件对读</b><p>比较两次发行包事件。一次重在主站与镜像的副本，另一次连发布者签名也要放回生成流程中理解。</p><a class="arrow-link" href="maintain.html#node-xz">XZ Utils 发布压缩包事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[134]</span><a href="https://www.openssh.com/security.html" target="_blank" rel="noopener noreferrer">OpenSSH · Security · Advisory chronology ↗</a></li>
+<li><span>[133]</span><a href="https://www.openssh.com/txt/trojan.adv" target="_blank" rel="noopener noreferrer">OpenSSH · OpenSSH Security Advisory · Distribution archive ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/openssh">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-apt" tabindex="-1">
+<div class="passage-top"><time datetime="2003">2003</time>实践<a href="#node-apt" aria-label="定位到APT 验证仓库索引">本节链接</a></div>
+<h2>APT 验证仓库索引</h2><p class="asking">镜像保存了成千上万个包，客户端逐个信任谁？</p><p>Debian 记载 APT 0.6 在 2003 年实现相关机制，2005 年迁移使用。仓库签署 Release 信息，客户端沿索引校验值核对包文件，把信任落在认可的仓库维护者上。</p>
+<h3>举个例子</h3><p>镜像换了地址，仍可以沿签名、索引、包文件逐层检查。若其中一层记录与文件不符，下载完整也不能说明它属于这次发布。</p>
+<div class="note-box"><b>证据边界</b><p>仓库认可这个包与原作者亲自签署这个包是不同主张。仓库签名也不代替代码审查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[075]</span><a href="https://wiki.debian.org/SecureApt" target="_blank" rel="noopener noreferrer">Debian · SecureApt · History and archive authentication ↗</a></li>
+<li><span>[076]</span><a href="https://manpages.debian.org/bookworm/apt/apt-secure.8.en.html" target="_blank" rel="noopener noreferrer">Debian · apt-secure(8) · Archive authentication support for APT ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/apt">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mirrors" tabindex="-1">
+<div class="passage-top"><time datetime="2008-10">2008.10</time>论文<a href="#node-mirrors" aria-label="定位到镜像与更新时效">本节链接</a></div>
+<h2>镜像与更新时效</h2><p class="asking">每个签名都有效，为什么看到的仍可能是旧世界？</p><p>Cappos 等人在 CCS 研究了多种包管理器和镜像分发。过去真实发布过的版本也可能给今天的用户带来风险，更新系统需要同时考虑真实性、时效与版本选择。</p>
+<h3>举个例子</h3><p>某镜像连续三周给出同一份签名目录。要区分上游确实没有更新和镜像停在旧状态，需查看目录有效期及独立发布记录。</p>
+<div class="note-box"><b>证据边界</b><p>论文分析针对当时的实现。它提出的问题仍值得问，具体产品的现状要按当前版本验证。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[077]</span><a href="https://theupdateframework.io/papers/attacks-on-package-managers-ccs2008.pdf" target="_blank" rel="noopener noreferrer">J. Cappos 等 · A Look In the Mirror · Attacks on Package Managers ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mirrors">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-tuf" tabindex="-1">
+<div class="passage-top"><time datetime="2010-10">2010.10</time>论文<a href="#node-tuf" aria-label="定位到TUF 分离更新职责">本节链接</a></div>
+<h2>TUF 分离更新职责</h2><p class="asking">发布体系中的一把钥匙出了问题，怎样限制影响？</p><p>TUF 的研究围绕更新系统在部分密钥失守时如何维持安全。现行角色设计把根信任、目标文件、元数据快照和时间戳分开，并可设置委托与签名门槛。</p>
+<h3>举个例子</h3><p>负责刷新目录时间的在线角色，可以告诉客户端有一份新快照。客户端还应检查快照、目标清单和根授权，不能只听时间戳角色决定安装内容。</p>
+<div class="note-box"><b>证据边界</b><p>具体保证取决于初始根信息、角色配置、过期检查和本地状态。这里用现行术语解释论文关注的设计方向。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[078]</span><a href="https://theupdateframework.io/papers/survivable-key-compromise-ccs2010.pdf" target="_blank" rel="noopener noreferrer">J. Samuel 等 · Survivable Key Compromise in Software Update Systems ↗</a></li>
+<li><span>[079]</span><a href="https://theupdateframework.io/docs/metadata/" target="_blank" rel="noopener noreferrer">TUF · Roles and metadata ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/tuf">在图谱中打开 ↗</a>
+<a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#compare/framework">对照 · 保障机制 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-sri" tabindex="-1">
+<div class="passage-top"><time datetime="2016-06-23">2016.06.23</time>规范<a href="#node-sri" aria-label="定位到网页子资源完整性">本节链接</a></div>
+<h2>网页子资源完整性</h2><p class="asking">网页引用的远程脚本换了内容，浏览器如何发现？</p><p>W3C 的 Subresource Integrity 建议让页面声明所期望资源的摘要。浏览器对支持的资源进行核对，内容与声明不一致时拒绝使用。</p>
+<h3>举个例子</h3><p>编辑者更新脚本后忘记同步页面中的摘要。旧页面请求到新脚本，即使网络返回成功，也会因为内容不符而无法采用。</p>
+<div class="note-box"><b>证据边界</b><p>页面本身必须通过可信路径取得。若页面与声明也被一起改动，单靠其中的摘要无法恢复原始意图。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[080]</span><a href="https://www.w3.org/TR/2016/REC-SRI-20160623/" target="_blank" rel="noopener noreferrer">W3C · Subresource Integrity · Recommendation ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sri">在图谱中打开 ↗</a>
+<a href="../index.html#compare/proof">对照 · 交付证据 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-oci" tabindex="-1">
+<div class="passage-top"><time datetime="2017-07-19">2017.07.19</time>规范<a href="#node-oci" aria-label="定位到OCI 镜像描述符">本节链接</a></div>
+<h2>OCI 镜像描述符</h2><p class="asking">两个容器都写着 stable，为什么运行结果不同？</p><p>OCI 镜像规范 1.0 的描述符用媒体类型、摘要和大小标识内容。标签适合指向某个发布位置，摘要可以进一步钉住所引用的字节对象。</p>
+<h3>举个例子</h3><p>昨天与今天都用 stable 部署。把两次实际取得的摘要记下来，再对照平台和镜像清单，就能看出标签背后是否发生替换。</p>
+<div class="note-box"><b>证据边界</b><p>摘要能定位内容，无法证明谁批准了内容。多平台索引的摘要与某个平台镜像清单的摘要也处在不同层级。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[081]</span><a href="https://github.com/opencontainers/image-spec/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">OCI · Image Specification 1.0.0 · release ↗</a></li>
+<li><span>[082]</span><a href="https://github.com/opencontainers/image-spec/blob/v1.0.0/descriptor.md" target="_blank" rel="noopener noreferrer">OCI · Image Specification 1.0.0 · Content descriptors ↗</a></li>
+<li><span>[083]</span><a href="https://kubernetes.io/docs/concepts/containers/images/" target="_blank" rel="noopener noreferrer">Kubernetes · Images · Image names, tags and digests ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/oci">在图谱中打开 ↗</a>
+<a href="../index.html#compare/naming">对照 · 身份标识 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-solarwinds" tabindex="-1">
+<div class="passage-top"><time datetime="2020-12">2020.12</time>事件<a href="#node-solarwinds" aria-label="定位到SolarWinds Orion 更新事件">本节链接</a></div>
+<h2>SolarWinds Orion 更新事件</h2><p class="asking">一份由供应商签名的更新，为什么还需要追查构建过程？</p><p>微软在 2020 年 12 月分析了经 Orion 软件更新分发的受损组件，并指出相关文件带有数字签名。签署动作可以发生在问题已经进入文件之后。</p>
+<h3>举个例子</h3><p>采购方能核实文件来自供应商。复盘时继续向前追，检查签署之前使用了哪些输入、由谁生成、有没有独立复核记录。</p>
+<div class="note-box"><b>证据边界</b><p>签名有效与内容可信需要分别举证。此处依据公开技术分析说明证据边界，不据此推定每个客户环境都发生了相同后果。</p></div>
+<div class="paired"><b>事件对读</b><p>签名可能完全有效。比较两份公开分析分别能说明哪些环节。</p><a class="arrow-link" href="maintain.html#node-xz">XZ Utils 发布压缩包事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[084]</span><a href="https://www.microsoft.com/en-us/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/" target="_blank" rel="noopener noreferrer">Microsoft · Analyzing Solorigate · The compromised DLL file ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/solarwinds">在图谱中打开 ↗</a>
+<a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="../index.html#tour/release">路线 · 交付证明 ↗</a>
+<a href="../index.html#case/release">案例 · 发布验收 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-sigstore" tabindex="-1">
+<div class="passage-top"><time datetime="2021-03-09">2021.03.09</time>发布<a href="#node-sigstore" aria-label="定位到Sigstore 公共签名服务计划">本节链接</a></div>
+<h2>Sigstore 公共签名服务计划</h2><p class="asking">如何让一次短暂运行的构建任务留下可查的签署记录？</p><p>Linux 基金会宣布 Sigstore 计划。其常用流程借助身份提供方和短期证书把签名同身份关联，并用透明日志留下可审计的记录，降低长期维护个人签名密钥的负担。</p>
+<h3>举个例子</h3><p>团队只接受指定代码库的发布工作流。查到签名后，还要核对签发方、证书中的身份、产物摘要与相应日志证据。</p>
+<div class="note-box"><b>证据边界</b><p>日志可以帮助发现意外签署。它不替接收者决定哪些身份值得信任，也不保证签署者检查过业务代码。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[085]</span><a href="https://www.linuxfoundation.org/press/press-release/linux-foundation-announces-free-sigstore-signing-service-to-confirm-origin-and-authenticity-of-software" target="_blank" rel="noopener noreferrer">Linux Foundation · Linux Foundation announces free sigstore signing service ↗</a></li>
+<li><span>[086]</span><a href="https://docs.sigstore.dev/about/overview/" target="_blank" rel="noopener noreferrer">Sigstore · Overview · Signing and verification ↗</a></li>
+<li><span>[087]</span><a href="https://docs.sigstore.dev/logging/overview/" target="_blank" rel="noopener noreferrer">Sigstore · Rekor · Transparency log ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sigstore">在图谱中打开 ↗</a>
+<a href="../index.html#compare/framework">对照 · 保障机制 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-oci-dist" tabindex="-1">
+<div class="passage-top"><time datetime="2021-05-04">2021.05.04</time>规范<a href="#node-oci-dist" aria-label="定位到OCI 统一镜像分发接口">本节链接</a></div>
+<h2>OCI 统一镜像分发接口</h2><p class="asking">部署记录中的标签，怎样落到某一份镜像？</p><p>OCI 宣布分发规范达到 1.0。客户端可按标签或摘要取得仓库中的清单。Kubernetes 文档进一步解释，标签能改指不同镜像，摘要则指向确定的内容。</p>
+<h3>举个例子</h3><p>早班和晚班都部署了同一标签。查两次解析出的清单摘要，再核对各自主机实际选择的平台镜像，才能知道它们是否装入同一份软件。</p>
+<div class="note-box"><b>证据边界</b><p>接口统一方便交换内容。某个标签曾在什么时间指向谁，仍需要仓库历史或部署现场保留的记录。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[294]</span><a href="https://opencontainers.org/posts/announcements/2021-05-04-oci-dist-spec-v1/" target="_blank" rel="noopener noreferrer">OCI · OCI Distribution Specification v1.0 ↗</a></li>
+<li><span>[295]</span><a href="https://github.com/opencontainers/distribution-spec/blob/v1.0.0/spec.md" target="_blank" rel="noopener noreferrer">OCI · Distribution Specification · v1.0.0 ↗</a></li>
+<li><span>[083]</span><a href="https://kubernetes.io/docs/concepts/containers/images/" target="_blank" rel="noopener noreferrer">Kubernetes · Images · Image names, tags and digests ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/oci-dist">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-k8s-sign" tabindex="-1">
+<div class="passage-top"><time datetime="2022-05-03">2022.05.03</time>发布<a href="#node-k8s-sign" aria-label="定位到Kubernetes 签署发行制品">本节链接</a></div>
+<h2>Kubernetes 签署发行制品</h2><p class="asking">平台给出了签名，集群会替我拒绝未批准的镜像吗？</p><p>Kubernetes 1.24 发布说明介绍用 cosign 签署发行制品，并把镜像签名验证的支持标为实验性。围绕发行文件，项目开始同时交付供接收者核查的材料。</p>
+<h3>举个例子</h3><p>运维团队先核对从官方取得的平台文件，再检查自家业务镜像由谁构建，集群准入策略又检查哪些身份。三份记录不能相互替换。</p>
+<div class="note-box"><b>证据边界</b><p>这里说的是 Kubernetes 项目当时的发行安排。运行这个版本的集群，并不会因此自动为每个业务镜像执行组织的准入规则。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[296]</span><a href="https://kubernetes.io/blog/2022/05/03/kubernetes-1-24-release-announcement/" target="_blank" rel="noopener noreferrer">Kubernetes · Kubernetes 1.24 · Stargazer ↗</a></li>
+<li><span>[086]</span><a href="https://docs.sigstore.dev/about/overview/" target="_blank" rel="noopener noreferrer">Sigstore · Overview · Signing and verification ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/k8s-sign">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-npm-provenance" tabindex="-1">
+<div class="passage-top"><time datetime="2023-04-19">2023.04.19</time>发布<a href="#node-npm-provenance" aria-label="定位到npm 包来源证明">本节链接</a></div>
+<h2>npm 包来源证明</h2><p class="asking">包页面上的来源链接与普通仓库链接有何差别？</p><p>npm 公布包来源证明能力，让支持的自动构建流程把发布包与源码库、构建指令联系起来。接收方可以核对声明中的目标产物与下载内容。</p>
+<h3>举个例子</h3><p>两个项目都把主页字段指向同一仓库。比较各自附带的构建证明后，才能知道哪个文件由团队预期的流程产生。</p>
+<div class="note-box"><b>证据边界</b><p>有一条可验证的构建路径，不等于它就是你认定的官方路径。仓库、工作流和版本都要与独立预期相符。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[088]</span><a href="https://github.blog/news-insights/product-news/introducing-npm-package-provenance/" target="_blank" rel="noopener noreferrer">GitHub · Introducing npm package provenance ↗</a></li>
+<li><span>[064]</span><a href="https://slsa.dev/spec/v1.0/provenance" target="_blank" rel="noopener noreferrer">SLSA · Provenance · v1.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/npm-provenance">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-trusted-pypi" tabindex="-1">
+<div class="passage-top"><time datetime="2023-04-20">2023.04.20</time>发布<a href="#node-trusted-pypi" aria-label="定位到PyPI 可信发布者">本节链接</a></div>
+<h2>PyPI 可信发布者</h2><p class="asking">能否让发布任务临时取得权限，用完即止？</p><p>PyPI 介绍 Trusted Publishers。项目预先登记获准的外部身份，自动化平台把短期身份凭证交给 PyPI 核对，匹配后取得短时发布能力，减少长期密钥的保存与分发。</p>
+<h3>举个例子</h3><p>项目只认可某个仓库的正式发布工作流。即使另一个工作流能成功构建同样的文件，也不应自动拥有该项目的上传资格。</p>
+<div class="note-box"><b>证据边界</b><p>可信发布解决的是谁能上传。消费者希望下载后验证文件由谁构建，还需要产物级的声明。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[089]</span><a href="https://blog.pypi.org/posts/2023-04-20-introducing-trusted-publishers/" target="_blank" rel="noopener noreferrer">PyPI · Introducing Trusted Publishers ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/trusted-pypi">在图谱中打开 ↗</a>
+<a href="../index.html#compare/identity">对照 · 工作流身份 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-oci-referrers" tabindex="-1">
+<div class="passage-top"><time datetime="2024-02-15">2024.02.15</time>规范<a href="#node-oci-referrers" aria-label="定位到OCI 1.1 关联附属制品">本节链接</a></div>
+<h2>OCI 1.1 关联附属制品</h2><p class="asking">镜像已经发布，后补的清单怎样找回它？</p><p>OCI 镜像与分发规范 1.1 提供了用 subject 关联其他制品，以及查询引用方的方式。清单或签名可单独存放，同时明确指向一份既有镜像。</p>
+<h3>举个例子</h3><p>同一应用的两个平台镜像各有清单。先定位目标镜像摘要，再查询与其有关联的记录，避免把另一个平台的清单装进审计材料。</p>
+<div class="note-box"><b>证据边界</b><p>能发现关联记录不代表记录由可信主体生成。还要检查签署者、目标粒度和清单覆盖范围。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[090]</span><a href="https://opencontainers.org/posts/blog/2024-03-13-image-and-distribution-1-1/" target="_blank" rel="noopener noreferrer">OCI · OCI Image and Distribution Specs v1.1 Releases ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/oci-referrers">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-falcon-update" tabindex="-1">
+<div class="passage-top"><time datetime="2024-07-19">2024.07.19</time>事件<a href="#node-falcon-update" aria-label="定位到Falcon 内容配置更新故障">本节链接</a></div>
+<h2>Falcon 内容配置更新故障</h2><p class="asking">主程序没有换版，为什么同一天仍有许多机器发生故障？</p><p>CrowdStrike 复盘称，发给部分 Windows 传感器的一次快速响应内容更新触发系统崩溃。调查报告说明了参数数量不一致与验证遗漏。按平台、传感器版本、联网时间和是否收到更新，受影响范围可以进一步缩小。</p>
+<h3>举个例子</h3><p>两台机器安装的主程序版本相同，其中一台在问题更新撤回以后才联网。比较它们实际取得的内容版本、时间与处理结果，不能只看安装包。</p>
+<div class="note-box"><b>证据边界</b><p>这是一次更新质量和可用性故障。材料没有把它定性为恶意篡改，其他平台与未接收该更新的主机也应单独划定。</p></div>
+<div class="paired"><b>事件对读</b><p>一次是内容更新导致部分主机失效，一次是撤包中断安装。两者都影响可用性，原因和复核时点不同。</p><a class="arrow-link" href="registry.html#node-left-pad">left-pad 撤包　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[307]</span><a href="https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/" target="_blank" rel="noopener noreferrer">CrowdStrike · Falcon Content Update Preliminary Post Incident Report ↗</a></li>
+<li><span>[308]</span><a href="https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf" target="_blank" rel="noopener noreferrer">CrowdStrike · Channel File 291 Incident · Root Cause Analysis ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/falcon-update">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi-attest" tabindex="-1">
+<div class="passage-top"><time datetime="2024-11-14">2024.11.14</time>发布<a href="#node-pypi-attest" aria-label="定位到PyPI 提供文件级证明">本节链接</a></div>
+<h2>PyPI 提供文件级证明</h2><p class="asking">为什么同一版本要按文件查证明？</p><p>PyPI 开始支持发布者为分发文件附上签名声明，并提供查询接口。PEP 740 描述索引如何处理这些证明，让接收方把声明绑定到具体发行文件。</p>
+<h3>举个例子</h3><p>一个版本有源码包和三个平台的 wheel。核对 Linux wheel 时，读取该文件自己的摘要与声明，不能直接借用 macOS 文件的证明。</p>
+<div class="note-box"><b>证据边界</b><p>证明只覆盖声明中指定的对象与主张。一个文件通过验证，不代表同版本的其他文件也有相同来源。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[091]</span><a href="https://blog.pypi.org/posts/2024-11-14-pypi-now-supports-digital-attestations/" target="_blank" rel="noopener noreferrer">PyPI · PyPI now supports digital attestations ↗</a></li>
+<li><span>[092]</span><a href="https://peps.python.org/pep-0740/" target="_blank" rel="noopener noreferrer">Python · PEP 740 · Index support for digital attestations ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-attest">在图谱中打开 ↗</a>
+<a href="../index.html#compare/identity">对照 · 工作流身份 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-trusted-npm" tabindex="-1">
+<div class="passage-top"><time datetime="2025-07-31">2025.07.31</time>发布<a href="#node-trusted-npm" aria-label="定位到npm 可信发布正式可用">本节链接</a></div>
+<h2>npm 可信发布正式可用</h2><p class="asking">已经能展示包来源，为什么还要改上传凭据？</p><p>npm 宣布基于 OpenID Connect 的可信发布正式可用。项目可配置受信任的自动化流程，使其按身份获取上传权限，减少持续集成环境中长期令牌的使用。</p>
+<h3>举个例子</h3><p>某包已有完善的来源页面，发布任务却还在沿用长期令牌。换用短期身份后，还要清点旧令牌与其他可上传途径。</p>
+<div class="note-box"><b>证据边界</b><p>缩短凭据寿命可以缩小暴露窗口。获准的工作流如果自身被错误修改，短期授权仍可能被用于不符合意图的发布。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[093]</span><a href="https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/" target="_blank" rel="noopener noreferrer">GitHub · npm trusted publishing with OIDC is generally available ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/trusted-npm">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-npm-stage" tabindex="-1">
+<div class="passage-top"><time datetime="2026-05">2026.05</time>发布<a href="#node-npm-stage" aria-label="定位到npm 分阶段发布">本节链接</a></div>
+<h2>npm 分阶段发布</h2><p class="asking">能上传候选包的人，必须同时能让它上线吗？</p><p>GitHub 在回顾中记录，npm 于 5 月引入可选的分阶段发布。自动化流程先提交待发布的包，后续还需额外批准与双因素认证，才会让这个版本对外可用。</p>
+<h3>举个例子</h3><p>构建任务提交一份候选包。值班维护者拿到版本、摘要和变更记录后，再决定是否放行。候选包若已替换，应重新核对。</p>
+<div class="note-box"><b>证据边界</b><p>这是可选择的控制措施。是否启用、谁能批准、批准时看到了什么，需要从具体项目配置和日志中确认。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[094]</span><a href="https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/" target="_blank" rel="noopener noreferrer">GitHub · Disrupting supply chain attacks on npm and GitHub Actions ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/npm-stage">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-dct-retire" tabindex="-1">
+<div class="passage-top"><time datetime="2026-06-16">2026.06.16</time>实践<a href="#node-dct-retire" aria-label="定位到镜像信任服务也会退役">本节链接</a></div>
+<h2>镜像信任服务也会退役</h2><p class="asking">如果验证所依赖的服务停运，旧的交付流程如何延续？</p><p>Docker 公布 Content Trust 与托管 Notary v1 服务的退役和迁移安排，包括阶段性停写、停读与计划关闭日期。公示把信任服务的变更与普通镜像拉取区分开来。</p>
+<h3>举个例子</h3><p>镜像仍可取得，部署作业却依赖另一套在线信任记录。迁移时盘点签署端和验证端，保留历史发布依据，再检查新旧策略对同一批发布的判断。</p>
+<div class="note-box"><b>证据边界</b><p>日期取迁移公告。计划中的停服窗口不能当作独立观察到的停服结果，也不能扩大到所有自建仓库或整个 Docker Hub。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[299]</span><a href="https://www.docker.com/blog/docker-content-trust/" target="_blank" rel="noopener noreferrer">Docker · Docker Content Trust · Retirement and Migration Guidance ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/dct-retire">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="afterword"><h2>读完这一章</h2><p>把验证过程拆成四问。比对的对象是哪份文件，预期身份从何而来，身份被授予了什么角色，这条记录对今天的安装是否仍然有效？</p></section>
+<nav class="next-page" aria-label="换章">
+<a class="arrow-link" href="build.html">←　构建与证明</a>
+<a class="arrow-link" href="inventory.html">清单与响应　→</a>
+</nav></article></div>
+  </main>
+  <footer class="wrap footer">
+    <div>软件供应链安全演进史　·　选材截至 2026.12.29</div>
+    <nav aria-label="相关链接">
+      <a href="index.html">手册目录</a><a href="../index.html">图谱首页</a>
+      <a href="https://binary-1024.github.io/">人工智能书房 ↗</a><a href="https://github.com/binary-1024/supply-chain-evolution/issues/new">提交勘误 ↗</a><a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>
