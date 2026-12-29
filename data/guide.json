@@ -1,0 +1,256 @@
+{
+  "books": [
+    {
+      "id": "origins",
+      "name": "开源软件",
+      "title": "当软件离开第一间机房",
+      "lead": "一份程序怎样走出作者的机器？从用户社群、自由软件许可读到包仓库和传递依赖，看看一次安装背后有哪些人作了选择。",
+      "featured": [
+        "share",
+        "unix",
+        "gpl",
+        "osi",
+        "cpan",
+        "maven",
+        "left-pad",
+        "xz"
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "构建与交付",
+      "title": "从审过的源码到下载的文件",
+      "lead": "从编译器、自动化任务、仓库签名追到组件清单。能核对来源之后，还要解释用户手里的文件与上游的哪一次发布相对应。",
+      "featured": [
+        "trusting-trust",
+        "openssh",
+        "tuf",
+        "rebuild",
+        "solarwinds",
+        "slsa-v1",
+        "sbom-min",
+        "log4j"
+      ]
+    },
+    {
+      "id": "models",
+      "name": "开放模型",
+      "title": "权重之外，哪些材料需要同行",
+      "lead": "训练集会更新，模型会被蒸馏、合并或量化，推理时还要选用加载器和模板。从具体文件出发，沿底座、数据与工具找回谱系。",
+      "featured": [
+        "uci",
+        "bert",
+        "datasheets",
+        "bloom",
+        "lora",
+        "osaid",
+        "deepseek-r1",
+        "torch26"
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "Agent 供应链",
+      "title": "工具替人行动之前",
+      "lead": "Agent 可以读取文档、安装技能、联系远程工具并把任务交给其他服务。这一段历史从过去的授权原则谈起，追到每次行动的实际权限与结果。",
+      "featured": [
+        "least",
+        "oauth",
+        "rag",
+        "function",
+        "mcp",
+        "a2a",
+        "skills",
+        "tool-hints"
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "id": "origins",
+      "first": 1955,
+      "last": 1989,
+      "name": "共享前史",
+      "question": "程序离开机房，谁有权再分发？",
+      "intro": "用户组织让经验在机构间传递，大学把工具整理成磁带，GNU 与 BSD 在不同条件下推进自由分发。与此同时，访问控制和编译器研究已经提出两个长久的问题。程序该有多少权限，生成它的工具又来自哪里？",
+      "read": "从 SHARE 和 Unix 进入这段历史。阅读 1989 年的两种许可安排时，留意哪些代码可以交付，哪些前提必须保留。",
+      "featured": [
+        "share",
+        "unix",
+        "trusting-trust",
+        "gpl",
+        "net1"
+      ]
+    },
+    {
+      "id": "community",
+      "first": 1990,
+      "last": 2004,
+      "name": "社区与仓库",
+      "question": "一个项目怎样跨过最初的维护团队？",
+      "intro": "发行版开始系统整合上游，Web 项目汇集分散补丁，语言生态也有了中心索引。公共问题编号和仓库验证分别解决了消息对齐与文件取得的问题。集中管理提高了效率，也让维护权限和镜像同步的影响更广。",
+      "read": "先看 Linux 与 Debian 怎样交接，再对读 CPAN 和 OpenSSH。一个名字指向哪份代码，逐渐需要比邮件和目录名更可靠的依据。",
+      "featured": [
+        "linux",
+        "debian",
+        "cpan",
+        "osi",
+        "cve",
+        "openssh"
+      ]
+    },
+    {
+      "id": "automation",
+      "first": 2005,
+      "last": 2013,
+      "name": "自动解析",
+      "question": "当工具替人选择版本，谁看得见完整输入？",
+      "intro": "分布式代码历史与依赖解析改变了交付方式。开发者只写少量直接依赖，工具可以补齐更多层级。镜像和仓库需要证明更新仍然有效，其他人也开始尝试从源码独立重建软件。",
+      "read": "把 Git 的提交、Maven 的依赖调解和 npm 的选择记录放在一起。一项固定了源码，另一项仍可能随仓库状态变化。",
+      "featured": [
+        "git",
+        "maven",
+        "tuf",
+        "spdx",
+        "shrinkwrap",
+        "rebuild"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "first": 2014,
+      "last": 2017,
+      "name": "公共依赖",
+      "question": "一个小组件，为什么需要许多组织一起维护？",
+      "intro": "Heartbleed 暴露了基础库维护与下游响应之间的落差。left-pad 又让人看见，即使没有恶意改动，撤下一个依赖也能中断安装。这些年涌现的锁文件、资源摘要和镜像格式，让软件包能被更具体地标识。",
+      "read": "观察同一份软件经过源代码、压缩包、容器和线上服务后，哪些标识还能沿用，哪些需要重新建立。",
+      "featured": [
+        "heartbleed",
+        "left-pad",
+        "sri",
+        "npm-lock",
+        "oci",
+        "onnx"
+      ]
+    },
+    {
+      "id": "inventory",
+      "first": 2018,
+      "last": 2019,
+      "name": "记录成分",
+      "question": "面对多层依赖，怎样把“里面有什么”讲清楚？",
+      "intro": "软件侧开始用可交换的清单描述组件和关系，交付证明把加工环节连接起来。机器学习侧出现数据集说明书与模型卡，预训练模型也越来越常作为外部输入。两条历史在记录来源和使用条件上相遇。",
+      "read": "并排阅读 CycloneDX、数据集说明书与模型卡。比较描述对象、填写人和接收方仍需核实的部分。",
+      "featured": [
+        "cyclonedx",
+        "datasheets",
+        "model-cards",
+        "bert",
+        "event-stream",
+        "in-toto"
+      ]
+    },
+    {
+      "id": "provenance",
+      "first": 2020,
+      "last": 2021,
+      "name": "追溯构建",
+      "question": "文件签名有效，为什么还要追问生成过程？",
+      "intro": "SolarWinds 和 Codecov 把审查范围推向构建、签署之前的环境与辅助脚本。Sigstore、SLSA 和物料清单讨论提供了不同层面的证据。另一方面，检索与轻量模型适配让应用可在不替换整套参数时改变行为。",
+      "read": "将“文件是谁签的”“它是哪次构建产生的”“产品是否受某个问题影响”分别写下来。没有一种记录天然覆盖这三问。",
+      "featured": [
+        "solarwinds",
+        "codecov",
+        "sigstore",
+        "slsa",
+        "vex",
+        "log4j"
+      ]
+    },
+    {
+      "id": "weights",
+      "first": 2022,
+      "last": 2022,
+      "name": "模型文件",
+      "question": "代码之外，交到用户手里的还有什么？",
+      "intro": "大型开放权重模型、图文索引和专用张量格式使文件交付成为模型生态的日常。即使权重本身没有变化，训练栈也可能受到软件包来源的影响。ReAct 则让外部观察更直接地影响后续行动。",
+      "read": "先读 BLOOM 的模型卡，再回看 PyTorch 夜间版公告。模型发布、训练依赖和实际用户范围应分别确认。",
+      "featured": [
+        "soups",
+        "safetensors",
+        "laion",
+        "react",
+        "bloom",
+        "torchtriton"
+      ]
+    },
+    {
+      "id": "interfaces",
+      "first": 2023,
+      "last": 2023,
+      "name": "外部工具",
+      "question": "从下载模型到调用服务，哪一步会把资料交出去？",
+      "intro": "LLaMA 与 Llama 2 展示了不同的发布条件。插件和函数调用把服务端能力带进应用，外部内容也可能影响决策。软件包仓库则在同一年分别推进短期发布身份和产物来源证明。",
+      "read": "跟一条真实业务请求走。先看底座从哪来，再看工具接口把什么交给了谁，最后区分提议的动作和实际回执。",
+      "featured": [
+        "llama",
+        "indirect",
+        "plugins",
+        "trusted-pypi",
+        "function",
+        "mlbom"
+      ]
+    },
+    {
+      "id": "boundaries",
+      "first": 2024,
+      "last": 2024,
+      "name": "开放边界",
+      "question": "源码、数据、权重与接口，公开到哪一层？",
+      "intro": "XZ 事件显示了重新核对发行包的必要性。AI 领域开始更具体地描述数据、代码与参数，模型成分清单和数据许可审计也逐步细化。MCP 的公开又把外部服务带进一套可复用的连接方式。",
+      "read": "对照 XZ、开源 AI 定义和 MCP。文件有来源、材料可修改、服务能连接，分别解决不同的核验问题。",
+      "featured": [
+        "olmo",
+        "xz",
+        "spdx-ai",
+        "data-audit",
+        "osaid",
+        "mcp"
+      ]
+    },
+    {
+      "id": "delegation",
+      "first": 2025,
+      "last": 2025,
+      "name": "行动委托",
+      "question": "服务能互相调用，授权会跟着任务一起走吗？",
+      "intro": "模型可以经蒸馏与适配形成新分支。工具目录、仓库说明和技能包也开始跨项目复用。服务有自己的身份，技能能带入额外材料，任务还能被转交。供应链记录开始需要覆盖一次行动中的具体参与者。",
+      "read": "以一份委托为单位，分别找出工具描述、授权范围、受众、执行主体和验收证据。再检查哪些来自模型，哪些由外部系统执行。",
+      "featured": [
+        "deepseek-r1",
+        "a2a",
+        "agents-md",
+        "mcp-registry",
+        "skills",
+        "mcp-auth"
+      ]
+    },
+    {
+      "id": "runtime",
+      "first": 2026,
+      "last": 2026,
+      "name": "运行与复核",
+      "question": "接入时做过的检查，执行时还成立吗？",
+      "intro": "技能目录引入更多审查信号，工具协议重新安排状态与授权信息，软件包平台也在改变发布和更新节奏。监管要求分期适用。一个系统的信任判断可能随版本、权限、组织角色与时间而改变。",
+      "read": "从同一份任务记录中圈出软件版本、数据来源、服务身份和操作回执。少了任何一项，都要说明未核实的是哪一个结论。",
+      "featured": [
+        "clawhub",
+        "tool-hints",
+        "npm-stage",
+        "mcp-stateless",
+        "cra-report",
+        "harness-adapter"
+      ]
+    }
+  ]
+}

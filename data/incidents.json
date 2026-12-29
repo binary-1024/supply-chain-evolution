@@ -1,0 +1,132 @@
+[
+  {
+    "node": "openssh",
+    "group": "分发渠道",
+    "subject": "镜像中的文件",
+    "question": "同一版本在不同镜像和时间是否指向同一份文件？",
+    "evidence": "下载时点、镜像来源、发行签名与本地留样",
+    "other": "xz",
+    "relation": "比较两次发行包事件。一次重在主站与镜像的副本，另一次连发布者签名也要放回生成流程中理解。",
+    "case": "release"
+  },
+  {
+    "node": "heartbleed",
+    "group": "共享组件",
+    "subject": "公共基础库",
+    "question": "上游已经修复，哪些产品还携带原来的库？",
+    "evidence": "产品构成、打包版本、已部署副本与更新记录",
+    "other": "log4j",
+    "relation": "共享组件会让大量产品需要复核，核查时都要进一步定位到实际交付物。",
+    "case": "inventory"
+  },
+  {
+    "node": "left-pad",
+    "group": "分发渠道",
+    "subject": "文件可用性",
+    "question": "在干净环境中，锁定的文件是否还能取得？",
+    "evidence": "解析记录、缓存状态、可用副本与再分发条件",
+    "other": "torchtriton",
+    "relation": "一边缺少预期文件，另一边出现非预期候选。只保留包名都会丢失关键条件。",
+    "case": "package"
+  },
+  {
+    "node": "event-stream",
+    "group": "维护权限",
+    "subject": "新增依赖",
+    "question": "交接以后，谁有能力把新依赖带入下游？",
+    "evidence": "维护者变更、发布版本、依赖差异与下游用途",
+    "other": "shai-hulud",
+    "relation": "两起事件都要回看维护权限，但新增依赖与账户遭到滥用是不同的事实。",
+    "case": "package"
+  },
+  {
+    "node": "solarwinds",
+    "group": "构建环境",
+    "subject": "签署前的文件",
+    "question": "文件带有签名，签署前有哪些可复核的输入？",
+    "evidence": "真实交付件、签署范围、构建记录与源码审批",
+    "other": "xz",
+    "relation": "签名可能完全有效。比较两份公开分析分别能说明哪些环节。",
+    "case": "release"
+  },
+  {
+    "node": "codecov",
+    "group": "构建环境",
+    "subject": "辅助工具",
+    "question": "哪些工作流真正使用了受影响的上传器？",
+    "evidence": "运行时间、当次脚本身份、任务环境与权限范围",
+    "other": "tj-actions",
+    "relation": "把两次事件并排看。主项目源码没有变化，辅助步骤仍可能引入新行为。",
+    "case": "release"
+  },
+  {
+    "node": "log4j",
+    "group": "共享组件",
+    "subject": "组件粒度",
+    "question": "清单记录的是 API、Core，还是只有项目名称？",
+    "evidence": "完整包坐标、嵌套内容、部署版本与问题编号",
+    "other": "heartbleed",
+    "relation": "对照基础库事件，观察上游一条公告怎样转成多个产品范围。",
+    "case": "inventory"
+  },
+  {
+    "node": "torchtriton",
+    "group": "分发渠道",
+    "subject": "软件包来源",
+    "question": "训练环境在什么时间从哪个索引取得了文件？",
+    "evidence": "平台、安装渠道、构建类型、时间和具体下载件",
+    "other": "left-pad",
+    "relation": "两个案例都从安装失败或异常开始。核对文件是否能取得之后，还要核对是否取得了预期文件。",
+    "case": "package"
+  },
+  {
+    "node": "xz",
+    "group": "维护权限",
+    "subject": "发行归档",
+    "question": "仓库审阅、归档生成与发行签名是否指向同一组内容？",
+    "evidence": "归档与源码差异、发布身份、打包输入及下游使用记录",
+    "other": "solarwinds",
+    "relation": "两者都提醒接收方继续查签署前的材料。公开记录的具体经过各不相同。",
+    "case": "release"
+  },
+  {
+    "node": "spaces",
+    "group": "托管平台",
+    "subject": "服务凭据",
+    "question": "演示应用使用过哪些服务权限？",
+    "evidence": "平台通知、凭据范围、使用历史与撤销记录",
+    "other": "hf-incident",
+    "relation": "把服务凭据暴露、内部资料访问和公开文件篡改分列，各自找证据。",
+    "case": "model"
+  },
+  {
+    "node": "tj-actions",
+    "group": "构建环境",
+    "subject": "可变引用",
+    "question": "这次运行把动作标签解析成哪个提交？",
+    "evidence": "原始任务日志、执行时间、实际提交和可访问资源",
+    "other": "codecov",
+    "relation": "辅助动作更新路径不同，共同问题是能否还原执行当时的输入。",
+    "case": "release"
+  },
+  {
+    "node": "shai-hulud",
+    "group": "维护权限",
+    "subject": "连锁发布",
+    "question": "同一凭据和维护人关联了哪些项目与实际发布？",
+    "evidence": "授权关系、真实上传记录、版本清单与处置时间",
+    "other": "event-stream",
+    "relation": "先圈出维护权限的潜在范围，再用发行记录缩小到实际范围。",
+    "case": "package"
+  },
+  {
+    "node": "hf-incident",
+    "group": "托管平台",
+    "subject": "内部系统与公开制品",
+    "question": "平台通报究竟覆盖哪些内部资源和公开文件？",
+    "evidence": "通报版本、服务使用记录、公开模型修订与独立留样",
+    "other": "spaces",
+    "relation": "同一平台不同时间的两份披露，受影响对象与已知程度不能混用。",
+    "case": "model"
+  }
+]

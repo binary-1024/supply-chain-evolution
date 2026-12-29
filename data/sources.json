@@ -1,0 +1,1700 @@
+[
+  {
+    "id": "share",
+    "org": "SHARE",
+    "title": "History of SHARE",
+    "url": "https://www.share.org/About/History"
+  },
+  {
+    "id": "share3",
+    "org": "计算机历史博物馆",
+    "title": "First meeting of IBM users group SHARE · 1955",
+    "url": "https://www.computerhistory.org/timeline/1955/"
+  },
+  {
+    "id": "bsd",
+    "org": "M. K. McKusick",
+    "title": "Twenty Years of Berkeley Unix · From AT&T-Owned to Freely Redistributable",
+    "url": "https://www.oreilly.com/openbook/opensources/book/kirkmck.html"
+  },
+  {
+    "id": "gnu",
+    "org": "R. Stallman",
+    "title": "Initial Announcement of the GNU Project",
+    "url": "https://www.gnu.org/gnu/initial-announcement.html"
+  },
+  {
+    "id": "gpl",
+    "org": "FSF",
+    "title": "GNU General Public License · version 1",
+    "url": "https://www.gnu.org/licenses/old-licenses/gpl-1.0.html"
+  },
+  {
+    "id": "linux0a",
+    "org": "Linux",
+    "title": "Notes for Linux release 0.01 · Copyrights",
+    "url": "https://www.kernel.org/pub/linux/kernel/Historic/old-versions/RELNOTES-0.01"
+  },
+  {
+    "id": "linux",
+    "org": "Linux",
+    "title": "Release notes for Linux v0.12 · Copyright",
+    "url": "https://www.kernel.org/pub/linux/kernel/Historic/old-versions/RELNOTES-0.12"
+  },
+  {
+    "id": "debian",
+    "org": "Debian",
+    "title": "A Brief History of Debian · Introduction",
+    "url": "https://www.debian.org/doc/manuals/project-history/intro.en.html"
+  },
+  {
+    "id": "manifesto",
+    "org": "Debian",
+    "title": "The Debian Manifesto",
+    "url": "https://www.debian.org/doc/manuals/project-history/manifesto.en.html"
+  },
+  {
+    "id": "apache",
+    "org": "Apache",
+    "title": "About the Apache HTTP Server Project · How Apache Came to Be",
+    "url": "https://httpd.apache.org/ABOUT_APACHE.html"
+  },
+  {
+    "id": "social",
+    "org": "Debian",
+    "title": "Debian Social Contract 1.0 · Debian Free Software Guidelines",
+    "url": "https://www.debian.org/social_contract.1.0"
+  },
+  {
+    "id": "osi",
+    "org": "OSI",
+    "title": "History of the Open Source Initiative",
+    "url": "https://opensource.org/history"
+  },
+  {
+    "id": "osd",
+    "org": "OSI",
+    "title": "The Open Source Definition",
+    "url": "https://opensource.org/osd"
+  },
+  {
+    "id": "mozilla",
+    "org": "Mozilla",
+    "title": "History of the Mozilla Project",
+    "url": "https://www.mozilla.org/en-US/about/history/"
+  },
+  {
+    "id": "lic",
+    "org": "Apache",
+    "title": "Apache License 2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  {
+    "id": "dco",
+    "org": "DCO",
+    "title": "Developer Certificate of Origin 1.1",
+    "url": "https://developercertificate.org/"
+  },
+  {
+    "id": "dco2",
+    "org": "Linux",
+    "title": "Submitting patches · Sign your work",
+    "url": "https://www.kernel.org/doc/html/latest/process/submitting-patches.html"
+  },
+  {
+    "id": "git",
+    "org": "Pro Git",
+    "title": "A Short History of Git",
+    "url": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git"
+  },
+  {
+    "id": "git2",
+    "org": "Pro Git",
+    "title": "Signing Your Work",
+    "url": "https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work"
+  },
+  {
+    "id": "github08",
+    "org": "GitHub",
+    "title": "We Launched",
+    "url": "https://github.blog/news-insights/company-news/we-launched/"
+  },
+  {
+    "id": "heart",
+    "org": "OpenSSL",
+    "title": "Security Advisory · 7 April 2014",
+    "url": "https://www.openssl.org/news/secadv/20140407.txt"
+  },
+  {
+    "id": "ossf",
+    "org": "Linux Foundation",
+    "title": "Technology and Enterprise Leaders Combine Efforts to Improve Open Source Security",
+    "url": "https://www.linuxfoundation.org/press/press-release/technology-and-enterprise-leaders-combine-efforts-to-improve-open-source-security"
+  },
+  {
+    "id": "event",
+    "org": "npm",
+    "title": "Details about the event-stream incident",
+    "url": "https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident"
+  },
+  {
+    "id": "xz2",
+    "org": "XZ Utils",
+    "title": "XZ Utils backdoor · Facts",
+    "url": "https://tukaani.org/xz-backdoor/"
+  },
+  {
+    "id": "xz3",
+    "org": "Red Hat",
+    "title": "Urgent security alert for Fedora Linux 40 and Fedora Rawhide users",
+    "url": "https://www.redhat.com/en/blog/urgent-security-alert-fedora-40-and-rawhide-users"
+  },
+  {
+    "id": "npm2025",
+    "org": "GitHub",
+    "title": "Our plan for a more secure npm supply chain",
+    "url": "https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/"
+  },
+  {
+    "id": "cpan2",
+    "org": "CPAN",
+    "title": "The Comprehensive Perl Archive Network",
+    "url": "https://www.cpan.org/"
+  },
+  {
+    "id": "cpan",
+    "org": "CPAN",
+    "title": "Frequently Asked Questions",
+    "url": "https://www.cpan.org/misc/cpan-faq.html"
+  },
+  {
+    "id": "pypi",
+    "org": "Python",
+    "title": "PEP 301 · Package Index and Metadata for Distutils",
+    "url": "https://peps.python.org/pep-0301/"
+  },
+  {
+    "id": "maven",
+    "org": "Apache Maven",
+    "title": "Maven Releases History",
+    "url": "https://maven.apache.org/docs/history.html"
+  },
+  {
+    "id": "maven2",
+    "org": "Apache Maven",
+    "title": "Introduction to the Dependency Mechanism",
+    "url": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+  },
+  {
+    "id": "npmshrink",
+    "org": "Node.js",
+    "title": "Managing Node.js Dependencies with Shrinkwrap",
+    "url": "https://nodejs.org/en/blog/npm/managing-node-js-dependencies-with-shrinkwrap"
+  },
+  {
+    "id": "shrink",
+    "org": "D. Pacheco",
+    "title": "Managing Node.js Dependencies with Shrinkwrap · 2012",
+    "url": "https://www.davepacheco.net/blog/2012/managing-node-js-dependencies-with-shrinkwrap/"
+  },
+  {
+    "id": "pep",
+    "org": "Python",
+    "title": "PEP 438 · Transitioning to release-file hosting on PyPI",
+    "url": "https://peps.python.org/pep-0438/"
+  },
+  {
+    "id": "pep440",
+    "org": "Python",
+    "title": "PEP 440 · Version Identification and Dependency Specification",
+    "url": "https://peps.python.org/pep-0440/"
+  },
+  {
+    "id": "cargo",
+    "org": "Rust",
+    "title": "Announcing Rust 1.0 · Cargo and crates.io",
+    "url": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/"
+  },
+  {
+    "id": "cargo2",
+    "org": "Rust",
+    "title": "The Cargo Book · Cargo.toml vs Cargo.lock",
+    "url": "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+  },
+  {
+    "id": "simple",
+    "org": "Python",
+    "title": "PEP 503 · Simple Repository API",
+    "url": "https://peps.python.org/pep-0503/"
+  },
+  {
+    "id": "left",
+    "org": "npm",
+    "title": "kik, left-pad, and npm",
+    "url": "https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm"
+  },
+  {
+    "id": "npmlock",
+    "org": "npm",
+    "title": "CLI v5.0.0 release notes",
+    "url": "https://blog.npmjs.org/post/161081169345/v500"
+  },
+  {
+    "id": "npmrep",
+    "org": "npm",
+    "title": "package-lock.json · Description and file format",
+    "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+  },
+  {
+    "id": "ghreg",
+    "org": "GitHub",
+    "title": "Introducing GitHub Package Registry",
+    "url": "https://github.blog/news-insights/product-news/introducing-github-package-registry/"
+  },
+  {
+    "id": "gosum",
+    "org": "Go",
+    "title": "Module Mirror and Checksum Database Launched",
+    "url": "https://go.dev/blog/module-mirror-launch"
+  },
+  {
+    "id": "mod",
+    "org": "Go",
+    "title": "Go Modules Reference",
+    "url": "https://go.dev/ref/mod"
+  },
+  {
+    "id": "depend",
+    "org": "GitHub",
+    "title": "Keep all your packages up to date with Dependabot",
+    "url": "https://github.blog/news-insights/product-news/keep-all-your-packages-up-to-date-with-dependabot/"
+  },
+  {
+    "id": "torch",
+    "org": "PyTorch",
+    "title": "Compromised PyTorch-nightly dependency chain",
+    "url": "https://pytorch.org/blog/compromised-nightly-dependency/"
+  },
+  {
+    "id": "pylock",
+    "org": "Python",
+    "title": "PEP 751 · A file format to record Python dependencies for installation reproducibility",
+    "url": "https://peps.python.org/pep-0751/"
+  },
+  {
+    "id": "cooldown",
+    "org": "GitHub",
+    "title": "The case for a cooldown · Dependabot version updates",
+    "url": "https://github.blog/security/supply-chain-security/the-case-for-a-cooldown-why-dependabot-now-waits-before-issuing-version-updates/"
+  },
+  {
+    "id": "pypiui",
+    "org": "PyPI",
+    "title": "Redesigned project pages with clearer security signals",
+    "url": "https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/"
+  },
+  {
+    "id": "sdist",
+    "org": "PyPI",
+    "title": "Stricter checks for uploaded distributions on PyPI",
+    "url": "https://blog.pypi.org/posts/2026-11-18-stricter-checks-for-uploaded-sdists/"
+  },
+  {
+    "id": "ibm3",
+    "org": "计算机历史博物馆",
+    "title": "Thompson and Ritchie develop UNIX · 1969",
+    "url": "https://www.computerhistory.org/timeline/1969/"
+  },
+  {
+    "id": "trust",
+    "org": "K. Thompson",
+    "title": "Reflections on Trusting Trust · Communications of the ACM",
+    "url": "https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf"
+  },
+  {
+    "id": "rb",
+    "org": "Reproducible Builds",
+    "title": "History of reproducible builds",
+    "url": "https://reproducible-builds.org/docs/history/"
+  },
+  {
+    "id": "rb2",
+    "org": "Reproducible Builds",
+    "title": "Definitions · When is a build reproducible?",
+    "url": "https://reproducible-builds.org/docs/definition/"
+  },
+  {
+    "id": "epoch",
+    "org": "Reproducible Builds",
+    "title": "SOURCE_DATE_EPOCH specification · Revision history",
+    "url": "https://reproducible-builds.org/specs/source-date-epoch/"
+  },
+  {
+    "id": "build",
+    "org": "GitHub",
+    "title": "GitHub Actions now supports CI/CD",
+    "url": "https://github.blog/news-insights/product-news/github-actions-now-supports-ci-cd/"
+  },
+  {
+    "id": "in-toto",
+    "org": "USENIX",
+    "title": "in-toto · Providing farm-to-table guarantees for bits and bytes",
+    "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias"
+  },
+  {
+    "id": "intoto2",
+    "org": "in-toto",
+    "title": "Getting started · Layouts and link metadata",
+    "url": "https://in-toto.io/docs/getting-started/"
+  },
+  {
+    "id": "codec",
+    "org": "Codecov",
+    "title": "Bash Uploader Security Update",
+    "url": "https://about.codecov.io/security-update/"
+  },
+  {
+    "id": "slsav01",
+    "org": "SLSA",
+    "title": "Introduction · v0.1",
+    "url": "https://slsa.dev/spec/v0.1/"
+  },
+  {
+    "id": "slsaold",
+    "org": "SLSA",
+    "title": "Announcing SLSA v1.0 Release Candidate",
+    "url": "https://slsa.dev/blog/2023/02/slsa-v1-rc"
+  },
+  {
+    "id": "slsav1",
+    "org": "SLSA",
+    "title": "SLSA v1.0 is now final!",
+    "url": "https://slsa.dev/blog/2023/04/slsa-v1-final"
+  },
+  {
+    "id": "slsac",
+    "org": "SLSA",
+    "title": "Security levels · v1.0",
+    "url": "https://slsa.dev/spec/v1.0/levels"
+  },
+  {
+    "id": "slsap",
+    "org": "SLSA",
+    "title": "Provenance · v1.0",
+    "url": "https://slsa.dev/spec/v1.0/provenance"
+  },
+  {
+    "id": "artifact",
+    "org": "GitHub",
+    "title": "Introducing Artifact Attestations · public beta",
+    "url": "https://github.blog/news-insights/product-news/introducing-artifact-attestations-now-in-public-beta/"
+  },
+  {
+    "id": "ghsa",
+    "org": "GitHub",
+    "title": "Reviewed advisory · GHSA-mrrh-fwg8-r2c3",
+    "url": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
+  },
+  {
+    "id": "harden",
+    "org": "GitHub",
+    "title": "Actions policy now supports blocking and SHA pinning",
+    "url": "https://github.blog/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/"
+  },
+  {
+    "id": "ghsec",
+    "org": "GitHub",
+    "title": "Secure use reference · Actions",
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+  },
+  {
+    "id": "slsav12",
+    "org": "SLSA",
+    "title": "Announcing SLSA v1.2",
+    "url": "https://slsa.dev/blog/2025/11/announce-slsa-v1.2"
+  },
+  {
+    "id": "source",
+    "org": "SLSA",
+    "title": "Source requirements · v1.2",
+    "url": "https://slsa.dev/spec/v1.2/source-requirements"
+  },
+  {
+    "id": "slsabuild",
+    "org": "SLSA",
+    "title": "Build requirements · v1.2",
+    "url": "https://slsa.dev/spec/v1.2/build-requirements"
+  },
+  {
+    "id": "slsab",
+    "org": "SLSA",
+    "title": "The Next Chapter · What comes after slsa-github-generator and slsa-verifier",
+    "url": "https://slsa.dev/blog/2026/11/slsa-tooling-next-chapter"
+  },
+  {
+    "id": "pgp",
+    "org": "IETF",
+    "title": "RFC 2440 · OpenPGP Message Format",
+    "url": "https://www.rfc-editor.org/rfc/rfc2440"
+  },
+  {
+    "id": "kernel",
+    "org": "kernel.org",
+    "title": "Linux kernel releases PGP signatures",
+    "url": "https://www.kernel.org/signature.html"
+  },
+  {
+    "id": "aptwiki",
+    "org": "Debian",
+    "title": "SecureApt · History and archive authentication",
+    "url": "https://wiki.debian.org/SecureApt"
+  },
+  {
+    "id": "apt",
+    "org": "Debian",
+    "title": "apt-secure(8) · Archive authentication support for APT",
+    "url": "https://manpages.debian.org/bookworm/apt/apt-secure.8.en.html"
+  },
+  {
+    "id": "mirror",
+    "org": "J. Cappos 等",
+    "title": "A Look In the Mirror · Attacks on Package Managers",
+    "url": "https://theupdateframework.io/papers/attacks-on-package-managers-ccs2008.pdf"
+  },
+  {
+    "id": "tuf",
+    "org": "J. Samuel 等",
+    "title": "Survivable Key Compromise in Software Update Systems",
+    "url": "https://theupdateframework.io/papers/survivable-key-compromise-ccs2010.pdf"
+  },
+  {
+    "id": "tuffull",
+    "org": "TUF",
+    "title": "Roles and metadata",
+    "url": "https://theupdateframework.io/docs/metadata/"
+  },
+  {
+    "id": "sri",
+    "org": "W3C",
+    "title": "Subresource Integrity · Recommendation",
+    "url": "https://www.w3.org/TR/2016/REC-SRI-20160623/"
+  },
+  {
+    "id": "oci2",
+    "org": "OCI",
+    "title": "Image Specification 1.0.0 · release",
+    "url": "https://github.com/opencontainers/image-spec/releases/tag/v1.0.0"
+  },
+  {
+    "id": "rfs",
+    "org": "OCI",
+    "title": "Image Specification 1.0.0 · Content descriptors",
+    "url": "https://github.com/opencontainers/image-spec/blob/v1.0.0/descriptor.md"
+  },
+  {
+    "id": "ks",
+    "org": "Kubernetes",
+    "title": "Images · Image names, tags and digests",
+    "url": "https://kubernetes.io/docs/concepts/containers/images/"
+  },
+  {
+    "id": "solar3",
+    "org": "Microsoft",
+    "title": "Analyzing Solorigate · The compromised DLL file",
+    "url": "https://www.microsoft.com/en-us/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/"
+  },
+  {
+    "id": "sig3",
+    "org": "Linux Foundation",
+    "title": "Linux Foundation announces free sigstore signing service",
+    "url": "https://www.linuxfoundation.org/press/press-release/linux-foundation-announces-free-sigstore-signing-service-to-confirm-origin-and-authenticity-of-software"
+  },
+  {
+    "id": "sig2",
+    "org": "Sigstore",
+    "title": "Overview · Signing and verification",
+    "url": "https://docs.sigstore.dev/about/overview/"
+  },
+  {
+    "id": "trans",
+    "org": "Sigstore",
+    "title": "Rekor · Transparency log",
+    "url": "https://docs.sigstore.dev/logging/overview/"
+  },
+  {
+    "id": "provnpm",
+    "org": "GitHub",
+    "title": "Introducing npm package provenance",
+    "url": "https://github.blog/news-insights/product-news/introducing-npm-package-provenance/"
+  },
+  {
+    "id": "trustpypi",
+    "org": "PyPI",
+    "title": "Introducing Trusted Publishers",
+    "url": "https://blog.pypi.org/posts/2023-04-20-introducing-trusted-publishers/"
+  },
+  {
+    "id": "oci3",
+    "org": "OCI",
+    "title": "OCI Image and Distribution Specs v1.1 Releases",
+    "url": "https://opencontainers.org/posts/blog/2024-03-13-image-and-distribution-1-1/"
+  },
+  {
+    "id": "attestpypi",
+    "org": "PyPI",
+    "title": "PyPI now supports digital attestations",
+    "url": "https://blog.pypi.org/posts/2024-11-14-pypi-now-supports-digital-attestations/"
+  },
+  {
+    "id": "signed",
+    "org": "Python",
+    "title": "PEP 740 · Index support for digital attestations",
+    "url": "https://peps.python.org/pep-0740/"
+  },
+  {
+    "id": "trustnpm",
+    "org": "GitHub",
+    "title": "npm trusted publishing with OIDC is generally available",
+    "url": "https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/"
+  },
+  {
+    "id": "actions26",
+    "org": "GitHub",
+    "title": "Disrupting supply chain attacks on npm and GitHub Actions",
+    "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/"
+  },
+  {
+    "id": "csirt",
+    "org": "FIRST",
+    "title": "FIRST History",
+    "url": "https://www.first.org/about/history"
+  },
+  {
+    "id": "cveweb",
+    "org": "CVE Program",
+    "title": "History of the CVE Program · 官网历史页原文",
+    "url": "https://github.com/CVEProject/cve-website/blob/main/src/views/About/History.vue"
+  },
+  {
+    "id": "cpe",
+    "org": "NIST",
+    "title": "IR 7695 · Common Platform Enumeration Naming Specification 2.3",
+    "url": "https://csrc.nist.gov/pubs/ir/7695/final"
+  },
+  {
+    "id": "depsmaven",
+    "org": "Maven Central",
+    "title": "OWASP dependency-check-core · 发行目录",
+    "url": "https://repo.maven.apache.org/maven2/org/owasp/dependency-check-core/"
+  },
+  {
+    "id": "earlysca",
+    "org": "OWASP",
+    "title": "How does Dependency-Check work?",
+    "url": "https://jeremylong.github.io/DependencyCheck/general/internals.html"
+  },
+  {
+    "id": "spdx",
+    "org": "SPDX",
+    "title": "SPDX continuously improves · 版本沿革",
+    "url": "https://spdx.dev/about/overview/"
+  },
+  {
+    "id": "deps",
+    "org": "GitHub",
+    "title": "Introducing security alerts on GitHub",
+    "url": "https://github.blog/news-insights/product-news/introducing-security-alerts-on-github/"
+  },
+  {
+    "id": "cdx",
+    "org": "OWASP",
+    "title": "CycloneDX History",
+    "url": "https://cyclonedx.org/about/history/"
+  },
+  {
+    "id": "ntia19",
+    "org": "NTIA",
+    "title": "Framing Software Component Transparency · Establishing a Common SBOM",
+    "url": "https://www.ntia.gov/sites/default/files/publications/framingsbom_20191112_0.pdf"
+  },
+  {
+    "id": "osv",
+    "org": "Google",
+    "title": "Launching OSV · Better vulnerability triage for open source",
+    "url": "https://security.googleblog.com/2021/02/launching-osv-better-vulnerability.html"
+  },
+  {
+    "id": "osvschema",
+    "org": "OpenSSF",
+    "title": "Open Source Vulnerability schema",
+    "url": "https://ossf.github.io/osv-schema/"
+  },
+  {
+    "id": "sbomdate",
+    "org": "NTIA",
+    "title": "The Minimum Elements for an SBOM · 发布说明",
+    "url": "https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom"
+  },
+  {
+    "id": "ntia",
+    "org": "NTIA",
+    "title": "The Minimum Elements for a Software Bill of Materials",
+    "url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf"
+  },
+  {
+    "id": "sbomvex",
+    "org": "NTIA",
+    "title": "Vulnerability-Exploitability eXchange · An Overview",
+    "url": "https://www.ntia.gov/files/ntia/publications/vex_one-page_summary.pdf"
+  },
+  {
+    "id": "log",
+    "org": "Apache",
+    "title": "Log4j Security · CVE-2021-44228",
+    "url": "https://logging.apache.org/log4j/2.x/security.html"
+  },
+  {
+    "id": "logtime",
+    "org": "GitHub",
+    "title": "Reviewed advisory · GHSA-jfh8-c2jp-5v3q",
+    "url": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q"
+  },
+  {
+    "id": "csaf",
+    "org": "OASIS",
+    "title": "Common Security Advisory Framework 2.0",
+    "url": "https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html"
+  },
+  {
+    "id": "cdx2024",
+    "org": "Ecma",
+    "title": "ECMA-424 · CycloneDX Bill of materials specification, first edition",
+    "url": "https://ecma-international.org/wp-content/uploads/ECMA-424_1st_edition_june_2024.pdf"
+  },
+  {
+    "id": "purl2025",
+    "org": "Ecma",
+    "title": "ECMA-427 · Package-URL specification, first edition",
+    "url": "https://ecma-international.org/wp-content/uploads/ECMA-427_1st_edition_december_2025.pdf"
+  },
+  {
+    "id": "purl",
+    "org": "Ecma",
+    "title": "ECMA-427 · Editions and scope",
+    "url": "https://ecma-international.org/publications-and-standards/standards/ecma-427/"
+  },
+  {
+    "id": "purl2026",
+    "org": "Ecma",
+    "title": "ECMA-427 · Package-URL specification, second edition",
+    "url": "https://ecma-international.org/wp-content/uploads/ECMA-427_2nd_edition_-december_2026.pdf"
+  },
+  {
+    "id": "ghdist",
+    "org": "GitHub",
+    "title": "How we took malware advisories beyond npm",
+    "url": "https://github.blog/security/supply-chain-security/how-we-took-malware-advisories-beyond-npm/"
+  },
+  {
+    "id": "cdx3",
+    "org": "Ecma",
+    "title": "ECMA-424 · Editions and scope",
+    "url": "https://ecma-international.org/publications-and-standards/standards/ecma-424/"
+  },
+  {
+    "id": "nist",
+    "org": "NIST",
+    "title": "SP 800-161 · Supply Chain Risk Management Practices, 2015",
+    "url": "https://csrc.nist.gov/pubs/sp/800/161/final"
+  },
+  {
+    "id": "nist2",
+    "org": "NIST",
+    "title": "SP 800-161 Rev. 1 · Cybersecurity Supply Chain Risk Management Practices",
+    "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final"
+  },
+  {
+    "id": "score1",
+    "org": "OpenSSF",
+    "title": "Scorecard v1.0.0 · release",
+    "url": "https://github.com/ossf/scorecard/releases/tag/v1.0.0"
+  },
+  {
+    "id": "score2",
+    "org": "OpenSSF",
+    "title": "Scorecard v1.0.0 · Checks",
+    "url": "https://github.com/ossf/scorecard/blob/v1.0.0/README.md"
+  },
+  {
+    "id": "eo",
+    "org": "美国联邦公报",
+    "title": "Executive Order 14028 · Improving the Nation’s Cybersecurity, §4",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2021-05-17/pdf/2021-10460.pdf"
+  },
+  {
+    "id": "cnnvd",
+    "org": "工信部等三部门",
+    "title": "《网络产品安全漏洞管理规定》",
+    "url": "https://www.cac.gov.cn/2021-07/13/c_1627761607640342.htm"
+  },
+  {
+    "id": "ssdf",
+    "org": "NIST",
+    "title": "SP 800-218 · Secure Software Development Framework 1.1",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+  },
+  {
+    "id": "cnai",
+    "org": "国家网信办等七部门",
+    "title": "《生成式人工智能服务管理暂行办法》",
+    "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+  },
+  {
+    "id": "ssdfai",
+    "org": "NIST",
+    "title": "SP 800-218A · An SSDF Community Profile",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/a/final"
+  },
+  {
+    "id": "ssdfa",
+    "org": "NIST",
+    "title": "SP 800-218A · Secure Software Development Practices for Generative AI and Dual-Use Foundation Models",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf"
+  },
+  {
+    "id": "cra",
+    "org": "欧盟官方公报",
+    "title": "Regulation (EU) 2024/2847 · Cyber Resilience Act",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng"
+  },
+  {
+    "id": "cra2",
+    "org": "欧盟委员会",
+    "title": "Cyber Resilience Act · Implementation timeline",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"
+  },
+  {
+    "id": "osps",
+    "org": "OpenSSF",
+    "title": "Open Source Project Security Baseline · 2025-02-25",
+    "url": "https://baseline.openssf.org/versions/2025-02-25"
+  },
+  {
+    "id": "osps26",
+    "org": "OpenSSF",
+    "title": "Open Source Project Security Baseline · 2026-08-28",
+    "url": "https://baseline.openssf.org/versions/2026-08-28"
+  },
+  {
+    "id": "cra3",
+    "org": "欧盟委员会",
+    "title": "Cyber Resilience Act · Reporting obligations",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting"
+  },
+  {
+    "id": "ssh",
+    "org": "OpenSSH",
+    "title": "OpenSSH Security Advisory · Distribution archive",
+    "url": "https://www.openssh.com/txt/trojan.adv"
+  },
+  {
+    "id": "ssh2",
+    "org": "OpenSSH",
+    "title": "Security · Advisory chronology",
+    "url": "https://www.openssh.com/security.html"
+  },
+  {
+    "id": "uci",
+    "org": "UC Irvine",
+    "title": "About the UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/about"
+  },
+  {
+    "id": "mnist3",
+    "org": "Y. LeCun 等",
+    "title": "Gradient-Based Learning Applied to Document Recognition",
+    "url": "https://vision.stanford.edu/cs598_spring07/papers/Lecun98.pdf"
+  },
+  {
+    "id": "ilsvrc",
+    "org": "O. Russakovsky 等",
+    "title": "ImageNet Large Scale Visual Recognition Challenge",
+    "url": "https://arxiv.org/abs/1409.0575"
+  },
+  {
+    "id": "alex",
+    "org": "A. Krizhevsky 等",
+    "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+    "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+  },
+  {
+    "id": "datasheets",
+    "org": "T. Gebru 等",
+    "title": "Datasheets for Datasets",
+    "url": "https://arxiv.org/abs/1803.09010"
+  },
+  {
+    "id": "pile",
+    "org": "L. Gao 等",
+    "title": "The Pile · An 800GB Dataset of Diverse Text for Language Modeling",
+    "url": "https://arxiv.org/abs/2101.00027"
+  },
+  {
+    "id": "data-label",
+    "org": "C. Northcutt 等",
+    "title": "Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+    "url": "https://arxiv.org/abs/2103.14749"
+  },
+  {
+    "id": "datasets",
+    "org": "Q. Lhoest 等",
+    "title": "Datasets · A Community Library for Natural Language Processing",
+    "url": "https://arxiv.org/abs/2109.02846"
+  },
+  {
+    "id": "hfurl",
+    "org": "Hugging Face",
+    "title": "Download files from the Hub · Revisions and snapshots",
+    "url": "https://huggingface.co/docs/huggingface_hub/en/guides/download"
+  },
+  {
+    "id": "laion",
+    "org": "C. Schuhmann 等",
+    "title": "LAION-5B · An open large-scale dataset",
+    "url": "https://arxiv.org/abs/2210.08402"
+  },
+  {
+    "id": "data-sec",
+    "org": "N. Carlini 等",
+    "title": "Poisoning Web-Scale Training Datasets is Practical",
+    "url": "https://arxiv.org/abs/2302.10149"
+  },
+  {
+    "id": "root",
+    "org": "H. Laurençon 等",
+    "title": "The BigScience ROOTS Corpus · A 1.6TB Composite Multilingual Dataset",
+    "url": "https://arxiv.org/abs/2303.03915"
+  },
+  {
+    "id": "dclm",
+    "org": "J. Li 等",
+    "title": "DataComp-LM · In search of the next generation of training sets",
+    "url": "https://arxiv.org/abs/2406.11794"
+  },
+  {
+    "id": "dpb",
+    "org": "S. Longpre 等",
+    "title": "A large-scale audit of dataset licensing and attribution in AI",
+    "url": "https://www.nature.com/articles/s42256-024-00878-8"
+  },
+  {
+    "id": "elaion",
+    "org": "LAION",
+    "title": "Releasing Re-LAION-5B · Transparent iteration with additional safety fixes",
+    "url": "https://laion.ai/blog/relaion-5b/"
+  },
+  {
+    "id": "data26",
+    "org": "NVIDIA",
+    "title": "The Open Data Behind Nemotron Models",
+    "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
+  },
+  {
+    "id": "cards",
+    "org": "M. Mitchell 等",
+    "title": "Model Cards for Model Reporting",
+    "url": "https://arxiv.org/abs/1810.03993"
+  },
+  {
+    "id": "hfmodel",
+    "org": "Hugging Face",
+    "title": "Model Cards · Metadata and documentation",
+    "url": "https://huggingface.co/docs/hub/en/models-cards"
+  },
+  {
+    "id": "bert2",
+    "org": "J. Devlin 等",
+    "title": "BERT · Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "url": "https://arxiv.org/abs/1810.04805"
+  },
+  {
+    "id": "bert",
+    "org": "Google Research",
+    "title": "BERT · Pre-trained models and pre-training data",
+    "url": "https://github.com/google-research/bert"
+  },
+  {
+    "id": "gpt2a",
+    "org": "OpenAI",
+    "title": "Better language models and their implications",
+    "url": "https://openai.com/index/better-language-models/"
+  },
+  {
+    "id": "gpt2",
+    "org": "OpenAI",
+    "title": "GPT-2 · 1.5B release",
+    "url": "https://openai.com/index/gpt-2-1-5b-release/"
+  },
+  {
+    "id": "bloom",
+    "org": "BigScience",
+    "title": "BLOOM model card and license information",
+    "url": "https://huggingface.co/bigscience/bloom"
+  },
+  {
+    "id": "bloom2",
+    "org": "BigScience Workshop",
+    "title": "BLOOM · A 176B-Parameter Open-Access Multilingual Language Model",
+    "url": "https://arxiv.org/abs/2211.05100"
+  },
+  {
+    "id": "llama",
+    "org": "Meta",
+    "title": "Introducing LLaMA · A foundational, 65-billion-parameter language model",
+    "url": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/"
+  },
+  {
+    "id": "llama2",
+    "org": "Meta",
+    "title": "Meta and Microsoft Introduce the Next Generation of Llama",
+    "url": "https://about.fb.com/news/2023/07/llama-2/"
+  },
+  {
+    "id": "mlic",
+    "org": "Meta",
+    "title": "Llama 2 Community License Agreement · Llama-2-7b",
+    "url": "https://huggingface.co/meta-llama/Llama-2-7b"
+  },
+  {
+    "id": "olmo",
+    "org": "D. Groeneveld 等",
+    "title": "OLMo · Accelerating the Science of Language Models",
+    "url": "https://arxiv.org/abs/2402.00838"
+  },
+  {
+    "id": "qwen",
+    "org": "Qwen Team",
+    "title": "Qwen2.5 · A Party of Foundation Models",
+    "url": "https://qwenlm.github.io/blog/qwen2.5/"
+  },
+  {
+    "id": "qwen3repo",
+    "org": "Qwen Team",
+    "title": "Qwen3 repository · Release dates",
+    "url": "https://github.com/QwenLM/Qwen3"
+  },
+  {
+    "id": "osai",
+    "org": "OSI",
+    "title": "The Open Source AI Definition 1.0",
+    "url": "https://opensource.org/ai/open-source-ai-definition"
+  },
+  {
+    "id": "osaistart",
+    "org": "OSI",
+    "title": "Announcement of the Open Source AI Definition · 28 October 2024",
+    "url": "https://opensource.org/blog/the-open-source-initiative-announces-the-release-of-the-industrys-first-open-source-ai-definition"
+  },
+  {
+    "id": "qwen3",
+    "org": "Qwen Team",
+    "title": "Qwen3 · Think Deeper, Act Faster",
+    "url": "https://qwenlm.github.io/blog/qwen3/"
+  },
+  {
+    "id": "gptoss",
+    "org": "OpenAI",
+    "title": "Introducing gpt-oss",
+    "url": "https://openai.com/index/introducing-gpt-oss/"
+  },
+  {
+    "id": "openweight",
+    "org": "OpenAI",
+    "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+    "url": "https://openai.com/index/gpt-oss-model-card/"
+  },
+  {
+    "id": "olmo3",
+    "org": "Ai2",
+    "title": "Olmo 3 · Charting a path through the model flow",
+    "url": "https://allenai.org/blog/olmo3"
+  },
+  {
+    "id": "hf26",
+    "org": "Hugging Face",
+    "title": "Benefits and Risks Across Open and Closed Models for Security",
+    "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+  },
+  {
+    "id": "caffe",
+    "org": "Y. Jia 等",
+    "title": "Caffe · Convolutional Architecture for Fast Feature Embedding",
+    "url": "https://arxiv.org/abs/1408.5093"
+  },
+  {
+    "id": "zoo",
+    "org": "BVLC",
+    "title": "Caffe Model Zoo",
+    "url": "https://github.com/BVLC/caffe/wiki/Model-Zoo"
+  },
+  {
+    "id": "distill",
+    "org": "G. Hinton 等",
+    "title": "Distilling the Knowledge in a Neural Network",
+    "url": "https://arxiv.org/abs/1503.02531"
+  },
+  {
+    "id": "git-lfs",
+    "org": "GitHub",
+    "title": "Announcing Git Large File Storage (LFS)",
+    "url": "https://github.blog/news-insights/product-news/announcing-git-large-file-storage-lfs/"
+  },
+  {
+    "id": "onnx8",
+    "org": "ONNX",
+    "title": "Release v1.0",
+    "url": "https://github.com/onnx/onnx/releases/tag/v1.0"
+  },
+  {
+    "id": "onnx9",
+    "org": "ONNX",
+    "title": "Intermediate Representation · v1.0",
+    "url": "https://github.com/onnx/onnx/blob/v1.0/docs/IR.md"
+  },
+  {
+    "id": "hf",
+    "org": "T. Wolf 等",
+    "title": "HuggingFace’s Transformers · State-of-the-art natural language processing",
+    "url": "https://arxiv.org/abs/1910.03771"
+  },
+  {
+    "id": "lora",
+    "org": "E. Hu 等",
+    "title": "LoRA · Low-Rank Adaptation of Large Language Models",
+    "url": "https://arxiv.org/abs/2106.09685"
+  },
+  {
+    "id": "peft",
+    "org": "Hugging Face",
+    "title": "PEFT checkpoint format",
+    "url": "https://huggingface.co/docs/peft/en/developer_guides/checkpoint"
+  },
+  {
+    "id": "modelstock",
+    "org": "M. Wortsman 等",
+    "title": "Model soups · Averaging weights of multiple fine-tuned models",
+    "url": "https://arxiv.org/abs/2203.05482"
+  },
+  {
+    "id": "fine",
+    "org": "T. Dettmers 等",
+    "title": "QLoRA · Efficient Finetuning of Quantized LLMs",
+    "url": "https://arxiv.org/abs/2305.14314"
+  },
+  {
+    "id": "gguf2",
+    "org": "llama.cpp",
+    "title": "GGUF · Merged change 2398",
+    "url": "https://github.com/ggml-org/llama.cpp/pull/2398"
+  },
+  {
+    "id": "gguf",
+    "org": "GGML",
+    "title": "GGUF file format specification",
+    "url": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md"
+  },
+  {
+    "id": "mergekit",
+    "org": "C. Goddard 等",
+    "title": "Arcee’s MergeKit · A Toolkit for Merging Large Language Models",
+    "url": "https://arxiv.org/abs/2403.13257"
+  },
+  {
+    "id": "r1paper",
+    "org": "DeepSeek-AI",
+    "title": "DeepSeek-R1 · Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2501.12948"
+  },
+  {
+    "id": "r1",
+    "org": "DeepSeek-AI",
+    "title": "DeepSeek-R1 · Model card and license",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+  },
+  {
+    "id": "min",
+    "org": "DeepSeek-AI",
+    "title": "DeepSeek-R1-Distill-Qwen-7B · Model card",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+  },
+  {
+    "id": "hfxet",
+    "org": "Hugging Face",
+    "title": "Xet is on the Hub",
+    "url": "https://huggingface.co/blog/xet-on-the-hub"
+  },
+  {
+    "id": "qwenadapt",
+    "org": "Hugging Face",
+    "title": "The finest Qwen4 harness adapters · A single LoRA adapter for efficient agentic coding",
+    "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+  },
+  {
+    "id": "revision",
+    "org": "Hugging Face",
+    "title": "Transformers · Loading models and custom code",
+    "url": "https://huggingface.co/docs/transformers/en/models"
+  },
+  {
+    "id": "safe2",
+    "org": "PyPI",
+    "title": "Safetensors · Distribution and release metadata (JSON)",
+    "url": "https://pypi.org/pypi/safetensors/json"
+  },
+  {
+    "id": "safe",
+    "org": "Hugging Face",
+    "title": "Safetensors documentation",
+    "url": "https://huggingface.co/docs/safetensors/index"
+  },
+  {
+    "id": "pickle2",
+    "org": "Python",
+    "title": "pickle · Serialization security warning",
+    "url": "https://docs.python.org/3/library/pickle.html"
+  },
+  {
+    "id": "diffusers",
+    "org": "Hugging Face",
+    "title": "Safetensors security audit · Report and scope",
+    "url": "https://huggingface.co/blog/safetensors-security-audit"
+  },
+  {
+    "id": "mlbom",
+    "org": "OWASP",
+    "title": "Introducing CycloneDX v1.5 · Machine Learning transparency",
+    "url": "https://cyclonedx.org/news/cyclonedx-v1.5-released/"
+  },
+  {
+    "id": "cdx2",
+    "org": "OWASP",
+    "title": "Machine Learning Bill of Materials (AI/ML-BOM)",
+    "url": "https://cyclonedx.org/capabilities/mlbom/"
+  },
+  {
+    "id": "spdxai",
+    "org": "SPDX",
+    "title": "AIPackage · SPDX 3.0.1",
+    "url": "https://spdx.github.io/spdx-spec/v3.0.1/model/AI/Classes/AIPackage/"
+  },
+  {
+    "id": "spdxdata",
+    "org": "SPDX",
+    "title": "DatasetPackage · SPDX 3.0.1",
+    "url": "https://spdx.github.io/spdx-spec/v3.0.1/model/Dataset/Classes/DatasetPackage/"
+  },
+  {
+    "id": "spaces",
+    "org": "Hugging Face",
+    "title": "Space secrets security update",
+    "url": "https://huggingface.co/blog/space-secrets-disclosure"
+  },
+  {
+    "id": "tf-release",
+    "org": "Transformers",
+    "title": "Version 4.47.1 · Release notes",
+    "url": "https://github.com/huggingface/transformers/releases/tag/v4.47.1"
+  },
+  {
+    "id": "safeload",
+    "org": "Hugging Face",
+    "title": "Building custom models · Transformers 4.47.1",
+    "url": "https://huggingface.co/docs/transformers/v4.47.1/en/custom_models"
+  },
+  {
+    "id": "torch26",
+    "org": "PyTorch",
+    "title": "PyTorch 2.6 Release Blog",
+    "url": "https://pytorch.org/blog/pytorch2-6/"
+  },
+  {
+    "id": "torcht",
+    "org": "PyTorch",
+    "title": "Serialization semantics · PyTorch 2.6",
+    "url": "https://docs.pytorch.org/docs/2.6/notes/serialization.html"
+  },
+  {
+    "id": "pthsec",
+    "org": "PyTorch",
+    "title": "Security policy · Using PyTorch securely",
+    "url": "https://github.com/pytorch/pytorch/blob/main/SECURITY.md"
+  },
+  {
+    "id": "modelsig",
+    "org": "Sigstore",
+    "title": "Model Transparency v0.3.0 · Release",
+    "url": "https://github.com/sigstore/model-transparency/releases/tag/v0.3.0"
+  },
+  {
+    "id": "modeldoc",
+    "org": "Sigstore",
+    "title": "Model Transparency · Model signing and SLSA for ML",
+    "url": "https://github.com/sigstore/model-transparency/blob/v0.3.0/README.md"
+  },
+  {
+    "id": "hfincident",
+    "org": "Hugging Face",
+    "title": "Security incident disclosure · July 2026",
+    "url": "https://huggingface.co/blog/security-incident-july-2026"
+  },
+  {
+    "id": "retrieval",
+    "org": "K. Guu 等",
+    "title": "REALM · Retrieval-Augmented Language Model Pre-Training",
+    "url": "https://arxiv.org/abs/2002.08909"
+  },
+  {
+    "id": "rag",
+    "org": "P. Lewis 等",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "url": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+    "id": "webgpt",
+    "org": "R. Nakano 等",
+    "title": "WebGPT · Browser-assisted question-answering with human feedback",
+    "url": "https://arxiv.org/abs/2112.09332"
+  },
+  {
+    "id": "react",
+    "org": "S. Yao 等",
+    "title": "ReAct · Synergizing Reasoning and Acting in Language Models",
+    "url": "https://arxiv.org/abs/2210.03629"
+  },
+  {
+    "id": "ipi",
+    "org": "K. Greshake 等",
+    "title": "Not what you’ve signed up for · Indirect Prompt Injection",
+    "url": "https://arxiv.org/abs/2302.12173"
+  },
+  {
+    "id": "assistant",
+    "org": "OpenAI",
+    "title": "New models and developer products announced at DevDay · Assistants API",
+    "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+  },
+  {
+    "id": "hier",
+    "org": "E. Wallace 等",
+    "title": "The Instruction Hierarchy · Training LLMs to Prioritize Privileged Instructions",
+    "url": "https://arxiv.org/abs/2404.13208"
+  },
+  {
+    "id": "agentdojo",
+    "org": "E. Debenedetti 等",
+    "title": "AgentDojo · A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses",
+    "url": "https://arxiv.org/abs/2406.13352"
+  },
+  {
+    "id": "agentsmd2",
+    "org": "OpenAI",
+    "title": "Introducing Codex · AGENTS.md",
+    "url": "https://openai.com/index/introducing-codex/"
+  },
+  {
+    "id": "agentsmd",
+    "org": "AGENTS.md",
+    "title": "Format and examples",
+    "url": "https://agents.md/"
+  },
+  {
+    "id": "codeagents",
+    "org": "OpenAI",
+    "title": "Custom instructions with AGENTS.md",
+    "url": "https://developers.openai.com/codex/guides/agents-md"
+  },
+  {
+    "id": "anthr",
+    "org": "Anthropic",
+    "title": "Effective context engineering for AI agents",
+    "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  },
+  {
+    "id": "harness",
+    "org": "Anthropic",
+    "title": "Effective harnesses for long-running agents",
+    "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+  },
+  {
+    "id": "openaisecurity",
+    "org": "OpenAI",
+    "title": "Designing AI agents to resist prompt injection",
+    "url": "https://openai.com/index/designing-agents-to-resist-prompt-injection/"
+  },
+  {
+    "id": "toolformer",
+    "org": "T. Schick 等",
+    "title": "Toolformer · Language Models Can Teach Themselves to Use Tools",
+    "url": "https://arxiv.org/abs/2302.04761"
+  },
+  {
+    "id": "plugin",
+    "org": "OpenAI",
+    "title": "ChatGPT plugins · Launch post",
+    "url": "https://openai.com/index/chatgpt-plugins/"
+  },
+  {
+    "id": "function",
+    "org": "OpenAI",
+    "title": "Function calling and other API updates",
+    "url": "https://openai.com/index/function-calling-and-other-api-updates/"
+  },
+  {
+    "id": "computer",
+    "org": "Anthropic",
+    "title": "Introducing computer use and a new Claude 3.5 Sonnet",
+    "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+  },
+  {
+    "id": "mcp",
+    "org": "Anthropic",
+    "title": "Introducing the Model Context Protocol",
+    "url": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+    "id": "mcp0",
+    "org": "MCP",
+    "title": "Specification · 2024-11-05",
+    "url": "https://modelcontextprotocol.io/specification/2024-11-05"
+  },
+  {
+    "id": "mcp1",
+    "org": "MCP",
+    "title": "Key changes · 2025-03-26",
+    "url": "https://modelcontextprotocol.io/specification/2025-03-26/changelog"
+  },
+  {
+    "id": "mcp2",
+    "org": "MCP",
+    "title": "Key changes · 2025-06-18",
+    "url": "https://modelcontextprotocol.io/specification/2025-06-18/changelog"
+  },
+  {
+    "id": "mcpreg",
+    "org": "MCP",
+    "title": "Introducing the MCP Registry",
+    "url": "https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/"
+  },
+  {
+    "id": "mcp-reg",
+    "org": "MCP",
+    "title": "About the MCP Registry",
+    "url": "https://modelcontextprotocol.io/registry/about"
+  },
+  {
+    "id": "registrysec",
+    "org": "MCP",
+    "title": "Registry Moderation Policy",
+    "url": "https://modelcontextprotocol.io/registry/moderation-policy"
+  },
+  {
+    "id": "tool",
+    "org": "Anthropic",
+    "title": "Code execution with MCP · Building more efficient agents",
+    "url": "https://www.anthropic.com/engineering/code-execution-with-mcp"
+  },
+  {
+    "id": "mcp3",
+    "org": "MCP",
+    "title": "Key changes · 2025-11-25",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/changelog"
+  },
+  {
+    "id": "mcptool",
+    "org": "MCP",
+    "title": "Tools · 2025-11-25",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+  },
+  {
+    "id": "mcp26app",
+    "org": "MCP",
+    "title": "MCP Apps · Bringing UI capabilities to MCP clients",
+    "url": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"
+  },
+  {
+    "id": "mcp26hint",
+    "org": "MCP",
+    "title": "Tool annotations as risk vocabulary · What hints can and can’t do",
+    "url": "https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/"
+  },
+  {
+    "id": "mcp26",
+    "org": "MCP",
+    "title": "The 2026-07-28 Specification",
+    "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+  },
+  {
+    "id": "mcp26spec",
+    "org": "MCP",
+    "title": "Key changes · 2026-07-28",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+  },
+  {
+    "id": "mcp26tools",
+    "org": "MCP",
+    "title": "Tools · 2026-07-28",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  },
+  {
+    "id": "least",
+    "org": "J. Saltzer 与 M. Schroeder",
+    "title": "The Protection of Information in Computer Systems",
+    "url": "https://www.cs.virginia.edu/~evans/cs551/saltzer/"
+  },
+  {
+    "id": "roles",
+    "org": "NIST",
+    "title": "Role Based Access Control · Overview",
+    "url": "https://csrc.nist.gov/projects/role-based-access-control"
+  },
+  {
+    "id": "roles2",
+    "org": "NIST",
+    "title": "RBAC Library · Early papers",
+    "url": "https://csrc.nist.gov/projects/role-based-access-control/rbac-library"
+  },
+  {
+    "id": "scope",
+    "org": "IETF",
+    "title": "RFC 6749 · The OAuth 2.0 Authorization Framework",
+    "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+  },
+  {
+    "id": "oidc",
+    "org": "OpenID Foundation",
+    "title": "OpenID Connect Core 1.0 · Final",
+    "url": "https://openid.net/specs/openid-connect-core-1_0-final.html"
+  },
+  {
+    "id": "exchange",
+    "org": "IETF",
+    "title": "RFC 8693 · OAuth 2.0 Token Exchange",
+    "url": "https://www.rfc-editor.org/rfc/rfc8693.html"
+  },
+  {
+    "id": "resource",
+    "org": "IETF",
+    "title": "RFC 8707 · Resource Indicators for OAuth 2.0",
+    "url": "https://www.rfc-editor.org/rfc/rfc8707.html"
+  },
+  {
+    "id": "nistab",
+    "org": "NIST",
+    "title": "SP 800-207 · Zero Trust Architecture",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+  },
+  {
+    "id": "rfc9207",
+    "org": "IETF",
+    "title": "RFC 9207 · OAuth 2.0 Authorization Server Issuer Identification",
+    "url": "https://www.rfc-editor.org/rfc/rfc9207.html"
+  },
+  {
+    "id": "oauth",
+    "org": "IETF",
+    "title": "RFC 9700 · Best Current Practice for OAuth 2.0 Security",
+    "url": "https://www.rfc-editor.org/rfc/rfc9700.html"
+  },
+  {
+    "id": "rfc9728",
+    "org": "IETF",
+    "title": "RFC 9728 · OAuth 2.0 Protected Resource Metadata",
+    "url": "https://www.rfc-editor.org/rfc/rfc9728.html"
+  },
+  {
+    "id": "sandbox",
+    "org": "Anthropic",
+    "title": "Making Claude Code safer with sandboxing",
+    "url": "https://www.anthropic.com/engineering/claude-code-sandboxing"
+  },
+  {
+    "id": "mcpauth",
+    "org": "MCP",
+    "title": "Authorization · 2025-11-25",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization"
+  },
+  {
+    "id": "mcpsec",
+    "org": "MCP",
+    "title": "Security Best Practices · 2025-11-25",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices"
+  },
+  {
+    "id": "agentnist",
+    "org": "NIST",
+    "title": "AI Agent Standards Initiative · Announcement",
+    "url": "https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure"
+  },
+  {
+    "id": "mcp26sec",
+    "org": "MCP",
+    "title": "Authorization · 2026-07-28",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+  },
+  {
+    "id": "mcprisk",
+    "org": "MCP",
+    "title": "Security Best Practices · 2026-07-28",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+  },
+  {
+    "id": "multi",
+    "org": "Q. Wu 等",
+    "title": "AutoGen · Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+    "url": "https://arxiv.org/abs/2308.08155"
+  },
+  {
+    "id": "agentsdk",
+    "org": "OpenAI",
+    "title": "New tools for building agents",
+    "url": "https://openai.com/index/new-tools-for-building-agents/"
+  },
+  {
+    "id": "tracesref",
+    "org": "OpenAI",
+    "title": "Agents SDK · Tracing",
+    "url": "https://openai.github.io/openai-agents-python/tracing/"
+  },
+  {
+    "id": "a2a",
+    "org": "Google",
+    "title": "Announcing the Agent2Agent Protocol",
+    "url": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/"
+  },
+  {
+    "id": "agentsresearch",
+    "org": "Anthropic",
+    "title": "How we built our multi-agent research system",
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+  },
+  {
+    "id": "a2alf",
+    "org": "Linux Foundation",
+    "title": "Linux Foundation launches the Agent2Agent Protocol project",
+    "url": "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents"
+  },
+  {
+    "id": "a2anew",
+    "org": "A2A",
+    "title": "Agent2Agent v0.3.0 · Release notes",
+    "url": "https://github.com/a2aproject/A2A/releases/tag/v0.3.0"
+  },
+  {
+    "id": "skills",
+    "org": "Anthropic",
+    "title": "Equipping agents for the real world with Agent Skills",
+    "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+  },
+  {
+    "id": "skills2",
+    "org": "Agent Skills",
+    "title": "Specification · Skill directories and SKILL.md",
+    "url": "https://agentskills.io/specification"
+  },
+  {
+    "id": "skillsec",
+    "org": "Agent Skills",
+    "title": "How to add skills support to your agent",
+    "url": "https://agentskills.io/client-implementation/adding-skills-support"
+  },
+  {
+    "id": "aaif",
+    "org": "Linux Foundation",
+    "title": "Formation of the Agentic AI Foundation",
+    "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"
+  },
+  {
+    "id": "agentic",
+    "org": "OWASP",
+    "title": "Top 10 for Agentic Applications for 2026",
+    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  },
+  {
+    "id": "skillsopen",
+    "org": "Anthropic",
+    "title": "Skills for organizations, partners, the ecosystem",
+    "url": "https://claude.com/blog/organization-skills-and-directory"
+  },
+  {
+    "id": "openclaw",
+    "org": "OpenClaw",
+    "title": "OpenClaw partners with VirusTotal for skill security",
+    "url": "https://openclaw.ai/blog/virustotal-partnership"
+  },
+  {
+    "id": "a2a1",
+    "org": "A2A",
+    "title": "Agent2Agent v1.0.0 · Release notes",
+    "url": "https://github.com/a2aproject/A2A/releases/tag/v1.0.0"
+  },
+  {
+    "id": "a2avers",
+    "org": "A2A",
+    "title": "Agent2Agent Protocol specification · 1.0.0",
+    "url": "https://a2a-protocol.org/v1.0.0/specification/"
+  },
+  {
+    "id": "artifacta2a",
+    "org": "A2A",
+    "title": "Core concepts · 1.0.0",
+    "url": "https://a2a-protocol.org/v1.0.0/topics/key-concepts/"
+  },
+  {
+    "id": "taska2a",
+    "org": "A2A",
+    "title": "Life of a task · 1.0.0",
+    "url": "https://a2a-protocol.org/v1.0.0/topics/life-of-a-task/"
+  },
+  {
+    "id": "clawissue",
+    "org": "OpenClaw",
+    "title": "OpenClaw Had a Rough Week · Release retrospective",
+    "url": "https://openclaw.ai/blog/openclaw-rough-week"
+  },
+  {
+    "id": "clawskill",
+    "org": "OpenClaw",
+    "title": "Stronger Agent Skill Security · Skill Cards and SkillSpector",
+    "url": "https://openclaw.ai/blog/openclaw-nvidia-skill-security"
+  },
+  {
+    "id": "a2ajoin",
+    "org": "A2A",
+    "title": "A new chapter for A2A · Joining the Agentic AI Foundation",
+    "url": "https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/"
+  },
+  {
+    "id": "a2ablog",
+    "org": "A2A",
+    "title": "Blog · Announcements and publication dates",
+    "url": "https://a2a-protocol.org/latest/blog/"
+  },
+  {
+    "id": "a2acli",
+    "org": "A2A",
+    "title": "Meet the A2A CLI · Discover, message, and manage agents",
+    "url": "https://a2a-protocol.org/latest/blog/2026/10/01/introducing-a2a-cli/"
+  },
+  {
+    "id": "clawscan",
+    "org": "OpenClaw",
+    "title": "Tencent AIG joins ClawScan",
+    "url": "https://openclaw.ai/blog/tencent-aig-joins-clawscan"
+  },
+  {
+    "id": "skillaa",
+    "org": "AAIF",
+    "title": "Agent Skills · Sharing Team Expertise Across AI Agents",
+    "url": "https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents/"
+  }
+]
