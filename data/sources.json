@@ -1696,5 +1696,179 @@
     "org": "AAIF",
     "title": "Agent Skills · Sharing Team Expertise Across AI Agents",
     "url": "https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents/"
+  },
+  {
+    "id": "gpl-3",
+    "org": "Open Source Initiative",
+    "title": "GNU General Public License version 3",
+    "url": "https://opensource.org/license/gpl-3-0"
+  },
+  {
+    "id": "deb-lts3",
+    "org": "Debian",
+    "title": "Debian 6 debuts its long term support period",
+    "url": "https://chronicles.debian.org/www/News/2014/20140616"
+  },
+  {
+    "id": "pyend",
+    "org": "Python Software Foundation",
+    "title": "Sunsetting Python 2",
+    "url": "https://www.python.org/doc/sunset-python-2/"
+  },
+  {
+    "id": "endoflife",
+    "org": "Python Software Foundation",
+    "title": "Python 2.7.18",
+    "url": "https://www.python.org/downloads/release/python-2718/"
+  },
+  {
+    "id": "go-release",
+    "org": "Go 团队",
+    "title": "Go 1.11 is released",
+    "url": "https://go.dev/blog/go1.11"
+  },
+  {
+    "id": "go-vendor",
+    "org": "Go 团队",
+    "title": "Using Go Modules",
+    "url": "https://go.dev/blog/using-go-modules"
+  },
+  {
+    "id": "terraform-014",
+    "org": "HashiCorp",
+    "title": "Terraform v0.14.0 release notes",
+    "url": "https://github.com/hashicorp/terraform/releases/tag/v0.14.0"
+  },
+  {
+    "id": "terraformlock",
+    "org": "HashiCorp",
+    "title": "Dependency Lock File",
+    "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+  },
+  {
+    "id": "container",
+    "org": "NIST",
+    "title": "SP 800-190 · Application Container Security Guide",
+    "url": "https://csrc.nist.gov/pubs/sp/800/190/final"
+  },
+  {
+    "id": "ncontainer",
+    "org": "NIST",
+    "title": "Application Container Security Guide · full text",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf"
+  },
+  {
+    "id": "ocid1",
+    "org": "OCI",
+    "title": "OCI Distribution Specification v1.0",
+    "url": "https://opencontainers.org/posts/announcements/2021-05-04-oci-dist-spec-v1/"
+  },
+  {
+    "id": "distdoc",
+    "org": "OCI",
+    "title": "Distribution Specification · v1.0.0",
+    "url": "https://github.com/opencontainers/distribution-spec/blob/v1.0.0/spec.md"
+  },
+  {
+    "id": "k8ssign",
+    "org": "Kubernetes",
+    "title": "Kubernetes 1.24 · Stargazer",
+    "url": "https://kubernetes.io/blog/2022/05/03/kubernetes-1-24-release-announcement/"
+  },
+  {
+    "id": "dockerkit",
+    "org": "Docker",
+    "title": "Highlights from the BuildKit v0.11 Release",
+    "url": "https://www.docker.com/blog/highlights-buildkit-v0-11-release/"
+  },
+  {
+    "id": "dockerprov",
+    "org": "Docker",
+    "title": "Provenance attestations",
+    "url": "https://docs.docker.com/build/metadata/attestations/slsa-provenance/"
+  },
+  {
+    "id": "dockertrust",
+    "org": "Docker",
+    "title": "Docker Content Trust · Retirement and Migration Guidance",
+    "url": "https://www.docker.com/blog/docker-content-trust/"
+  },
+  {
+    "id": "openswhid",
+    "org": "SWHID",
+    "title": "International Standard for Software Artifact Identification",
+    "url": "https://www.swhid.org/"
+  },
+  {
+    "id": "openchain2",
+    "org": "OpenChain",
+    "title": "ISO/IEC 5230 · License Compliance",
+    "url": "https://openchainproject.org/license-compliance"
+  },
+  {
+    "id": "openchain3",
+    "org": "OpenChain",
+    "title": "ISO/IEC 18974 · Security Assurance",
+    "url": "https://openchainproject.org/security-assurance"
+  },
+  {
+    "id": "oc18974v",
+    "org": "OpenChain",
+    "title": "ISO/IEC 18974:2023 · OpenChain security assurance specification",
+    "url": "https://github.com/OpenChain-Project/Security-Assurance-Specification/blob/main/Security-Assurance-Specification/ISO-18974/en/ISO-18974.md"
+  },
+  {
+    "id": "model-rmf",
+    "org": "NIST",
+    "title": "AI 600-1 · Artificial Intelligence Risk Management Framework · Generative Artificial Intelligence Profile",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+  },
+  {
+    "id": "cxresponse",
+    "org": "3CX",
+    "title": "Security Update Thursday 20 April 2023 · Initial Intrusion Vector Found",
+    "url": "https://www.3cx.com/blog/news/mandiant-security-update/"
+  },
+  {
+    "id": "cxreport",
+    "org": "Mandiant",
+    "title": "3CX Software Supply Chain Compromise Initiated by a Prior Software Supply Chain Compromise",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise"
+  },
+  {
+    "id": "falcon",
+    "org": "CrowdStrike",
+    "title": "Falcon Content Update Preliminary Post Incident Report",
+    "url": "https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/"
+  },
+  {
+    "id": "falconpdf",
+    "org": "CrowdStrike",
+    "title": "Channel File 291 Incident · Root Cause Analysis",
+    "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf"
+  },
+  {
+    "id": "mltrain",
+    "org": "P. Mattson 等",
+    "title": "MLPerf Training Benchmark",
+    "url": "https://arxiv.org/abs/1910.01500"
+  },
+  {
+    "id": "reproduce",
+    "org": "J. Pineau 等",
+    "title": "Improving Reproducibility in Machine Learning Research · A Report from the NeurIPS 2019 Reproducibility Program",
+    "url": "https://arxiv.org/abs/2003.12206"
+  },
+  {
+    "id": "bench",
+    "org": "Y. Oren 等",
+    "title": "Proving Test Set Contamination in Black Box Language Models",
+    "url": "https://arxiv.org/abs/2310.17623"
+  },
+  {
+    "id": "obs",
+    "org": "OpenTelemetry",
+    "title": "AI Agent Observability · Evolving Standards and Best Practices",
+    "url": "https://opentelemetry.io/blog/2025/ai-agent-observability/"
   }
 ]

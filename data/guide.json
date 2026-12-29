@@ -126,6 +126,7 @@
       "read": "观察同一份软件经过源代码、压缩包、容器和线上服务后，哪些标识还能沿用，哪些需要重新建立。",
       "featured": [
         "heartbleed",
+        "debian-lts",
         "left-pad",
         "sri",
         "npm-lock",
@@ -144,6 +145,7 @@
       "featured": [
         "cyclonedx",
         "datasheets",
+        "go-mod",
         "model-cards",
         "bert",
         "event-stream",
@@ -160,8 +162,10 @@
       "read": "将“文件是谁签的”“它是哪次构建产生的”“产品是否受某个问题影响”分别写下来。没有一种记录天然覆盖这三问。",
       "featured": [
         "solarwinds",
-        "codecov",
+        "terraform",
         "sigstore",
+        "codecov",
+        "oci-dist",
         "slsa",
         "vex",
         "log4j"
@@ -178,8 +182,8 @@
       "featured": [
         "soups",
         "safetensors",
-        "laion",
         "react",
+        "laion",
         "bloom",
         "torchtriton"
       ]
@@ -193,10 +197,11 @@
       "intro": "LLaMA 与 Llama 2 展示了不同的发布条件。插件和函数调用把服务端能力带进应用，外部内容也可能影响决策。软件包仓库则在同一年分别推进短期发布身份和产物来源证明。",
       "read": "跟一条真实业务请求走。先看底座从哪来，再看工具接口把什么交给了谁，最后区分提议的动作和实际回执。",
       "featured": [
-        "llama",
         "indirect",
+        "llama",
         "plugins",
         "trusted-pypi",
+        "three-cx",
         "function",
         "mlbom"
       ]
@@ -213,6 +218,7 @@
         "olmo",
         "xz",
         "spdx-ai",
+        "falcon-update",
         "data-audit",
         "osaid",
         "mcp"
@@ -247,6 +253,7 @@
         "clawhub",
         "tool-hints",
         "npm-stage",
+        "dct-retire",
         "mcp-stateless",
         "cra-report",
         "harness-adapter"

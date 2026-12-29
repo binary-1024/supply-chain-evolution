@@ -1,0 +1,400 @@
+[
+  {
+    "title": "Agent 演进树",
+    "url": "https://binary-1024.github.io/agent-evolution/",
+    "links": [
+      {
+        "node": "least",
+        "target": "scopeperm",
+        "name": "执行隔离与最小权限"
+      },
+      {
+        "node": "rag",
+        "target": "rag",
+        "name": "RAG 检索增强生成"
+      },
+      {
+        "node": "react",
+        "target": "react",
+        "name": "ReAct 推理与行动交替"
+      },
+      {
+        "node": "toolformer",
+        "target": "toolformer",
+        "name": "Toolformer 自监督用工具"
+      },
+      {
+        "node": "function",
+        "target": "function",
+        "name": "Function Calling 函数调用"
+      },
+      {
+        "node": "mcp",
+        "target": "mcp",
+        "name": "MCP 模型上下文协议"
+      },
+      {
+        "node": "mcp-march",
+        "target": "mcpcap",
+        "name": "Tools、Resources 与 Prompts"
+      },
+      {
+        "node": "mcp-june",
+        "target": "mcpauth",
+        "name": "MCP 授权与传输"
+      },
+      {
+        "node": "mcp-auth",
+        "target": "mcpauth",
+        "name": "MCP 授权与传输"
+      },
+      {
+        "node": "mcp-registry",
+        "target": "registry",
+        "name": "MCP Registry 服务发现"
+      },
+      {
+        "node": "mcp-code",
+        "target": "mcpcode",
+        "name": "MCP 与代码执行"
+      },
+      {
+        "node": "mcp-apps",
+        "target": "mcpapps",
+        "name": "MCP Apps 交互视图"
+      },
+      {
+        "node": "mcp-stateless",
+        "target": "mcp26",
+        "name": "MCP 2026-07-28 版本"
+      },
+      {
+        "node": "a2a",
+        "target": "a2a",
+        "name": "A2A 智能体互操作"
+      },
+      {
+        "node": "a2a-card",
+        "target": "a2acard",
+        "name": "Agent Card 能力声明"
+      },
+      {
+        "node": "a2a-v1",
+        "target": "a2atask",
+        "name": "Message、Task 与 Artifact"
+      },
+      {
+        "node": "agents-sdk",
+        "target": "handoff",
+        "name": "Handoff 控制权交接"
+      },
+      {
+        "node": "research-team",
+        "target": "researchmulti",
+        "name": "并行研究与证据汇总"
+      },
+      {
+        "node": "skills",
+        "target": "skill",
+        "name": "Agent Skills 技能包"
+      },
+      {
+        "node": "skills-spec",
+        "target": "skillstd",
+        "name": "Agent Skills 开放格式"
+      },
+      {
+        "node": "skills-aaif",
+        "target": "aaifskill",
+        "name": "技能规范加入 AAIF"
+      },
+      {
+        "node": "agentdojo",
+        "target": "agentdojo",
+        "name": "AgentDojo 工具安全评测"
+      },
+      {
+        "node": "agent-trace",
+        "target": "trace",
+        "name": "Trace 与 Span 执行追踪"
+      },
+      {
+        "node": "indirect",
+        "target": "trust",
+        "name": "外部内容与指令边界"
+      },
+      {
+        "node": "context",
+        "target": "context",
+        "name": "Context Engineering 上下文工程"
+      },
+      {
+        "node": "agents-md",
+        "target": "agentsmd",
+        "name": "AGENTS.md 项目约定"
+      },
+      {
+        "node": "oauth",
+        "target": "identity",
+        "name": "智能体身份与用户委托"
+      },
+      {
+        "node": "sandbox",
+        "target": "sandbox",
+        "name": "沙箱文件与网络边界"
+      },
+      {
+        "node": "tool-hints",
+        "target": "audit",
+        "name": "授权、执行与审计证据"
+      },
+      {
+        "node": "long-run",
+        "target": "progress",
+        "name": "跨会话进度交接"
+      }
+    ]
+  },
+  {
+    "title": "人工智能演进图谱",
+    "url": "https://binary-1024.github.io/agent-evolution/ai/",
+    "links": [
+      {
+        "node": "osi",
+        "target": "open",
+        "name": "开放权重与开源定义"
+      },
+      {
+        "node": "osaid",
+        "target": "open",
+        "name": "开放权重与开源定义"
+      },
+      {
+        "node": "datasheets",
+        "target": "datasheet",
+        "name": "数据说明与来源记录"
+      },
+      {
+        "node": "model-cards",
+        "target": "modelcard",
+        "name": "模型卡与适用范围"
+      },
+      {
+        "node": "pile",
+        "target": "pile",
+        "name": "多来源语料与 The Pile"
+      },
+      {
+        "node": "test-order",
+        "target": "contamination",
+        "name": "训练与评测污染"
+      },
+      {
+        "node": "bert",
+        "target": "bert",
+        "name": "双向掩码预训练"
+      },
+      {
+        "node": "llama2",
+        "target": "open",
+        "name": "开放权重与开源定义"
+      },
+      {
+        "node": "lora",
+        "target": "lora",
+        "name": "低秩适配"
+      },
+      {
+        "node": "qlora",
+        "target": "qlora",
+        "name": "量化基座上的低秩适配"
+      },
+      {
+        "node": "distillation",
+        "target": "kd",
+        "name": "知识蒸馏与软标签"
+      },
+      {
+        "node": "deepseek-r1",
+        "target": "seqdistill",
+        "name": "回答与推理轨迹蒸馏"
+      },
+      {
+        "node": "gguf",
+        "target": "gguf",
+        "name": "模型容器与量化类型"
+      },
+      {
+        "node": "rag",
+        "target": "rag",
+        "name": "检索增强生成"
+      },
+      {
+        "node": "react",
+        "target": "react",
+        "name": "推理与行动交替"
+      },
+      {
+        "node": "toolformer",
+        "target": "toolformer",
+        "name": "自监督工具学习"
+      },
+      {
+        "node": "function",
+        "target": "function",
+        "name": "函数调用与参数生成"
+      },
+      {
+        "node": "mcp",
+        "target": "mcp",
+        "name": "模型上下文协议"
+      },
+      {
+        "node": "skills",
+        "target": "skill",
+        "name": "技能包与渐进载入"
+      },
+      {
+        "node": "a2a",
+        "target": "a2a",
+        "name": "跨智能体任务委托"
+      },
+      {
+        "node": "context",
+        "target": "context",
+        "name": "上下文工程与工作集"
+      },
+      {
+        "node": "harness-adapter",
+        "target": "harness",
+        "name": "执行框架与恢复"
+      },
+      {
+        "node": "ai-profile",
+        "target": "safetycase",
+        "name": "安全论证与上线证据"
+      }
+    ]
+  },
+  {
+    "title": "Agent 评测与验证",
+    "url": "https://binary-1024.github.io/agent-evolution/evals/",
+    "links": [
+      {
+        "node": "xz",
+        "target": "incident",
+        "name": "事故分级与证据保全"
+      },
+      {
+        "node": "three-cx",
+        "target": "incident",
+        "name": "事故分级与证据保全"
+      },
+      {
+        "node": "slsa-v1",
+        "target": "provenance",
+        "name": "来源与证据独立性"
+      },
+      {
+        "node": "rebuild",
+        "target": "config",
+        "name": "版本与随机性清单"
+      },
+      {
+        "node": "ml-reproduce",
+        "target": "paperbench",
+        "name": "论文复现的分层验收"
+      },
+      {
+        "node": "test-order",
+        "target": "contamination",
+        "name": "污染与反复调题"
+      },
+      {
+        "node": "web-data",
+        "target": "freshness",
+        "name": "证据时效与版本"
+      },
+      {
+        "node": "label-errors",
+        "target": "verified",
+        "name": "人工复筛与再审计"
+      },
+      {
+        "node": "rag",
+        "target": "retrieval",
+        "name": "证据召回与上下文精度"
+      },
+      {
+        "node": "agent-trace",
+        "target": "audit-trail",
+        "name": "可复算的审计轨迹"
+      },
+      {
+        "node": "function",
+        "target": "bfcl",
+        "name": "函数调用的结构与执行"
+      },
+      {
+        "node": "mcp",
+        "target": "mcp-eval",
+        "name": "跨服务工具编排"
+      },
+      {
+        "node": "agentdojo",
+        "target": "sandbox",
+        "name": "隔离执行环境"
+      },
+      {
+        "node": "least",
+        "target": "least-privilege",
+        "name": "最小权限与任务范围"
+      },
+      {
+        "node": "sandbox",
+        "target": "least-privilege",
+        "name": "最小权限与任务范围"
+      },
+      {
+        "node": "indirect",
+        "target": "untrusted",
+        "name": "外部内容与指令边界"
+      },
+      {
+        "node": "skills",
+        "target": "skill-use",
+        "name": "触发、遵循与局部进展"
+      },
+      {
+        "node": "skills-spec",
+        "target": "skill-lift",
+        "name": "技能增益与消融"
+      },
+      {
+        "node": "agents-sdk",
+        "target": "handoff",
+        "name": "任务交接的保真度"
+      },
+      {
+        "node": "a2a-v1",
+        "target": "receipt",
+        "name": "受理与生效"
+      },
+      {
+        "node": "a2a-card",
+        "target": "identity",
+        "name": "对象身份与归属"
+      },
+      {
+        "node": "tool-hints",
+        "target": "correlate",
+        "name": "动作与回执配对"
+      },
+      {
+        "node": "mcp-auth",
+        "target": "consent",
+        "name": "授权有效区间"
+      }
+    ]
+  }
+]

@@ -80,6 +80,16 @@
     "case": "package"
   },
   {
+    "node": "three-cx",
+    "group": "构建环境",
+    "subject": "上游工具的交集",
+    "question": "影响发布的外部工具都出现在最终清单里吗？",
+    "evidence": "工作站时间线、构建环境边界与发行制品对应记录",
+    "other": "solarwinds",
+    "relation": "两次事件都提醒人们追到发布之前。3CX 调查进一步追到另一份上游软件的分发过程。",
+    "case": "release"
+  },
+  {
     "node": "xz",
     "group": "维护权限",
     "subject": "发行归档",
@@ -98,6 +108,16 @@
     "other": "hf-incident",
     "relation": "把服务凭据暴露、内部资料访问和公开文件篡改分列，各自找证据。",
     "case": "model"
+  },
+  {
+    "node": "falcon-update",
+    "group": "分发渠道",
+    "subject": "独立更新的配置",
+    "question": "哪些设备真的收到了当时那一份内容？",
+    "evidence": "平台、传感器版本、更新接收时点和本机内容修订",
+    "other": "left-pad",
+    "relation": "一次是内容更新导致部分主机失效，一次是撤包中断安装。两者都影响可用性，原因和复核时点不同。",
+    "case": "inventory"
   },
   {
     "node": "tj-actions",
