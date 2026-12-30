@@ -20,6 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="@@mark@@" type="image/svg+xml">
   @@style@@
+  <noscript>
+    <style>
+      .mast,.hero-links,.hero figure,.stats,.footer a[href^="#"],.footer button{display:none}
+      .hero{display:block;padding-bottom:0}
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip" href="#view">跳到图谱正文</a>
@@ -82,8 +88,13 @@
       </figure>
     </div>
     <div id="view" tabindex="-1">
-      <div class="fallback"><h2>从开源协作到智能体委托</h2>
-        <p>交互图谱需要 JavaScript。也可以直接打开<a href="@@root@@read/index.html">研读手册</a>、<a href="@@root@@read/risks.html">风险演进</a>或<a href="@@root@@output/pdf/supply-chain-atlas.pdf">完整图册</a>。</p>
+      <div class="fallback"><h2>直接阅读</h2>
+        <p>交互图谱需要 JavaScript。以下版本可以直接打开。</p>
+        <ul>
+          <li><a href="@@root@@read/index.html">研读手册</a> · 按领域和专题阅读全部 @@events@@ 个节点</li>
+          <li><a href="@@root@@read/risks.html">风险演进</a> · 对读漏洞、攻击、投毒和中断</li>
+          <li><a href="@@root@@output/pdf/supply-chain-atlas.pdf">完整图册</a> · 带目录、书签和资料索引的 PDF</li>
+        </ul>
       </div>
     </div>
   </main>
@@ -101,7 +112,7 @@
       <input id="query" type="search" aria-label="搜索关键词" autocomplete="off" placeholder="输入关键词、年份或资料编号" autofocus>
       <button type="button" data-action="close">取消</button>
     </form>
-    <div id="found" role="status"></div><div id="matches"></div>
+    <div id="found" role="status"></div><div id="selection-status" class="sr-only" role="status" aria-atomic="true"></div><div id="matches"></div>
   </dialog>
   <dialog id="reader" aria-labelledby="node-title"><div id="paper"></div></dialog>
   <dialog id="downloads" aria-labelledby="downloads-title">

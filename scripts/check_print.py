@@ -24,6 +24,10 @@ def main():
     page_of={page.xref:page.number+1 for page in doc}
     chunks={}
     targets={}
+    # Multiple nodes, records and references can share a page. Check the
+    # vertical destination as well as the page and keep click areas disjoint.
+    anchors={key:(n,round(y,1)) for n,items in b.targets.items() for key,y in items}
+    destinations={}
     uris=Counter()
     for pg in doc:
         n=pg.number+1
@@ -33,17 +37,27 @@ def main():
         assert not re.search(r'[\x00-\x08]',text)
         # Inspect the actual destination page references, also for /FitH and /Fit.
         targets[n]=[]
+        destinations[n]=set()
+        boxes=[]
         for link in pg.get_links():
-            assert pg.rect.contains(link['from']),(n,link)
+            box=link['from']
+            assert not box.is_empty and pg.rect.contains(box),(n,link)
+            for previous in boxes:
+                assert (box & previous).is_empty,(n,'overlapping links',box,previous)
+            boxes.append(box)
             if 'uri' in link:
                 assert link['uri'].startswith('https://'),link
                 uris[link['uri']]+=1
                 targets[n].append(link['uri'])
             else:
                 raw=doc.xref_object(link['xref'])
-                dest=re.search(r'/Dest\s*\[\s*(\d+)\s+0\s+R\s+/Fit',raw)
+                dest=re.search(r'/Dest\s*\[\s*(\d+)\s+0\s+R\s+/Fit(?:H\s+([\d.]+))?\s*\]',raw)
                 assert dest,(n,raw)
-                targets[n].append(page_of[int(dest[1])])
+                page=page_of[int(dest[1])]
+                offset=pg.rect.height-float(dest[2]) if dest[2] else 0
+                assert any(abs(y-offset)<.01 for _,y in b.targets[page]),(n,page,offset)
+                targets[n].append(page)
+                destinations[n].add((page,round(offset,1)))
         if n>1:
             assert b.pages['contents'] in targets[n]
             assert b.pages['timeline'] in targets[n]
@@ -60,18 +74,26 @@ def main():
                     row_bounds.append((x0,item['origin'][1],x1,item['text']))
         # Force the PDF engine to decode and render each page, including font subsets.
         assert pg.get_pixmap(matrix=fitz.Matrix(.45,.45)).width>250
+    def first_per_page(keys):
+        expected={}
+        for key in keys:
+            page,offset=anchors['node-'+key]
+            expected[page]=min(offset,expected.get(page,offset))
+        return set(expected.items())
+
     for key,e in b.by_id.items():
         page=b.pages['node-'+key]
         for field in ('title','question','story','example','limit'):
             assert flatten(e[field]) in chunks[page],(key,field,page)
         assert b.site+'#node/'+key in targets[page],key
-        assert page in targets[b.pages['topic-'+b.chapter[key]['id']]],key
+        assert anchors['node-'+key] in destinations[b.pages['topic-'+b.chapter[key]['id']]],key
         for ref in e['refs']:
             refpage=b.pages['ref-'+ref]
-            assert refpage in targets[page] and page in targets[refpage],(key,ref)
+            assert anchors['ref-'+ref] in destinations[page],(key,ref)
             assert '['+b.refs[ref]['no']+']' in chunks[page]
     for key,s in b.refs.items():
         page=b.pages['ref-'+key]
+        assert first_per_page(e['id'] for e in b.cited[key]) <= destinations[page],key
         assert flatten(s['title']) in chunks[page],(page,key,s['title'])
         assert s['url'] in targets[page] and uris[s['url']]==1,(s['url'],uris[s['url']])
     for c in db['cases']:
@@ -89,27 +111,31 @@ def main():
             assert flatten(t[field]) in chunks[page],(key,field)
         for _,turn,rows in b.risk_sections(t):
             assert all(flatten(v) in chunks[page] for v in turn.values()),turn
-            assert all(b.pages['node-'+r['node']] in targets[page] for r in rows),key
+            assert first_per_page(r['node'] for r in rows) <= destinations[page],key
         for target in t['controls']:
-            assert b.pages['node-'+target] in targets[page]
+            assert anchors['node-'+target] in destinations[page]
         if len(t['turns'])<4:
             assert '再判断能否交付' in chunks[page]
     for key,r in b.records.items():
         page=b.pages['risk-row-'+key]
         body=b.pages['node-'+key]
-        assert page in targets[body] and body in targets[page],key
+        assert anchors['risk-row-'+key] in destinations[body] and anchors['node-'+key] in destinations[page],key
+        assert r['dateLabel'] in chunks[body] and r['dateLabel'] in chunks[page],key
         assert flatten(r['change']) in chunks[page],key
         assert b.proofs[r['evidence']]['name'] in chunks[body],key
         if 'cve' in r:
             assert r['cve'] in chunks[body] and r['cve'] in chunks[b.pages['risk-cve']]
-            assert body in targets[b.pages['risk-cve']]
+            assert anchors['node-'+key] in destinations[b.pages['risk-cve']],key
+            assert r['dateLabel'] in chunks[b.pages['risk-cve']],key
     for s in b.risk['signals']:
         page=b.pages['risk-signals']
         assert all(flatten(s[k]) in chunks[page] for k in ('window','figure','unit','text')),s
         assert b.pages['node-'+s['node']] in targets[page]
     for key,inc in b.incidents.items():
         page=b.pages['report-'+key]
-        assert b.pages['node-'+key] in targets[page]
+        assert anchors['node-'+key] in destinations[page]
+        assert anchors['report-'+key] in destinations[b.pages['node-'+key]],key
+        assert b.records[key]['dateLabel'] in chunks[page],key
         assert all(flatten(inc[k]) in chunks[page] for k in ('subject','question','evidence','relation')),key
     print(f'PDF OK · {len(doc)} pages, {len(plan)} bookmarks, {sum(map(len,targets.values()))} links')
     print(f'{len(b.events)} articles, {len(b.refs)} original sources, {len(db["cases"])} cases checked')

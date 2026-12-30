@@ -7,8 +7,10 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT=Path(__file__).resolve().parents[1]
 FONT=Path(os.getenv('ATLAS_FONTS',ROOT/'.cache/fonts'))/'NotoSerifSC.ttf'
-sources=[*ROOT.glob('data/*.json'),*ROOT.glob('assets/*.*js'),*ROOT.glob('assets/*.svg'),
-         *ROOT.glob('scripts/templates/*.html'),*ROOT.glob('scripts/*.py'), *ROOT.glob('*.md')]
+# Only include the current edition's source text, even before rebuilding atlas.json.
+sources=[*(p for p in ROOT.glob('data/*.json') if p.name!='atlas.json'),
+         *ROOT.glob('assets/*.js'),*ROOT.glob('assets/*.svg'),
+         *ROOT.glob('scripts/templates/*.html'),*ROOT.glob('scripts/*.py')]
 text=''.join(file.read_text('utf8') for file in sources)
 chars=sorted(set(re.findall(r'[\u3000-\u301f\u3400-\u9fff，？！、。]',text)))
 face=TTFont(FONT,recalcTimestamp=False)

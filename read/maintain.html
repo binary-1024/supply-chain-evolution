@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/maintain.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
+  <link rel="stylesheet" href="../assets/site.css?v=1fa51e7b1e">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -61,7 +61,7 @@
 <li><a href="#node-heartbleed"><time>2014.04.07</time>Heartbleed 与公共基础设施</a></li>
 <li><a href="#node-debian-lts"><time>2014.06.16</time>Debian 6 转入长期支持</a></li>
 <li><a href="#node-eslint"><time>2018.07.12</time>ESLint 维护账户被用来发包</a></li>
-<li><a href="#node-event-stream"><time>2018.11</time>event-stream 的维护权交接</a></li>
+<li><a href="#node-event-stream"><time>2018.11.27</time>event-stream 的维护权交接</a></li>
 <li><a href="#node-python-end"><time>2020.01.01</time>Python 2 结束官方支持</a></li>
 <li><a href="#node-openssf"><time>2020.08.03</time>OpenSSF 成立</a></li>
 <li><a href="#node-node-ipc"><time>2022.03.16</time>node-ipc 维护者引入破坏性代码</a></li>
@@ -108,7 +108,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-linux-cvs" tabindex="-1">
-<div class="passage-top"><time datetime="2003-11-06">2003.11.06</time>事件<a href="#node-linux-cvs" aria-label="定位到Linux 内核 CVS 副本的异常改动">本节链接</a></div>
+<div class="passage-top"><time datetime="2003-11-06">2003.11.06</time><small class="date-note">媒体报道</small>事件<a href="#node-linux-cvs" aria-label="定位到Linux 内核 CVS 副本的异常改动">本节链接</a></div>
 <h2>Linux 内核 CVS 副本的异常改动</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>
@@ -163,7 +163,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-heartbleed" tabindex="-1">
-<div class="passage-top"><time datetime="2014-04-07">2014.04.07</time>事件<a href="#node-heartbleed" aria-label="定位到Heartbleed 与公共基础设施">本节链接</a></div>
+<div class="passage-top"><time datetime="2014-04-07">2014.04.07</time><small class="date-note">公告发布</small>事件<a href="#node-heartbleed" aria-label="定位到Heartbleed 与公共基础设施">本节链接</a></div>
 <h2>Heartbleed 与公共基础设施</h2>
 <div class="risk-meta"><b>漏洞公告</b>
 <a href="risks.html#vuln">组件漏洞</a>
@@ -193,7 +193,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-eslint" tabindex="-1">
-<div class="passage-top"><time datetime="2018-07-12">2018.07.12</time>事件<a href="#node-eslint" aria-label="定位到ESLint 维护账户被用来发包">本节链接</a></div>
+<div class="passage-top"><time datetime="2018-07-12">2018.07.12</time><small class="date-note">复盘发布</small>事件<a href="#node-eslint" aria-label="定位到ESLint 维护账户被用来发包">本节链接</a></div>
 <h2>ESLint 维护账户被用来发包</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>
@@ -209,12 +209,12 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-event-stream" tabindex="-1">
-<div class="passage-top"><time datetime="2018-11">2018.11</time>事件<a href="#node-event-stream" aria-label="定位到event-stream 的维护权交接">本节链接</a></div>
+<div class="passage-top"><time datetime="2018-11-27">2018.11.27</time><small class="date-note">复盘发布</small>事件<a href="#node-event-stream" aria-label="定位到event-stream 的维护权交接">本节链接</a></div>
 <h2>event-stream 的维护权交接</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>
 </div>
-<p class="asking">包名和安装命令都没变，信任关系变了吗？</p><p>npm 的复盘记录，新维护者在 event-stream 3.3.6 中加入了一项直接依赖。该依赖中的恶意内容针对特定下游应用。此前积累的使用量没有反映新维护者带来的发布变化。</p>
+<p class="asking">包名和安装命令都没变，信任关系变了吗？</p><p>npm 在 11 月 27 日复盘时指出，新维护者于 9 月 9 日在 event-stream 3.3.6 中加入直接依赖 flatmap-stream。这项依赖后来出现针对特定下游应用的恶意内容。要核对的既有维护权变化，也有安装时实际取得的依赖版本。</p>
 <h3>举个例子</h3><p>把前后两版依赖图叠起来看。顶层仍叫原名，新增的一条边却把另一个发布者的代码带进构建流程。</p>
 <div class="note-box"><b>证据边界</b><p>记录中出现这项依赖与实际受到影响是两个判断。要结合具体版本、目标应用和使用路径缩小范围。</p></div>
 <div class="paired"><b>事件对读</b><p>两起事件都要回看维护权限，但新增依赖与账户遭到滥用是不同的事实。</p><a class="arrow-link" href="maintain.html#node-shai-hulud">Shai-Hulud 与 npm 连锁发布　→</a></div>
@@ -250,7 +250,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-node-ipc" tabindex="-1">
-<div class="passage-top"><time datetime="2022-03-16">2022.03.16</time>事件<a href="#node-node-ipc" aria-label="定位到node-ipc 维护者引入破坏性代码">本节链接</a></div>
+<div class="passage-top"><time datetime="2022-03-16">2022.03.16</time><small class="date-note">公告入库</small>事件<a href="#node-node-ipc" aria-label="定位到node-ipc 维护者引入破坏性代码">本节链接</a></div>
 <h2>node-ipc 维护者引入破坏性代码</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>
@@ -267,14 +267,14 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-xz" tabindex="-1">
-<div class="passage-top"><time datetime="2024-03-29">2024.03.29</time>事件<a href="#node-xz" aria-label="定位到XZ Utils 发布压缩包事件">本节链接</a></div>
+<div class="passage-top"><time datetime="2024-03-29">2024.03.29</time><small class="date-note">风险通告</small>事件<a href="#node-xz" aria-label="定位到XZ Utils 发布压缩包事件">本节链接</a></div>
 <h2>XZ Utils 发布压缩包事件</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>
 <a href="risks.html#delivery">构建与更新攻击</a>
 <a class="cve" href="risks.html#cve-2024-3094">CVE-2024-3094</a>
 </div>
-<p class="asking">为什么核对了仓库，还要再看发行压缩包？</p><p>XZ 项目维护者确认，5.6.0 与 5.6.1 的发行压缩包含有后门，且由制作这些包的发布者签名。Red Hat 同日发布范围说明。源码仓库、发行包和发行版采用的构建输入需要分别取证。</p>
+<p class="asking">为什么核对了仓库，还要再看发行压缩包？</p><p>3 月 29 日，Red Hat 发布 XZ Utils 风险通告。XZ 项目维护者在事件说明中确认，5.6.0 与 5.6.1 的发行压缩包含有后门，归档由制作者签名。源码仓库、发行包和下游构建输入需要分别核对。</p>
 <h3>举个例子</h3><p>同一版本留了两份材料，一份从仓库导出，一份来自发布下载区。记录两份摘要，再查发行版实际使用的那一份。</p>
 <div class="note-box"><b>证据边界</b><p>有效签名可以帮助识别发布来源。是否含有问题、哪些构建受影响，还取决于内容、构建条件与下游采用情况。</p></div>
 <div class="paired"><b>事件对读</b><p>两者都提醒接收方继续查签署前的材料。公开记录的具体经过各不相同。</p><a class="arrow-link" href="delivery.html#node-solarwinds">SolarWinds Orion 更新事件　→</a></div>
@@ -290,7 +290,7 @@
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/incident">Agent 评测与验证 · 事故分级与证据保全 ↗</a></div>
 </section>
 <section class="passage" id="node-chalk" tabindex="-1">
-<div class="passage-top"><time datetime="2025-09-08">2025.09.08</time>事件<a href="#node-chalk" aria-label="定位到chalk 与 debug 等 npm 包出现异常版本">本节链接</a></div>
+<div class="passage-top"><time datetime="2025-09-08">2025.09.08</time><small class="date-note">研究者发现</small>事件<a href="#node-chalk" aria-label="定位到chalk 与 debug 等 npm 包出现异常版本">本节链接</a></div>
 <h2>chalk 与 debug 等 npm 包出现异常版本</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>
@@ -306,7 +306,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-shai-hulud" tabindex="-1">
-<div class="passage-top"><time datetime="2025-09-14">2025.09.14</time>事件<a href="#node-shai-hulud" aria-label="定位到Shai-Hulud 与 npm 连锁发布">本节链接</a></div>
+<div class="passage-top"><time datetime="2025-09-14">2025.09.14</time><small class="date-note">收到通报</small>事件<a href="#node-shai-hulud" aria-label="定位到Shai-Hulud 与 npm 连锁发布">本节链接</a></div>
 <h2>Shai-Hulud 与 npm 连锁发布</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>
@@ -322,7 +322,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-shai-second" tabindex="-1">
-<div class="passage-top"><time datetime="2025-11-24">2025.11.24</time>事件<a href="#node-shai-second" aria-label="定位到Shai-Hulud 第二波的跨项目影响">本节链接</a></div>
+<div class="passage-top"><time datetime="2025-11-24">2025.11.24</time><small class="date-note">调查报告</small>事件<a href="#node-shai-second" aria-label="定位到Shai-Hulud 第二波的跨项目影响">本节链接</a></div>
 <h2>Shai-Hulud 第二波的跨项目影响</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#oss">开源软件投毒</a>

@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/loading.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=b1d5ebcf00">
+  <link rel="stylesheet" href="../assets/site.css?v=1fa51e7b1e">
 </head>
 <body class="manual" id="top">
   <a class="skip" href="#content">跳到手册正文</a>
@@ -41,7 +41,7 @@
 <li><a href="#node-nullifai"><time>2025</time>nullifAI 与模型仓库中的恶意文件</a></li>
 <li><a href="#node-model-signing"><time>2025</time>Sigstore 走到模型文件</a></li>
 <li><a href="#node-torch-load"><time>2025</time>PyTorch 受限加载路径的漏洞</a></li>
-<li><a href="#node-hf-incident"><time>2026</time>Hugging Face 平台披露</a></li>
+<li><a href="#node-hf-incident"><time>2026</time>Hugging Face 披露数据处理平台入侵</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 12 章</div>
 <h1>加载与验证</h1><p>读入一份模型时，机器还会执行什么？</p></header>
@@ -60,7 +60,7 @@
 <li><a href="#node-nullifai"><time>2025.02.06</time>nullifAI 与模型仓库中的恶意文件</a></li>
 <li><a href="#node-model-signing"><time>2025.04.04</time>Sigstore 走到模型文件</a></li>
 <li><a href="#node-torch-load"><time>2025.04.17</time>PyTorch 受限加载路径的漏洞</a></li>
-<li><a href="#node-hf-incident"><time>2026.07.16</time>Hugging Face 平台披露</a></li>
+<li><a href="#node-hf-incident"><time>2026.07.16</time>Hugging Face 披露数据处理平台入侵</a></li>
 </ol></details>
 <section class="passage" id="node-mlperf" tabindex="-1">
 <div class="passage-top"><time datetime="2019-10-02">2019.10.02</time>论文<a href="#node-mlperf" aria-label="定位到MLPerf 把训练系统放在一起比较">本节链接</a></div>
@@ -144,7 +144,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-spaces" tabindex="-1">
-<div class="passage-top"><time datetime="2024-05-31">2024.05.31</time>事件<a href="#node-spaces" aria-label="定位到Spaces 凭据事件">本节链接</a></div>
+<div class="passage-top"><time datetime="2024-05-31">2024.05.31</time><small class="date-note">事件披露</small>事件<a href="#node-spaces" aria-label="定位到Spaces 凭据事件">本节链接</a></div>
 <h2>Spaces 凭据事件</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#artifact">托管与模型文件</a>
@@ -152,7 +152,7 @@
 <p class="asking">托管演示程序时，谁还能接触服务凭据？</p><p>Hugging Face 披露 Spaces 相关密钥存储出现未经授权的访问，并说明撤销部分令牌、通知用户和推进细粒度权限等措施。模型演示应用还依赖外部服务和平台配置。</p>
 <h3>举个例子</h3><p>一个展示界面只提供问答，后台却连接文件仓库与数据服务。盘点时分别列出令牌可访问的资源，才能确定需要复核哪些记录。</p>
 <div class="note-box"><b>证据边界</b><p>公告说明访问与处置范围。它不能作为所有模型文件已被更改的证据，也不能代替各账户的使用记录。</p></div>
-<div class="paired"><b>事件对读</b><p>把服务凭据暴露、内部资料访问和公开文件篡改分列，各自找证据。</p><a class="arrow-link" href="loading.html#node-hf-incident">Hugging Face 平台披露　→</a></div>
+<div class="paired"><b>事件对读</b><p>把服务凭据暴露、内部资料访问和公开文件篡改分列，各自找证据。</p><a class="arrow-link" href="loading.html#node-hf-incident">Hugging Face 披露数据处理平台入侵　→</a></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
 <li><span>[200]</span><a href="https://huggingface.co/blog/space-secrets-disclosure" target="_blank" rel="noopener noreferrer">Hugging Face · Space secrets security update ↗</a></li>
 </ol><div class="row-links">
@@ -203,12 +203,12 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-nullifai" tabindex="-1">
-<div class="passage-top"><time datetime="2025-02-06">2025.02.06</time>事件<a href="#node-nullifai" aria-label="定位到nullifAI 与模型仓库中的恶意文件">本节链接</a></div>
+<div class="passage-top"><time datetime="2025-02-06">2025.02.06</time><small class="date-note">样本报告</small>事件<a href="#node-nullifai" aria-label="定位到nullifAI 与模型仓库中的恶意文件">本节链接</a></div>
 <h2>nullifAI 与模型仓库中的恶意文件</h2>
 <div class="risk-meta"><b>样本观测</b>
 <a href="risks.html#artifact">托管与模型文件</a>
 </div>
-<p class="asking">模型文件被标为恶意，能断言模型学到了后门吗？</p><p>ReversingLabs 报告在 Hugging Face 发现两个含恶意代码的模型样本，平台扫描起初没有标记它们。研究人员将其称为 nullifAI，并说明平台在收到通知后移除了相关样本。</p>
+<p class="asking">模型文件被标为恶意，能断言模型学到了后门吗？</p><p>ReversingLabs 报告在 Hugging Face 发现两个含恶意代码的模型文件样本，平台起初未标记它们。研究人员把这类手法称为 nullifAI，并说明样本的封装与常规加载方式不兼容。平台接到通知后移除了样本。</p>
 <h3>举个例子</h3><p>接收团队把文件格式、扫描记录和模型行为评测分三栏保存。第一栏出现风险时，即使没有任何推理结果，也应停下交付。</p>
 <div class="note-box"><b>证据边界</b><p>研究对象是序列化文件。材料没有证明有人在生产中执行了它们，也没有证明训练数据或权重被投毒。</p></div>
 <div class="paired"><b>事件对读</b><p>一边有恶意文件样本，另一边有加载程序漏洞。两项材料并未证明这些样本利用了该漏洞。</p><a class="arrow-link" href="loading.html#node-torch-load">PyTorch 受限加载路径的漏洞　→</a></div>
@@ -239,7 +239,7 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-torch-load" tabindex="-1">
-<div class="passage-top"><time datetime="2025-04-17">2025.04.17</time>事件<a href="#node-torch-load" aria-label="定位到PyTorch 受限加载路径的漏洞">本节链接</a></div>
+<div class="passage-top"><time datetime="2025-04-17">2025.04.17</time><small class="date-note">公告发布</small>事件<a href="#node-torch-load" aria-label="定位到PyTorch 受限加载路径的漏洞">本节链接</a></div>
 <h2>PyTorch 受限加载路径的漏洞</h2>
 <div class="risk-meta"><b>漏洞公告</b>
 <a href="risks.html#vuln">组件漏洞</a>
@@ -257,14 +257,14 @@
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-hf-incident" tabindex="-1">
-<div class="passage-top"><time datetime="2026-07-16">2026.07.16</time>事件<a href="#node-hf-incident" aria-label="定位到Hugging Face 平台披露">本节链接</a></div>
-<h2>Hugging Face 平台披露</h2>
+<div class="passage-top"><time datetime="2026-07-16">2026.07.16</time><small class="date-note">事件披露</small>事件<a href="#node-hf-incident" aria-label="定位到Hugging Face 披露数据处理平台入侵">本节链接</a></div>
+<h2>Hugging Face 披露数据处理平台入侵</h2>
 <div class="risk-meta"><b>攻击事件</b>
 <a href="risks.html#artifact">托管与模型文件</a>
 </div>
-<p class="asking">平台披露内部入侵，是否意味着所有公开模型都被改过？</p><p>Hugging Face 披露部分生产基础设施受到入侵，涉及内部数据与服务凭据。公告同时表示，当时未发现面向用户的公开模型、数据集或 Spaces 遭到篡改的证据。</p>
+<p class="asking">平台披露内部入侵，是否意味着所有公开模型都被改过？</p><p>Hugging Face 将入侵起点追溯到平台处理外部恶意数据集的环节，确认少量内部数据集和若干服务凭据遭到未授权访问。发布公告时，平台表示尚未发现面向用户的公开模型、数据集或 Spaces 遭到篡改的证据。</p>
 <h3>举个例子</h3><p>收到平台通知后，先列出自己用过的服务、时间和凭据，再按留存的模型修订和摘要复核文件。账户处置与文件核验可以同时进行。</p>
-<div class="note-box"><b>证据边界</b><p>这里转述平台在披露时给出的调查范围。未发现篡改证据与独立证明每份资产完好有别，后续调查可能更新结论。</p></div>
+<div class="note-box"><b>证据边界</b><p>这份通报涉及处理数据的基础设施。要确认训练投毒，仍需证明哪些材料进入了哪次训练。平台披露的调查范围可能更新。</p></div>
 <div class="paired"><b>事件对读</b><p>同一平台不同时间的两份披露，受影响对象与已知程度不能混用。</p><a class="arrow-link" href="loading.html#node-spaces">Spaces 凭据事件　→</a></div>
 <h3 class="refs-title">公开资料</h3><ol class="passage-refs">
 <li><span>[208]</span><a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener noreferrer">Hugging Face · Security incident disclosure · July 2026 ↗</a></li>

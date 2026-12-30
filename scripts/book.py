@@ -15,6 +15,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as DrawFont
 from reportlab.pdfgen.canvas import Canvas
@@ -253,7 +254,8 @@ class Book(Atlas):
         color=color or self.sheet.tone
         self.text(x,y,title or self.by_id[key[5:]]['title'],sz,face,color,limit=limit-40)
         self.text(x+limit,y,str(self.pages[key]),sz,BOLD,color,'right')
-        self.link(x,y-sz-3,limit,sz+7,key)
+        # The densest chapter lists have a baseline spacing of about 17 points.
+        self.link(x,y-sz-2,limit,sz+5,key)
 
     def frame(self):
         color=self.sheet.tone
@@ -300,7 +302,9 @@ class Book(Atlas):
         self.text(L,164,'1955   —   2026',15,BOLD,ORANGE)
         self.text(L,234,TITLE,43,HEAD,GREEN)
         self.text(L,277,'从一卷源码磁带，到会调用工具的 Agent',17,HEAD,MUTED)
-        self.c.drawImage(str(WORK/'plate.png'),L-8,H-587,width=CW+16,height=(CW+16)*350/790,mask='auto')
+        # Let ReportLab name the image by its pixels, independent of the checkout path.
+        plate=ImageReader(BytesIO((WORK/'plate.png').read_bytes()))
+        self.c.drawImage(plate,L-8,H-587,width=CW+16,height=(CW+16)*350/790,mask='auto')
         self.rule(638)
         for i,(value,label,key) in enumerate([(len(self.db['periods']),'个时期','timeline'),(len(self.topics),'条脉络','contents'),
                                                (len(self.events),'个节点','book-origins'),(len(self.refs),'份资料','sources')]):
@@ -441,7 +445,7 @@ class Book(Atlas):
         for j,e in enumerate(items):
             top=68+j*364
             r=self.records.get(e['id'])
-            label=date(e)+'　 /　 '+e['kind']
+            label=date(e)+('　'+r['dateLabel'] if r else '')+'　 /　 '+e['kind']
             if r:
                 label+='　 /　 '+self.proofs[r['evidence']]['name']+('　'+r['cve'] if r.get('cve') else '')
             self.text(L,top+11,label,10.6,BOLD,tone,limit=CW-140)
@@ -551,7 +555,7 @@ class Book(Atlas):
     def draw_risk_cve(self):
         self.text(L,93,'CVE 编号索引',25,HEAD,GREEN)
         self.text(R,91,'返回风险目录　→',10,BOLD,ORANGE,'right',link='risks')
-        self.para(L,126,'同一编号可以关联多份记录。公告会描述组件缺陷，也可能记录有意加入的恶意内容。按本册记录的日期对读，同一编号下的披露和攻击分别列出。',size=11,lead=18,color=MUTED)
+        self.para(L,126,'同一编号可以关联多份记录。公告会描述组件缺陷，也可能记录有意加入的恶意内容。日期下方标注时间依据，例如修复发布和下游确认。',size=11,lead=18,color=MUTED)
         self.box(L,176,CW,27)
         for x,title in [(6,'编号'),(116,'记录日期'),(196,'主要证据'),(268,'对应篇目')]:
             self.text(L+x,194,title,10,BOLD,GREEN)
@@ -562,11 +566,23 @@ class Book(Atlas):
             e=self.by_id[key]
             y=204+(j+.65)*step
             self.text(L+6,y,cve,10.2,BOLD,GREEN,link=self.site+'#risk/'+cve.lower())
-            self.text(L+116,y,date(e),9.7,BODY,MUTED)
+            self.text(L+116,y-7,date(e),9.7,BODY,MUTED)
+            self.text(L+116,y+5,self.records[key]['dateLabel'],8.8,BODY,MUTED)
             self.text(L+196,y,self.proofs[self.records[key]['evidence']]['name'],10,BODY,ORANGE)
             self.jump('node-'+key,L+268,y,e['title'],CW-275,10,BODY,GREEN)
             self.rule(y+step*.35)
         self.jump('compare-exposure',L,755,'对照　/　漏洞、攻击、投毒和故障怎样区分？',CW,11.5,HEAD)
+
+    def node_pages(self,keys):
+        # A page number is printed once. If both articles match, start at the
+        # first one on that page so a jump never skips the earlier citation.
+        pages={}
+        for key in keys:
+            anchor='node-'+key
+            page=self.pages[anchor]
+            pages.setdefault(page,[]).append(anchor)
+        return {page:next(k for k,_ in self.targets[page] if k in matches)
+                for page,matches in pages.items()}
 
     def draw_risk_track(self,t):
         color=self.sheet.tone
@@ -583,7 +599,7 @@ class Book(Atlas):
             y=236+i*step
             self.rule(y)
             self.text(L,y+17,span(era),10.2,BOLD,color)
-            links={self.pages['node-'+r['node']]:'node-'+r['node'] for r in rows}
+            links=self.node_pages(r['node'] for r in rows)
             self.text(L+82,y+17,turn['title'],11.3,HEAD,color,limit=CW-82-30*len(links))
             for j,(page,target) in enumerate(reversed(links.items())):
                 self.text(R-j*30,y+17,page,9.7,BOLD,color,'right',link=target)
@@ -612,7 +628,8 @@ class Book(Atlas):
             color=COLORS[self.tracks[r['tracks'][0]]['book']]
             self.rule(y-18)
             self.text(L,y,date(e),10.2,BOLD,color)
-            self.jump('node-'+r['node'],L+84,y,e['title'],CW-84,11.7,HEAD,color)
+            self.text(L+84,y,r['dateLabel'],9.5,BODY,MUTED)
+            self.jump('node-'+r['node'],L+148,y,e['title'],CW-148,11.7,HEAD,color)
             self.text(L,y+22,self.tracks[r['tracks'][0]]['short'],9.5,BODY,color,limit=80,link='risk-'+r['tracks'][0])
             self.text(L+84,y+22,r['change'],10.2,BODY,INK,limit=CW-84)
         if len(rows)<=5:
@@ -627,7 +644,7 @@ class Book(Atlas):
         for i,inc in enumerate(items):
             e=self.by_id[inc['node']]
             top=65+365*i
-            self.text(L,top+14,date(e)+'　 /　 '+inc['group'],10.8,BOLD,ORANGE)
+            self.text(L,top+14,date(e)+'　'+self.records[e['id']]['dateLabel']+'　 /　 '+inc['group'],10.8,BOLD,ORANGE)
             self.text(R,top+14,inc['subject'],11,HEAD,MUTED,'right')
             self.jump('node-'+e['id'],L,top+49,e['title'],CW,17,HEAD)
             y=self.para(L,top+78,e['story'],size=11,lead=17.5)
@@ -729,12 +746,13 @@ class Book(Atlas):
             self.rule(y-17)
             self.text(L,y,'['+s['no']+']',9.5,BOLD,GREEN,link=self.site+'#sources/'+s['id'])
             self.text(L+42,y,s['org'],9,BOLD,MUTED,limit=270)
-            cites=sorted({self.pages['node-'+e['id']]:'node-'+e['id'] for e in self.cited[s['id']]}.items())
+            cites=sorted(self.node_pages(e['id'] for e in self.cited[s['id']]).items())
             for slot,(p,key) in enumerate(reversed(cites)):
                 self.text(R-slot*35,y,p,9,BOLD,GREEN,'right',link=key)
             bottom=self.para(L+42,y+14,s['title'],CW-43,9.4,12.3,HEAD,INK)
             assert bottom-y<40,(s['id'],bottom-y)
-            self.link(L+41,y+3,CW-41,bottom-y-6,s['url'])
+            # Keep the title link below the preceding row of return-page numbers.
+            self.link(L+41,y+4.5,CW-41,bottom-y-7.5,s['url'])
 
 
 def main():

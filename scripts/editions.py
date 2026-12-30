@@ -57,7 +57,7 @@ class Atlas:
                 yield era, track['turns'][era['id']], rows
 
     def risk_label(self, r):
-        return ' · '.join([self.proofs[r['evidence']]['name'], *[self.tracks[k]['name'] for k in r['tracks']],
+        return ' · '.join([r['dateLabel'], self.proofs[r['evidence']]['name'], *[self.tracks[k]['name'] for k in r['tracks']],
                            *([r['cve']] if 'cve' in r else [])])
 
     def in_period(self, p):
@@ -134,7 +134,7 @@ class Atlas:
                 yield f'<h3>{span(era)}　{turn["title"]}</h3><p>{turn["text"]}</p><ol class="risk-index">'
                 for r in rows:
                     e = self.by_id[r['node']]
-                    info = self.proofs[r['evidence']]['name']+('　'+r['cve'] if 'cve' in r else '')
+                    info = r['dateLabel']+'　·　'+self.proofs[r['evidence']]['name']+('　'+r['cve'] if 'cve' in r else '')
                     yield (f'<li><small>{date(e)}　·　{info}</small>{entry(e["id"])}'
                            f'<p>{r["change"]}</p></li>')
                 yield '</ol>'
@@ -162,8 +162,9 @@ class Atlas:
         yield '</ol></details>'
         for e in t['events']:
             key = e['id']
+            note = f'<small class="date-note">{self.records[key]["dateLabel"]}</small>' if key in self.records else ''
             yield f'<section class="passage" id="node-{key}" tabindex="-1">'
-            yield (f'<div class="passage-top"><time datetime="{e["date"]}">{date(e)}</time>{e["kind"]}'
+            yield (f'<div class="passage-top"><time datetime="{e["date"]}">{date(e)}</time>{note}{e["kind"]}'
                    f'<a href="#node-{key}" aria-label="定位到{h(e["title"])}">本节链接</a></div>')
             yield f'<h2>{h(e["title"])}</h2>'
             if key in self.records:
@@ -271,7 +272,7 @@ class Atlas:
             for era,turn,rows in self.risk_sections(t):
                 yield f'#### {span(era)}　{turn["title"]}'
                 yield turn['text']
-                yield '\n'.join(f'- {date(self.by_id[r["node"]])}　{entry(r["node"])} · {self.proofs[r["evidence"]]["name"]}　{r["change"]}' for r in rows)
+                yield '\n'.join(f'- {date(self.by_id[r["node"]])} {r["dateLabel"]}　{entry(r["node"])} · {self.proofs[r["evidence"]]["name"]}　{r["change"]}' for r in rows)
             yield f'**怎样核实**　{t["verify"]}'
             yield '　·　'.join(entry(k) for k in t['controls'])
         yield '<a id="incidents"></a>\n## 事件档案'

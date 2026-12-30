@@ -54,7 +54,7 @@ def exercise(browser,home,deep=False):
 
     def go(route):
         page.evaluate('path=>{location.hash=path}',route)
-        if route.startswith('node/'):
+        if route.startswith('node/') and route[5:] in db.by_id:
             expect(q('#reader')).to_be_visible()
         else:
             expect(q('#view')).to_have_attribute('data-route',route)
@@ -65,8 +65,14 @@ def exercise(browser,home,deep=False):
           if(document.documentElement.scrollWidth>innerWidth+1)errors.push("page width");
           const panel=document.querySelector('dialog[open]') || document;
           for(const el of panel.querySelectorAll("h1,h2,h3,.tabs a,.entry time,.matrix-date time,.stats,.side-body a,.topic-link,.verdict,.dialog-top,#paper,.note-box,.passage-refs li,.download-list,.source,.parallel-row,.collection>a,.node-links a,.checklist legend,.contrast td,.risk-cell,.risk-axis,.risk-types a,.risk-doors a,.risk-meta,.risk-item,.risk-period,.signals article,.risk-index li")) {
-            if(el.clientWidth && el.scrollWidth>el.clientWidth+2)
+            if(!el.classList.contains("sr-only") && el.clientWidth && el.scrollWidth>el.clientWidth+2)
               errors.push([el.tagName,el.className,el.textContent.slice(0,22),el.clientWidth,el.scrollWidth]);
+          }
+          for(const label of panel.querySelectorAll(".entry .date-note")){
+            const date=label.getBoundingClientRect();
+            const heading=label.closest(".entry").querySelector("h2,h3").getBoundingClientRect();
+            if(date.right>heading.left && date.left<heading.right && date.bottom>heading.top && date.top<heading.bottom)
+              errors.push(["date overlaps heading",label.closest(".entry").hash]);
           }
           return errors;
         }''')
@@ -113,7 +119,12 @@ def exercise(browser,home,deep=False):
     q('.brand').click()
     q('.matrix a[href="#time/boundaries/origins"]').click()
     expect(q('.timeline .entry')).to_have_count(1)
+    expect(q('.side-body [aria-current] em')).to_have_text('1')
     q('.entry').first.click()
+    expect(q('#node-title')).to_contain_text('XZ Utils')
+    expect(q('.position')).to_have_text('1 / 1')
+    expect(q('#reader [data-turn]:disabled')).to_have_count(2)
+    page.keyboard.press('ArrowRight')
     expect(q('#node-title')).to_contain_text('XZ Utils')
     q('#paper .source-no').first.click()
     expect(q('.source-url')).to_be_visible()
@@ -123,12 +134,16 @@ def exercise(browser,home,deep=False):
     expect(q('#reader')).to_be_hidden()
     expect(q('#view')).to_have_attribute('data-route','time/boundaries/origins')
     q('#kind').select_option(label='论文')
+    expect(q('#kind')).to_be_focused()
     expect(q('.notice')).to_be_visible()
+    expect(q('.side-body [aria-current] em')).to_have_text('0')
     q('.result-label a').click()
     expect(q('.timeline a[href="#node/xz"]')).to_have_count(1)
     q('#tabs [href="#parallel"]').click()
     q('#line-0').select_option('resolve')
+    expect(q('#line-0')).to_be_focused()
     q('#line-1').select_option('agents')
+    expect(q('#line-1')).to_be_focused()
     q('.parallel-choice .square').click()
     expect(q('#line-0')).to_have_value('agents')
     expect(q('#line-1')).to_have_value('resolve')
@@ -170,8 +185,17 @@ def exercise(browser,home,deep=False):
     expect(q('.signals article')).to_have_count(len(db.risk['signals']))
     page.keyboard.press('/')
     q('#query').fill('大模型投毒')
-    expect(q('#matches [href="#risk/model"]')).to_have_count(1)
+    expect(q('#matches a').first).to_have_attribute('href','#risk/model')
+    q('#query').fill('event-stream')
+    expect(q('#matches a').first).to_have_attribute('href','#node/event-stream')
+    q('#query').fill('...')
+    expect(q('#matches a')).to_have_count(0)
+    q('#query').fill('cve-2017-5638')
+    expect(q('#matches a').first).to_have_attribute('href','#risk/cve-2017-5638')
+    page.keyboard.press('ArrowDown')
+    expect(q('#selection-status')).to_contain_text('CVE-2017-5638')
     page.keyboard.press('Escape')
+    expect(q('#search')).to_be_hidden()
     page.keyboard.press('/')
     q('#query').fill('CVE-2025-32434')
     q('#matches [href="#node/torch-load"]').click()
@@ -207,6 +231,11 @@ def exercise(browser,home,deep=False):
     expect(q('#node-title')).to_have_text(db.by_id['mcp']['title'])
     expect(q('.cross-links a')).to_have_count(3)
     page.keyboard.press('/')
+    q('#query').fill('投毒')
+    page.keyboard.press('Escape')
+    expect(q('#search')).to_be_hidden()
+    expect(q('#node-title')).to_have_text(db.by_id['mcp']['title'])
+    page.keyboard.press('/')
     q('#query').fill('DeepSeek R1')
     page.keyboard.press('Enter')
     expect(q('#node-title')).to_contain_text('DeepSeek')
@@ -223,11 +252,31 @@ def exercise(browser,home,deep=False):
     page.go_back()
     expect(q('#ref-search')).to_have_value('DeepSeek')
     expect(q('#ref-book')).to_have_value('models')
+    # Typing must not spend the browser's history quota or lose the final
+    # search when following a result before the pending address has settled.
+    q('#ref-search').evaluate('''input=>{
+      for(let i=0;i<120;i++){
+        input.value=i%2?'DeepSeek':'Deep';
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      input.value='DeepSeek R1';
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    }''')
+    q('.source-no').first.click()
+    expect(q('.source-url')).to_be_visible()
+    page.go_back()
+    expect(q('#ref-search')).to_have_value('DeepSeek R1')
+    expect(q('#ref-book')).to_have_value('models')
     q('.download-btn').click()
     expect(q('#downloads a')).to_have_count(len(DOWNLOADS))
     page.keyboard.press('Escape')
     page.set_viewport_size({'width':390,'height':844})
     q('.mobile-menu').click()
+    expect(q('#tabs a').first).to_be_focused()
+    page.keyboard.press('Escape')
+    expect(q('.mobile-menu')).to_be_focused()
+    expect(q('#tabs')).to_be_hidden()
+    page.keyboard.press('Enter')
     q('#tabs [href="#topics"]').click()
     expect(q('.topic-link')).to_have_count(len(db.topics))
     q('.domain .topic-link').first.click()
@@ -241,13 +290,37 @@ def exercise(browser,home,deep=False):
                   'about','companions','history','home','unavailable','time/all/all/invalid']:
         go(route)
         widths=[320,390,768,961,1200]
-        if route in ('risk','risk/cve-2017-5638','risk/model'):
+        if route in ('risk','risk/cve-2017-5638','risk/model','time'):
             widths.extend([374,375,520,521,760,761,960,1090,1091,1440])
         for w in widths:
             page.set_viewport_size({'width':w,'height':840})
             check_layout()
     if deep:
         exhaustive(page,db)
+    # A bookmarked CVE must not silently expand to all risks on a fresh visit.
+    page.goto('about:blank')
+    page.goto(home+'#risk/CVE-2017-5638',timeout=60000)
+    expect(q('.risk-item .proof')).to_have_text(['漏洞公告','攻击事件'])
+    q('.risk-item a[href="#node/equifax"]').click()
+    q('#paper .source-no').first.click()
+    page.go_back()
+    expect(q('#reader')).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(q('.risk-item a[href="#node/equifax"]')).to_be_focused()
+    go('sources?q=CVE-2017-5638')
+    q('.mentions a').first.click()
+    expect(q('#reader')).to_be_visible()
+    assert page.evaluate('''() => {
+      const ids=[...document.querySelectorAll('[id]')].map(el=>el.id);
+      return ids.length===new Set(ids).size;
+    }''')
+    page.keyboard.press('Escape')
+    expect(q('#reader')).to_be_hidden()
+    for bad in ['risk/cve-9999-0000','risk/model/invalid','risk/oss/attack/unknown',
+                'case/poison/2222','sources/000','time/invalid','incidents/999','node/unknown']:
+        go(bad)
+        expect(q('.fallback h1')).to_be_visible()
+        expect(q('.risk-item,.entry,.verdict')).to_have_count(0)
     # A fresh fragment visit has no in-app history entry behind the reader.
     page.goto('about:blank')
     page.goto(home+'#node/deepseek-r1',timeout=60000)
@@ -272,6 +345,18 @@ def exercise(browser,home,deep=False):
         expect(q('.risk-manual #model h2')).to_be_in_viewport()
     assert not errors,errors
     ctx.close()
+    if not single:
+        fallback=browser.new_page(java_script_enabled=False,viewport={'width':320,'height':700})
+        fallback.goto(home+'#risk',timeout=60000)
+        expect(fallback.locator('.mast,.hero-links,.stats,.hero figure,.footer button').filter(visible=True)).to_have_count(0)
+        expect(fallback.locator('.fallback a')).to_have_count(3)
+        static_risk=fallback.locator('.fallback a[href$="read/risks.html"]')
+        expect(static_risk).to_be_in_viewport()
+        static_risk.click()
+        expect(fallback.locator('.risk-index li')).to_have_count(sum(len(r['tracks']) for r in db.records.values()))
+        fallback.locator('#model .risk-index a[href$="#node-instruction-poison"]').click()
+        expect(fallback.locator('#node-instruction-poison')).to_be_in_viewport()
+        fallback.close()
     print('Navigation, keyboard, sharing, layout and reading OK',home,flush=True)
 
 
@@ -279,8 +364,9 @@ def exhaustive(page,db):
     # Chromium's history API can handle this many same-document transitions.
     result=page.evaluate('''() => {
       const db=JSON.parse(document.getElementById("db").textContent);
-      let visited=0, combinations=0, pairs=0, riskFilters=0;
+      let visited=0, combinations=0, pairs=0, riskFilters=0, timeFilters=0;
       const topics=db.books.flatMap(b=>b.topics);
+      const labels=new Map(db.risks.records.map(r=>[r.node,r.dateLabel]));
       function open(path) {
         history.replaceState({}, "", "#"+path);
         dispatchEvent(new PopStateEvent("popstate"));
@@ -294,6 +380,8 @@ def exhaustive(page,db):
           open("node/"+e.id);
           const reader=document.getElementById("reader");
           if(document.querySelector("#node-title").textContent!==e.title ||
+             reader.querySelector("time").dateTime!==e.date ||
+             reader.querySelector(".date-note")?.textContent!==labels.get(e.id) ||
              reader.querySelectorAll(".source").length!==e.refs.length || reader.scrollWidth>reader.clientWidth+1)
             throw Error(e.id);
         }
@@ -339,6 +427,7 @@ def exhaustive(page,db):
             const rows=[...document.querySelectorAll('.risk-item')];
             if(rows.length!==want.length || rows.some((el,i)=>el.dataset.node!==want[i].node ||
                 el.querySelector('.proof').dataset.proof!==want[i].evidence ||
+                el.querySelector('.date-note').textContent!==want[i].dateLabel ||
                 el.querySelector('p').textContent!==want[i].change ||
                 el.querySelector('h2 a,h3 a').hash!=='#node/'+want[i].node)) throw Error(route);
             if((!rows.length)!==!!document.querySelector('.notice'))throw Error('empty result '+route);
@@ -353,18 +442,38 @@ def exhaustive(page,db):
       }
       for(const c of db.comparisons)open("compare/"+c.id);
       for(const c of db.tours)open("tour/"+c.id);
-      for(const p of db.periods){
-        for(const b of db.books){
-          open("time/"+p.id+"/"+b.id);
-          const expected=b.topics.flatMap(t=>t.events).filter(e=>+e.date.slice(0,4)>=p.first&&+e.date.slice(0,4)<=p.last);
-          if(document.querySelectorAll(".entry").length!==expected.length)throw Error(p.id+"/"+b.id);
+      const periods=[null,...db.periods];
+      const inPeriod=(p,e)=>!p || (years.get(e.id)>=p.first && years.get(e.id)<=p.last);
+      const kinds={all:null,release:'发布',practice:'实践',spec:'规范',paper:'论文',event:'事件',policy:'政策',report:'报告'};
+      for(const b of [null,...db.books]){
+        const events=(b?b.topics:topics).flatMap(t=>t.events).sort((a,b)=>a.date.localeCompare(b.date));
+        for(const [key,kind] of Object.entries(kinds)){
+          const matching=events.filter(e=>!kind || e.kind===kind);
+          const groups=periods.map(p=>matching.filter(e=>inPeriod(p,e)));
+          for(const [i,p] of periods.entries()){
+            const route='time/'+(p?.id||'all')+'/'+(b?.id||'all')+'/'+key;
+            open(route);
+            const expected=groups[i];
+            const counts=[...document.querySelectorAll('.side-body a em')];
+            const rows=[...document.querySelectorAll('.entry')];
+            if(counts.length!==groups.length || counts.some((el,j)=>el.textContent!==String(groups[j].length)) ||
+               document.querySelector('.result-label b').textContent!==expected.length+' 个节点' ||
+               document.querySelector('#kind option:checked').textContent!==(kind||'全部类型') ||
+               document.querySelector('.filters a[aria-current]').dataset.book!==(b?.id||'all') ||
+               (!expected.length)!==!!document.querySelector('.notice'))throw Error('filter '+route);
+            if(rows.length!==expected.length || rows.some((el,j)=>el.hash!=='#node/'+expected[j].id ||
+              el.querySelector('time').dateTime!==expected[j].date ||
+              el.querySelector('.date-note')?.textContent!==labels.get(expected[j].id)))throw Error('rows '+route);
+            timeFilters++;
+          }
         }
       }
-      return {visited,combinations,pairs,riskFilters};
+      return {visited,combinations,pairs,riskFilters,timeFilters};
     }''')
     assert result['combinations']==27*len(db.db['cases'])
     assert result['pairs']==len(db.topics)*(len(db.topics)-1)
     assert result['riskFilters']==(2+len(db.tracks)+len(db.cves))*(1+len(db.proofs))*(1+len(db.risk['eras']))
+    assert result['timeFilters']==(1+len(db.db['periods']))*(1+len(db.books))*(1+len({e['kind'] for e in db.events}))
     print('Exhaustive checks',result)
 
 

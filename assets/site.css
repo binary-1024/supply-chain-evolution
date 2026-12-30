@@ -41,7 +41,7 @@ svg,img{display:block;flex:none}
 svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .icon.back{transform:rotate(180deg)}
 .sprites,.temp-text{position:absolute;width:0;height:0;overflow:hidden}
-.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.sr-only,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .skip:focus{position:fixed;top:9px;left:9px;z-index:20;background:var(--sheet);padding:9px}
 .wrap{width:calc(100% - 2 * var(--gap));max-width:var(--wide);margin-inline:auto}
 .mast{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -121,7 +121,7 @@ figcaption span{color:var(--red);margin-right:11px}
 .domain-title,.topic-link,.highlight-list a{color:var(--tone);min-width:0}
 .domain-title{padding-right:10px}
 .domain-title i,.meta i,.stops li i,.checklist legend i{font:italic 520 32px/1 var(--serif);color:var(--tone)}
-.domain-title h3{font-size:18px;margin:7px 0}
+.domain-title :is(h2,h3){font-size:18px;margin:7px 0}
 .topic-link{border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;padding:0 clamp(13px,1.65vw,26px)}
 .topic-link:last-child{padding-right:8px}
 .topic-link h3{font-size:clamp(18px,1.4vw,22px);letter-spacing:0}
@@ -131,7 +131,7 @@ figcaption span{color:var(--red);margin-right:11px}
 .topic-link p{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:15px}
 .more{color:var(--quiet);font-size:13px;margin-top:auto;justify-content:space-between}
 .more svg{color:var(--tone)}
-.domain-title:is(:hover,:focus-visible) h3,.topic-link:is(:hover,:focus-visible) h3,.highlight-list a:is(:hover,:focus-visible) h3,.collection a:is(:hover,:focus-visible) h2,.entry:is(:hover,:focus-visible) h3,.stops a:hover h2{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px;color:var(--red)}
+.domain-title:is(:hover,:focus-visible) :is(h2,h3),.topic-link:is(:hover,:focus-visible) h3,.highlight-list a:is(:hover,:focus-visible) h3,.collection a:is(:hover,:focus-visible) h2,.entry:is(:hover,:focus-visible) :is(h2,h3),.stops a:hover h2{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px;color:var(--red)}
 .pick{border-top:0;margin-top:16px}
 .highlight-list{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:24px 0}
 .highlight-list a{display:flex;flex-direction:column;gap:9px;padding-right:26px}
@@ -200,7 +200,7 @@ select option{color:var(--ink)}
 .entry time{min-width:106px;align-self:start;padding-top:1px}
 .entry>div{border-left:1px solid var(--line);padding-left:26px;position:relative;min-width:0}
 .entry>div:before{content:'';position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--tone)}
-.entry h3{font-size:clamp(19px,1.5vw,23px);margin:6px 0 3px}
+.entry :is(h2,h3){font-size:clamp(19px,1.5vw,23px);margin:6px 0 3px}
 .entry p{font-size:15px;line-height:1.65;color:var(--muted)}
 .entry-tags,.node-meta,.refs-inline{color:var(--tone);font-size:13px}
 .entry-tags i,.node-meta i{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:middle;margin:0 9px}
@@ -495,7 +495,7 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .domain{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}
   .domain-title{grid-row:1;grid-column:1/3;display:flex;gap:12px;align-items:center;padding-right:0}
   .domain-title i{padding-top:4px;font-size:26px}
-  .domain-title h3{margin:0;font-size:21px}
+  .domain-title :is(h2,h3){margin:0;font-size:21px}
   .domain-title svg{margin-left:auto}
   .domain .topic-link{padding-inline:16px 0}
   .domain .topic-link:nth-child(even){border-left:0;padding-inline:0 16px}
@@ -522,7 +522,7 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .entry{padding:19px 0;gap:12px}
   .entry time{min-width:84px;font-size:16px}
   .entry>div{padding-left:18px}
-  .entry h3{font-size:18px}
+  .entry :is(h2,h3){font-size:18px}
   .entry p{font-size:14px}
   .period-band{gap:10px;padding:10px}
   .period-band time{min-width:90px}
@@ -645,7 +645,7 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .spark{gap:6px;flex-wrap:wrap;margin-block:8px}
   .spark span{font-size:10px}
   .spark svg{height:23px}
-  .domain-title h3{font-size:19px}
+  .domain-title :is(h2,h3){font-size:19px}
   .domain-title i{font-size:25px}
   .domain{row-gap:19px;padding:18px 0 21px}
   .crumb,.copy-btn{font-size:13px;gap:7px}
@@ -655,13 +655,14 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .page-head{padding:20px 0}
   .filters{gap:4px}
   .filters a{padding:6px 8px}
-  .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 11px}
+  .entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 11px;align-items:start}
   .entry time{grid-column:1;grid-row:1;line-height:1.25}
-  .entry>div{grid-column:1;grid-row:1/3;border:0;padding:0}
+  .entry>div{display:contents}
   .entry>div:before{display:none}
-  .entry>.icon{grid-column:2;grid-row:1/3}
-  .entry-tags{margin-left:96px;min-height:23px;font-size:12px}
-  .entry h3{margin-top:7px}
+  .entry>.icon{grid-column:3;grid-row:1/4;align-self:center}
+  .entry-tags{grid-column:2;grid-row:1;min-height:23px;font-size:12px}
+  .entry :is(h2,h3){grid-column:1/3;grid-row:2;margin:2px 0 0}
+  .entry p{grid-column:1/3;grid-row:3}
   .stops li a{grid-template-columns:36px minmax(0,1fr)}
   .stops li i{font-size:25px}
   .stops li span{display:block;overflow-wrap:anywhere}
@@ -897,6 +898,11 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
 .risk-item{display:grid;grid-template-columns:114px minmax(0,1fr);padding:26px 0 23px}
 .risk-item+.risk-item{border-top:1px solid var(--line)}
 .risk-item time{font:560 18px/1.45 var(--serif);color:var(--tone)}
+.date-note{display:block;font:400 13px/1.55 var(--sans);color:var(--quiet);white-space:nowrap}
+time .date-note{margin-top:4px}
+@media(max-width:960px){
+  .risk-item time .date-note,.incident time .date-note{display:inline;margin-left:12px}
+}
 .risk-item>div{min-width:0}
 .risk-item .risk-limit{margin-top:6px;color:var(--green)}
 .risk-item :is(h2,h3) .arrow-link,.signals h2 .arrow-link{font:630 clamp(19px,1.54vw,24px)/1.54 var(--serif);margin:6px 0 4px;overflow-wrap:anywhere}
@@ -1026,6 +1032,12 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .risk-mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 .risk-manual article>p.risk-explain{font-size:15px;line-height:1.85;margin:10px 0}
+.passage-top{flex-wrap:wrap;row-gap:4px}
+@media(max-width:520px){
+  .passage-top{column-gap:9px;font-size:13px}
+  .passage-top time{font-size:17px}
+  .passage-top .date-note{font-size:12px}
+}
 .risk-manual article>p.risk-explain:last-of-type{margin-bottom:30px}
 .risk-manual .passage .row-links{margin:10px 0 22px}
 .risk-manual .passage .row-links a:last-child{margin-left:0}

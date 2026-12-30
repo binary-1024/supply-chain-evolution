@@ -1,6 +1,6 @@
 {
   "intro": "漏洞能随共用组件进入许多产品，恶意改动也能沿更新渠道传播。到了大模型和 Agent，还要追查训练数据、模型权重和工具说明。",
-  "scope": "按主要证据归类。同一条记录可关联多条风险线，总数按节点去重。选材疏密不代表发生频率，空白只表示本册未收录。",
+  "scope": "日期旁注明事件、披露或研究的时间依据。每条记录按主要证据归类，可关联多条风险线。总数按节点去重，收录量不代表发生率，空白仅表示本册未收录。",
   "tracks": [
     {
       "id": "vuln",
@@ -130,7 +130,7 @@
       "terms": "大模型投毒 模型投毒 数据投毒 训练投毒 模型后门 权重投毒 LLM poisoning AI 模型污染",
       "question": "训练材料或上游权重改变后，异常会留到下一版吗？",
       "intro": "早期实验关注分类误差，BadNets 把外包训练的模型带入视野。预训练权重、指令示例和图文语料都可能影响派生模型。后来的研究又追问，安全训练或增加数据规模能否消除这些影响。",
-      "verify": "本线收录的是受控研究。调查真实模型还要核实谁改动了材料、哪次训练采用了它、异常能否在排除检索和运行环境变化后复现。",
+      "verify": "本线收录论文和研究演示。调查真实模型还要核实谁改动了材料、哪次训练采用了它、异常能否在排除检索和运行环境变化后复现。",
       "controls": [
         "datasheets",
         "mlbom",
@@ -192,8 +192,8 @@
           "text": "两份材料分别确认了恶意序列化样本和加载器缺陷。它们没有建立共同的利用链，更没有确认模型学到了后门。"
         },
         "skills": {
-          "title": "把通报范围限定到具体资源",
-          "text": "平台披露的内部系统与用户可见的模型、数据集和应用各有边界。应同时保留已确认的影响和调查时尚未发现的情况。"
+          "title": "数据处理和模型训练相隔几步",
+          "text": "托管平台可能在读取外部数据时遭到入侵。只有核对实际选取的样本、训练批次和模型修订，才能继续判断训练是否受到干预。"
         }
       }
     },
@@ -260,12 +260,12 @@
     {
       "id": "advisory",
       "name": "漏洞公告",
-      "note": "公告确认缺陷和适用范围。特定下游遭到利用还需单独证据。"
+      "note": "公告确认缺陷及受影响范围。下游是否遭到攻击还需单独证据。"
     },
     {
       "id": "attack",
       "name": "攻击事件",
-      "note": "有真实入侵、未授权改动或恶意发布记录。受损环节与下游损失分别核实。"
+      "note": "有入侵、未授权改动或恶意发布记录。对下游是否受害另作核实。"
     },
     {
       "id": "sample",
@@ -400,7 +400,8 @@
         "delivery"
       ],
       "evidence": "study",
-      "change": "编译器会影响输出，只复核业务源码漏掉了生成程序。"
+      "change": "编译器会影响输出，只复核业务源码漏掉了生成程序。",
+      "dateLabel": "论文刊载"
     },
     {
       "node": "morris",
@@ -408,7 +409,8 @@
         "vuln"
       ],
       "evidence": "attack",
-      "change": "多家机构运行相近的系统，已知缺陷让蠕虫跨主机传播。"
+      "change": "蠕虫利用共用程序中的缺陷跨主机传播，展示了复用带来的共同暴露。",
+      "dateLabel": "事件发生"
     },
     {
       "node": "apache-host",
@@ -416,7 +418,8 @@
         "artifact"
       ],
       "evidence": "attack",
-      "change": "代码所在的服务器遭到入侵，调查未发现源码或二进制文件被改动。"
+      "change": "代码所在的服务器遭到入侵，调查未发现源码或二进制文件被改动。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "openssh",
@@ -425,7 +428,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "主站上的发行包被改动，镜像可能把异常副本继续分发。"
+      "change": "主站上的发行包被改动，镜像可能把异常副本继续分发。",
+      "dateLabel": "事件披露"
     },
     {
       "node": "linux-cvs",
@@ -433,7 +437,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "内核的导出副本出现主线没有的修改，未据此判定正式版受影响。"
+      "change": "内核的导出副本出现主线没有的修改，未据此判定正式版受影响。",
+      "dateLabel": "媒体报道"
     },
     {
       "node": "spam-filter",
@@ -441,7 +446,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "过滤器从邮件学习，今天收集的样本改变了以后的分类。"
+      "change": "过滤器从邮件学习，今天收集的样本改变了以后的分类。",
+      "dateLabel": "论文刊载"
     },
     {
       "node": "svm-poison",
@@ -449,7 +455,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "研究者让测试集保持不变，观察训练材料受干预后的分类误差。"
+      "change": "研究者让测试集保持不变，观察训练材料受干预后的分类误差。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "rubygems-audit",
@@ -457,7 +464,8 @@
         "artifact"
       ],
       "evidence": "attack",
-      "change": "仓库出事后，独立镜像成了核对存量文件的依据。"
+      "change": "仓库出事后，独立镜像成了核对存量文件的依据。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "heartbleed",
@@ -466,7 +474,8 @@
       ],
       "evidence": "advisory",
       "change": "共享的 OpenSSL 库出现缺陷，下游要找出每个仍在运行的副本。",
-      "cve": "CVE-2014-0160"
+      "cve": "CVE-2014-0160",
+      "dateLabel": "公告发布"
     },
     {
       "node": "shellshock",
@@ -475,7 +484,8 @@
       ],
       "evidence": "advisory",
       "change": "应用没有直接引入 Bash，系统服务仍可能调用它。",
-      "cve": "CVE-2014-6271"
+      "cve": "CVE-2014-6271",
+      "dateLabel": "公告发布"
     },
     {
       "node": "xcodeghost",
@@ -483,7 +493,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "被改动的开发工具把额外内容带进了已上架的应用。"
+      "change": "被改动的开发工具把额外内容带进了已上架的应用。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "left-pad",
@@ -491,7 +502,8 @@
         "outage"
       ],
       "evidence": "outage",
-      "change": "作者撤下一个小包，传递依赖让许多项目无法重新安装。"
+      "change": "作者撤下一个小包，传递依赖让许多项目无法重新安装。",
+      "dateLabel": "事件发生"
     },
     {
       "node": "struts-fix",
@@ -500,7 +512,8 @@
       ],
       "evidence": "advisory",
       "change": "Struts 为两条分支发布修复，部署仍由各个下游完成。",
-      "cve": "CVE-2017-5638"
+      "cve": "CVE-2017-5638",
+      "dateLabel": "修复发布"
     },
     {
       "node": "notpetya",
@@ -508,7 +521,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "部分设备最初经会计软件更新受影响，随后还发生网络内传播。"
+      "change": "部分设备最初经会计软件更新受影响，随后还发生网络内传播。",
+      "dateLabel": "事件发生"
     },
     {
       "node": "badnets",
@@ -516,7 +530,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "外包训练得到的模型可在普通验证样本上表现良好，同时保留条件性异常。"
+      "change": "外包训练得到的模型可在普通验证样本上表现良好，同时保留条件性异常。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "equifax",
@@ -525,7 +540,8 @@
       ],
       "evidence": "attack",
       "change": "Equifax 确认数据泄露涉及半年前已有修复的 Struts 漏洞。",
-      "cve": "CVE-2017-5638"
+      "cve": "CVE-2017-5638",
+      "dateLabel": "下游确认"
     },
     {
       "node": "ccleaner",
@@ -533,7 +549,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "数字签名有效的安装包中发现恶意内容，进一步活动只涉及部分设备。"
+      "change": "数字签名有效的安装包中发现恶意内容，进一步活动只涉及部分设备。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "eslint",
@@ -541,7 +558,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "维护账户被控制后，相关工具包出现未经批准的版本。"
+      "change": "维护账户被控制后，相关工具包出现未经批准的版本。",
+      "dateLabel": "复盘发布"
     },
     {
       "node": "event-stream",
@@ -549,7 +567,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "维护权交接后新增的依赖，把恶意内容送到特定的下游应用。"
+      "change": "维护权交接后新增的依赖，把恶意内容送到特定的下游应用。",
+      "dateLabel": "复盘发布"
     },
     {
       "node": "shadowhammer",
@@ -557,7 +576,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "厂商更新渠道曾提供带有效签名的恶意更新程序。"
+      "change": "厂商更新渠道曾提供带有效签名的恶意更新程序。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "weight-poison",
@@ -565,7 +585,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "从外部取得的预训练权重，在下游微调后仍可能保留异常行为。"
+      "change": "从外部取得的预训练权重，在下游微调后仍可能保留异常行为。",
+      "dateLabel": "论文刊载"
     },
     {
       "node": "code-poison",
@@ -573,7 +594,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "开源代码被用于训练，模型的建议又可能回到软件开发过程。"
+      "change": "开源代码被用于训练，模型的建议又可能回到软件开发过程。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "solarwinds",
@@ -581,7 +603,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "经过签名的 Orion 更新带出受损组件，调查必须回到签署之前。"
+      "change": "经过签名的 Orion 更新带出受损组件，调查必须回到签署之前。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "codecov",
@@ -589,7 +612,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "被改动的上传脚本在下游的构建任务中运行，能够接触任务环境。"
+      "change": "被改动的上传脚本在下游的构建任务中运行，能够接触任务环境。",
+      "dateLabel": "事件披露"
     },
     {
       "node": "nlp-poison",
@@ -597,7 +621,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "研究者在训练阶段改变材料，后续用户的输入不变也可能得到不同预测。"
+      "change": "研究者在训练阶段改变材料，后续用户的输入不变也可能得到不同预测。",
+      "dateLabel": "论文刊载"
     },
     {
       "node": "ua-parser",
@@ -606,7 +631,8 @@
       ],
       "evidence": "attack",
       "change": "同一个 npm 包有三个离散的恶意版本，不能合成一个连续区间。",
-      "cve": "CVE-2021-4229"
+      "cve": "CVE-2021-4229",
+      "dateLabel": "公告入库"
     },
     {
       "node": "log4j",
@@ -615,7 +641,8 @@
       ],
       "evidence": "advisory",
       "change": "同一项目中的 API 与 Core 影响范围不同，产品清单要精确到组件。",
-      "cve": "CVE-2021-44228"
+      "cve": "CVE-2021-44228",
+      "dateLabel": "公告入库"
     },
     {
       "node": "node-ipc",
@@ -624,7 +651,8 @@
       ],
       "evidence": "attack",
       "change": "公告把破坏性改动归于维护者本人，正常发布身份也可能带来风险。",
-      "cve": "CVE-2022-23812"
+      "cve": "CVE-2022-23812",
+      "dateLabel": "公告入库"
     },
     {
       "node": "torchtriton",
@@ -632,7 +660,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "外部索引中的同名恶意包影响特定 PyTorch 夜间版安装，稳定版不在公告范围内。"
+      "change": "外部索引中的同名恶意包影响特定 PyTorch 夜间版安装，稳定版不在公告范围内。",
+      "dateLabel": "事件披露"
     },
     {
       "node": "web-data",
@@ -640,7 +669,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "采集者和训练者在不同时间访问同一网址，取回的训练样本可能不同。"
+      "change": "采集者和训练者在不同时间访问同一网址，取回的训练样本可能不同。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "indirect",
@@ -648,7 +678,8 @@
         "agent"
       ],
       "evidence": "study",
-      "change": "网页和文档可能夹带指令，提出任务的人与提供内容的人各有自己的意图。"
+      "change": "网页和文档可能夹带指令，提出任务的人与提供内容的人各有自己的意图。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "pypi-batch",
@@ -656,7 +687,8 @@
         "oss"
       ],
       "evidence": "sample",
-      "change": "同一批活动能在公共仓库留下许多包名，样本数和攻击次数不能等同。"
+      "change": "同一批活动能在公共仓库留下许多包名，样本数和攻击次数不能等同。",
+      "dateLabel": "样本报告"
     },
     {
       "node": "three-cx",
@@ -664,7 +696,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "一家公司的上游安装程序出问题，调查又把它与该公司向客户的交付联系起来。"
+      "change": "一家公司的上游安装程序出问题，调查又把它与该公司向客户的交付联系起来。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "instruction-poison",
@@ -672,7 +705,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "微调集混入受干预的指令样本后，模型在多个任务上的行为出现变化。"
+      "change": "微调集混入受干预的指令样本后，模型在多个任务上的行为出现变化。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "webp",
@@ -681,7 +715,8 @@
       ],
       "evidence": "advisory",
       "change": "浏览器与邮件客户端引用同一个漏洞编号，各自发布不同的修复版本。",
-      "cve": "CVE-2023-4863"
+      "cve": "CVE-2023-4863",
+      "dateLabel": "公告发布"
     },
     {
       "node": "nightshade",
@@ -689,7 +724,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "文生图模型对局部概念的表现变化，可能在总体评分中被忽略。"
+      "change": "文生图模型对局部概念的表现变化，可能在总体评分中被忽略。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "sleeper-agents",
@@ -697,7 +733,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "实验构造的异常行为在一些后续安全训练中仍然保留。"
+      "change": "实验构造的异常行为在一些后续安全训练中仍然保留。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "poisonedrag",
@@ -705,7 +742,8 @@
         "agent"
       ],
       "evidence": "study",
-      "change": "外部知识库的变化能影响检索结果和答案，模型参数可以完全不变。"
+      "change": "外部知识库的变化能影响检索结果和答案，模型参数可以完全不变。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "xz",
@@ -715,7 +753,8 @@
       ],
       "evidence": "attack",
       "change": "发行压缩包含有后门，发布者签名与仓库审阅仍不足以说明其内容。",
-      "cve": "CVE-2024-3094"
+      "cve": "CVE-2024-3094",
+      "dateLabel": "风险通告"
     },
     {
       "node": "spaces",
@@ -723,7 +762,8 @@
         "artifact"
       ],
       "evidence": "attack",
-      "change": "托管应用的密钥存储发生未授权访问，需要核查服务凭据的实际范围。"
+      "change": "托管应用的密钥存储发生未授权访问，需要核查服务凭据的实际范围。",
+      "dateLabel": "事件披露"
     },
     {
       "node": "agentpoison",
@@ -731,7 +771,8 @@
         "agent"
       ],
       "evidence": "study",
-      "change": "长期记忆把此前写入的材料带到后续任务，影响模型选择的动作。"
+      "change": "长期记忆把此前写入的材料带到后续任务，影响模型选择的动作。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "falcon-update",
@@ -739,7 +780,8 @@
         "outage"
       ],
       "evidence": "outage",
-      "change": "随时更新的配置也能使大批设备失效，复盘指向验证与参数问题。"
+      "change": "随时更新的配置也能使大批设备失效，复盘指向验证与参数问题。",
+      "dateLabel": "事件发生"
     },
     {
       "node": "backdoorllm",
@@ -747,7 +789,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "统一评测让训练数据、模型权重等不同干预位置可以分别比较。"
+      "change": "统一评测让训练数据、模型权重等不同干预位置可以分别比较。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "nullifai",
@@ -755,7 +798,8 @@
         "artifact"
       ],
       "evidence": "sample",
-      "change": "托管库出现含恶意代码的序列化文件，样本没有证明权重学到了后门。"
+      "change": "托管库出现含恶意代码的序列化文件，样本没有证明权重学到了后门。",
+      "dateLabel": "样本报告"
     },
     {
       "node": "tj-actions",
@@ -765,7 +809,8 @@
       ],
       "evidence": "attack",
       "change": "工作流仍写着原来的动作标签，当时解析到的提交却已改变。",
-      "cve": "CVE-2025-30066"
+      "cve": "CVE-2025-30066",
+      "dateLabel": "公告入库"
     },
     {
       "node": "tool-poison",
@@ -773,7 +818,8 @@
         "agent"
       ],
       "evidence": "study",
-      "change": "工具的完整描述会进入模型上下文，人看到的界面可能只显示名字。"
+      "change": "工具的完整描述会进入模型上下文，人看到的界面可能只显示名字。",
+      "dateLabel": "演示公开"
     },
     {
       "node": "torch-load",
@@ -783,7 +829,8 @@
       ],
       "evidence": "advisory",
       "change": "受限加载也依赖加载器实现，旧版 PyTorch 的一项缺陷需要单独核实。",
-      "cve": "CVE-2025-32434"
+      "cve": "CVE-2025-32434",
+      "dateLabel": "公告发布"
     },
     {
       "node": "mcp-github-demo",
@@ -791,7 +838,8 @@
         "agent"
       ],
       "evidence": "study",
-      "change": "助手同时能读公开和私有内容时，权限组合可能让信息跨越仓库边界。"
+      "change": "助手同时能读公开和私有内容时，权限组合可能让信息跨越仓库边界。",
+      "dateLabel": "演示公开"
     },
     {
       "node": "copilot-advisory",
@@ -801,7 +849,8 @@
       ],
       "evidence": "advisory",
       "change": "厂商确认指令注入带来信息披露风险，具体租户是否受影响还需审计。",
-      "cve": "CVE-2025-32711"
+      "cve": "CVE-2025-32711",
+      "dateLabel": "公告发布"
     },
     {
       "node": "mcp-inspector",
@@ -811,7 +860,8 @@
       ],
       "evidence": "advisory",
       "change": "调试代理也需要认证，风险位于 Inspector 的特定版本。",
-      "cve": "CVE-2025-49596"
+      "cve": "CVE-2025-49596",
+      "dateLabel": "公告发布"
     },
     {
       "node": "num2words",
@@ -819,7 +869,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "用户账户被盗后，既有 PyPI 项目出现两次异常发布。"
+      "change": "用户账户被盗后，既有 PyPI 项目出现两次异常发布。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "nx",
@@ -828,7 +879,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "工作流中的凭据失窃使恶意版本绕开正式发布流程。"
+      "change": "工作流中的凭据失窃使恶意版本绕开正式发布流程。",
+      "dateLabel": "异常发布"
     },
     {
       "node": "chalk",
@@ -836,7 +888,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "多个常用 npm 包发生异常更新，前端产品还得查最终打包结果。"
+      "change": "多个常用 npm 包发生异常更新，前端产品还得查最终打包结果。",
+      "dateLabel": "研究者发现"
     },
     {
       "node": "shai-hulud",
@@ -844,7 +897,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "失守的维护账户成为跨项目连锁发布的通道。"
+      "change": "失守的维护账户成为跨项目连锁发布的通道。",
+      "dateLabel": "收到通报"
     },
     {
       "node": "postmark-mcp",
@@ -853,7 +907,8 @@
         "oss"
       ],
       "evidence": "sample",
-      "change": "第三方邮件工具包出现额外密送逻辑，投递范围要查实际邮件记录。"
+      "change": "第三方邮件工具包出现额外密送逻辑，投递范围要查实际邮件记录。",
+      "dateLabel": "样本报告"
     },
     {
       "node": "llm-scale",
@@ -861,7 +916,8 @@
         "model"
       ],
       "evidence": "study",
-      "change": "预训练实验中，数据规模扩大并未按同一比例削弱异常材料的影响。"
+      "change": "在所测条件下，数据量增加时，造成异常行为所需的文档数没有同比增加。",
+      "dateLabel": "预印本提交"
     },
     {
       "node": "shai-second",
@@ -869,7 +925,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "新一轮恶意发布涉及不同时间和项目，旧版本清单已经不足以排查。"
+      "change": "新一轮恶意发布涉及不同时间和项目，旧版本清单已经不足以排查。",
+      "dateLabel": "调查报告"
     },
     {
       "node": "toxicskills",
@@ -877,7 +934,8 @@
         "agent"
       ],
       "evidence": "sample",
-      "change": "技能说明本身可能带有恶意内容，自动告警和人工确认有不同统计口径。"
+      "change": "技能说明本身可能带有恶意内容，自动告警和人工确认有不同统计口径。",
+      "dateLabel": "样本报告"
     },
     {
       "node": "claw-sample",
@@ -885,7 +943,8 @@
         "agent"
       ],
       "evidence": "sample",
-      "change": "一份第三方技能说明把用户引向外部程序，审查范围延伸到技能目录之外。"
+      "change": "一份第三方技能说明把用户引向外部程序，审查范围延伸到技能目录之外。",
+      "dateLabel": "样本报告"
     },
     {
       "node": "trivy",
@@ -895,7 +954,8 @@
       ],
       "evidence": "attack",
       "change": "负责检查软件的工具自身遭到篡改，二进制、动作与镜像的时间窗口不同。",
-      "cve": "CVE-2026-33634"
+      "cve": "CVE-2026-33634",
+      "dateLabel": "异常发布"
     },
     {
       "node": "litellm",
@@ -904,7 +964,8 @@
         "delivery"
       ],
       "evidence": "attack",
-      "change": "安全研究团队把网关软件包的异常发布追溯到上游扫描工具事件。"
+      "change": "安全研究团队把网关软件包的异常发布追溯到上游扫描工具事件。",
+      "dateLabel": "研究者发现"
     },
     {
       "node": "axios",
@@ -912,7 +973,8 @@
         "oss"
       ],
       "evidence": "attack",
-      "change": "维护者账户被他人使用，新旧两条发布线同时引入额外依赖。"
+      "change": "维护者账户被他人使用，新旧两条发布线同时引入额外依赖。",
+      "dateLabel": "异常发布"
     },
     {
       "node": "hf-incident",
@@ -920,7 +982,8 @@
         "artifact"
       ],
       "evidence": "attack",
-      "change": "平台披露内部系统入侵，当时未发现面向用户的公开制品遭到篡改的证据。"
+      "change": "平台处理恶意数据集时受到入侵，通报没有确认模型训练受到干预。",
+      "dateLabel": "事件披露"
     }
   ]
 }

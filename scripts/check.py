@@ -24,6 +24,11 @@ def ids(objects, field='id'):
     return set(values)
 
 
+def selection(keys, available):
+    """Selected entries must be distinct, nonempty and in the intended group."""
+    assert keys and len(keys)==len(set(keys)) and set(keys)<=available,keys
+
+
 def check_data(a):
     db=a.db
     start=db['periods'][0]['first']
@@ -39,18 +44,21 @@ def check_data(a):
         assert dates==sorted(dates) and dates,t['id']
         assert all(t[k] for k in ['title','intro','takeaway','question'])
     for b in a.books:
-        assert all(a.shelf[a.chapter[n]['id']]==b for n in b['featured'])
+        selection(b['featured'],{e['id'] for t in b['topics'] for e in t['events']})
     for p in db['periods']:
         assert p['first']==start<=p['last'],p
         start=p['last']+1
-        assert set(p['featured'])<={e['id'] for e in a.in_period(p)},p['id']
+        selection(p['featured'],{e['id'] for e in a.in_period(p)})
     assert start==limit.year+1
     for e in raw_events:
         assert re.fullmatch(r'\d{4}(-\d{2}(-\d{2})?)?',e['date']),e['id']
         parts=list(map(int,e['date'].split('-')))
         assert date(*(parts+[1]*(3-len(parts))))<=limit
         assert sum(int(e['date'][:4]) in range(p['first'],p['last']+1) for p in db['periods'])==1
-        assert e['refs'] and set(e['refs'])<=refs and len(e['refs'])==len(set(e['refs'])),e['id']
+        selection(e['refs'],refs)
+        codes={term for term in e['terms'] if re.fullmatch(r'CVE-\d{4}-\d{4,}',term,re.I)}
+        code=a.records.get(e['id'],{}).get('cve')
+        assert codes==({code} if code else set()),(e['id'],codes,code)
         assert all(e[k] for k in ['title','kind','terms','question','story','example','limit'])
         assert e['kind'] in ('规范','政策','事件','论文','实践','发布','报告')
     assert set(a.cited)==refs,refs-set(a.cited)
@@ -64,7 +72,8 @@ def check_data(a):
             assert not re.search('[<>]',json.dumps(db[key],ensure_ascii=False)),key
     cases=ids(db['cases'])
     for c in db['cases']:
-        assert c['book'] in books and set(c['nodes'])<=nodes
+        assert c['book'] in books
+        selection(c['nodes'],nodes)
         assert re.fullmatch('[012]{3}', c['initial'])
         assert all(len(c[field])==3 for field in ('flow','labels','checks'))
         for row in c['checks']:
@@ -78,7 +87,8 @@ def check_data(a):
         assert r['case'] in cases and ids(r['steps'],'node')<=nodes
     for table in db['comparisons']:
         assert table['book'] in books and len(table['cols'])==4
-        assert all(row['node'] in nodes and len(row['cells'])==4 for row in table['rows'])
+        assert ids(table['rows'],'node')<=nodes
+        assert all(len(row['cells'])==4 for row in table['rows'])
     check_risks(a, events, nodes, cases)
     for book in db['companions']:
         assert book['url'].startswith('https://binary-1024.github.io/agent-evolution/')
@@ -107,20 +117,23 @@ def check_risks(a, events, nodes, cases):
     for era in risk['eras']:
         assert era['first']==year<=era['last'] and era['label'] and era['title'] and era['text']
         year=era['last']+1
-        assert set(era['nodes']) <= keys & {e['id'] for e in a.in_period(era)}
+        selection(era['nodes'],keys & {e['id'] for e in a.in_period(era)})
     assert year-1==int(a.db['date'][:4])
     for key,r in a.records.items():
-        assert r['tracks'] and set(r['tracks'])<=tracks and len(set(r['tracks']))==len(r['tracks']),key
+        selection(r['tracks'],tracks)
+        assert re.fullmatch(r'\S+',r['dateLabel']),key
         assert r['change'] and r['evidence'] in proofs
         assert (key in events)==(r['evidence']!='study'),key
         if 'cve' in r:
             assert re.fullmatch(r'CVE-\d{4}-\d{4,}', r['cve'])
-            assert r['cve'] in a.by_id[key]['terms'], key
     for key,t in a.tracks.items():
         assert t['book'] in ids(a.books) and t['practice'] in cases
-        assert t['compare'] in ids(a.db['comparisons']) and set(t['controls'])<=nodes
+        assert t['compare'] in ids(a.db['comparisons'])
+        selection(t['controls'],nodes)
         assert all(t[k] for k in ('name','intro','question','verify','terms','short','controls'))
-        assert t['turns'] and set(t['turns'])<=eras
+        expected_eras={era['id'] for era in risk['eras'] if any(
+            key in a.records.get(e['id'],{}).get('tracks',[]) for e in a.in_period(era))}
+        assert t['turns'] and set(t['turns'])==expected_eras,key
         grouped=[]
         for _,turn,rows in a.risk_sections(t):
             assert turn['title'] and turn['text'] and rows, (key,turn)
@@ -191,26 +204,45 @@ def check_pages(a,routes):
     print('HTML OK ·',len(docs),'pages,',sum(len(d.links) for d in docs.values()),'links and resources')
 
 
+def check_outline(a,name):
+    root=ET.parse(ROOT/f'downloads/{name}.opml')
+    links=root.findall('.//outline[@type="link"]')
+    if name=='risks':
+        groups=root.findall('./body/outline')
+        assert [g.get('text') for g in groups]==[t['name'] for t in a.tracks.values()]
+        for group,track in zip(groups,a.tracks):
+            want=[SITE+'#node/'+k for k,r in a.records.items() if track in r['tracks']]
+            assert [e.get('url') for e in group.findall('.//outline[@type="link"]')]==want,track
+    else:
+        order=a.by_id if name=='topics' else (e['id'] for e in a.events)
+        assert [e.get('url') for e in links]==[SITE+'#node/'+k for k in order],name
+    for link in links:
+        key=link.get('url').split('#node/')[1]
+        event=a.by_id[key]
+        assert link.get('text')==event['date'].replace('-','.')+'　'+event['title'],(name,key)
+        note=link.attrib['_note']
+        assert all(event[f] in note for f in ('question','story','example','limit')),(name,key)
+        assert all(a.refs[k]['url'] in note and f'[{a.refs[k]["no"]}]' in note for k in event['refs']),(name,key)
+        if key in a.records:
+            r=a.records[key]
+            assert a.risk_label(r) in note and r['change'] in note,(name,key)
+
+
 def check_files(a):
     for name,*_ in DOWNLOADS:
         assert (ROOT/name).stat().st_size>1000,name
     assert (ROOT/PDF).read_bytes().startswith(b'%PDF')
     assert struct.unpack('>II',(ROOT/'assets/cover.png').read_bytes()[16:24])==(1200,630)
-    for name in ('topics','timeline'):
-        book=ET.parse(ROOT/f'downloads/{name}.opml')
-        links=book.findall('.//outline[@type="link"]')
-        assert len(links)==len(a.events)
-        assert {e.attrib['url'] for e in links}=={SITE+'#node/'+key for key in a.by_id}
-        assert all(e.attrib['_note'] for e in links)
-    risk_map=ET.parse(ROOT/'downloads/risks.opml')
-    indexed=Counter({SITE+'#node/'+k:len(r['tracks']) for k,r in a.records.items()})
-    assert Counter(e.attrib['url'] for e in risk_map.findall('.//outline[@type="link"]'))==indexed
+    for name in ('topics','timeline','risks'):
+        check_outline(a,name)
     md=read('downloads/atlas.md')
-    declared=set(re.findall(r'<a id="([a-z0-9-]+)">',md))
+    anchors=re.findall(r'<a id="([a-z0-9-]+)">',md)
+    declared=set(anchors)
+    assert len(declared)==len(anchors)
     assert set(re.findall(r'\]\(#([a-z0-9-]+)\)',md))<=declared
     assert all('node-'+key in declared for key in a.by_id)
     assert all('risk-'+key in declared for key in a.tracks)
-    assert all(r['change'] in md for r in a.records.values())
+    assert all(r['change'] in md and a.risk_label(r) in md for r in a.records.values())
     assert all('ref-'+key in declared and ref['url'] in md for key,ref in a.refs.items())
     with ZipFile(ROOT/ARCHIVE) as z:
         assert z.testzip() is None

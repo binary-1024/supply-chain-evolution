@@ -16,6 +16,8 @@
 
 [风险演进](https://binary-1024.github.io/supply-chain-evolution/#risk)从 1984 年的编译器研究读到 2026 年的技能目录和扫描器事件。点风险名称、时期或图中符号可以筛选，链接会保留选择。63 条记录按主要证据分为 8 条漏洞公告、30 条攻击事件、5 条样本观测、18 条研究演示和 2 条中断复盘。一个节点可能出现在多条风险线中，总数按节点去重。
 
+日期旁标明时间依据。例如 [XZ](https://binary-1024.github.io/supply-chain-evolution/#node/xz) 取 Red Hat 发布通告的时间，[Shai-Hulud](https://binary-1024.github.io/supply-chain-evolution/#node/shai-hulud) 取平台收到通报的时间。攻击事件包含共用组件遭利用的前史和上游失守的调查。下游受害情况需要独立证据。
+
 | 选一条线 | 可以对读的材料 |
 | --- | --- |
 | [组件漏洞](https://binary-1024.github.io/supply-chain-evolution/#risk/vuln) | [CVE-2017-5638](https://binary-1024.github.io/supply-chain-evolution/#risk/cve-2017-5638) 把 3 月的 Struts 修复与 9 月 Equifax 确认的泄露联系起来。另有 [13 个 CVE 编号的索引](https://binary-1024.github.io/supply-chain-evolution/#risk/cve)。 |
@@ -46,7 +48,7 @@
 
 除了 [10 条路线](https://binary-1024.github.io/supply-chain-evolution/#tour)，还有 [14 张对照表](https://binary-1024.github.io/supply-chain-evolution/#compare)和 [9 个交互案例](https://binary-1024.github.io/supply-chain-evolution/#case)。
 
-| 想弄清的事 | 沿历史回看 | 改变一项证据 |
+| 想弄清的事 | 沿历史回看 | 对照或练习 |
 | --- | --- | --- |
 | 漏洞公告能证明下游已被攻破吗 | [从公告到真实攻击](https://binary-1024.github.io/supply-chain-evolution/#tour/breach) | [区分漏洞、攻击、投毒和故障](https://binary-1024.github.io/supply-chain-evolution/#compare/exposure) |
 | 大模型答错一次就能认定投毒吗 | [分辨投毒层次](https://binary-1024.github.io/supply-chain-evolution/#tour/poison) | [固定检索条件，复测新版模型](https://binary-1024.github.io/supply-chain-evolution/#case/poison) |
@@ -64,7 +66,9 @@
 
 选材截至 **2026 年 12 月 29 日**。1955 年指 SHARE 用户组织的起点。早期数据仓库与权限原则按技术前史编入相应领域。各时期的取样密度不同，空白表示本册未收录。前后出现、并列展示或交叉引用均不足以推断直接因果。
 
-每篇分列史实、教学举例、证据边界与出处。[378 份资料](https://binary-1024.github.io/supply-chain-evolution/#sources)涵盖原始论文、规范、发布记录、当事人回忆和机构披露。日期按原始材料支持的粒度记录。论文、公告、事件发生和规范生效可能相隔多年。项目文档与调查范围也会更新，核对时请留意版本与发布方。
+每篇分列史实、教学举例、证据边界与出处。[380 份资料](https://binary-1024.github.io/supply-chain-evolution/#sources)涵盖原始论文、规范、发布记录、当事人回忆和机构披露。日期按原始材料支持的粒度记录。论文、公告、事件发生和规范生效可能相隔多年。项目文档与调查范围也会更新，核对时请留意版本与发布方。
+
+[本版复核记录](AUDIT.md)列出风险日期、统计口径和证据范围的修订，以及交互、离线阅读和图册的复测结果。
 
 按 `/`、`⌘ K` 或 `Ctrl K` 搜索，例如 `CVE-2017-5638`、`大模型投毒`、`MCP` 或 `#025`。篇目窗口中用左右方向键翻篇，按 `Esc` 返回。引用时建议保留[节点固定地址](https://binary-1024.github.io/supply-chain-evolution/#node/deepseek-r1)、原始资料和版本日期。
 
@@ -73,7 +77,7 @@
 [风险专题手册](https://binary-1024.github.io/supply-chain-evolution/read/risks.html)可关闭 JavaScript 连续阅读。页内有分期导读、数据来源、编号索引和七条风险线。
 
 - [完整资料包](https://binary-1024.github.io/supply-chain-evolution/downloads/supply-chain-atlas.zip)解压后打开 `index.html`。图谱、手册、案例和图册均可断网阅读。[单文件版](downloads/atlas.html)内含交互图谱，独立手册与下载入口指向在线地址。外部原文与跨册跳转需要联网。
-- [261 页图册](output/pdf/supply-chain-atlas.pdf)有分级书签、目录和引用互跳。第 4 页为年表，第 11 页起读正文，第 167 页起读风险演进，第 186 页起看事件，第 226 页起做案例，第 235 页起查出处。
+- [262 页图册](output/pdf/supply-chain-atlas.pdf)有分级书签、目录和引用互跳。第 4 页为年表，第 11 页起读正文，第 167 页起读风险演进，第 186 页起看事件，第 226 页起做案例，第 235 页起查出处。
 - [文字版](downloads/atlas.md)、[年代大纲](downloads/timeline.opml)、[专题大纲](downloads/topics.opml)、[风险大纲](downloads/risks.opml)和 [JSON](data/atlas.json)使用同一组编号。OPML 的条目备注保留史实、举例和来源。
 - 本地预览可运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 [本地首页](http://127.0.0.1:8000/)。运行 `python3 scripts/check.py` 核对数据与生成文件。更多步骤见[维护与校验](CONTRIBUTING.md)。
 

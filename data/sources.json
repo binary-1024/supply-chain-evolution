@@ -2266,5 +2266,17 @@
     "org": "Microsoft",
     "title": "Running OpenClaw safely · Identity, isolation, and runtime risk",
     "url": "https://www.microsoft.com/en-us/security/blog/2026/02/19/running-openclaw-safely-identity-isolation-runtime-risk/"
+  },
+  {
+    "id": "fsf-history",
+    "org": "FSF",
+    "title": "FSF History · Announcement of the GNU Project",
+    "url": "https://www.fsf.org/history/"
+  },
+  {
+    "id": "gpl-spdx",
+    "org": "SPDX",
+    "title": "GNU General Public License v1.0 only · License text",
+    "url": "https://spdx.org/licenses/GPL-1.0-only.html"
   }
 ]

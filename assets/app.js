@@ -25,9 +25,9 @@
   const art = (name = 'arrow', cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#${name}"/></svg>`;
   const link = (url, label, cls='arrow-link') => `<a class="${cls}" href="#${url}">${label}${art()}</a>`;
   const outside = (url, label) => `<a class="out" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)}${art('external')}</a>`;
-  const copyButton = () => `<button class="copy-btn" data-action="copy">${art('copy')}<span>复制链接</span></button>`;
+  const copyButton = () => `<button class="copy-btn" data-action="copy" aria-label="复制链接">${art('copy')}<span>复制链接</span></button>`;
   const readBase = $('a[href$="read/index.html"]').getAttribute('href').slice(0,-10);
-  const sectionHead = (title, sub, links = '') => `<div class="section-title"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}${links ? `<nav>${links}</nav>` : ''}</div>`;
+  const sectionHead = (title, sub, links = '') => `<div class="section-title"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}${links ? `<nav aria-label="${esc(title)}相关链接">${links}</nav>` : ''}</div>`;
   const tone = o => `data-book="${o.book || o.id}"`;
   const eventIndex = [], nodeIndex = new Map();
   const sourcesById = new Map();
@@ -84,7 +84,7 @@
         const css = `style="--row:${r+2};--pos:${i+2}"`;
         const n = part.length;
         const info = `${span(periods[i])} · ${b.name} · ${n} 个节点`;
-        if (!n) return `<span class="cell empty" aria-label="${info}" ${css}></span>`;
+        if (!n) return `<span class="cell empty" role="img" aria-label="${info}，本册未收录" ${css}></span>`;
         return `<a href="#time/${periods[i].id}/${b.id}" ${tone(b)} class="cell" ${css} aria-label="${info}" title="${info}"><span class="dot ${n >= 10?'big':n >= 5?'medium':''}">${n}</span></a>`;
       })}`)}
       </div>`;
@@ -118,9 +118,9 @@
     return `<a href="#topic/${t.id}" class="topic-link" ${tone(t)}><h3>${t.title}</h3>${spark(t)}<p>${t.question}</p>
       <span class="more">${t.events.length} 个节点${art()}</span></a>`;
   }
-  function shelves() {
+  function shelves(heading='h3') {
     return join(books,b=>`<section class="domain" ${tone(b)}>
-      <a class="domain-title" href="#book/${b.id}"><i>${b.no}</i><h3>${b.name}</h3>${art()}</a>
+      <a class="domain-title" href="#book/${b.id}"><i>${b.no}</i><${heading}>${b.name}</${heading}>${art()}</a>
       ${join(b.topics,topicLink)}</section>`);
   }
   function highlights() {
@@ -142,7 +142,7 @@
         })}</section>`);
   }
   function topicsView() {
-    return pageHead('专题脉络','沿一个具体问题读历史，或选择两条线，比较同一年发生了什么。',link('parallel','双线并读'))+shelves();
+    return pageHead('专题脉络','沿一个具体问题读历史，或选择两条线，比较同一年发生了什么。',link('parallel','双线并读'))+shelves('h2');
   }
 
   function eraView() {
@@ -158,7 +158,7 @@
 
   function sidebar(title, entries, selected, mobileLabel='') {
     const side = `<div class="side-body">${join(entries, (item,i)=>`<a href="#${item.link}" ${item.book ? tone(item) : ''} ${item.id===selected?'aria-current="page"':''}>
-      <small>${item.no || num(i+1)}</small><span>${item.name}</span>${item.count ? `<em>${item.count}</em>`:''}</a>`)}</div>`;
+      <small>${item.no || num(i+1)}</small><span>${item.name}</span>${item.count!=null ? `<em>${item.count}</em>`:''}</a>`)}</div>`;
     return `<aside class="side" aria-label="${title}"><h2>${title}</h2>
       <button class="fold" data-action="fold" aria-expanded="false">${title}<span>${mobileLabel || entries.find(e=>e.id===selected)?.name || '选择'}</span>${art('chevron')}</button>${side}</aside>`;
   }
@@ -170,7 +170,7 @@
     return `<header class="article-head"><div class="small-row"><div class="crumb"><a href="#home">全景</a><span>/</span>${tag}</div>${copyButton()}</div>
       <h1>${title}</h1>${question?`<p>${question}</p>`:''}</header>`;
   }
-  function timelineRows(list, split=false) {
+  function timelineRows(list, split=false, heading='h3') {
     currentList = list.map(e=>e.id);
     if (!list.length) return '<p class="notice">这一组条件下没有收录节点。可以切换时期、领域或类型。</p>';
     let last = '';
@@ -179,20 +179,21 @@
       const cut = split && last !== e.period ? `<a class="period-band" href="#time/${p.id}"><time>${span(p)}</time>${p.name}${art()}</a>` : '';
       last=e.period;
       return cut+`<a href="#node/${e.id}" class="entry" ${tone(e)}>
-        <time datetime="${e.date}">${stamp(e)}</time><div>
+        <time datetime="${e.date}">${stamp(e)}${dateNote(e)}</time><div>
           <div class="entry-tags">${topic(e.topic).title}<i></i>${e.kind}${riskIndex.has(e.id)?`<i></i>${proof(riskIndex.get(e.id)).name}`:""}</div>
-          <h3>${e.title}</h3><p>${e.question}</p></div>${art()}</a>`;
+          <${heading}>${e.title}</${heading}><p>${e.question}</p></div>${art()}</a>`;
     })}</div>`;
   }
   function timeView([pid,bid,kid]) {
     if (!kindIds.includes(kid)) kid=undefined;
     const p = period(pid), b = book(bid), kind = kinds[kindIds.indexOf(kid)];
-    const scope = p ? chronicle(p) : events;
-    const filtered = scope.filter(e=>!b || b.id===e.book).filter(e=>!kind || kind===e.kind);
+    const matching = events.filter(e=>(!b || b.id===e.book) && (!kind || kind===e.kind));
+    const forPeriod = item => matching.filter(e=>e.period===item.id);
+    const filtered = p ? forPeriod(p) : matching;
     const address = (id,area,k) => 'time/'+(id||'all')+(area || k ? '/'+(area||'all') : '')+(k?'/'+k:'');
-    const items = [{id:'all',name:'全部年代',no:'—',link:address('all',b?.id,kid),count:events.length},
-      ...periods.map(p=>({id:p.id,name:p.name,no:span(p),link:address(p.id,b?.id,kid),count:chronicle(p).length}))];
-    const filter = `<div class="controls"><div class="filters" aria-label="选择领域">${join([{id:'all',name:'全部领域'}, ...books],opt=>
+    const items = [{id:'all',name:'全部年代',no:'—',link:address('all',b?.id,kid),count:matching.length},
+      ...periods.map(p=>({id:p.id,name:p.name,no:span(p),link:address(p.id,b?.id,kid),count:forPeriod(p).length}))];
+    const filter = `<div class="controls"><div class="filters" role="group" aria-label="选择领域">${join([{id:'all',name:'全部领域'}, ...books],opt=>
       `<a href="#${address(p?.id,opt.id==='all'?'':opt.id,kid)}" ${tone(opt)} ${opt.id===(b?.id||'all')?'aria-current="true"':''}>${opt.name}</a>`)}
       </div><select id="kind" aria-label="节点类型"><option value="#${address(p?.id,b?.id)}">全部类型</option>
       ${join(kinds,(label,i)=>`<option value="#${address(p?.id,b?.id,kindIds[i])}" ${kind===label?'selected':''}>${label}</option>`)}
@@ -202,13 +203,13 @@
       : articleHeader('演进年表','1955 – 2026','按史料所能支持的精度标注日期。选择一个时期，读当时的问题与变化。');
     const tip = b||kind ? link(address(p?.id),'清除筛选') : link('history','年代导读')+link('risk','风险演进')+link('parallel','双线并读');
     return `<div class="layout era-layout">${sidebar('选择时期',items,p?.id||'all')}
-      <article>${header}${filter}<div class="result-label"><b>${filtered.length} 个节点</b>${tip}</div>${timelineRows(filtered,!p)}</article></div>`;
+      <article>${header}${filter}<div class="result-label"><b>${filtered.length} 个节点</b>${tip}</div>${timelineRows(filtered,!p,'h2')}</article></div>`;
   }
   function bookView(b) {
     const menu = books.map(v=>({id:v.id,link:'book/'+v.id,name:v.name,book:v.id,count:bookEvents(v).length}));
     return `<div class="layout">${sidebar('四个领域',menu,b.id)}<article ${tone(b)}>
       ${articleHeader('<a href="#topics">专题</a><span>/</span>'+b.name,b.title,b.lead)}
-      <div class="topic-row">${join(b.topics,topicLink)}</div>
+      <h2 class="sr-only">本领域专题</h2><div class="topic-row">${join(b.topics,topicLink)}</div>
       ${sectionHead('选读节点', '',link('time/all/'+b.id,'查看全部 '+bookEvents(b).length+' 个节点'))}
       ${timelineRows(b.featured.map(node).sort(byDate))}</article></div>`;
   }
@@ -220,7 +221,7 @@
     return `<div class="layout">${sidebar('专题脉络',items,t.id)}<article ${tone(t)}>
       ${intro}<div class="overview-text"><p>${t.intro}</p><p>${t.takeaway}</p></div>
       <div class="result-label"><b>${t.events.length} 个节点</b>${link('parallel/'+t.id+'/'+counterpart.id,'选另一条线对读')}<a class="arrow-link" href="${readBase}${t.id}.html">连续阅读${art()}</a></div>
-      ${timelineRows(t.events)}</article></div>`;
+      ${timelineRows(t.events,false,'h2')}</article></div>`;
   }
 
   function parallelView([left, right]) {
@@ -248,6 +249,7 @@
   // The atlas counts unique nodes. One record can belong to more than one track.
   const {tracks, evidence, eras, records, signals} = db.risks;
   const riskIndex = new Map(records.map(r=>[r.node,r]));
+  const dateNote = e => riskIndex.has(e.id)?`<small class="date-note">${riskIndex.get(e.id).dateLabel}</small>`:'';
   const proof = r => byId(evidence,r.evidence);
   const track = id => byId(tracks,id);
   const cves = [...new Set(records.filter(r=>r.cve).map(r=>r.cve))];
@@ -281,7 +283,7 @@
         return `<a ${tone(t)} class="risk-axis" href="#risk/${t.id}" aria-label="${t.name}"><span>${t.name}</span><em>${t.short}</em>${art()}</a>`+
           join(eras,p=>{
             const part=rows.filter(r=>inPeriod(node(r.node),p));
-            if(!part.length)return '<span class="risk-cell empty" aria-label="未收录"></span>';
+            if(!part.length)return `<span class="risk-cell empty" role="img" aria-label="${t.name} · ${span(p)} · 未收录"></span>`;
             const types=evidence.filter(k=>part.some(r=>r.evidence===k.id));
             const label=`${t.name} · ${span(p)} · ${part.length} 条 · ${types.map(k=>k.name).join('、')}`;
             return `<a class="risk-cell" href="#${riskPath(t.id,'',p.id)}" title="${label}" aria-label="${label}">${join(types,k=>riskMark(k.id))}</a>`;
@@ -300,8 +302,9 @@
     })}</div><div class="next-page">${link('risk','回到风险演进')}${link('tour/breach','从公告读到攻击')}</div>`;
   }
   function riskView([id,kind,when]) {
+    id=id?.toLowerCase();
     const t=track(id), cve=cves.find(c=>c.toLowerCase()===id);
-    if(!t && !cve && id!=='cve')id='';
+    if(!id || id==='all')id='';
     const k=byId(evidence,kind), p=byId(eras,when);
     const selected=records.filter(r=>isTrack(r,id) && (!p || inPeriod(node(r.node),p)));
     const list=selected.filter(r=>!k || k.id===r.evidence);
@@ -335,7 +338,7 @@
       ${link('tour/breach','从漏洞到攻击')}${link('tour/poison','投毒发生在哪一层')}</div>`;
     const rows=group=>join(group,r=>{
       const e=node(r.node), heading=cve?'h2':'h3';
-      return `<article class="risk-item" data-node="${r.node}" ${tone(e)}><time datetime="${e.date}">${stamp(e)}</time>
+      return `<article class="risk-item" data-node="${r.node}" ${tone(e)}><time datetime="${e.date}">${stamp(e)}${dateNote(e)}</time>
         <div>${riskMeta(r)}<${heading}>${link('node/'+r.node,e.title)}</${heading}><p>${r.change}</p>
         ${cve?`<p class="risk-limit">${e.limit}</p>`:''}
         <div class="refs-inline">${join(e.refs,refChip)}</div></div></article>`;
@@ -354,17 +357,17 @@
       `<div class="next-page">${link(all?'home':'risk',all?'回到全景':'全部风险')}${link('incidents','按受影响环节读事件档案')}</div>`;
   }
 
+  const groups = [...new Set(incidents.map(x=>x.group))];
   function incidentView([id]) {
-    const groups = [...new Set(incidents.map(x=>x.group))];
     const group = groups[Number(id)-1];
     const items = incidents.filter(x=>!group || group===x.group).sort((x,y)=>byDate(node(x.node),node(y.node)));
     currentList = items.map(i=>i.node);
-    return pageHead('事件档案','按公开材料追溯 '+incidents.length+' 条档案。按受影响环节查看漏洞通报、攻击、恶意样本和交付中断。日期取事件发生或公开披露的时间。',link('risk','按风险类型读'))+
-      `<div class="controls"><div class="filters">${join(['全部类型',...groups],(label,i)=>`
+    return pageHead('事件档案','按受影响环节查看 '+incidents.length+' 条档案。日期旁标明了时间依据，修复发布、事件发生和对外通报可能相隔数月。',link('risk','按风险类型读'))+
+      `<div class="controls"><div class="filters" role="group" aria-label="按受影响环节筛选">${join(['全部类型',...groups],(label,i)=>`
         <a href="#incidents${i?'/'+i:''}" ${(group||'全部类型')===label?'aria-current="true"':''}>${label} ${i?incidents.filter(x=>x.group===label).length:incidents.length}</a>`)}</div></div>
         <div class="files">${join(items,i=>{
           const e=node(i.node);
-          return `<article class="incident" ${tone(e)}><div><time>${stamp(e)}</time><span>${i.group}</span></div>
+          return `<article class="incident" ${tone(e)}><div><time datetime="${e.date}">${stamp(e)}${dateNote(e)}</time><span>${i.group}</span></div>
             <div>${riskMeta(riskIndex.get(e.id))}<h2>${link('node/'+e.id,e.title)}</h2><p>${e.story}</p><div class="refs-inline">${join(e.refs,refChip)}</div></div>
             <div><h3>${i.question}</h3><p>${i.evidence}</p><div class="row-links">${link('node/'+i.other,'对读另一事件')}${link('case/'+i.case,'试做案例')}</div></div>
           </article>`;
@@ -455,7 +458,7 @@
     return `<a href="#sources/${s.id}" title="${esc(s.title)}">[${s.no}] ${esc(s.org)}</a>`;
   }
   function refBlock(s,reverse=false) {
-    return `<div class="source" id="ref-${s.id}"><a class="source-no" href="#sources/${s.id}">#${s.no}</a><div>
+    return `<div class="source" data-ref="${s.id}"><a class="source-no" href="#sources/${s.id}">#${s.no}</a><div>
       <b>${esc(s.org)}</b>${outside(s.url,s.title)}
       ${reverse?`<div class="mentions">${join(s.nodes,id=>`<a href="#node/${id}">${node(id).title}</a>`)}</div>`
       :`<a class="ref-use" href="#sources/${s.id}">${s.nodes.length} 处引用</a>`}</div></div>`;
@@ -477,16 +480,30 @@
       <select id="ref-book" aria-label="资料领域"><option value="">全部领域</option>${join(books,b=>`<option value="${b.id}">${b.name}</option>`)}</select>
       <span id="ref-count" role="status">${sources.length} 份</span></div><div id="bibliography">${join(sources,s=>refBlock(s,true))}</div>`;
   }
-  function filterRefs(save=true) {
+  // Keep filtering live, but coalesce keystrokes before writing the address.
+  // WebKit can stop accepting both replaceState and pushState after a burst.
+  let refTimer, pendingRef='', lastRefInput=-Infinity;
+  function flushRefFilter() {
+    if(!pendingRef)return;
+    clearTimeout(refTimer);
+    updateRoute(pendingRef);
+    pendingRef='';
+  }
+  function filterRefs(event) {
     const bid=$('#ref-book').value, q=$('#ref-search').value.trim();
     const found=sources.filter(s=>(!bid||s.nodes.some(id=>node(id).book===bid))&&match(s.text,q,s.no));
     $('#ref-count').textContent=found.length+' 份';
     $('#bibliography').innerHTML=join(found,s=>refBlock(s,true))||'<p class="notice">未找到符合条件的资料。可以去掉领域限制或缩短关键词。</p>';
-    if (save) {
+    if (event) {
       const params=new URLSearchParams();
       if(bid)params.set('book',bid);
       if(q)params.set('q',q);
-      updateRoute('sources'+(params.toString()?'?'+params:''));
+      pendingRef='sources'+(params.toString()?'?'+params:'');
+      clearTimeout(refTimer);
+      const now=performance.now();
+      if(event.type==='input' && now-lastRefInput<450)refTimer=setTimeout(flushRefFilter,450);
+      else flushRefFilter();
+      lastRefInput=event.type==='input'?now:-Infinity;
     }
   }
   function about() {
@@ -495,6 +512,7 @@
       <p>时间以文献首次提交、版本、发布公告、事件披露或具体政策节点为锚。年份和月份没有补造日号，同年不同精度的排序仅用于阅读。规范页面和项目文档可能继续更新，正文会区分历史版本和解释机制所用的材料。</p>
       <h2>如何读图</h2><p>每个节点有一个主要归属。年表数字表示收录篇数，空白表示未选入，不代表当时没有研究。专题内的圆点按该主题起止年展开，同一年可有多篇。两条线并排或前后出现，不能据此推断因果或直接继承。</p>
       <h2>风险演进的选材</h2><p>${db.risks.scope} 风险视图按变化发生的位置和机制组织，事件档案按受影响环节组织。年代分段用于对读，起始年不代表首例。</p>
+      <p>攻击事件也收录共用组件遭到利用的前史，以及上游受损但尚未发现下游文件遭篡改的调查。核实一次完整的供应链攻击，还需逐段追踪受损交付物和下游采用记录。样本观测侧重研究者取得的具体文件或技能，研究演示则记录实验条件下的结果。</p>
       ${join(evidence,k=>`<p><b>${k.name}</b>　${k.note}</p>`)}<div class="row-links">${link('risk','风险演进')}${link('signals','四组报告数据')}</div>
       <h2>资料与判断</h2><p>每篇分列历史记录、教学举例和证据边界。资料包括原始论文、项目文档、规范、官方通报与当事者回忆。平台自述的范围按原文归属，不把“尚未发现”改写成对全部资产的担保。政策节点用于理解历史，实际适用性请依现行文本与具体角色判断。</p>
       <p>所有交互案例都是编写的例题。三项条件由本题给定，结果只对这些条件负责。网页在本地计算，未向第三方发送查询或执行操作。外部资料、其他书册和勘误页面需要联网。</p>
@@ -506,8 +524,10 @@
     return String(text).normalize('NFKC').toLowerCase().replace(/[\s_\-\u2010-\u2015·.\/]+/g,'');
   }
   function match(text,q,no) {
-    if(/^#\d+$/.test(q))return Boolean(no) && Number(q.slice(1))===Number(no);
-    return q.split(/\s+/).every(part=>text.includes(plain(part)));
+    if(!q)return true;
+    const key=plain(q);
+    if(/^#\d+$/.test(key))return Boolean(no) && Number(key.slice(1))===Number(no);
+    return !!key && q.split(/\s+/).every(part=>text.includes(plain(part)));
   }
   const catalogue=[];
   function record(url,title,detail,terms,cat,categoryNo='') {
@@ -521,12 +541,16 @@
   comparisons.forEach(c=>record('compare/'+c.id,c.title,c.tag,c.rows.map(r=>r.cells[0]).join(' '),'对照'));
   record('risk','风险演进','按时期、风险和证据类型筛选','风向 风险趋势 漏洞 攻击 事件 开源投毒 大模型投毒','风险');
   record('risk/cve','CVE 编号索引','按编号对读公告、事件与恶意改动','漏洞索引','风险');
+  cves.forEach(code=>{
+    const items=records.filter(r=>r.cve===code);
+    record('risk/'+code.toLowerCase(),code,items.map(r=>node(r.node).title).join(' · '),'','编号');
+  });
   record('signals','四组报告数据','攻击、依赖包、恶意包和技能样本','数量 统计 风向 态势','风险');
   tracks.forEach(t=>record('risk/'+t.id,t.name,t.question,t.terms+' '+t.intro,'风险'));
   evidence.forEach(k=>record('risk/all/'+k.id,k.name,k.note,'风险 事件','证据'));
   events.forEach(e=>{
     const r=riskIndex.get(e.id);
-    const extra=r?[proof(r).name,r.change,...r.tracks.map(k=>track(k).name)].join(' '):'';
+    const extra=r?[proof(r).name,r.dateLabel,r.change,...r.tracks.map(k=>track(k).name)].join(' '):'';
     record('node/'+e.id,e.title,stamp(e)+' · '+topic(e.topic).title+(r?' · '+proof(r).name:'')+(r?.cve?' · '+r.cve:''),
       [e.id,e.date,e.terms.join(' '),e.question,e.story,e.example,e.limit,e.kind,extra].join(' '),e.kind);
   });
@@ -539,6 +563,7 @@
     const q=$('#query').value.trim();
     const hits=$('#matches'), info=$('#found');
     searchCursor=-1;
+    $('#selection-status').textContent='';
     if(!q) {
       info.textContent='常用检索';
       hits.innerHTML=`<div class="suggestions">${join(['开源软件投毒','大模型投毒','攻击事件','CVE','XZ','SBOM','MCP','DeepSeek','技能','#025'],v=>
@@ -547,7 +572,12 @@
       return;
     }
     const key=plain(q);
-    const rank=x=>x.name===key || x.url==='node/'+key ? -1 : x.name.includes(key) || (x.cat==='风险' && key.length>=3) ?0:plain(x.detail).includes(key)?1:x.cat==='资料'?3:2;
+    const rank=x=>{
+      if(x.name===key || (x.url.startsWith('node/') && plain(x.url.slice(5))===key))return -2;
+      if(x.name.includes(key))return x.cat==='风险' ? -1 : 0;
+      if(plain(x.detail).includes(key))return 1;
+      return x.cat==='资料' ? 3 : 2;
+    };
     const list=catalogue.filter(i=>match(i.text,q,i.categoryNo)).sort((x,y)=>rank(x)-rank(y));
     const limit=all?list.length:40;
     info.textContent=list.length?`找到 ${list.length} 项 · ↑ ↓ 选择，回车打开`:'没有匹配项，可试试较短的词或英文缩写。';
@@ -565,23 +595,29 @@
   }
   function searchKey(e) {
     if(!search.open || e.isComposing) return;
+    if(e.key==='Escape') {
+      e.preventDefault();
+      search.close();
+      return;
+    }
     const links=$$('#matches a');
     if (!links.length) return;
     if(e.key==='Enter' && e.target===$('#query')) {
       e.preventDefault();
       links[Math.max(0,searchCursor)].click();
     }
-    if(['ArrowUp','ArrowDown'].includes(e.key)) {
+    if(['ArrowUp','ArrowDown'].includes(e.key) && e.target===$('#query')) {
       e.preventDefault();
       if(links[searchCursor])links[searchCursor].removeAttribute('data-active');
       searchCursor = e.key==='ArrowUp'?(searchCursor<=0?links.length-1:searchCursor-1):(searchCursor+1)%links.length;
       const picked=links[searchCursor];
       picked.dataset.active='true';
+      $('#selection-status').textContent=`第 ${searchCursor+1} 项，${$('b',picked).textContent}，${$('small',picked).textContent}`;
       picked.scrollIntoView({block:'nearest'});
     }
   }
   function neighbours(e) {
-    const context=currentList.includes(e.id) && currentList.length>1 ? currentList : topic(e.topic).events.map(n=>n.id);
+    const context=currentList.includes(e.id) ? currentList : topic(e.topic).events.map(n=>n.id);
     const i=context.indexOf(e.id);
     return { i,prev:context[i-1],next:context[i+1],total:context.length };
   }
@@ -607,7 +643,7 @@
         ${turnButton(prev,'back','上一篇')}${turnButton(next,'','下一篇')}<span class="position">${i+1} / ${total}</span>
         ${copyButton()}<button class="square" data-action="close" aria-label="关闭篇目">${art('close')}</button></div>
       <article class="node-text">
-      <div class="node-meta"><a href="#time/${e.period}">${stamp(e)}</a><i></i><a href="#topic/${e.topic}">${topic(e.topic).title}</a><i></i>${e.kind}</div>
+      <div class="node-meta"><a href="#time/${e.period}"><time datetime="${e.date}">${stamp(e)}</time></a>${dateNote(e)}<i></i><a href="#topic/${e.topic}">${topic(e.topic).title}</a><i></i>${e.kind}</div>
       <h2 id="node-title" tabindex="-1">${e.title}</h2>
       ${risk?riskMeta(risk):''}<p class="node-question">${e.question}</p>
       <p>${e.story}</p><h3>举个例子</h3><p>${e.example}</p>
@@ -634,6 +670,31 @@
   }
 
   // Hash routes are stable, shareable and independent of the Pages subdirectory.
+  // An invalid filter must never silently widen the set of historical records.
+  function validSelection(type, args, query) {
+    const [id,second,third]=args;
+    const optional=(value,accept)=>value===undefined || value==='all' || !!accept(value);
+    if(args.some(v=>!v))return false;
+    if(type==='time')return args.length<=3 && optional(id,period) && optional(second,book) &&
+      optional(third,v=>kindIds.includes(v));
+    if(type==='risk')return args.length<=3 && optional(id?.toLowerCase(),v=>
+      track(v) || v==='cve' || cves.includes(v.toUpperCase())) &&
+      optional(second,v=>byId(evidence,v)) && optional(third,v=>byId(eras,v));
+    if(type==='parallel')return args.length<=2 && (!id || !!topic(id)) &&
+      (!second || (!!topic(second) && second!==id));
+    if(type==='case')return args.length<=2 && (!id || !!byId(cases,id)) &&
+      (!second || /^[0-2]{3}$/.test(second));
+    if(type==='sources'){
+      const area=new URLSearchParams(query).get('book');
+      return args.length<=1 && (!area || !!book(area)) && (!id || sourcesById.has(id) || sources.some(s=>s.no===id));
+    }
+    if(type==='topic' || type==='book')return args.length===1 && !!(type==='topic'?topic(id):book(id));
+    if(!args.length)return true;
+    if(args.length>1)return false;
+    if(type==='incidents')return groups.some((_,i)=>id===String(i+1));
+    if(type==='tour' || type==='compare')return !!byId(type==='tour'?tours:comparisons,id);
+    return false;
+  }
   function renderView(route) {
     const [path,query]=route.split('?');
     const [type,...args]=path.split('/');
@@ -641,18 +702,19 @@
     activePage=here;
     currentList=[];
     pageTitle='';
-    $('#hero').hidden=here!=='home';
     $$('#tabs a').forEach(a=>{
       if(a.getAttribute('href')==='#'+here)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
     const pages={home,topics:topicsView,time:timeView,parallel:parallelView,risk:riskView,signals:riskSignals,incidents:incidentView,case:caseView,
       tour:tourView,compare:compareView,sources:sourceView,about,companions:companionView,history:eraView,
-      book:()=>book(args[0])?bookView(book(args[0])):topicsView(),
-      topic:()=>topic(args[0])?topicView(topic(args[0])):topicsView()};
-    if(!Object.hasOwn(pages,type)) {
+      book:()=>bookView(book(args[0])), topic:()=>topicView(topic(args[0]))};
+    const valid=Object.hasOwn(pages,type) && validSelection(type,args,query);
+    $('#hero').hidden=here!=='home' || !valid;
+    if(!valid) {
       pageTitle='找不到此页';
-      view.innerHTML=`<div class="fallback"><h2>找不到这一页</h2><p>可以搜索篇名、年份或资料编号。</p>${link('home','回到全景')}</div>`;
+      const reset=Object.hasOwn(labels,here) && here!=='home' ? link(here,'打开'+labels[here]) : '';
+      view.innerHTML=`<div class="fallback"><h1>找不到这一页</h1><p>请检查链接中的编号或筛选条件，也可以搜索篇名、年份或资料编号。</p><div class="row-links">${reset}${link('home','回到全景')}</div></div>`;
     } else {
       view.innerHTML=pages[type](args);
     }
@@ -662,8 +724,9 @@
       const params=new URLSearchParams(query);
       $('#ref-search').value=params.get('q') || '';
       $('#ref-book').value=book(params.get('book'))?.id || '';
-      if(query)filterRefs(false);
+      if(query)filterRefs();
       $('#ref-search').addEventListener('input',filterRefs);
+      $('#ref-search').addEventListener('change',flushRefFilter);
       $('#ref-book').addEventListener('change',filterRefs);
     }
   }
@@ -672,11 +735,15 @@
     view.dataset.route=path;
   }
   function route() {
+    // A browser back/forward action supersedes an unfinished edit.
+    clearTimeout(refTimer);
+    pendingRef='';
+    lastRefInput=-Infinity;
     const current=location.hash.slice(1)||'home';
     const [type,id]=current.split('?')[0].split('/');
     closeOther();
     menu(false);
-    if(type==='node' && node(id)) {
+    if(type==='node' && node(id) && current.split('?')[0]==='node/'+id) {
       const parent=history.state?.parent || 'topic/'+node(id).topic;
       if(view.dataset.route!==parent) {
         renderView(parent);
@@ -692,17 +759,21 @@
     }
     if(view.dataset.route===current && wasOpen) {
       document.title=pageTitle?pageTitle+' · '+baseTitle:baseTitle;
-      if(originFocus?.isConnected)originFocus.focus({preventScroll:true});
-      else view.focus({preventScroll:true});
+      // Going back via a source page may have rebuilt the entire underlying list.
+      const href=originFocus?.getAttribute('href');
+      const target=originFocus?.isConnected ? originFocus :
+        href && $$('a[href]',view).find(a=>a.getAttribute('href')===href);
+      (target||view).focus({preventScroll:true});
       return;
     }
     renderView(current);
     window.scrollTo(0,Number(history.state?.scroll)||0);
     if(location.hash) view.focus({preventScroll:true});
   }
-  function go(path,replace=false) {
+  function go(path,replace=false,trigger=document.activeElement) {
+    flushRefFilter();
     const isNode=path.startsWith('node/');
-    if(!reader.open && isNode) originFocus=search.open?searchOrigin:document.activeElement;
+    if(!reader.open && isNode) originFocus=search.open?searchOrigin:trigger;
     // WebKit limits history writes in a short interval. Save only changed positions.
     if(!reader.open && !replace && location.hash!=='#'+path && scrollY!==(history.state?.scroll||0))
       history.replaceState({scroll:scrollY},'');
@@ -719,7 +790,11 @@
     $('#tabs').classList.toggle('open',on);
     $('.mobile-menu').setAttribute('aria-expanded',String(on));
     $('.mobile-menu use').setAttribute('href',on?'#close':'#menu');
+    if(on)$('#tabs a').focus({preventScroll:true});
   }
+  document.addEventListener('focusin',e=>{
+    if($('#tabs').classList.contains('open') && !e.target.closest('#tabs,.mobile-menu'))menu(false);
+  });
   function toast(text) {
     const target=$('#toast');
     const parent=$('dialog[open]')||document.body;
@@ -729,6 +804,7 @@
     toastTimer=setTimeout(()=>{target.textContent='';},2200);
   }
   async function copyLink() {
+    flushRefFilter();
     const url=db.url+(location.hash||'#home');
     try {
       await navigator.clipboard.writeText(url);
@@ -753,7 +829,7 @@
       if(path==='#view') {
         view.focus();
         view.scrollIntoView();
-      } else go(path.slice(1));
+      } else go(path.slice(1),false,a);
       return;
     }
     const btn=e.target.closest('button');
@@ -790,18 +866,26 @@
   document.addEventListener('change',e=>{
     const el=e.target;
     if(el.id==='kind')go(el.value.slice(1));
-    if(el.id==='risk-track'||el.id==='risk-era') {
+    else if(el.id==='risk-track'||el.id==='risk-era') {
       const kind=view.dataset.route.split('/')[2];
       const path=riskPath($('#risk-track').value,byId(evidence,kind)?.id,$('#risk-era').value);
       go(path);
-      $('#'+el.id).focus({preventScroll:true});
+    } else if(el.id==='line-0'||el.id==='line-1') {
+      go('parallel/'+$('#line-0').value+'/'+$('#line-1').value);
+    } else {
+      if(el.closest('.experiment')&&el.matches('input'))reviseCase();
+      return;
     }
-    if(el.id==='line-0'||el.id==='line-1')go('parallel/'+$('#line-0').value+'/'+$('#line-1').value);
-    if(el.closest('.experiment')&&el.matches('input'))reviseCase();
+    // Re-rendering replaces the select. Keep keyboard users on the same control.
+    $('#'+el.id).focus();
   });
   document.addEventListener('keydown',e=>{
     if(e.isComposing)return;
-    if(e.key==='Escape')menu(false);
+    if(e.key==='Escape' && $('#tabs').classList.contains('open')) {
+      menu(false);
+      $('.mobile-menu').focus();
+      return;
+    }
     if(search.open) { searchKey(e); return; }
     if(downloads.open)return;
     if((e.key==='/' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.matches('input,textarea,select')) ||
