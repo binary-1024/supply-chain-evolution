@@ -10,7 +10,7 @@ from coverage_report import report
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/binary-1024/supply-chain-evolution'
 SITE = 'https://binary-1024.github.io/supply-chain-evolution/'
-LIBRARY = 'https://binary-1024.github.io/'
+LIBRARY = 'https://binary-1024.github.io/library/'
 DATE = '2026-12-29'
 CHECK = '--check' in sys.argv
 DOWNLOADS = [
@@ -39,8 +39,9 @@ def get_data():
     return db
 
 def render(template,**kw):
-    kw['home'] = ('<a class="library-home" href="'+LIBRARY+'" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页">'
-                  '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/></svg>返回首页</a>')
+    kw['library'] = LIBRARY
+    kw['home'] = ('<a class="library-home" href="'+LIBRARY+'" aria-label="返回书房，人工智能书房" title="返回人工智能书房">'
+                  '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/></svg>返回书房</a>')
     return re.sub(r'@@([a-z]+)@@',lambda m:str(kw[m[1]]),template)
 
 def write(path,data):

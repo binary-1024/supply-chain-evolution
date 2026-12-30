@@ -20,7 +20,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as DrawFont
 from reportlab.pdfgen.canvas import Canvas
 
-from build import get_data, ROOT, write
+from build import get_data, ROOT, write, LIBRARY
 from editions import Atlas, SCOPE, TITLE, PDF, span, date
 
 WORK = ROOT/'.cache/print'
@@ -267,7 +267,7 @@ class Book(Atlas):
         self.text(L,H-28,'回目录',9,BOLD,color,link='contents')
         self.text(L+55,H-28,'年表',9,BOLD,color,link='timeline')
         self.text(L+94,H-28,'资料索引',9,BOLD,color,link='sources')
-        self.text(W/2,H-28,'人工智能书房　 /　 第四册',8.5,BODY,MUTED,'center',link='https://binary-1024.github.io/')
+        self.text(W/2,H-28,'人工智能书房　 /　 第四册',8.5,BODY,MUTED,'center',link=LIBRARY)
         self.text(R,H-28,f'{self.n:03}   /   {len(self.sheets)}',10,HEAD,color,'right')
 
     def render(self):

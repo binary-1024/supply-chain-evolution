@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import fitz
 from book import Book, PDF, ROOT, get_data, date
+from build import LIBRARY
 
 
 def flatten(text):
@@ -59,6 +60,7 @@ def main():
                 targets[n].append(page)
                 destinations[n].add((page,round(offset,1)))
         if n>1:
+            assert LIBRARY in targets[n],(n,'missing library link')
             assert b.pages['contents'] in targets[n]
             assert b.pages['timeline'] in targets[n]
         row_bounds=[]

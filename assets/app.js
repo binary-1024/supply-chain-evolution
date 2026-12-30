@@ -525,7 +525,7 @@
       <h2>资料与判断</h2><p>每篇分列历史记录、教学举例和证据边界。资料包括原始论文、项目文档、规范、官方通报与当事者回忆。平台自述的范围按原文归属，不把“尚未发现”改写成对全部资产的担保。政策节点用于理解历史，实际适用性请依现行文本与具体角色判断。</p>
       <p>所有交互案例都是编写的例题。三项条件由本题给定，结果只对这些条件负责。网页在本地计算，未向第三方发送查询或执行操作。外部资料、其他书册和勘误页面需要联网。</p>
       <h2>查找与引用</h2><p>按 / 或 Ctrl / ⌘ + K 搜索关键词、缩写、年份或 # 编号。篇目窗口可用左右键翻页，按 Esc 返回。复制链接会保留当前筛选或案例条件。资料页的篇名可反查对应节点。</p>
-      <div class="row-links">${link('sources','资料索引')}${outside('https://github.com/binary-1024/supply-chain-evolution/issues/new','提交勘误')}${outside('https://binary-1024.github.io/','回到书房')}</div></article>`;
+      <div class="row-links">${link('sources','资料索引')}${outside('https://github.com/binary-1024/supply-chain-evolution/issues/new','提交勘误')}${outside($('.tools .library-home').href,'回到书房')}</div></article>`;
   }
 
   function plain(text) {

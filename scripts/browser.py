@@ -66,8 +66,8 @@ def exercise(browser,home,deep=False):
           const header=document.querySelector('#reader[open] .dialog-top') || document.querySelector('.mast');
           const home=header.querySelector('a.library-home');
           const box=home?.getBoundingClientRect();
-          if(!home || home.getAttribute('href')!=='https://binary-1024.github.io/' ||
-             home.innerText.trim()!=='返回首页' || home.target || box.width<60 ||
+          if(!home || home.getAttribute('href')!=='https://binary-1024.github.io/library/' ||
+             home.innerText.trim()!=='返回书房' || home.target || box.width<60 ||
              box.height<32 || box.left<0 || box.right>innerWidth+1 || box.top<0 || box.bottom>innerHeight)
             errors.push("library home");
           const panel=document.querySelector('dialog[open]') || document;

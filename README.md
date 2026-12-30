@@ -2,7 +2,7 @@
 
 # 软件供应链安全演进史
 
-[**在线图谱**](https://binary-1024.github.io/supply-chain-evolution/)　·　[**风险演进**](https://binary-1024.github.io/supply-chain-evolution/#risk)　·　[年代导读](https://binary-1024.github.io/supply-chain-evolution/#history)　·　[研读手册](https://binary-1024.github.io/supply-chain-evolution/read/)　·　[PDF](https://binary-1024.github.io/supply-chain-evolution/output/pdf/supply-chain-atlas.pdf)　·　[离线资料包](https://binary-1024.github.io/supply-chain-evolution/downloads/supply-chain-atlas.zip)　·　[人工智能书房](https://binary-1024.github.io/)
+[**在线图谱**](https://binary-1024.github.io/supply-chain-evolution/)　·　[**风险演进**](https://binary-1024.github.io/supply-chain-evolution/#risk)　·　[年代导读](https://binary-1024.github.io/supply-chain-evolution/#history)　·　[研读手册](https://binary-1024.github.io/supply-chain-evolution/read/)　·　[PDF](https://binary-1024.github.io/supply-chain-evolution/output/pdf/supply-chain-atlas.pdf)　·　[离线资料包](https://binary-1024.github.io/supply-chain-evolution/downloads/supply-chain-atlas.zip)　·　[人工智能书房](https://binary-1024.github.io/library/)
 
 一位财务同事请助手查本月差旅总额。工具目录写着“只读统计”，它就能直接查吗？
 
