@@ -63,6 +63,13 @@ def exercise(browser,home,deep=False):
         trouble=page.evaluate('''() => {
           const errors=[];
           if(document.documentElement.scrollWidth>innerWidth+1)errors.push("page width");
+          const header=document.querySelector('#reader[open] .dialog-top') || document.querySelector('.mast');
+          const home=header.querySelector('a.library-home');
+          const box=home?.getBoundingClientRect();
+          if(!home || home.getAttribute('href')!=='https://binary-1024.github.io/' ||
+             home.innerText.trim()!=='返回首页' || home.target || box.width<60 ||
+             box.height<32 || box.left<0 || box.right>innerWidth+1 || box.top<0 || box.bottom>innerHeight)
+            errors.push("library home");
           const panel=document.querySelector('dialog[open]') || document;
           for(const el of panel.querySelectorAll("h1,h2,h3,.tabs a,.entry time,.matrix-date time,.stats,.side-body a,.topic-link,.verdict,.dialog-top,#paper,.note-box,.passage-refs li,.download-list,.source,.parallel-row,.collection>a,.node-links a,.checklist legend,.contrast td,.risk-cell,.risk-axis,.risk-types a,.risk-doors a,.risk-meta,.risk-item,.risk-period,.signals article,.risk-index li")) {
             if(!el.classList.contains("sr-only") && el.clientWidth && el.scrollWidth>el.clientWidth+2)
@@ -325,6 +332,7 @@ def exercise(browser,home,deep=False):
     page.goto('about:blank')
     page.goto(home+'#node/deepseek-r1',timeout=60000)
     expect(q('#node-title')).to_contain_text('DeepSeek')
+    check_layout()
     page.keyboard.press('Escape')
     expect(q('#reader')).to_be_hidden()
     assert page.url.endswith('#topic/weights')
@@ -348,7 +356,8 @@ def exercise(browser,home,deep=False):
     if not single:
         fallback=browser.new_page(java_script_enabled=False,viewport={'width':320,'height':700})
         fallback.goto(home+'#risk',timeout=60000)
-        expect(fallback.locator('.mast,.hero-links,.stats,.hero figure,.footer button').filter(visible=True)).to_have_count(0)
+        expect(fallback.locator('.mast .library-home')).to_be_visible()
+        expect(fallback.locator('.mast .tabs,.mast button,.hero-links,.stats,.hero figure,.footer button').filter(visible=True)).to_have_count(0)
         expect(fallback.locator('.fallback a')).to_have_count(3)
         static_risk=fallback.locator('.fallback a[href$="read/risks.html"]')
         expect(static_risk).to_be_in_viewport()

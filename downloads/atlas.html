@@ -75,6 +75,8 @@ svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;s
 .tabs a{position:relative;display:flex;align-items:center;height:100%;white-space:nowrap}
 .tabs a[aria-current]{font-weight:650;color:var(--teal)}
 .tabs a[aria-current]:after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:currentColor}
+.library-home{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:5px;min-height:37px;padding:0 9px;border-radius:6px;background:var(--wash);color:var(--green);font-size:13px;font-weight:500;line-height:1.4;white-space:nowrap}
+.library-home:hover{background:var(--green);color:white;text-decoration:none}
 .tools{gap:12px}
 .tools button{height:37px;border-radius:5px;justify-content:center;gap:7px;padding:0 11px;font-size:14px;white-space:nowrap}
 .tools .search-btn{border:1px solid var(--line);color:var(--muted)}
@@ -351,6 +353,8 @@ dialog{border:1px solid var(--rule);margin:auto;background:var(--paper);color:va
 dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
 .dialog-top{position:sticky;z-index:3;top:0;background:var(--paper);gap:9px;padding:14px 26px;border-bottom:1px solid var(--line)}
 .dialog-top .position{font:13px/1.35 var(--mono);color:var(--quiet);margin-left:7px;white-space:nowrap}
+.dialog-top .library-home{margin-left:auto}
+.dialog-top .copy-btn{margin-left:0}
 .dialog-top [data-action=close]{border-color:transparent}
 .dialog-top [data-action=close] svg{width:22px;height:22px}
 #reader{width:778px}
@@ -640,9 +644,11 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .brand span{font-size:24px}
   .brand img{width:29px;height:29px}
   .bar{gap:5px}
-  .tools{gap:4px;margin-right:-7px}
+  .tools{gap:4px}
+  .library-home{padding-inline:7px}
+  .dialog-top .copy-btn span{display:none}
   .tools .download-btn{gap:5px;font-size:13px;height:33px}
-  .tools .mobile-menu{margin-left:2px}
+  .tools .mobile-menu{padding-inline:5px}
   .tools .download-btn .icon{width:16px;height:16px}
   .overline{gap:9px;font-size:11px}
   .overline i{width:44px}
@@ -708,8 +714,20 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .download-list a{padding:13px 0}
   .download-list b{font-size:13px;width:38px}
 }
+@media(max-width:440px){
+  .tools .download-btn span{display:none}
+  .brand span{font-size:21px}
+  .tools{gap:1px}
+}
 @media(max-width:374px){
-  .tools .download-btn span,.dialog-top .copy-btn span{display:none}
+  .library-home{font-size:12px;padding-inline:5px;gap:4px}
+  .dialog-top{gap:2px;padding-inline:5px}
+  .dialog-top .square{width:32px}
+  .dialog-top .position{font-size:11px}
+  .bar .brand{gap:4px}
+  .bar .brand img{width:24px;height:24px}
+  .bar .brand span{font-size:19px}
+  .tools .mobile-menu{padding-inline:4px}
   .tools .search-btn,.tools .download-btn{padding:0 8px}
   .tabs a{font-size:14px;padding-inline:4px}
   .stats a{font-size:11px;gap:2px}
@@ -813,13 +831,19 @@ dialog::backdrop{background:#10282778;backdrop-filter:blur(2px)}
   .manual .bar nav{font-size:14px;gap:16px}
 }
 @media(max-width:520px){
-  .manual .bar nav{font-size:13px;gap:12px}
-  .manual .bar .brand span{font-size:21px}
-  .manual .bar nav a:nth-child(2){display:none}
+  .manual .bar nav{font-size:13px;gap:10px;white-space:nowrap}
+  .manual .bar .brand span{font-size:20px}
+  .manual .bar nav .atlas-link{display:none}
   .shelf a{gap:9px}
   .shelf a span{font-size:12px}
   .shelf h3{font-size:18px}
   .passage-refs li{font-size:14px}
+}
+@media(max-width:350px){
+  .bar .brand img{display:none}
+  .bar .brand span{font-size:18px}
+  .tools .search-btn,.tools .download-btn{padding-inline:6px}
+  .manual .bar nav{gap:7px;font-size:12px}
 }
 @media print{
   .manual .bar,.reading aside,.in-page,.passage-top a,.passage .row-links,.reading-title .begin{display:none}
@@ -947,9 +971,12 @@ time .date-note{margin-top:4px}
 .signals h2 a.arrow-link{margin:0 0 7px}
 .signals p+p{margin-top:8px}
 .signals p b{color:var(--tone)}
-@media(min-width:961px) and (max-width:1150px){
-  .tabs{gap:1.25vw}
+@media(min-width:961px) and (max-width:1300px){
   .tools .search-btn kbd{display:none}
+}
+@media(min-width:961px) and (max-width:1150px){
+  .tabs{gap:1.1vw;font-size:14px}
+  .tools .search-btn span{display:none}
 }
 @media(max-width:1090px){
   .risk-types a{font-size:14px;padding:5px 9px}
@@ -1077,7 +1104,7 @@ time .date-note{margin-top:4px}
 </style>
   <noscript>
     <style>
-      .mast,.hero-links,.hero figure,.stats,.footer a[href^="#"],.footer button{display:none}
+      .mast .tabs,.mast .tools button,.hero-links,.hero figure,.stats,.footer a[href^="#"],.footer button{display:none}
       .hero{display:block;padding-bottom:0}
     </style>
   </noscript>
@@ -1114,6 +1141,7 @@ time .date-note{margin-top:4px}
         <a href="https://binary-1024.github.io/supply-chain-evolution/read/index.html">研读手册</a>
       </nav>
       <div class="tools">
+        <a class="library-home" href="https://binary-1024.github.io/" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/></svg>返回首页</a>
         <button type="button" class="search-btn" data-action="search" aria-label="搜索图谱" aria-keyshortcuts="Meta+K Control+K /"><svg class="icon" aria-hidden="true"><use href="#glass"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
         <button type="button" class="download-btn" data-action="downloads" aria-label="下载图谱"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>下载</span></button>
         <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="tabs" data-action="menu" aria-label="图谱导航"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
@@ -2011,7 +2039,7 @@ time .date-note{margin-top:4px}
     panel.dataset.book=e.book;
     panel.innerHTML=`<div class="dialog-top">
         ${turnButton(prev,'back','上一篇')}${turnButton(next,'','下一篇')}<span class="position">${i+1} / ${total}</span>
-        ${copyButton()}<button class="square" data-action="close" aria-label="关闭篇目">${art('close')}</button></div>
+        ${$('.tools .library-home').outerHTML}${copyButton()}<button class="square" data-action="close" aria-label="关闭篇目">${art('close')}</button></div>
       <article class="node-text">
       <div class="node-meta"><a href="#time/${e.period}"><time datetime="${e.date}">${stamp(e)}</time></a>${dateNote(e)}<i></i><a href="#topic/${e.topic}">${topic(e.topic).title}</a><i></i>${e.kind}</div>
       <h2 id="node-title" tabindex="-1">${e.title}</h2>

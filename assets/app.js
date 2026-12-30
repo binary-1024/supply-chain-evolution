@@ -641,7 +641,7 @@
     panel.dataset.book=e.book;
     panel.innerHTML=`<div class="dialog-top">
         ${turnButton(prev,'back','上一篇')}${turnButton(next,'','下一篇')}<span class="position">${i+1} / ${total}</span>
-        ${copyButton()}<button class="square" data-action="close" aria-label="关闭篇目">${art('close')}</button></div>
+        ${$('.tools .library-home').outerHTML}${copyButton()}<button class="square" data-action="close" aria-label="关闭篇目">${art('close')}</button></div>
       <article class="node-text">
       <div class="node-meta"><a href="#time/${e.period}"><time datetime="${e.date}">${stamp(e)}</time></a>${dateNote(e)}<i></i><a href="#topic/${e.topic}">${topic(e.topic).title}</a><i></i>${e.kind}</div>
       <h2 id="node-title" tabindex="-1">${e.title}</h2>

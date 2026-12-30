@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="从开源软件到 Agent，传送带上的源代码、发布包、模型与机械臂">
   <meta property="og:description" content="@@description@@">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="@@mark@@" type="image/svg+xml">
+  <link rel="icon" href="@@favicon@@" type="image/svg+xml">
   @@style@@
   <noscript>
     <style>
-      .mast,.hero-links,.hero figure,.stats,.footer a[href^="#"],.footer button{display:none}
+      .mast .tabs,.mast .tools button,.hero-links,.hero figure,.stats,.footer a[href^="#"],.footer button{display:none}
       .hero{display:block;padding-bottom:0}
     </style>
   </noscript>
@@ -59,6 +59,7 @@
         <a href="@@root@@read/index.html">研读手册</a>
       </nav>
       <div class="tools">
+        @@home@@
         <button type="button" class="search-btn" data-action="search" aria-label="搜索图谱" aria-keyshortcuts="Meta+K Control+K /"><svg class="icon" aria-hidden="true"><use href="#glass"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
         <button type="button" class="download-btn" data-action="downloads" aria-label="下载图谱"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>下载</span></button>
         <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="tabs" data-action="menu" aria-label="图谱导航"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>

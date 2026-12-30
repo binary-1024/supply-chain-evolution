@@ -38,6 +38,8 @@ def get_data():
     return db
 
 def render(template,**kw):
+    kw['home'] = ('<a class="library-home" href="'+LIBRARY+'" aria-label="返回首页，人工智能书房" title="返回人工智能书房首页">'
+                  '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/></svg>返回首页</a>')
     return re.sub(r'@@([a-z]+)@@',lambda m:str(kw[m[1]]),template)
 
 def write(path,data):
@@ -63,11 +65,13 @@ def page(db,offline=False):
     packed=json.dumps(db,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     root=SITE if offline else ''
     mark='assets/mark.svg'
+    # Keep fragment navigation from re-requesting the tab icon on every route.
+    favicon=data_uri(mark,'image/svg+xml')
     css=read('assets/site.css')
     js=read('assets/app.js')
     rev=sha256((css+js).encode()).hexdigest()[:10]
     if offline:
-        mark=data_uri(mark,'image/svg+xml')
+        mark=favicon
         style='<style>'+embed_fonts(css)+'</style>'
         script='<script>'+js+'</script>'
     else:
@@ -81,7 +85,7 @@ def page(db,offline=False):
     description=f'从 1955 年的用户协作到 2026 年的智能体委托。沿 {len(events)} 个节点，追溯开源软件、构建交付、开放模型与 Agent 供应链的历史。对读组件漏洞、真实攻击、开源包与大模型投毒研究，附 {len(db["sources"])} 份资料。'
     return render(read('scripts/templates/index.html'),plate=read('assets/plate.svg'),data=packed,
                   periods=len(db['periods']),topics=len(topics),events=len(events),sources=len(db['sources']),
-                  description=description,repo=REPO,site=SITE,date=DATE.replace('-','.'),mark=mark,
+                  description=description,repo=REPO,site=SITE,date=DATE.replace('-','.'),mark=mark,favicon=favicon,
                   downloads=downloads,style=style,script=script,root=root)
 
 def main():
