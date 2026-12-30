@@ -388,7 +388,7 @@ class Book(Atlas):
                 self.text(x,y+3.6,len(events),10,HEAD,'#ffffff' if len(events)>=10 else tone,'center')
                 self.link(x-15,y-15,30,30,'node-'+events[0]['id'])
         self.rule(672,color=GREEN)
-        self.para(L,703,'数字是本册收录的节点数，实心圆表示达到十篇，空白表示未选入。各栏都包含相关前史。例如，1975 年的最小权限原则今天仍可用于审视 Agent 权限。',size=10.8,lead=18,color=MUTED)
+        self.para(L,703,'数字为本册收录篇数，实心圆表示至少十篇。各栏都包含技术前史。例如，2018–2019 年的语音技能研究讨论第三方服务的身份，当时的架构与后来大模型助手使用的技能包有别。',size=10.8,lead=18,color=MUTED)
         self.text(L,764,'在交互年表中按时期、领域和类型筛选　→',11,BOLD,ORANGE,link=self.site+'#time')
 
     def draw_periods(self,items):

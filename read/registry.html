@@ -30,37 +30,53 @@
 <h2>03　软件包与仓库</h2><ol>
 <li><a href="#node-cpan"><time>1995</time>CPAN 上线</a></li>
 <li><a href="#node-pypi"><time>2002</time>Python 包索引提案</a></li>
+<li><a href="#node-wheel"><time>2012</time>Wheel 把构建结果交给安装端</a></li>
 <li><a href="#node-rubygems-audit"><time>2013</time>RubyGems 复核仓库里的包</a></li>
 <li><a href="#node-pep438"><time>2013</time>从站外链接到集中托管</a></li>
 <li><a href="#node-simple"><time>2015</time>Python 简单仓库接口</a></li>
 <li><a href="#node-left-pad"><time>2016</time>left-pad 撤包</a></li>
+<li><a href="#node-crossenv"><time>2017</time>npm 披露 crossenv 近名恶意包</a></li>
+<li><a href="#node-warehouse"><time>2018</time>PyPI 切换到 Warehouse</a></li>
+<li><a href="#node-yank"><time>2019</time>PEP 592 为发行文件加上撤回标记</a></li>
 <li><a href="#node-gh-package"><time>2019</time>GitHub Package Registry 测试版</a></li>
 <li><a href="#node-ua-parser"><time>2021</time>ua-parser-js 的三个恶意版本</a></li>
+<li><a href="#node-npm-signatures"><time>2022</time>npm 提供仓库签名核验</a></li>
 <li><a href="#node-torchtriton"><time>2022</time>PyTorch 夜间版依赖事件</a></li>
 <li><a href="#node-pypi-batch"><time>2023</time>PyPI 上批量出现恶意包</a></li>
+<li><a href="#node-pypi-2fa"><time>2024</time>PyPI 扩大双因素认证要求</a></li>
+<li><a href="#node-pypi-quarantine"><time>2024</time>PyPI 说明项目隔离机制</a></li>
 <li><a href="#node-num2words"><time>2025</time>PyPI 复盘 num2words 的两次异常发布</a></li>
 <li><a href="#node-npm-token"><time>2025</time>npm 停用经典令牌</a></li>
 <li><a href="#node-litellm"><time>2026</time>LiteLLM 的 PyPI 发布与上游扫描器</a></li>
+<li><a href="#node-pypi-files"><time>2026</time>PyPI 复盘文件下载间歇性中断</a></li>
 <li><a href="#node-pypi-ui"><time>2026</time>PyPI 把来源提示放上项目页</a></li>
 <li><a href="#node-pypi-archives"><time>2026</time>PyPI 收紧归档格式检查</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 03 章</div>
 <h1>软件包与仓库</h1><p>同名的包，来自同一个地方吗？</p></header>
 <p>仓库先帮人找到软件，再替机器回答哪些文件可以下载。索引、文件托管与发布者身份是三层信息。包名可以相同，登记它的服务、实际返回的文件和维护它的人都可能不同。</p>
-<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 23 篇</summary><ol>
 <li><a href="#node-cpan"><time>1995.10</time>CPAN 上线</a></li>
 <li><a href="#node-pypi"><time>2002.10.24</time>Python 包索引提案</a></li>
+<li><a href="#node-wheel"><time>2012.09.20</time>Wheel 把构建结果交给安装端</a></li>
 <li><a href="#node-rubygems-audit"><time>2013.01.31</time>RubyGems 复核仓库里的包</a></li>
 <li><a href="#node-pep438"><time>2013.03.15</time>从站外链接到集中托管</a></li>
 <li><a href="#node-simple"><time>2015.09.04</time>Python 简单仓库接口</a></li>
 <li><a href="#node-left-pad"><time>2016.03.22</time>left-pad 撤包</a></li>
+<li><a href="#node-crossenv"><time>2017.08.02</time>npm 披露 crossenv 近名恶意包</a></li>
+<li><a href="#node-warehouse"><time>2018.04.16</time>PyPI 切换到 Warehouse</a></li>
+<li><a href="#node-yank"><time>2019.05.07</time>PEP 592 为发行文件加上撤回标记</a></li>
 <li><a href="#node-gh-package"><time>2019.05.10</time>GitHub Package Registry 测试版</a></li>
 <li><a href="#node-ua-parser"><time>2021.10.22</time>ua-parser-js 的三个恶意版本</a></li>
+<li><a href="#node-npm-signatures"><time>2022.07.26</time>npm 提供仓库签名核验</a></li>
 <li><a href="#node-torchtriton"><time>2022.12.31</time>PyTorch 夜间版依赖事件</a></li>
 <li><a href="#node-pypi-batch"><time>2023.02.27</time>PyPI 上批量出现恶意包</a></li>
+<li><a href="#node-pypi-2fa"><time>2024.01.01</time>PyPI 扩大双因素认证要求</a></li>
+<li><a href="#node-pypi-quarantine"><time>2024.12.30</time>PyPI 说明项目隔离机制</a></li>
 <li><a href="#node-num2words"><time>2025.07.31</time>PyPI 复盘 num2words 的两次异常发布</a></li>
 <li><a href="#node-npm-token"><time>2025.12.09</time>npm 停用经典令牌</a></li>
 <li><a href="#node-litellm"><time>2026.03.24</time>LiteLLM 的 PyPI 发布与上游扫描器</a></li>
+<li><a href="#node-pypi-files"><time>2026.09.08</time>PyPI 复盘文件下载间歇性中断</a></li>
 <li><a href="#node-pypi-ui"><time>2026.11.06</time>PyPI 把来源提示放上项目页</a></li>
 <li><a href="#node-pypi-archives"><time>2026.11.18</time>PyPI 收紧归档格式检查</a></li>
 </ol></details>
@@ -89,6 +105,18 @@
 </ol><div class="row-links">
 <a href="../index.html#node/pypi">在图谱中打开 ↗</a>
 <a href="../index.html#tour/install">路线 · 安装来源 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-wheel" tabindex="-1">
+<div class="passage-top"><time datetime="2012-09-20">2012.09.20</time>规范<a href="#node-wheel" aria-label="定位到Wheel 把构建结果交给安装端">本节链接</a></div>
+<h2>Wheel 把构建结果交给安装端</h2>
+<p class="asking">用户装的是源码，还是另一台机器预先构建的文件？</p><p>PEP 427 提出 wheel 格式，让 Python 项目把适合安装的文件连同元数据一起分发。构建与安装可以分别完成，接收方除了核对项目源码，还要核对实际下载的 wheel 及适用平台。</p>
+<h3>举个例子</h3><p>同一个发行版为两种系统提供不同的 wheel。只留项目版本，无法还原哪一份平台文件进入了生产环境。</p>
+<div class="note-box"><b>证据边界</b><p>日期取提案创建日。文件名中的兼容性标签描述可用范围，无法指出构建者、构建环境或审查结论。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[401]</span><a href="https://peps.python.org/pep-0427/" target="_blank" rel="noopener noreferrer">Python · PEP 427 · The Wheel Binary Package Format 1.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/wheel">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-rubygems-audit" tabindex="-1">
@@ -150,6 +178,46 @@
 <a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-crossenv" tabindex="-1">
+<div class="passage-top"><time datetime="2017-08-02">2017.08.02</time><small class="date-note">事件披露</small>事件<a href="#node-crossenv" aria-label="定位到npm 披露 crossenv 近名恶意包">本节链接</a></div>
+<h2>npm 披露 crossenv 近名恶意包</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">用户输入的名字，是否真是原项目发布的包？</p><p>npm 在通报中说明，crossenv 等包刻意使用近似名称，引导安装者取得恶意软件。平台移除了相关发布者的包。这里的问题发生在选择包名的环节，用户原本要找的项目并不需要发生改动。</p>
+<h3>举个例子</h3><p>项目的安装说明和清单写法只差一个连字符。审核时可以同时核对官方文档、完整包名、仓库和维护者。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 npm 的通报日。近似命名本身不能证明恶意。安装次数也无法直接换算成受影响的独立用户数。</p></div>
+<div class="paired"><b>事件对读</b><p>近名包把请求引到另一个项目。event-stream 则在原有包名下改变了依赖。</p><a class="arrow-link" href="maintain.html#node-event-stream">event-stream 的维护权交接　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[402]</span><a href="https://blog.npmjs.org/post/163723642530/crossenv-malware-on-the-npm-registry.html" target="_blank" rel="noopener noreferrer">npm · crossenv malware on the npm registry ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/crossenv">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-warehouse" tabindex="-1">
+<div class="passage-top"><time datetime="2018-04-16">2018.04.16</time>发布<a href="#node-warehouse" aria-label="定位到PyPI 切换到 Warehouse">本节链接</a></div>
+<h2>PyPI 切换到 Warehouse</h2>
+<p class="asking">安装命令一直没变，它访问的服务也没变吗？</p><p>Python 官方公告将使用 Warehouse 的 pypi.org 列为正式软件包索引。迁移期间，旧站点的浏览器访问与接口请求会被重定向。下游看到的项目名依旧熟悉，实际提供索引与文件的基础设施却在变。</p>
+<h3>举个例子</h3><p>旧构建环境仍保存原来的索引地址。复核一次安装时，除了配置值，还要看实际访问的站点和返回文件的记录。</p>
+<div class="note-box"><b>证据边界</b><p>日期取新站正式启用日。旧站点退出、请求改道和下游镜像同步各有自己的时间表。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[416]</span><a href="https://blog.python.org/2018/04/new-pypi-launched-legacy-pypi-shutting/" target="_blank" rel="noopener noreferrer">Python Insider · New PyPI launched, legacy PyPI shutting down April 30 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/warehouse">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-yank" tabindex="-1">
+<div class="passage-top"><time datetime="2019-05-07">2019.05.07</time>规范<a href="#node-yank" aria-label="定位到PEP 592 为发行文件加上撤回标记">本节链接</a></div>
+<h2>PEP 592 为发行文件加上撤回标记</h2>
+<p class="asking">仓库已不推荐某个文件，旧环境还可能取得它吗？</p><p>PEP 592 提出在索引中标明某个发行文件已被撤回。安装器可以在一般解析时避开它，同时为精确指定版本等情形保留处理空间。撤回标记与删除文件会给下游带来不同结果。</p>
+<h3>举个例子</h3><p>旧清单精确指定了一个版本，新项目只提供版本范围。仓库给文件加上撤回标记后，两次安装可能做出不同选择。</p>
+<div class="note-box"><b>证据边界</b><p>日期取提案创建日。安装器可以采取更严格的策略。撤回原因也可能是兼容性问题，不能直接视为恶意发布。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[403]</span><a href="https://peps.python.org/pep-0592/" target="_blank" rel="noopener noreferrer">Python · PEP 592 · Adding “Yank” Support to the Simple API ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/yank">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-gh-package" tabindex="-1">
 <div class="passage-top"><time datetime="2019-05-10">2019.05.10</time>发布<a href="#node-gh-package" aria-label="定位到GitHub Package Registry 测试版">本节链接</a></div>
 <h2>GitHub Package Registry 测试版</h2>
@@ -179,6 +247,18 @@
 <a href="../index.html#node/ua-parser">在图谱中打开 ↗</a>
 <a href="../index.html#tour/breach">路线 · 漏洞与攻击 ↗</a>
 <a href="../index.html#compare/exposure">对照 · 漏洞与攻击 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-npm-signatures" tabindex="-1">
+<div class="passage-top"><time datetime="2022-07-26">2022.07.26</time>发布<a href="#node-npm-signatures" aria-label="定位到npm 提供仓库签名核验">本节链接</a></div>
+<h2>npm 提供仓库签名核验</h2>
+<p class="asking">仓库认可这份文件，能推出维护者怎样构建了它吗？</p><p>GitHub 公布 npm 安全更新，说明平台已经为包重新签名，并提供客户端命令核验仓库签名。仓库可以对其分发的包作出可验证的声明。下一步还要把获得的文件与构建过程联系起来。</p>
+<h3>举个例子</h3><p>仓库签名核验通过，项目审查员仍想知道这份文件是否由预期的源码版本生成。可以继续索取对应构建的来源证明。</p>
+<div class="note-box"><b>证据边界</b><p>日期取最初的公告日。仓库签名和后来提供的构建来源证明覆盖不同环节，均需结合具体制品核对。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[407]</span><a href="https://github.blog/news-insights/product-news/introducing-even-more-security-enhancements-to-npm/" target="_blank" rel="noopener noreferrer">GitHub · Introducing even more security enhancements to npm ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/npm-signatures">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-torchtriton" tabindex="-1">
@@ -213,6 +293,31 @@
 <li><span>[334]</span><a href="https://www.sonatype.com/blog/attacker-floods-pypi-with-450-malicious-packages-that-drop-windows-trojan-via-dropbox" target="_blank" rel="noopener noreferrer">Sonatype · Attacker Floods PyPI With 1000s of Malicious Packages That Drop Windows Trojan Via Dropbox ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/pypi-batch">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi-2fa" tabindex="-1">
+<div class="passage-top"><time datetime="2024-01-01">2024.01.01</time>实践<a href="#node-pypi-2fa" aria-label="定位到PyPI 扩大双因素认证要求">本节链接</a></div>
+<h2>PyPI 扩大双因素认证要求</h2>
+<p class="asking">代码托管站开启了双因素认证，软件包仓库也有同样要求吗？</p><p>PyPI 在 2023 年 5 月公布维护项目或组织的账号启用双因素认证的计划。2024 年元旦的文章说明，平台已要求所有用户启用双因素认证。负责管理软件包的账号由仓库单独管理。</p>
+<h3>举个例子</h3><p>项目换了发布负责人。团队撤销旧的代码库权限后，还需核对包仓库中的角色、账号恢复渠道和自动化发布配置。</p>
+<div class="note-box"><b>证据边界</b><p>日期取平台确认全面要求的公告。用户登录保护与持有长期令牌的自动化流程是两条不同的授权路径。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[410]</span><a href="https://blog.pypi.org/posts/2023-05-25-securing-pypi-with-2fa/" target="_blank" rel="noopener noreferrer">PyPI · Securing PyPI accounts via Two-Factor Authentication ↗</a></li>
+<li><span>[411]</span><a href="https://blog.pypi.org/posts/2024-01-01-2fa-enforced/" target="_blank" rel="noopener noreferrer">PyPI · 2FA Required for PyPI ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-2fa">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi-quarantine" tabindex="-1">
+<div class="passage-top"><time datetime="2024-12-30">2024.12.30</time>实践<a href="#node-pypi-quarantine" aria-label="定位到PyPI 说明项目隔离机制">本节链接</a></div>
+<h2>PyPI 说明项目隔离机制</h2>
+<p class="asking">还没查清可疑文件时，仓库能否先限制新的安装？</p><p>PyPI 介绍项目隔离功能。管理员可以给潜在有害的项目加上隔离状态，限制普通安装流程继续获取它，为后续核查留出时间。它和维护者撤回某个发行文件的范围不同。</p>
+<h3>举个例子</h3><p>仓库把一个项目隔离了，企业镜像里却可能仍有先前同步的文件。需要追查镜像、缓存以及已经生成的应用包。</p>
+<div class="note-box"><b>证据边界</b><p>日期取功能说明文章的发表日，功能在此前已经出现。隔离是一项处置措施，不能单凭它认定项目或其全部历史版本具有恶意。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[414]</span><a href="https://blog.pypi.org/posts/2024-12-30-quarantine/" target="_blank" rel="noopener noreferrer">PyPI · Project Quarantine ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-quarantine">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-num2words" tabindex="-1">
@@ -260,6 +365,22 @@
 <li><span>[346]</span><a href="https://www.reversinglabs.com/blog/appsec-weaponized-trivylitellm" target="_blank" rel="noopener noreferrer">ReversingLabs · When AppSec is weaponized · Inside the Trivy–LiteLLM attack ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/litellm">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi-files" tabindex="-1">
+<div class="passage-top"><time datetime="2026-09-08">2026.09.08</time><small class="date-note">复盘发布</small>事件<a href="#node-pypi-files" aria-label="定位到PyPI 复盘文件下载间歇性中断">本节链接</a></div>
+<h2>PyPI 复盘文件下载间歇性中断</h2>
+<div class="risk-meta"><b>中断复盘</b>
+<a href="risks.html#outage">可用性中断</a>
+</div>
+<p class="asking">索引查得到一个版本，为什么有的构建机却取不到文件？</p><p>PyPI 在 9 月复盘了 8 月持续约两周的间歇性文件下载错误，部分用户安装失败。报告区分了两个问题，其中一项与 Fastly 网络内一个缓存节点的配置有关。版本记录和分发路径各有自己的可用性。</p>
+<h3>举个例子</h3><p>同一个锁文件在两个地区执行，只有一处下载失败。应分别核对索引查询、文件请求、时间与服务方事故记录。</p>
+<div class="note-box"><b>证据边界</b><p>日期取复盘发布日。报告描述部分请求失败，没有据此认定文件遭到篡改或整座仓库停止服务。</p></div>
+<div class="paired"><b>事件对读</b><p>撤包改变了仓库提供的内容，间歇性中断改变了部分请求能否到达。两者都能让新安装失败。</p><a class="arrow-link" href="registry.html#node-left-pad">left-pad 撤包　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[415]</span><a href="https://blog.pypi.org/posts/2026-09-08-file-hosting-errors/" target="_blank" rel="noopener noreferrer">PyPI · Incident Report · File Hosting Errors ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-files">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-pypi-ui" tabindex="-1">

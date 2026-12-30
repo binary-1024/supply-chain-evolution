@@ -2278,5 +2278,497 @@
     "org": "SPDX",
     "title": "GNU General Public License v1.0 only · License text",
     "url": "https://spdx.org/licenses/GPL-1.0-only.html"
+  },
+  {
+    "id": "contract",
+    "org": "R. G. Smith",
+    "title": "The Contract Net Protocol · IEEE Transactions on Computers, December 1980",
+    "url": "https://www.reidgsmith.com/The_Contract_Net_Protocol_Dec-1980.pdf"
+  },
+  {
+    "id": "wsdl11",
+    "org": "W3C",
+    "title": "Web Services Description Language (WSDL) 1.1 · W3C Note",
+    "url": "https://www.w3.org/TR/2001/NOTE-wsdl-20010315"
+  },
+  {
+    "id": "jadebook",
+    "org": "F. Bellifemine 等",
+    "title": "Developing Multi-Agent Systems with JADE · Wiley, 2007",
+    "url": "https://www.wiley.com/en-us/Developing+Multi-Agent+Systems+with+JADE-p-9780470057476"
+  },
+  {
+    "id": "actions-google",
+    "org": "Google",
+    "title": "Start building Actions on Google",
+    "url": "https://developers.googleblog.com/en/start-building-actions-on-google/"
+  },
+  {
+    "id": "ifttt",
+    "org": "E. Fernandes 等",
+    "title": "Decoupled-IFTTT · Constraining Privilege in Trigger-Action Platforms for the Internet of Things",
+    "url": "https://arxiv.org/abs/1707.00405"
+  },
+  {
+    "id": "drqa",
+    "org": "D. Chen 等",
+    "title": "Reading Wikipedia to Answer Open-Domain Questions · ACL 2017",
+    "url": "https://aclanthology.org/P17-1171/"
+  },
+  {
+    "id": "web-driver",
+    "org": "W3C",
+    "title": "WebDriver · Recommendation of 5 June 2018",
+    "url": "https://www.w3.org/TR/2018/REC-webdriver1-20180605/"
+  },
+  {
+    "id": "skill-usenix",
+    "org": "D. Kumar 等",
+    "title": "Skill Squatting Attacks on Amazon Alexa · USENIX Security 2018",
+    "url": "https://www.usenix.org/conference/usenixsecurity18/presentation/kumar"
+  },
+  {
+    "id": "alexa-custom",
+    "org": "Amazon",
+    "title": "Understand Custom Skills · Alexa Skills Kit",
+    "url": "https://developer.amazon.com/en-US/docs/alexa/custom-skills/understanding-custom-skills.html"
+  },
+  {
+    "id": "skill-ieee",
+    "org": "IEEE S&P",
+    "title": "Dangerous Skills · N. Zhang 等，2019 年会议论文与摘要",
+    "url": "https://www.ieee-security.org/TC/SP2019/program-papers.html"
+  },
+  {
+    "id": "device-grant",
+    "org": "IETF",
+    "title": "RFC 8628 · OAuth 2.0 Device Authorization Grant",
+    "url": "https://www.rfc-editor.org/rfc/rfc8628.txt"
+  },
+  {
+    "id": "sgd",
+    "org": "A. Rastogi 等",
+    "title": "Towards Scalable Multi-domain Conversational Agents · The Schema-Guided Dialogue Dataset, arXiv",
+    "url": "https://arxiv.org/abs/1909.05855"
+  },
+  {
+    "id": "sgd-conf",
+    "org": "AAAI",
+    "title": "The Schema-Guided Dialogue Dataset · AAAI 2020",
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/6394"
+  },
+  {
+    "id": "skill-ndss",
+    "org": "C. Lentzsch 等",
+    "title": "Hey Alexa, is this Skill Safe? · Taking a Closer Look at the Alexa Skill Ecosystem",
+    "url": "https://www.ndss-symposium.org/ndss-paper/hey-alexa-is-this-skill-safe-taking-a-closer-look-at-the-alexa-skill-ecosystem/"
+  },
+  {
+    "id": "skill-ndsspdf",
+    "org": "NDSS",
+    "title": "Hey Alexa, is this Skill Safe? · NDSS 2021 论文全文",
+    "url": "https://www.ndss-symposium.org/wp-content/uploads/ndss2021_5A-1_23111_paper.pdf"
+  },
+  {
+    "id": "webshop",
+    "org": "S. Yao 等",
+    "title": "WebShop · Towards Scalable Real-World Web Interaction with Grounded Language Agents, arXiv",
+    "url": "https://arxiv.org/abs/2207.01206"
+  },
+  {
+    "id": "webshop-paper",
+    "org": "NeurIPS",
+    "title": "WebShop · NeurIPS 2022",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/82ad13ec01f9fe44c01cb91814fd7b8c-Abstract-Conference.html"
+  },
+  {
+    "id": "google-stop",
+    "org": "Google",
+    "title": "Conversational Actions sunset overview",
+    "url": "https://developers.google.com/assistant/ca-sunset"
+  },
+  {
+    "id": "plugins-store",
+    "org": "OpenAI",
+    "title": "Introducing the GPT Store",
+    "url": "https://openai.com/index/introducing-the-gpt-store/"
+  },
+  {
+    "id": "npm-one",
+    "org": "Node.js · I. Schlueter",
+    "title": "npm 1.0 · Released",
+    "url": "https://nodejs.org/en/blog/npm/npm-1-0-released"
+  },
+  {
+    "id": "pep427",
+    "org": "Python · PEP 427",
+    "title": "The Wheel Binary Package Format 1.0",
+    "url": "https://peps.python.org/pep-0427/"
+  },
+  {
+    "id": "npm-typo",
+    "org": "npm",
+    "title": "crossenv malware on the npm registry",
+    "url": "https://blog.npmjs.org/post/163723642530/crossenv-malware-on-the-npm-registry.html"
+  },
+  {
+    "id": "pep592",
+    "org": "Python · PEP 592",
+    "title": "Adding “Yank” Support to the Simple API",
+    "url": "https://peps.python.org/pep-0592/"
+  },
+  {
+    "id": "php-intrusion",
+    "org": "PHP · N. Popov",
+    "title": "Changes to Git commit workflow · 28 March 2021",
+    "url": "https://news-web.php.net/php.internals/113838"
+  },
+  {
+    "id": "php-report",
+    "org": "PHP · N. Popov",
+    "title": "Update on git.php.net incident · 6 April 2021",
+    "url": "https://news-web.php.net/php.internals/113981"
+  },
+  {
+    "id": "dep-mapping",
+    "org": "Microsoft · NuGet",
+    "title": "Introducing Package Source Mapping",
+    "url": "https://devblogs.microsoft.com/nuget/introducing-package-source-mapping/"
+  },
+  {
+    "id": "npm2022b",
+    "org": "GitHub",
+    "title": "Introducing even more security enhancements to npm",
+    "url": "https://github.blog/news-insights/product-news/introducing-even-more-security-enhancements-to-npm/"
+  },
+  {
+    "id": "gh-2fa",
+    "org": "GitHub",
+    "title": "Raising the bar for software security · GitHub 2FA begins March 13",
+    "url": "https://github.blog/news-insights/product-news/raising-the-bar-for-software-security-github-2fa-begins-march-13/"
+  },
+  {
+    "id": "pypi-takeover",
+    "org": "PyPI",
+    "title": "Incident Report · User Account Takeover",
+    "url": "https://blog.pypi.org/posts/2023-12-04-account-takeover/"
+  },
+  {
+    "id": "pypi-mfa",
+    "org": "PyPI",
+    "title": "Securing PyPI accounts via Two-Factor Authentication",
+    "url": "https://blog.pypi.org/posts/2023-05-25-securing-pypi-with-2fa/"
+  },
+  {
+    "id": "pypi-enforce",
+    "org": "PyPI",
+    "title": "2FA Required for PyPI",
+    "url": "https://blog.pypi.org/posts/2024-01-01-2fa-enforced/"
+  },
+  {
+    "id": "redis-license",
+    "org": "Redis",
+    "title": "Redis Adopts Dual Source-Available Licensing",
+    "url": "https://redis.io/blog/redis-adopts-dual-source-available-licensing/"
+  },
+  {
+    "id": "redis-agpl",
+    "org": "Redis",
+    "title": "Redis is now available under the AGPLv3 open source license",
+    "url": "https://redis.io/blog/agplv3/"
+  },
+  {
+    "id": "pypi-quarantine",
+    "org": "PyPI",
+    "title": "Project Quarantine",
+    "url": "https://blog.pypi.org/posts/2024-12-30-quarantine/"
+  },
+  {
+    "id": "pypi-out",
+    "org": "PyPI",
+    "title": "Incident Report · File Hosting Errors",
+    "url": "https://blog.pypi.org/posts/2026-09-08-file-hosting-errors/"
+  },
+  {
+    "id": "pypi-history",
+    "org": "Python Insider",
+    "title": "New PyPI launched, legacy PyPI shutting down April 30",
+    "url": "https://blog.python.org/2018/04/new-pypi-launched-legacy-pypi-shutting/"
+  },
+  {
+    "id": "fastly-out",
+    "org": "Fastly",
+    "title": "Summary of June 8 outage · 2021",
+    "url": "https://www.fastly.com/blog/summary-of-june-8-outage"
+  },
+  {
+    "id": "us-omb",
+    "org": "美国 OMB",
+    "title": "M-22-18 · Enhancing the Security of the Software Supply Chain Through Secure Software Development Practices",
+    "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/09/M-22-18.pdf"
+  },
+  {
+    "id": "policy-usa",
+    "org": "美国 OMB",
+    "title": "M-23-16 · Update to Memorandum M-22-18",
+    "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/06/M-23-16-Update-to-M-22-18-Enhancing-Software-Security.pdf"
+  },
+  {
+    "id": "sigstore-release",
+    "org": "Sigstore",
+    "title": "Rekor v1.0.0 · Release",
+    "url": "https://github.com/sigstore/rekor/releases/tag/v1.0.0"
+  },
+  {
+    "id": "ultralytics",
+    "org": "PyPI",
+    "title": "Supply-chain attack analysis · Ultralytics",
+    "url": "https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/"
+  },
+  {
+    "id": "cf-nov",
+    "org": "Cloudflare",
+    "title": "Cloudflare outage on November 18, 2025",
+    "url": "https://blog.cloudflare.com/18-november-2025-outage/"
+  },
+  {
+    "id": "m2605",
+    "org": "美国 OMB",
+    "title": "M-26-05 · Adopting a Risk-based Approach to Software and Hardware Security",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf"
+  },
+  {
+    "id": "brown",
+    "org": "W. N. Francis 等",
+    "title": "Brown Corpus Manual · 1964 年初版，1979 年修订前言",
+    "url": "https://icame.info/icame_static/manuals/BROWN/INDEX.HTM"
+  },
+  {
+    "id": "wordnet",
+    "org": "G. A. Miller",
+    "title": "WordNet · A Lexical Database for English, 1994",
+    "url": "https://aclanthology.org/H94-1111/"
+  },
+  {
+    "id": "wordnet-h94",
+    "org": "ACL Anthology",
+    "title": "WordNet · A Lexical Database for English, 1994 项目报告全文",
+    "url": "https://aclanthology.org/H94-1111.pdf"
+  },
+  {
+    "id": "pmml-r",
+    "org": "A. Guazzelli 等",
+    "title": "PMML · An Open Standard for Sharing Models, The R Journal",
+    "url": "https://journal.r-project.org/archive/2009/RJ-2009-010/index.html"
+  },
+  {
+    "id": "coco",
+    "org": "T.-Y. Lin 等",
+    "title": "Microsoft COCO · Common Objects in Context",
+    "url": "https://arxiv.org/abs/1405.0312"
+  },
+  {
+    "id": "ndss-18",
+    "org": "Y. Liu 等",
+    "title": "Trojaning Attack on Neural Networks · NDSS 2018",
+    "url": "https://www.ndss-symposium.org/wp-content/uploads/2018/02/ndss2018_03A-5_Liu_paper.pdf"
+  },
+  {
+    "id": "torch2019",
+    "org": "PyTorch",
+    "title": "Towards Reproducible Research with PyTorch Hub",
+    "url": "https://pytorch.org/blog/towards-reproducible-research-with-pytorch-hub/"
+  },
+  {
+    "id": "pg-paper",
+    "org": "J. W. Rae 等",
+    "title": "Compressive Transformers for Long-Range Sequence Modelling · PG-19",
+    "url": "https://arxiv.org/abs/1911.05507"
+  },
+  {
+    "id": "pg-data",
+    "org": "Google DeepMind",
+    "title": "PG-19 · Dataset description and metadata",
+    "url": "https://github.com/google-deepmind/pg19"
+  },
+  {
+    "id": "openai-clips",
+    "org": "OpenAI",
+    "title": "CLIP · Connecting text and images",
+    "url": "https://openai.com/index/clip/"
+  },
+  {
+    "id": "clip-repo",
+    "org": "OpenAI",
+    "title": "CLIP · Available models and preprocessing",
+    "url": "https://github.com/openai/CLIP"
+  },
+  {
+    "id": "opt-meta",
+    "org": "Meta AI",
+    "title": "Democratizing access to large-scale language models with OPT-175B",
+    "url": "https://ai.meta.com/blog/democratizing-access-to-large-scale-language-models-with-opt-175b/"
+  },
+  {
+    "id": "opt",
+    "org": "S. Zhang 等",
+    "title": "OPT · Open Pre-trained Transformer Language Models",
+    "url": "https://arxiv.org/abs/2205.01068"
+  },
+  {
+    "id": "esa-board",
+    "org": "ESA",
+    "title": "Ariane 501 · Presentation of Inquiry Board report",
+    "url": "https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report"
+  },
+  {
+    "id": "esa-archive",
+    "org": "Ariane 501 调查委员会",
+    "title": "Flight 501 Failure · 1996 年调查报告，明尼苏达大学存档",
+    "url": "https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html"
+  },
+  {
+    "id": "mobile-nist",
+    "org": "NIST",
+    "title": "SP 800-19 · Mobile Agent Security，含撤回说明",
+    "url": "https://csrc.nist.gov/pubs/sp/800/19/final"
+  },
+  {
+    "id": "mobile-report",
+    "org": "NIST",
+    "title": "SP 800-19 · Mobile Agent Security，1999 年全文",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-19.pdf"
+  },
+  {
+    "id": "para-publisher",
+    "org": "Springer",
+    "title": "Paragraph · Thwarting Signature Learning by Training Maliciously，RAID 2006",
+    "url": "https://link.springer.com/chapter/10.1007/11856214_5"
+  },
+  {
+    "id": "para-song",
+    "org": "J. Newsome 等",
+    "title": "Paragraph · 论文全文，作者存档",
+    "url": "https://people.eecs.berkeley.edu/~dawnsong/papers/paragraph.pdf"
+  },
+  {
+    "id": "prev-nist",
+    "org": "NIST",
+    "title": "SP 800-53 Rev. 3 · 发布、更新与撤回记录",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r3/upd3/final"
+  },
+  {
+    "id": "nist-early",
+    "org": "NIST",
+    "title": "SP 800-53 Rev. 3 · SA-12 Supply Chain Protection，历史版本",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-53r3.pdf"
+  },
+  {
+    "id": "acl-lora",
+    "org": "H.-C. Luong、L. Chen",
+    "title": "Why LoRA Fails to Forget · Findings of ACL 2026",
+    "url": "https://aclanthology.org/2026.findings-acl.1732/"
+  },
+  {
+    "id": "acl-tools",
+    "org": "W. Zhang、S. Pei",
+    "title": "Your LLM Agent Can Leak Your Data · Findings of ACL 2026",
+    "url": "https://aclanthology.org/2026.findings-acl.1257/"
+  },
+  {
+    "id": "curl-tool",
+    "org": "curl",
+    "title": "CVE-2026-86410 · curl 命令行工具安全公告",
+    "url": "https://curl.se/docs/CVE-2026-86410.html"
+  },
+  {
+    "id": "wizard",
+    "org": "E. Dinan 等",
+    "title": "Wizard of Wikipedia · Knowledge-Powered Conversational Agents",
+    "url": "https://arxiv.org/abs/1811.01241"
+  },
+  {
+    "id": "mongo-sspl",
+    "org": "MongoDB",
+    "title": "MongoDB Issues New Server Side Public License for MongoDB Community Server",
+    "url": "https://www.mongodb.com/company/newsroom/press-releases/mongodb-issues-new-server-side-public-license-for-mongodb-community-server"
+  },
+  {
+    "id": "elastic-blog",
+    "org": "Elastic",
+    "title": "Doubling down on open, Part II · Elasticsearch 与 Kibana 的许可变更公告",
+    "url": "https://www.elastic.co/blog/licensing-change"
+  },
+  {
+    "id": "elastic-faq",
+    "org": "Elastic",
+    "title": "FAQ on Software Licensing · 2021 和 2024 年的许可范围",
+    "url": "https://www.elastic.co/pricing/faq/licensing"
+  },
+  {
+    "id": "opentofu",
+    "org": "Linux Foundation",
+    "title": "Linux Foundation Launches OpenTofu · A New Open Source Alternative to Terraform",
+    "url": "https://www.linuxfoundation.org/press/announcing-opentofu"
+  },
+  {
+    "id": "go121",
+    "org": "Go · R. Cox",
+    "title": "Forward Compatibility and Toolchain Management in Go 1.21",
+    "url": "https://go.dev/blog/toolchain"
+  },
+  {
+    "id": "go-docs",
+    "org": "Go",
+    "title": "Go Toolchains · 工具链选择与下载规则",
+    "url": "https://go.dev/doc/toolchain"
+  },
+  {
+    "id": "uv-projects",
+    "org": "Astral",
+    "title": "uv · Unified Python packaging",
+    "url": "https://astral.sh/blog/uv-unified-python-packaging"
+  },
+  {
+    "id": "ea-13873",
+    "org": "Federal Register",
+    "title": "Executive Order 13873 · Securing the ICT and Services Supply Chain",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2019-05-17/pdf/2019-10538.pdf"
+  },
+  {
+    "id": "sig-slsa",
+    "org": "SLSA",
+    "title": "General Availability of SLSA 3 Go native builder for GitHub Actions",
+    "url": "https://slsa.dev/blog/2022/06/slsa-github-workflows"
+  },
+  {
+    "id": "openapi-20",
+    "org": "OpenAI",
+    "title": "OpenAI API · 2020 年发布说明",
+    "url": "https://openai.com/index/openai-api/"
+  },
+  {
+    "id": "gpt-neo",
+    "org": "EleutherAI",
+    "title": "GPT Neo · Pretrained Models 与项目存档说明",
+    "url": "https://github.com/EleutherAI/gpt-neo"
+  },
+  {
+    "id": "gpt-neo-model",
+    "org": "EleutherAI",
+    "title": "GPT Neo 2.7B · Model Description and Training Data",
+    "url": "https://huggingface.co/EleutherAI/gpt-neo-2.7B"
+  },
+  {
+    "id": "openapi-spec",
+    "org": "OpenAPI Initiative",
+    "title": "OpenAPI Specification v3.1.0",
+    "url": "https://spec.openapis.org/oas/v3.1.0.html"
+  },
+  {
+    "id": "rfc9396",
+    "org": "IETF",
+    "title": "RFC 9396 · OAuth 2.0 Rich Authorization Requests",
+    "url": "https://www.rfc-editor.org/rfc/rfc9396.html"
   }
 ]

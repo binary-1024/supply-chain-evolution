@@ -92,7 +92,7 @@
 
   function matrixSection() {
     return `<section class="chronology">
-      ${sectionHead('演进年表','点数字读当期节点，也包括各领域的技术前史。空白处未选入资料。',link('history','年代导读')+link('time','展开年表'))}
+      ${sectionHead('演进年表','数字为各领域当期收录的篇数，包含技术前史。点数字展开阅读。',link('history','年代导读')+link('time','展开年表'))}
       ${grid()}
     </section>`;
   }
@@ -198,10 +198,16 @@
       </div><select id="kind" aria-label="节点类型"><option value="#${address(p?.id,b?.id)}">全部类型</option>
       ${join(kinds,(label,i)=>`<option value="#${address(p?.id,b?.id,kindIds[i])}" ${kind===label?'selected':''}>${label}</option>`)}
       </select></div>`;
+    const voice = p?.id==='inventory' && b?.id==='agents';
+    const overview = voice
+      ? `<p>当时的语音助手已经能把请求交给第三方技能。两篇研究分别检查平台选中了谁、对话中由谁接收资料。另外四篇分别讨论浏览器控制、对话资料、跨设备授权与服务描述。</p>
+         <p>这里收录的是技术前史。语音技能由外部服务响应，今天的 Agent Skills 可以作为文件和脚本分发。</p>`
+      : p ? `<p>${p.intro}</p><p>${p.read}</p>` : '';
     const header = p
-      ? articleHeader('<a href="#time">演进年表</a>',span(p)+' · '+p.name,p.question)+`<div class="overview-text"><p>${p.intro}</p><p>${p.read}</p></div>`
+      ? articleHeader('<a href="#time">演进年表</a>',span(p)+' · '+(voice ? b.name : p.name),voice ? '用户说出一个名字，究竟哪家服务接到了请求？' : p.question)+`<div class="overview-text">${overview}</div>`
       : articleHeader('演进年表','1955 – 2026','按史料所能支持的精度标注日期。选择一个时期，读当时的问题与变化。');
-    const tip = b||kind ? link(address(p?.id),'清除筛选') : link('history','年代导读')+link('risk','风险演进')+link('parallel','双线并读');
+    const tip = (voice ? link('tour/voice','从语音技能到工具')+link('risk/agent/study/publish','对读 2018–2021 年研究') : '')+
+      (b||kind ? link(address(p?.id),'清除筛选') : link('history','年代导读')+link('risk','风险演进')+link('parallel','双线并读'));
     return `<div class="layout era-layout">${sidebar('选择时期',items,p?.id||'all')}
       <article>${header}${filter}<div class="result-label"><b>${filtered.length} 个节点</b>${tip}</div>${timelineRows(filtered,!p,'h2')}</article></div>`;
   }
@@ -210,7 +216,7 @@
     return `<div class="layout">${sidebar('四个领域',menu,b.id)}<article ${tone(b)}>
       ${articleHeader('<a href="#topics">专题</a><span>/</span>'+b.name,b.title,b.lead)}
       <h2 class="sr-only">本领域专题</h2><div class="topic-row">${join(b.topics,topicLink)}</div>
-      ${sectionHead('选读节点', '',link('time/all/'+b.id,'查看全部 '+bookEvents(b).length+' 个节点'))}
+      ${sectionHead('选读节点', '',(b.id==='agents'?link('tour/voice','从语音技能到工具'):'')+link('time/all/'+b.id,'查看全部 '+bookEvents(b).length+' 个节点'))}
       ${timelineRows(b.featured.map(node).sort(byDate))}</article></div>`;
   }
   function topicView(t) {
@@ -268,7 +274,7 @@
       ['all/attack','攻击事件','从镜像改动到更新渠道失守','delivery'],
       ['oss','开源软件投毒','从维护权交接到连锁发布','origins'],
       ['model','大模型投毒','从训练样本到权重后门','models'],
-      ['agent','Agent 风险','从知识库到工具和技能','agents']
+      ['agent','Agent 风险','从语音技能到记忆与工具','agents']
     ];
     return `<section class="risk-shelf">${sectionHead('风险演进','沿交付过程，分清漏洞、恶意改动和实验结果。',link('risk','全部 '+records.length+' 条')+link('signals','报告数据'))}
       <div class="risk-doors">${join(choices,([id,name,text,b])=>`<a data-book="${b}" href="#risk/${id}"><h3>${name}${art()}</h3><p>${text}</p></a>`)}</div></section>`;
@@ -327,7 +333,7 @@
       })}</nav></div>`;
     let detail='';
     if(t)detail=`<section class="risk-focus" ${tone(t)}><div><h2>变化在哪里</h2><p>${t.intro}</p>
-      <div class="row-links">${link('compare/'+t.compare,'概念对照')}${link('case/'+t.practice,'试做案例')}</div></div>
+      <div class="row-links">${t.id==='agent'?link('tour/voice','从语音技能到工具'):''}${link('compare/'+t.compare,'概念对照')}${link('case/'+t.practice,'试做案例')}</div></div>
       <div><h2>怎样核实</h2><p>${t.verify}</p>
       <div class="row-links">${join(t.controls,key=>`<a href="#node/${key}">${node(key).title}</a>`)}</div></div></section>`;
     if(id==='cve' && list.length){
@@ -510,9 +516,11 @@
     return `<article class="narrow about">${articleHeader('关于本册','编选说明','软件从作者手中到用户面前，每一次交接增加了什么依赖，又留下了什么可以复核的证据？')}
       <h2>范围与时间</h2><p>本册是“人工智能书房”的第四册。材料选至 ${stamp(db)}，用 ${events.length} 个节点回看开源软件、构建交付、开放模型与 Agent 供应链。1955 年指 SHARE 用户组织的起点，早期协作归入前史。此后才有“开源”命名。</p>
       <p>时间以文献首次提交、版本、发布公告、事件披露或具体政策节点为锚。年份和月份没有补造日号，同年不同精度的排序仅用于阅读。规范页面和项目文档可能继续更新，正文会区分历史版本和解释机制所用的材料。</p>
-      <h2>如何读图</h2><p>每个节点有一个主要归属。年表数字表示收录篇数，空白表示未选入，不代表当时没有研究。专题内的圆点按该主题起止年展开，同一年可有多篇。两条线并排或前后出现，不能据此推断因果或直接继承。</p>
+      <h2>如何读图</h2><p>每个节点有一个主要归属。年表数字表示收录篇数，筛选结果为零只表示本册没有符合这些条件的条目。专题内的圆点按该主题起止年展开，同一年可有多篇。两条线并排或前后出现，不能据此推断因果或直接继承。</p>
+      <p>Agent 一栏也收录早期的任务分配、移动程序和语音助手。以 2018–2019 年为例，当时已有人研究第三方技能的选择与身份。这里按委托问题归类，不把它们算作大模型产品或已发生的入侵。</p>
+      <div class="row-links">${link('time/inventory/agents','2018–2019 年 Agent 前史')}${link('tour/voice','从语音技能到工具')}${outside('https://github.com/binary-1024/supply-chain-evolution/blob/main/COVERAGE.md','收录核查表')}</div>
       <h2>风险演进的选材</h2><p>${db.risks.scope} 风险视图按变化发生的位置和机制组织，事件档案按受影响环节组织。年代分段用于对读，起始年不代表首例。</p>
-      <p>攻击事件也收录共用组件遭到利用的前史，以及上游受损但尚未发现下游文件遭篡改的调查。核实一次完整的供应链攻击，还需逐段追踪受损交付物和下游采用记录。样本观测侧重研究者取得的具体文件或技能，研究演示则记录实验条件下的结果。</p>
+      <p>攻击事件也收录共用组件遭到利用的前史，以及上游受损但尚未发现下游文件遭篡改的调查。核实一次完整的供应链攻击，还需逐段追踪受损交付物和下游采用记录。样本观测侧重研究者取得的具体文件或技能。阅读研究时，请区分威胁分析和实验结果。</p>
       ${join(evidence,k=>`<p><b>${k.name}</b>　${k.note}</p>`)}<div class="row-links">${link('risk','风险演进')}${link('signals','四组报告数据')}</div>
       <h2>资料与判断</h2><p>每篇分列历史记录、教学举例和证据边界。资料包括原始论文、项目文档、规范、官方通报与当事者回忆。平台自述的范围按原文归属，不把“尚未发现”改写成对全部资产的担保。政策节点用于理解历史，实际适用性请依现行文本与具体角色判断。</p>
       <p>所有交互案例都是编写的例题。三项条件由本题给定，结果只对这些条件负责。网页在本地计算，未向第三方发送查询或执行操作。外部资料、其他书册和勘误页面需要联网。</p>
@@ -548,11 +556,20 @@
   record('signals','四组报告数据','攻击、依赖包、恶意包和技能样本','数量 统计 风向 态势','风险');
   tracks.forEach(t=>record('risk/'+t.id,t.name,t.question,t.terms+' '+t.intro,'风险'));
   evidence.forEach(k=>record('risk/all/'+k.id,k.name,k.note,'风险 事件','证据'));
+  // Make the same dated readings discoverable by name, including “Agent 18-19”.
+  periods.forEach(p=>books.forEach(b=>{
+    const entries=chronicle(p).filter(e=>e.book===b.id);
+    if(!entries.length)return;
+    const years=[...new Set(entries.map(year))].join(' ');
+    const short=p.first===p.last?'':num(p.first%100)+'–'+num(p.last%100);
+    record('time/'+p.id+'/'+b.id,b.name+' · '+span(p),p.name+' · '+entries.length+' 个节点',
+      [years,short,b.name+short].join(' '),'年表');
+  }));
   events.forEach(e=>{
     const r=riskIndex.get(e.id);
     const extra=r?[proof(r).name,r.dateLabel,r.change,...r.tracks.map(k=>track(k).name)].join(' '):'';
     record('node/'+e.id,e.title,stamp(e)+' · '+topic(e.topic).title+(r?' · '+proof(r).name:'')+(r?.cve?' · '+r.cve:''),
-      [e.id,e.date,e.terms.join(' '),e.question,e.story,e.example,e.limit,e.kind,extra].join(' '),e.kind);
+      [e.id,e.date,book(e.book).name,e.terms.join(' '),e.question,e.story,e.example,e.limit,e.kind,extra].join(' '),e.kind);
   });
   sources.forEach(s=>{
     const more=s.nodes.map(id=>node(id).title+' '+node(id).terms.join(' ')).join(' ');

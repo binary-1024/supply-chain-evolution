@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 import json, re, sys
 from editions import editions, archive
+from coverage_report import report
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/binary-1024/supply-chain-evolution'
@@ -90,6 +91,7 @@ def page(db,offline=False):
 
 def main():
     db=get_data()
+    write('COVERAGE.md',report(db))
     write('data/atlas.json',json.dumps(db,ensure_ascii=False,indent=2)+'\n')
     write('index.html',page(db))
     write('downloads/atlas.html',page(db,True))

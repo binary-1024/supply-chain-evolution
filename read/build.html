@@ -29,6 +29,7 @@
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>05　构建与证明</h2><ol>
 <li><a href="#node-trusting-trust"><time>1984</time>编译器也在信任范围内</a></li>
+<li><a href="#node-ariane"><time>1996</time>阿丽亚娜 501 号飞行与复用软件</a></li>
 <li><a href="#node-apache-host"><time>2001</time>Apache 服务器遭到入侵</a></li>
 <li><a href="#node-rebuild"><time>2013</time>Debian 推进可复现构建</a></li>
 <li><a href="#node-epoch"><time>2015</time>让构建时间成为显式输入</a></li>
@@ -37,10 +38,12 @@
 <li><a href="#node-actions"><time>2019</time>GitHub Actions 支持 CI/CD</a></li>
 <li><a href="#node-codecov"><time>2021</time>Codecov 上传脚本被改动</a></li>
 <li><a href="#node-slsa"><time>2021</time>SLSA 首次预览</a></li>
+<li><a href="#node-go-builder"><time>2022</time>Go 构建器把来源证明交给下游</a></li>
 <li><a href="#node-buildkit"><time>2023</time>BuildKit 为镜像附加构建材料</a></li>
 <li><a href="#node-slsa-v1"><time>2023</time>SLSA 1.0 的构建等级</a></li>
 <li><a href="#node-three-cx"><time>2023</time>3CX 披露两次软件供应链事件的联系</a></li>
 <li><a href="#node-attest"><time>2024</time>GitHub 制品证明公测</a></li>
+<li><a href="#node-ultralytics"><time>2024</time>Ultralytics 的构建和发布权限失守</a></li>
 <li><a href="#node-tj-actions"><time>2025</time>changed-files 标签漂移</a></li>
 <li><a href="#node-pin-actions"><time>2025</time>工作流依赖固定到提交</a></li>
 <li><a href="#node-nx"><time>2025</time>Nx 的工作流与异常发布</a></li>
@@ -51,8 +54,9 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 05 章</div>
 <h1>构建与证明</h1><p>审查过的源码，怎样变成手上的程序？</p></header>
 <p>编译器、脚本、托管任务和打包环境会共同决定最终文件。可复现构建让另一方尝试得到相同结果，构建证明则记录谁用什么输入完成了哪一次构建。两条路径在产物摘要处相遇。</p>
-<details class="in-page"><summary>本章目录 · 19 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 22 篇</summary><ol>
 <li><a href="#node-trusting-trust"><time>1984.08</time>编译器也在信任范围内</a></li>
+<li><a href="#node-ariane"><time>1996.07.23</time>阿丽亚娜 501 号飞行与复用软件</a></li>
 <li><a href="#node-apache-host"><time>2001.05.30</time>Apache 服务器遭到入侵</a></li>
 <li><a href="#node-rebuild"><time>2013</time>Debian 推进可复现构建</a></li>
 <li><a href="#node-epoch"><time>2015.09.01</time>让构建时间成为显式输入</a></li>
@@ -61,10 +65,12 @@
 <li><a href="#node-actions"><time>2019.08.08</time>GitHub Actions 支持 CI/CD</a></li>
 <li><a href="#node-codecov"><time>2021.04.15</time>Codecov 上传脚本被改动</a></li>
 <li><a href="#node-slsa"><time>2021.06</time>SLSA 首次预览</a></li>
+<li><a href="#node-go-builder"><time>2022.06.20</time>Go 构建器把来源证明交给下游</a></li>
 <li><a href="#node-buildkit"><time>2023.01.19</time>BuildKit 为镜像附加构建材料</a></li>
 <li><a href="#node-slsa-v1"><time>2023.04.19</time>SLSA 1.0 的构建等级</a></li>
 <li><a href="#node-three-cx"><time>2023.04.20</time>3CX 披露两次软件供应链事件的联系</a></li>
 <li><a href="#node-attest"><time>2024.05.02</time>GitHub 制品证明公测</a></li>
+<li><a href="#node-ultralytics"><time>2024.12.11</time>Ultralytics 的构建和发布权限失守</a></li>
 <li><a href="#node-tj-actions"><time>2025.03.15</time>changed-files 标签漂移</a></li>
 <li><a href="#node-pin-actions"><time>2025.08.15</time>工作流依赖固定到提交</a></li>
 <li><a href="#node-nx"><time>2025.08.26</time>Nx 的工作流与异常发布</a></li>
@@ -75,7 +81,7 @@
 <section class="passage" id="node-trusting-trust" tabindex="-1">
 <div class="passage-top"><time datetime="1984-08">1984.08</time><small class="date-note">论文刊载</small>论文<a href="#node-trusting-trust" aria-label="定位到编译器也在信任范围内">本节链接</a></div>
 <h2>编译器也在信任范围内</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#delivery">构建与更新攻击</a>
 </div>
 <p class="asking">源码已经逐行读过，为什么还要问编译器从哪来？</p><p>Ken Thompson 在《Reflections on Trusting Trust》中讨论了自举编译器。编译程序的工具本身也是早先的程序产生的。只阅读最终项目源码，会漏掉工具如何影响输出这一层。</p>
@@ -86,6 +92,23 @@
 </ol><div class="row-links">
 <a href="../index.html#node/trusting-trust">在图谱中打开 ↗</a>
 <a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-ariane" tabindex="-1">
+<div class="passage-top"><time datetime="1996-07-23">1996.07.23</time><small class="date-note">结论公布</small>事件<a href="#node-ariane" aria-label="定位到阿丽亚娜 501 号飞行与复用软件">本节链接</a></div>
+<h2>阿丽亚娜 501 号飞行与复用软件</h2>
+<div class="risk-meta"><b>中断复盘</b>
+<a href="risks.html#outage">可用性中断</a>
+</div>
+<p class="asking">两套设备互为备份，为什么还要检查它们的软件来自哪里？</p><p>欧洲航天局公布了 6 月 4 日阿丽亚娜 5 型火箭首飞失败的调查结论。调查报告记载，两个惯性基准系统使用相同的硬件和软件。沿用自前一型号的处理逻辑遇到不同的飞行条件，主备系统相继失效。</p>
+<h3>举个例子</h3><p>两套监控设备来自不同批次，却带着同一版计算模块。演练时若只断开其中一台，就看不到两台同时遇到相同异常输入的结果。</p>
+<div class="note-box"><b>证据边界</b><p>日期为欧洲航天局公布结论的日期，调查报告署期 7 月 19 日。这个案例说明复用组件会带入原先的环境假设，调查没有把事故归因于投毒。</p></div>
+<div class="paired"><b>事件对读</b><p>前者在不同型号间复用了软件，后者向许多设备分发同一更新。两类故障都应追查共同输入。</p><a class="arrow-link" href="delivery.html#node-falcon-update">Falcon 内容配置更新故障　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[437]</span><a href="https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report" target="_blank" rel="noopener noreferrer">ESA · Ariane 501 · Presentation of Inquiry Board report ↗</a></li>
+<li><span>[438]</span><a href="https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html" target="_blank" rel="noopener noreferrer">Ariane 501 调查委员会 · Flight 501 Failure · 1996 年调查报告，明尼苏达大学存档 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/ariane">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-apache-host" tabindex="-1">
@@ -207,6 +230,18 @@
 <a href="../index.html#node/slsa">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-go-builder" tabindex="-1">
+<div class="passage-top"><time datetime="2022-06-20">2022.06.20</time>发布<a href="#node-go-builder" aria-label="定位到Go 构建器把来源证明交给下游">本节链接</a></div>
+<h2>Go 构建器把来源证明交给下游</h2>
+<p class="asking">构建说明和二进制文件分开下载，怎样确认说的是同一次构建？</p><p>SLSA 项目宣布用于 GitHub Actions 的 Go 构建器及验证工具进入 v1。项目用具体工作流说明来源证明如何将产物与构建者、源码和构建过程关联起来。接收方还要自己决定信任哪些来源和构建者。</p>
+<h3>举个例子</h3><p>团队收到一个可执行文件和另一份版本相同的构建证明。先核对证明所指的文件、源码与构建身份，再判断能否用于这次验收。</p>
+<div class="note-box"><b>证据边界</b><p>日期取项目公告。标题中的 SLSA 3 使用当时的等级表述，不能把它直接套到后来的规范版本。证明也无法排除源代码本身存在缺陷。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[457]</span><a href="https://slsa.dev/blog/2022/06/slsa-github-workflows" target="_blank" rel="noopener noreferrer">SLSA · General Availability of SLSA 3 Go native builder for GitHub Actions ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/go-builder">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-buildkit" tabindex="-1">
 <div class="passage-top"><time datetime="2023-01-19">2023.01.19</time>发布<a href="#node-buildkit" aria-label="定位到BuildKit 为镜像附加构建材料">本节链接</a></div>
 <h2>BuildKit 为镜像附加构建材料</h2>
@@ -267,6 +302,23 @@
 <li><span>[064]</span><a href="https://slsa.dev/spec/v1.0/provenance" target="_blank" rel="noopener noreferrer">SLSA · Provenance · v1.0 ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/attest">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-ultralytics" tabindex="-1">
+<div class="passage-top"><time datetime="2024-12-11">2024.12.11</time><small class="date-note">调查报告</small>事件<a href="#node-ultralytics" aria-label="定位到Ultralytics 的构建和发布权限失守">本节链接</a></div>
+<h2>Ultralytics 的构建和发布权限失守</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#delivery">构建与更新攻击</a>
+<a href="risks.html#oss">开源软件投毒</a>
+</div>
+<p class="asking">同一个项目接连出现异常版本，封住一条发布路径就够了吗？</p><p>PyPI 复盘 Ultralytics 事件，说明项目的 GitHub Actions 工作流和随后的 PyPI 发布令牌受损。平台列出并移除了 8.3.41、8.3.42、8.3.45、8.3.46 四个受影响版本。调查涉及构建和发布两处权限。</p>
+<h3>举个例子</h3><p>团队把训练数据与模型权重都锁定了，却自动更新了训练工具。排查时还要查那次任务实际下载的工具包，以及使用时段。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 PyPI 的分析文章。它明确区分项目的发布链路与 PyPI 平台漏洞。训练工具包遭篡改也不能单独证明生成的权重受到投毒。</p></div>
+<div class="paired"><b>事件对读</b><p>Ultralytics 的项目发布路径受损，PyTorch 夜间版事件则涉及从另一个源取得同名依赖。两者都影响使用模型的环境。</p><a class="arrow-link" href="registry.html#node-torchtriton">PyTorch 夜间版依赖事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[421]</span><a href="https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/" target="_blank" rel="noopener noreferrer">PyPI · Supply-chain attack analysis · Ultralytics ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/ultralytics">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-tj-actions" tabindex="-1">

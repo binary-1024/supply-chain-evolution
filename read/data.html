@@ -28,12 +28,17 @@
 <div class="reading" data-book="models">
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>09　数据来源</h2><ol>
+<li><a href="#node-brown-corpus"><time>1964</time>布朗语料库与随附手册</a></li>
 <li><a href="#node-uci"><time>1987</time>UCI 机器学习数据仓库</a></li>
+<li><a href="#node-wordnet"><time>1994</time>WordNet 的词义标注也有版本</a></li>
 <li><a href="#node-mnist"><time>1998</time>MNIST 的数据加工</a></li>
+<li><a href="#node-paragraph"><time>2006</time>训练标签正确，分类器也可能学偏</a></li>
 <li><a href="#node-spam-filter"><time>2008</time>垃圾邮件过滤器与训练数据投毒</a></li>
 <li><a href="#node-imagenet"><time>2010</time>ImageNet 大规模识别挑战</a></li>
 <li><a href="#node-svm-poison"><time>2012</time>支持向量机的投毒实验</a></li>
+<li><a href="#node-coco"><time>2014</time>COCO 把图像与实例标注组合起来</a></li>
 <li><a href="#node-datasheets"><time>2018</time>给数据集写说明书</a></li>
+<li><a href="#node-pg19"><time>2019</time>PG-19 从电子书库选出长文本</a></li>
 <li><a href="#node-pile"><time>2020</time>The Pile 汇集 22 个子集</a></li>
 <li><a href="#node-label-errors"><time>2021</time>评测标签也有版本</a></li>
 <li><a href="#node-nlp-poison"><time>2021</time>语言任务中的隐蔽训练集改动</a></li>
@@ -53,13 +58,18 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 09 章</div>
 <h1>数据来源</h1><p>训练用过的资料，今天还能找回同一份吗？</p></header>
 <p>数据从一批可以直接归档的文件，变成跨机构、跨语言、跨版本的组合。一个集合可能记录的是地址，也可能由另一代模型生成。名单、处理配方与最终样本分别留下不同证据。</p>
-<details class="in-page"><summary>本章目录 · 21 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 26 篇</summary><ol>
+<li><a href="#node-brown-corpus"><time>1964</time>布朗语料库与随附手册</a></li>
 <li><a href="#node-uci"><time>1987</time>UCI 机器学习数据仓库</a></li>
+<li><a href="#node-wordnet"><time>1994.03</time>WordNet 的词义标注也有版本</a></li>
 <li><a href="#node-mnist"><time>1998.11</time>MNIST 的数据加工</a></li>
+<li><a href="#node-paragraph"><time>2006</time>训练标签正确，分类器也可能学偏</a></li>
 <li><a href="#node-spam-filter"><time>2008</time>垃圾邮件过滤器与训练数据投毒</a></li>
 <li><a href="#node-imagenet"><time>2010</time>ImageNet 大规模识别挑战</a></li>
 <li><a href="#node-svm-poison"><time>2012.06.27</time>支持向量机的投毒实验</a></li>
+<li><a href="#node-coco"><time>2014.05.01</time>COCO 把图像与实例标注组合起来</a></li>
 <li><a href="#node-datasheets"><time>2018.03.23</time>给数据集写说明书</a></li>
+<li><a href="#node-pg19"><time>2019.11.13</time>PG-19 从电子书库选出长文本</a></li>
 <li><a href="#node-pile"><time>2020.12.31</time>The Pile 汇集 22 个子集</a></li>
 <li><a href="#node-label-errors"><time>2021.03.26</time>评测标签也有版本</a></li>
 <li><a href="#node-nlp-poison"><time>2021.06</time>语言任务中的隐蔽训练集改动</a></li>
@@ -76,6 +86,18 @@
 <li><a href="#node-llm-scale"><time>2025.10.08</time>大模型预训练投毒与数据规模</a></li>
 <li><a href="#node-nemotron-data"><time>2026.12.10</time>Nemotron 训练数据目录</a></li>
 </ol></details>
+<section class="passage" id="node-brown-corpus" tabindex="-1">
+<div class="passage-top"><time datetime="1964">1964</time>发布<a href="#node-brown-corpus" aria-label="定位到布朗语料库与随附手册">本节链接</a></div>
+<h2>布朗语料库与随附手册</h2>
+<p class="asking">语料中的年份，写的是文本出版时间还是数据集发布日？</p><p>布朗语料库手册的修订前言回顾，标准样本与手册在 1964 年首次提供。正文说明语料取自在美国于 1961 年印行的文本，分为 500 个样本。样本来源、抽取规则与整理发布的时间已经需要分别记载。</p>
+<h3>举个例子</h3><p>两份语料都写着“1961 年英语”。一份按原手册分类，另一份重新分段和纠错。复核训练材料时需要知道究竟用了哪一份。</p>
+<div class="note-box"><b>证据边界</b><p>日期取语料和手册首次提供的年份。所引网页含后来的修订内容。该语料库属于数据共享前史，不能由此推断它进入了某个现代大模型。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[424]</span><a href="https://icame.info/icame_static/manuals/BROWN/INDEX.HTM" target="_blank" rel="noopener noreferrer">W. N. Francis 等 · Brown Corpus Manual · 1964 年初版，1979 年修订前言 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/brown-corpus">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-uci" tabindex="-1">
 <div class="passage-top"><time datetime="1987">1987</time>实践<a href="#node-uci" aria-label="定位到UCI 机器学习数据仓库">本节链接</a></div>
 <h2>UCI 机器学习数据仓库</h2>
@@ -86,6 +108,19 @@
 <li><span>[135]</span><a href="https://archive.ics.uci.edu/about" target="_blank" rel="noopener noreferrer">UC Irvine · About the UCI Machine Learning Repository ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/uci">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-wordnet" tabindex="-1">
+<div class="passage-top"><time datetime="1994-03">1994.03</time>报告<a href="#node-wordnet" aria-label="定位到WordNet 的词义标注也有版本">本节链接</a></div>
+<h2>WordNet 的词义标注也有版本</h2>
+<p class="asking">两个团队拿到同一段文字，为什么词义标签还会不同？</p><p>Miller 在 1994 年的项目报告中记载，团队用 WordNet 1.4 的词义为部分布朗语料做标注。文本是一份上游，定义可选词义的词汇数据库又是一份。复用标注时要保存两者的版本关系。</p>
+<h3>举个例子</h3><p>“bank”在两版词典中的词义编号不同。拿到一批旧标签时，先找当年的释义表，再决定能否转换成新编号。</p>
+<div class="note-box"><b>证据边界</b><p>日期采用报告所在研讨会的月份。材料谈到部分语料的标注，不能推断整套语料均采用同一批标签或具备相同分发条件。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[425]</span><a href="https://aclanthology.org/H94-1111/" target="_blank" rel="noopener noreferrer">G. A. Miller · WordNet · A Lexical Database for English, 1994 ↗</a></li>
+<li><span>[426]</span><a href="https://aclanthology.org/H94-1111.pdf" target="_blank" rel="noopener noreferrer">ACL Anthology · WordNet · A Lexical Database for English, 1994 项目报告全文 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/wordnet">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-mnist" tabindex="-1">
@@ -100,10 +135,26 @@
 <a href="../index.html#node/mnist">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-paragraph" tabindex="-1">
+<div class="passage-top"><time datetime="2006">2006</time><small class="date-note">论文发表</small>论文<a href="#node-paragraph" aria-label="定位到训练标签正确，分类器也可能学偏">本节链接</a></div>
+<h2>训练标签正确，分类器也可能学偏</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">逐条核对样本的类别，能保证这批材料适合训练吗？</p><p>Newsome、Karp 与 Song 在 RAID 论文中研究自动学习识别规则的系统。他们用实验说明，即使样本的类别标注正确，受到干预的样本集合也可能妨碍系统学到准确的分类规则。</p>
+<h3>举个例子</h3><p>质检员确认每张照片都标对了类别，却发现整批图都只来自一个场地。检查标签之外，还要问谁决定了样本构成，以及哪些情况没有进入训练集。</p>
+<div class="note-box"><b>证据边界</b><p>年份取论文集出版年。原研究针对特定分类任务。教学例子中的取样偏差也可能自然发生，不能凭偏差认定存在恶意，更不能外推大模型的受害比例。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[441]</span><a href="https://link.springer.com/chapter/10.1007/11856214_5" target="_blank" rel="noopener noreferrer">Springer · Paragraph · Thwarting Signature Learning by Training Maliciously，RAID 2006 ↗</a></li>
+<li><span>[442]</span><a href="https://people.eecs.berkeley.edu/~dawnsong/papers/paragraph.pdf" target="_blank" rel="noopener noreferrer">J. Newsome 等 · Paragraph · 论文全文，作者存档 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/paragraph">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-spam-filter" tabindex="-1">
 <div class="passage-top"><time datetime="2008">2008</time><small class="date-note">论文刊载</small>论文<a href="#node-spam-filter" aria-label="定位到垃圾邮件过滤器与训练数据投毒">本节链接</a></div>
 <h2>垃圾邮件过滤器与训练数据投毒</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">过滤器从过去的邮件学习，谁能影响这批学习材料？</p><p>Nelson 等人以 SpamBayes 为对象，在实验中研究恶意训练材料如何削弱过滤效果。系统会从接收的内容中继续学习，今天到达的邮件就可能影响明天对其他邮件的分类。</p>
@@ -131,7 +182,7 @@
 <section class="passage" id="node-svm-poison" tabindex="-1">
 <div class="passage-top"><time datetime="2012-06-27">2012.06.27</time><small class="date-note">预印本提交</small>论文<a href="#node-svm-poison" aria-label="定位到支持向量机的投毒实验">本节链接</a></div>
 <h2>支持向量机的投毒实验</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">当测试集保持不变，误差还能从哪里来？</p><p>Biggio 等人研究了训练数据被有意改动后，支持向量机的测试误差如何变化。论文把训练材料受干预和模型在独立样本上的表现联系起来，为比较两次训练提供了可观察的结果。</p>
@@ -142,6 +193,19 @@
 </ol><div class="row-links">
 <a href="../index.html#node/svm-poison">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-coco" tabindex="-1">
+<div class="passage-top"><time datetime="2014-05-01">2014.05.01</time>论文<a href="#node-coco" aria-label="定位到COCO 把图像与实例标注组合起来">本节链接</a></div>
+<h2>COCO 把图像与实例标注组合起来</h2>
+<p class="asking">图片没有更换，为什么训练样本仍然可能改变？</p><p>Lin 等人介绍 COCO 数据集，用实例分割标注自然场景中的物体。后来复用这类图像集合时，图像、物体类别、位置标注和划分文件共同决定一次实验实际看到了什么。</p>
+<h3>举个例子</h3><p>同一张街景照片中有两辆车。修订后的标注补入了此前漏掉的一辆。图像摘要相同，训练目标已经改变。</p>
+<div class="note-box"><b>证据边界</b><p>日期取预印本首次提交日。数据说明和标注可以分别更新，论文中的规模和划分不能直接当作日后每个发布包的内容。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[428]</span><a href="https://arxiv.org/abs/1405.0312" target="_blank" rel="noopener noreferrer">T.-Y. Lin 等 · Microsoft COCO · Common Objects in Context ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/coco">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/coco">人工智能演进图谱 · 场景中的对象与实例标注 ↗</a></div>
 </section>
 <section class="passage" id="node-datasheets" tabindex="-1">
 <div class="passage-top"><time datetime="2018-03-23">2018.03.23</time>论文<a href="#node-datasheets" aria-label="定位到给数据集写说明书">本节链接</a></div>
@@ -156,6 +220,19 @@
 <a href="../index.html#compare/model-files">对照 · 模型材料 ↗</a>
 <a href="#top">章首 ↑</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/datasheet">人工智能演进图谱 · 数据说明与来源记录 ↗</a></div>
+</section>
+<section class="passage" id="node-pg19" tabindex="-1">
+<div class="passage-top"><time datetime="2019-11-13">2019.11.13</time>论文<a href="#node-pg19" aria-label="定位到PG-19 从电子书库选出长文本">本节链接</a></div>
+<h2>PG-19 从电子书库选出长文本</h2>
+<p class="asking">资料库今天还有同名图书，能直接重做当年的评测吗？</p><p>Rae 等人介绍用于长文本语言建模的 PG-19。项目说明列出来自古登堡计划、出版年份早于 1919 年的书籍，并提供书名和出版日期等元数据。从持续更新的书库到固定评测集合，中间还有选择和整理这一步。</p>
+<h3>举个例子</h3><p>重建评测时，同名图书有两个校订版。先按清单核对收录版本、文本内容和数据划分，再比较模型得分。</p>
+<div class="note-box"><b>证据边界</b><p>日期取论文首次提交日。原作出版时间、电子文本制作时间与基准发布是不同的日期。使用条件还应查阅对应材料。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[431]</span><a href="https://arxiv.org/abs/1911.05507" target="_blank" rel="noopener noreferrer">J. W. Rae 等 · Compressive Transformers for Long-Range Sequence Modelling · PG-19 ↗</a></li>
+<li><span>[432]</span><a href="https://github.com/google-deepmind/pg19" target="_blank" rel="noopener noreferrer">Google DeepMind · PG-19 · Dataset description and metadata ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pg19">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-pile" tabindex="-1">
 <div class="passage-top"><time datetime="2020-12-31">2020.12.31</time>论文<a href="#node-pile" aria-label="定位到The Pile 汇集 22 个子集">本节链接</a></div>
@@ -187,7 +264,7 @@
 <section class="passage" id="node-nlp-poison" tabindex="-1">
 <div class="passage-top"><time datetime="2021-06">2021.06</time><small class="date-note">论文刊载</small>论文<a href="#node-nlp-poison" aria-label="定位到语言任务中的隐蔽训练集改动">本节链接</a></div>
 <h2>语言任务中的隐蔽训练集改动</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">只看今天请求中的文字，能解释一组异常预测吗？</p><p>Wallace 等人在 NAACL 论文中区分了测试时修改输入与提前改变训练集。作者在语言任务中观察到，经过干预的训练数据会让模型对后续一类输入产生特定偏差。</p>
@@ -228,7 +305,7 @@
 <section class="passage" id="node-web-data" tabindex="-1">
 <div class="passage-top"><time datetime="2023-02-20">2023.02.20</time><small class="date-note">预印本提交</small>论文<a href="#node-web-data" aria-label="定位到网页语料的时间差">本节链接</a></div>
 <h2>网页语料的时间差</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">为什么要同时记录整理索引和取得网页的时间？</p><p>Carlini 等人的研究分析了分布式网络数据集在收集、发布与再次获取之间的完整性风险。数据生产者和使用者在不同时间访问同一位置，可能读到不同内容。</p>
@@ -256,7 +333,7 @@
 <section class="passage" id="node-instruction-poison" tabindex="-1">
 <div class="passage-top"><time datetime="2023-05-01">2023.05.01</time><small class="date-note">预印本提交</small>论文<a href="#node-instruction-poison" aria-label="定位到指令微调中的大模型投毒">本节链接</a></div>
 <h2>指令微调中的大模型投毒</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">混合多个社区贡献集之后，能追到一批指令样本的来历吗？</p><p>Wan 等人研究了指令微调阶段的数据投毒。团队在实验中观察到，受干预的示例能改变微调后语言模型在多个任务上的行为。除底座外，收集、筛选和混合指令样本的过程也需要留档。</p>
@@ -274,7 +351,7 @@
 <section class="passage" id="node-nightshade" tabindex="-1">
 <div class="passage-top"><time datetime="2023-10-20">2023.10.20</time><small class="date-note">预印本提交</small>论文<a href="#node-nightshade" aria-label="定位到Nightshade 与图文训练材料">本节链接</a></div>
 <h2>Nightshade 与图文训练材料</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">图文配对如何影响生成模型对一个概念的理解？</p><p>Shan 等人用 Nightshade 研究文生图模型的训练材料被有意改变后，部分概念的生成结果如何变化。研究把注意力放在特定概念上的表现，而整体生成质量可能掩盖这些差异。</p>
@@ -339,7 +416,7 @@
 <section class="passage" id="node-llm-scale" tabindex="-1">
 <div class="passage-top"><time datetime="2025-10-08">2025.10.08</time><small class="date-note">预印本提交</small>论文<a href="#node-llm-scale" aria-label="定位到大模型预训练投毒与数据规模">本节链接</a></div>
 <h2>大模型预训练投毒与数据规模</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">把训练集扩大很多倍，能否仅靠稀释来消除投毒风险？</p><p>Souly 等人于 10 月 8 日提交预印本，Anthropic 次日发布研究解读。跨规模预训练实验发现，在所测行为与设置下，模型和训练数据规模增大时，产生异常行为所需的异常文档数量没有按相同比例增长。</p>

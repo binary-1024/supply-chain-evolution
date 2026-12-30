@@ -33,9 +33,11 @@
 <li><a href="#node-lfs"><time>2015</time>Git LFS 把大文件移出普通历史</a></li>
 <li><a href="#node-badnets"><time>2017</time>BadNets 追问外包训练的模型</a></li>
 <li><a href="#node-onnx"><time>2017</time>ONNX 1.0 的计算图交换</a></li>
+<li><a href="#node-neural-trojan"><time>2018</time>共享神经网络在交付前也可能被改动</a></li>
 <li><a href="#node-transformers"><time>2019</time>Transformers 统一模型入口</a></li>
 <li><a href="#node-weight-poison"><time>2020</time>预训练语言模型的权重投毒</a></li>
 <li><a href="#node-code-poison"><time>2020</time>代码补全器把建议带回软件开发</a></li>
+<li><a href="#node-clip"><time>2021</time>CLIP 的模型与图像预处理配套使用</a></li>
 <li><a href="#node-lora"><time>2021</time>LoRA 把适配器分开交付</a></li>
 <li><a href="#node-soups"><time>2022</time>模型汤合并多份权重</a></li>
 <li><a href="#node-qlora"><time>2023</time>QLoRA 的量化底座</a></li>
@@ -45,20 +47,23 @@
 <li><a href="#node-backdoorllm"><time>2024</time>BackdoorLLM 分开评测多类后门</a></li>
 <li><a href="#node-deepseek-r1"><time>2025</time>DeepSeek-R1 蒸馏模型的两种来源</a></li>
 <li><a href="#node-xet"><time>2025</time>Hub 引入 Xet 分块存储</a></li>
+<li><a href="#node-lora-retention"><time>2026</time>用干净数据微调后，底座的异常还在吗</a></li>
 <li><a href="#node-harness-adapter"><time>2026</time>适配器与 Agent 执行环境</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 11 章</div>
 <h1>权重与派生</h1><p>微调、蒸馏、量化，哪一步改变了文件？</p></header>
 <p>一份模型可以继承底座参数，也可以从教师输出中学习，或由多份权重合并而成。转换成新的部署格式以后又有了新文件。每种关系传递的东西不同，用一条“来自”记录会抹掉关键信息。</p>
-<details class="in-page"><summary>本章目录 · 18 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 21 篇</summary><ol>
 <li><a href="#node-caffe"><time>2014</time>Caffe 与模型共享目录</a></li>
 <li><a href="#node-distillation"><time>2015.03.09</time>知识蒸馏引入教师来源</a></li>
 <li><a href="#node-lfs"><time>2015.04.08</time>Git LFS 把大文件移出普通历史</a></li>
 <li><a href="#node-badnets"><time>2017.08.22</time>BadNets 追问外包训练的模型</a></li>
 <li><a href="#node-onnx"><time>2017.12.06</time>ONNX 1.0 的计算图交换</a></li>
+<li><a href="#node-neural-trojan"><time>2018.02</time>共享神经网络在交付前也可能被改动</a></li>
 <li><a href="#node-transformers"><time>2019.10.09</time>Transformers 统一模型入口</a></li>
 <li><a href="#node-weight-poison"><time>2020.07</time>预训练语言模型的权重投毒</a></li>
 <li><a href="#node-code-poison"><time>2020.07.05</time>代码补全器把建议带回软件开发</a></li>
+<li><a href="#node-clip"><time>2021.01.05</time>CLIP 的模型与图像预处理配套使用</a></li>
 <li><a href="#node-lora"><time>2021.06.17</time>LoRA 把适配器分开交付</a></li>
 <li><a href="#node-soups"><time>2022.03.10</time>模型汤合并多份权重</a></li>
 <li><a href="#node-qlora"><time>2023.05.23</time>QLoRA 的量化底座</a></li>
@@ -68,6 +73,7 @@
 <li><a href="#node-backdoorllm"><time>2024.08.23</time>BackdoorLLM 分开评测多类后门</a></li>
 <li><a href="#node-deepseek-r1"><time>2025.01.22</time>DeepSeek-R1 蒸馏模型的两种来源</a></li>
 <li><a href="#node-xet"><time>2025.03.18</time>Hub 引入 Xet 分块存储</a></li>
+<li><a href="#node-lora-retention"><time>2026.07</time>用干净数据微调后，底座的异常还在吗</a></li>
 <li><a href="#node-harness-adapter"><time>2026.12.18</time>适配器与 Agent 执行环境</a></li>
 </ol></details>
 <section class="passage" id="node-caffe" tabindex="-1">
@@ -113,7 +119,7 @@
 <section class="passage" id="node-badnets" tabindex="-1">
 <div class="passage-top"><time datetime="2017-08-22">2017.08.22</time><small class="date-note">预印本提交</small>论文<a href="#node-badnets" aria-label="定位到BadNets 追问外包训练的模型">本节链接</a></div>
 <h2>BadNets 追问外包训练的模型</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">普通验证集表现很好，能否排除模型在个别情境下偏离预期？</p><p>Gu 等人的 BadNets 论文把外包训练和复用神经网络放入供应链讨论。研究者在图像分类实验中展示，模型可以在常规验证集上表现良好，同时在特定条件下持续出现异常行为。</p>
@@ -139,6 +145,21 @@
 <a href="../index.html#node/onnx">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-neural-trojan" tabindex="-1">
+<div class="passage-top"><time datetime="2018-02">2018.02</time><small class="date-note">会议发表</small>论文<a href="#node-neural-trojan" aria-label="定位到共享神经网络在交付前也可能被改动">本节链接</a></div>
+<h2>共享神经网络在交付前也可能被改动</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">模型已经训练完毕，后续接手者还需要核对哪些变化？</p><p>Liu 等人在 NDSS 论文中研究了已经训练好的神经网络被改动后的行为。实验表明，模型在常规输入上仍能表现正常，却会在特定条件下出现异常。审查范围因此还要覆盖最初训练与下游收到文件之间的交接。</p>
+<h3>举个例子</h3><p>两份图像分类模型声称来自同一个训练任务。常规测试得分相近，交付文件却不相同。先查清谁作了什么转换，再界定需要复测的范围。</p>
+<div class="note-box"><b>证据边界</b><p>这是特定网络和任务的研究。它不能证明公开下载的模型均有后门，也没有给出在用大语言模型遭投毒的统计。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[429]</span><a href="https://www.ndss-symposium.org/wp-content/uploads/2018/02/ndss2018_03A-5_Liu_paper.pdf" target="_blank" rel="noopener noreferrer">Y. Liu 等 · Trojaning Attack on Neural Networks · NDSS 2018 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/neural-trojan">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-transformers" tabindex="-1">
 <div class="passage-top"><time datetime="2019-10-09">2019.10.09</time>论文<a href="#node-transformers" aria-label="定位到Transformers 统一模型入口">本节链接</a></div>
 <h2>Transformers 统一模型入口</h2>
@@ -156,7 +177,7 @@
 <section class="passage" id="node-weight-poison" tabindex="-1">
 <div class="passage-top"><time datetime="2020-07">2020.07</time><small class="date-note">论文刊载</small>论文<a href="#node-weight-poison" aria-label="定位到预训练语言模型的权重投毒">本节链接</a></div>
 <h2>预训练语言模型的权重投毒</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">下游用自己的干净数据微调，能消除上游权重的影响吗？</p><p>Kurita 等人在 ACL 论文中研究了不可信预训练权重。实验表明，研究者构造的异常行为在模型经过下游任务微调后仍可能保留。接收者需要知道微调是从哪份参数开始的。</p>
@@ -174,7 +195,7 @@
 <section class="passage" id="node-code-poison" tabindex="-1">
 <div class="passage-top"><time datetime="2020-07-05">2020.07.05</time><small class="date-note">预印本提交</small>论文<a href="#node-code-poison" aria-label="定位到代码补全器把建议带回软件开发">本节链接</a></div>
 <h2>代码补全器把建议带回软件开发</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">开源代码进入训练集以后，还会怎样回到软件项目里？</p><p>Schuster 等人研究神经代码补全器，对比训练语料和模型本身受到干预时，不安全建议出现的变化。开源仓库既可能提供训练材料，又可能接收开发者采纳的补全结果。</p>
@@ -184,6 +205,19 @@
 <li><span>[353]</span><a href="https://arxiv.org/abs/2007.02220" target="_blank" rel="noopener noreferrer">R. Schuster 等 · You Autocomplete Me · Poisoning Vulnerabilities in Neural Code Completion ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/code-poison">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-clip" tabindex="-1">
+<div class="passage-top"><time datetime="2021-01-05">2021.01.05</time>发布<a href="#node-clip" aria-label="定位到CLIP 的模型与图像预处理配套使用">本节链接</a></div>
+<h2>CLIP 的模型与图像预处理配套使用</h2>
+<p class="asking">权重文件不变，换一套图像处理程序还算同一套输入吗？</p><p>OpenAI 公布 CLIP 图文模型。项目代码说明，加载接口同时返回模型和该模型使用的图像变换。部署时除了确认参数文件，还要核对输入处理规则和提供这些规则的软件版本。</p>
+<h3>举个例子</h3><p>同一张图片经过两种裁切方式，画面边缘的物体只在一份输入里保留。对比结果前，把转换后的输入也保存下来。</p>
+<div class="note-box"><b>证据边界</b><p>日期取模型介绍文章。接口细节来自项目文档，需要结合实际使用的修订核对。普通预处理差异也能改变输出。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[433]</span><a href="https://openai.com/index/clip/" target="_blank" rel="noopener noreferrer">OpenAI · CLIP · Connecting text and images ↗</a></li>
+<li><span>[434]</span><a href="https://github.com/openai/CLIP" target="_blank" rel="noopener noreferrer">OpenAI · CLIP · Available models and preprocessing ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/clip">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-lora" tabindex="-1">
@@ -253,7 +287,7 @@
 <section class="passage" id="node-sleeper-agents" tabindex="-1">
 <div class="passage-top"><time datetime="2024-01-10">2024.01.10</time><small class="date-note">预印本提交</small>论文<a href="#node-sleeper-agents" aria-label="定位到Sleeper Agents 与安全训练后的后门">本节链接</a></div>
 <h2>Sleeper Agents 与安全训练后的后门</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">模型经过后续安全训练，原有异常行为还可能保留吗？</p><p>Hubinger 等人有意训练出具有条件性异常行为的语言模型，再用多种安全训练方法检验这些行为是否消失。团队报告，一些行为在所测试的后续训练中仍然保留。</p>
@@ -282,7 +316,7 @@
 <section class="passage" id="node-backdoorllm" tabindex="-1">
 <div class="passage-top"><time datetime="2024-08-23">2024.08.23</time><small class="date-note">预印本提交</small>论文<a href="#node-backdoorllm" aria-label="定位到BackdoorLLM 分开评测多类后门">本节链接</a></div>
 <h2>BackdoorLLM 分开评测多类后门</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#model">数据与大模型投毒</a>
 </div>
 <p class="asking">两篇论文都说评测了大模型后门，指标能放在一起比较吗？</p><p>Li 等人的 BackdoorLLM 将多种大语言模型后门研究放进统一评测流程，分别考察训练数据、权重等不同位置的干预和防护效果。比较结果之前，先要对齐模型、任务和干预位置。</p>
@@ -322,6 +356,21 @@
 <li><span>[189]</span><a href="https://huggingface.co/blog/xet-on-the-hub" target="_blank" rel="noopener noreferrer">Hugging Face · Xet is on the Hub ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/xet">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-lora-retention" tabindex="-1">
+<div class="passage-top"><time datetime="2026-07">2026.07</time><small class="date-note">论文发表</small>论文<a href="#node-lora-retention" aria-label="定位到用干净数据微调后，底座的异常还在吗">本节链接</a></div>
+<h2>用干净数据微调后，底座的异常还在吗</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+</div>
+<p class="asking">下游只用自己审核过的材料微调，能排除底座遗留的影响吗？</p><p>Luong 与 Chen 在 ACL 的 Findings 论文中研究带有后门的预训练语言模型。实验发现，在他们测试的任务中，使用干净数据进行常规 LoRA 微调仍可能保留原有异常。研究比较了不同适配方式对这些行为的影响。</p>
+<h3>举个例子</h3><p>同一个底座配了两个业务适配器。两版日常评测都通过，审查时仍要分别保留底座修订、适配器和专门的回归测试结果。</p>
+<div class="note-box"><b>证据边界</b><p>日期取论文集月份。论文在受控条件下比较训练和适配方法，不能说明某个公开模型已经被投毒，也不能推断所有 LoRA 微调都会保留异常。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[445]</span><a href="https://aclanthology.org/2026.findings-acl.1732/" target="_blank" rel="noopener noreferrer">H.-C. Luong、L. Chen · Why LoRA Fails to Forget · Findings of ACL 2026 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/lora-retention">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-harness-adapter" tabindex="-1">

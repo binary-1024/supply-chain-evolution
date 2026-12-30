@@ -28,14 +28,17 @@
 <div class="reading" data-book="delivery">
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>08　标准与治理</h2><ol>
+<li><a href="#node-sa12"><time>2009</time>NIST 将供应链保护列为安全控制项</a></li>
 <li><a href="#node-nist-161"><time>2015</time>NIST 把供应链纳入风险管理</a></li>
 <li><a href="#node-containers"><time>2017</time>容器安全指南把镜像放回运行环境</a></li>
+<li><a href="#node-eo-13873"><time>2019</time>美国行政令关注信息通信技术和服务交易</a></li>
 <li><a href="#node-openchain-license"><time>2020</time>OpenChain 把许可合规落实到岗位</a></li>
 <li><a href="#node-scorecard"><time>2020</time>OpenSSF Scorecard 1.0</a></li>
 <li><a href="#node-eo-14028"><time>2021</time>美国行政令第 14028 号</a></li>
 <li><a href="#node-enisa-supply"><time>2021</time>ENISA 如何统计供应链攻击</a></li>
 <li><a href="#node-cn-vuln"><time>2021</time>中国《网络产品安全漏洞管理规定》施行</a></li>
 <li><a href="#node-ssdf"><time>2022</time>SSDF 1.1 把安全工作放回开发流程</a></li>
+<li><a href="#node-omb-attest"><time>2022</time>美国联邦采购要求软件生产者自证</a></li>
 <li><a href="#node-openchain-security"><time>2023</time>OpenChain 开源安全保障规范</a></li>
 <li><a href="#node-cn-genai"><time>2023</time>中国生成式 AI 服务的来源要求</a></li>
 <li><a href="#node-ssdf-ai"><time>2024</time>SSDF 扩展到生成式 AI</a></li>
@@ -44,20 +47,24 @@
 <li><a href="#node-osps"><time>2025</time>开源项目安全基线</a></li>
 <li><a href="#node-aml-taxonomy"><time>2025</time>对抗机器学习风险有了分层术语</a></li>
 <li><a href="#node-sonatype-malware"><time>2026</time>Sonatype 的年度恶意包观测</a></li>
+<li><a href="#node-omb-revision"><time>2026</time>美国 OMB 撤销两份自证备忘录</a></li>
 <li><a href="#node-cra-report"><time>2026</time>CRA 制造商报告义务开始适用</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 08 章</div>
 <h1>标准与治理</h1><p>供应商、维护者和使用者各自要说明什么？</p></header>
 <p>软件供应链跨越了组织边界。从采购、许可合规、容器部署和开发过程，到模型集成和产品支持，各类规范约束的对象不同。先看发布者、适用角色与生效时间，再判断具体责任。</p>
-<details class="in-page"><summary>本章目录 · 17 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 21 篇</summary><ol>
+<li><a href="#node-sa12"><time>2009.08</time>NIST 将供应链保护列为安全控制项</a></li>
 <li><a href="#node-nist-161"><time>2015.04</time>NIST 把供应链纳入风险管理</a></li>
 <li><a href="#node-containers"><time>2017.09</time>容器安全指南把镜像放回运行环境</a></li>
+<li><a href="#node-eo-13873"><time>2019.05.15</time>美国行政令关注信息通信技术和服务交易</a></li>
 <li><a href="#node-openchain-license"><time>2020.12</time>OpenChain 把许可合规落实到岗位</a></li>
 <li><a href="#node-scorecard"><time>2020.12.08</time>OpenSSF Scorecard 1.0</a></li>
 <li><a href="#node-eo-14028"><time>2021.05.12</time>美国行政令第 14028 号</a></li>
 <li><a href="#node-enisa-supply"><time>2021.07.29</time>ENISA 如何统计供应链攻击</a></li>
 <li><a href="#node-cn-vuln"><time>2021.09.01</time>中国《网络产品安全漏洞管理规定》施行</a></li>
 <li><a href="#node-ssdf"><time>2022.02</time>SSDF 1.1 把安全工作放回开发流程</a></li>
+<li><a href="#node-omb-attest"><time>2022.09.14</time>美国联邦采购要求软件生产者自证</a></li>
 <li><a href="#node-openchain-security"><time>2023</time>OpenChain 开源安全保障规范</a></li>
 <li><a href="#node-cn-genai"><time>2023.08.15</time>中国生成式 AI 服务的来源要求</a></li>
 <li><a href="#node-ssdf-ai"><time>2024.07</time>SSDF 扩展到生成式 AI</a></li>
@@ -66,8 +73,22 @@
 <li><a href="#node-osps"><time>2025.02.25</time>开源项目安全基线</a></li>
 <li><a href="#node-aml-taxonomy"><time>2025.03</time>对抗机器学习风险有了分层术语</a></li>
 <li><a href="#node-sonatype-malware"><time>2026</time>Sonatype 的年度恶意包观测</a></li>
+<li><a href="#node-omb-revision"><time>2026.01.23</time>美国 OMB 撤销两份自证备忘录</a></li>
 <li><a href="#node-cra-report"><time>2026.09.11</time>CRA 制造商报告义务开始适用</a></li>
 </ol></details>
+<section class="passage" id="node-sa12" tabindex="-1">
+<div class="passage-top"><time datetime="2009-08">2009.08</time>规范<a href="#node-sa12" aria-label="定位到NIST 将供应链保护列为安全控制项">本节链接</a></div>
+<h2>NIST 将供应链保护列为安全控制项</h2>
+<p class="asking">采购合同写明了供应链保护，具体由谁在哪个阶段核实？</p><p>NIST 在 SP 800-53 第三版的 SA-12 中列出供应链保护，要求组织确定应对供应链威胁的措施。补充说明将设计、制造、分发、集成、运行、维护与退役等环节放在同一个生命周期里。</p>
+<h3>举个例子</h3><p>采购方约定在交付时检查软件清单。设备投用后还会更新，合同需要另行说明由谁提供更新记录，退役时又怎样处理遗留访问权。</p>
+<div class="note-box"><b>证据边界</b><p>采用第三版标示的出版月份，所引存档包含截至 2010 年 5 月的更新。该版已于 2014 年撤回。这里只讨论历史上的控制设计，不能据此判断现行合规要求。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[443]</span><a href="https://csrc.nist.gov/pubs/sp/800/53/r3/upd3/final" target="_blank" rel="noopener noreferrer">NIST · SP 800-53 Rev. 3 · 发布、更新与撤回记录 ↗</a></li>
+<li><span>[444]</span><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-53r3.pdf" target="_blank" rel="noopener noreferrer">NIST · SP 800-53 Rev. 3 · SA-12 Supply Chain Protection，历史版本 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/sa12">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-nist-161" tabindex="-1">
 <div class="passage-top"><time datetime="2015-04">2015.04</time>政策<a href="#node-nist-161" aria-label="定位到NIST 把供应链纳入风险管理">本节链接</a></div>
 <h2>NIST 把供应链纳入风险管理</h2>
@@ -92,6 +113,18 @@
 <li><span>[293]</span><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf" target="_blank" rel="noopener noreferrer">NIST · Application Container Security Guide · full text ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/containers">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-eo-13873" tabindex="-1">
+<div class="passage-top"><time datetime="2019-05-15">2019.05.15</time>政策<a href="#node-eo-13873" aria-label="定位到美国行政令关注信息通信技术和服务交易">本节链接</a></div>
+<h2>美国行政令关注信息通信技术和服务交易</h2>
+<p class="asking">采购的是一项托管服务，还能只登记软件包的名字吗？</p><p>美国第 13873 号行政令把特定信息通信技术和服务交易纳入供应链安全审查。文本要求结合交易涉及的供应方、控制关系和所列风险条件作判断。采购记录需要能够辨识交付服务的组织。</p>
+<h3>举个例子</h3><p>两份报价使用同一套软件，一份部署在客户机房，另一份由不同机构托管。服务交付方、运营地点和维护关系会影响需要收集的材料。</p>
+<div class="note-box"><b>证据边界</b><p>日期为签署日，联邦公报刊登于 5 月 17 日。这里说明历史政策关注的对象。适用性取决于管辖、事实和有效文本，不能把所有海外软件一概纳入。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[456]</span><a href="https://www.govinfo.gov/content/pkg/FR-2019-05-17/pdf/2019-10538.pdf" target="_blank" rel="noopener noreferrer">Federal Register · Executive Order 13873 · Securing the ICT and Services Supply Chain ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/eo-13873">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-openchain-license" tabindex="-1">
@@ -166,6 +199,20 @@
 <li><span>[124]</span><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">NIST · SP 800-218 · Secure Software Development Framework 1.1 ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/ssdf">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-omb-attest" tabindex="-1">
+<div class="passage-top"><time datetime="2022-09-14">2022.09.14</time>政策<a href="#node-omb-attest" aria-label="定位到美国联邦采购要求软件生产者自证">本节链接</a></div>
+<h2>美国联邦采购要求软件生产者自证</h2>
+<p class="asking">采购方收到开发过程声明，能推断哪个版本经过哪些检查？</p><p>美国管理和预算办公室发布 M-22-18，要求联邦机构按文件范围在使用软件前取得生产者符合安全开发实践的自我声明，并规定其他处理情形。2023 年的 M-23-16 更新了执行安排。</p>
+<h3>举个例子</h3><p>供应商交付一份面向产品系列的声明。验收人还要确认它涵盖的产品和期间，再查此次交付文件对应的构建证据。</p>
+<div class="note-box"><b>证据边界</b><p>这是当时的联邦机构安排。2026 年 M-26-05 已撤销这两份备忘录。判断今天的要求还要看适用制度和具体合同。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[418]</span><a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/09/M-22-18.pdf" target="_blank" rel="noopener noreferrer">美国 OMB · M-22-18 · Enhancing the Security of the Software Supply Chain Through Secure Software Development Practices ↗</a></li>
+<li><span>[419]</span><a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/06/M-23-16-Update-to-M-22-18-Enhancing-Software-Security.pdf" target="_blank" rel="noopener noreferrer">美国 OMB · M-23-16 · Update to Memorandum M-22-18 ↗</a></li>
+<li><span>[423]</span><a href="https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf" target="_blank" rel="noopener noreferrer">美国 OMB · M-26-05 · Adopting a Risk-based Approach to Software and Hardware Security ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/omb-attest">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-openchain-security" tabindex="-1">
@@ -268,6 +315,20 @@
 <li><span>[348]</span><a href="https://www.sonatype.com/state-of-the-software-supply-chain/2026/open-source-malware" target="_blank" rel="noopener noreferrer">Sonatype · 2026 State of the Software Supply Chain Report · Open Source Malware ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/sonatype-malware">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-omb-revision" tabindex="-1">
+<div class="passage-top"><time datetime="2026-01-23">2026.01.23</time>政策<a href="#node-omb-revision" aria-label="定位到美国 OMB 撤销两份自证备忘录">本节链接</a></div>
+<h2>美国 OMB 撤销两份自证备忘录</h2>
+<p class="asking">上级文件已经换版，原合同要求的材料还要提供吗？</p><p>美国管理和预算办公室以 M-26-05 撤销 M-22-18 和 M-23-16。文件仍要求机构维护完整的软硬件清单，并按风险和任务制定保障措施。机构可以选择沿用自证表，也可在合同中约定按要求提供当前的软件物料清单。</p>
+<h3>举个例子</h3><p>一份旧采购清单把自证表列作统一必交项。复查时分别标明政策依据、机构自己的决定和合同中已经生效的条款。</p>
+<div class="note-box"><b>证据边界</b><p>这里记录备忘录的政策变动。它没有宣布所有机构停止索取声明或 SBOM，也不能代替具体合同的解释。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[423]</span><a href="https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf" target="_blank" rel="noopener noreferrer">美国 OMB · M-26-05 · Adopting a Risk-based Approach to Software and Hardware Security ↗</a></li>
+<li><span>[418]</span><a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/09/M-22-18.pdf" target="_blank" rel="noopener noreferrer">美国 OMB · M-22-18 · Enhancing the Security of the Software Supply Chain Through Secure Software Development Practices ↗</a></li>
+<li><span>[419]</span><a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/06/M-23-16-Update-to-M-22-18-Enhancing-Software-Security.pdf" target="_blank" rel="noopener noreferrer">美国 OMB · M-23-16 · Update to Memorandum M-22-18 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/omb-revision">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-cra-report" tabindex="-1">

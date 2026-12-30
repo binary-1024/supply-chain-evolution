@@ -41,20 +41,23 @@
 <li><a href="#node-solarwinds"><time>2020</time>SolarWinds Orion 更新事件</a></li>
 <li><a href="#node-sigstore"><time>2021</time>Sigstore 公共签名服务计划</a></li>
 <li><a href="#node-oci-dist"><time>2021</time>OCI 统一镜像分发接口</a></li>
+<li><a href="#node-fastly"><time>2021</time>Fastly 复盘有效配置触发的中断</a></li>
 <li><a href="#node-k8s-sign"><time>2022</time>Kubernetes 签署发行制品</a></li>
+<li><a href="#node-rekor-one"><time>2022</time>Rekor 1.0 发布</a></li>
 <li><a href="#node-npm-provenance"><time>2023</time>npm 包来源证明</a></li>
 <li><a href="#node-trusted-pypi"><time>2023</time>PyPI 可信发布者</a></li>
 <li><a href="#node-oci-referrers"><time>2024</time>OCI 1.1 关联附属制品</a></li>
 <li><a href="#node-falcon-update"><time>2024</time>Falcon 内容配置更新故障</a></li>
 <li><a href="#node-pypi-attest"><time>2024</time>PyPI 提供文件级证明</a></li>
 <li><a href="#node-trusted-npm"><time>2025</time>npm 可信发布正式可用</a></li>
+<li><a href="#node-cloudflare-config"><time>2025</time>Cloudflare 的特征文件随网络分发</a></li>
 <li><a href="#node-npm-stage"><time>2026</time>npm 分阶段发布</a></li>
 <li><a href="#node-dct-retire"><time>2026</time>镜像信任服务也会退役</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 06 章</div>
 <h1>签名与更新</h1><p>文件有签名，为什么仍可能送错？</p></header>
 <p>签名让接收方能把文件与某个签署身份联系起来。更新系统还要回答这位签署者有没有发布权，文件是否仍然有效，多份索引能否组合，以及谁能让新版本对外可见。</p>
-<details class="in-page"><summary>本章目录 · 22 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 25 篇</summary><ol>
 <li><a href="#node-openpgp"><time>1998.11</time>OpenPGP 消息格式</a></li>
 <li><a href="#node-openssh"><time>2002.08.01</time>OpenSSH 镜像分发事件</a></li>
 <li><a href="#node-apt"><time>2003</time>APT 验证仓库索引</a></li>
@@ -68,13 +71,16 @@
 <li><a href="#node-solarwinds"><time>2020.12.18</time>SolarWinds Orion 更新事件</a></li>
 <li><a href="#node-sigstore"><time>2021.03.09</time>Sigstore 公共签名服务计划</a></li>
 <li><a href="#node-oci-dist"><time>2021.05.04</time>OCI 统一镜像分发接口</a></li>
+<li><a href="#node-fastly"><time>2021.06.08</time>Fastly 复盘有效配置触发的中断</a></li>
 <li><a href="#node-k8s-sign"><time>2022.05.03</time>Kubernetes 签署发行制品</a></li>
+<li><a href="#node-rekor-one"><time>2022.10.17</time>Rekor 1.0 发布</a></li>
 <li><a href="#node-npm-provenance"><time>2023.04.19</time>npm 包来源证明</a></li>
 <li><a href="#node-trusted-pypi"><time>2023.04.20</time>PyPI 可信发布者</a></li>
 <li><a href="#node-oci-referrers"><time>2024.02.15</time>OCI 1.1 关联附属制品</a></li>
 <li><a href="#node-falcon-update"><time>2024.07.19</time>Falcon 内容配置更新故障</a></li>
 <li><a href="#node-pypi-attest"><time>2024.11.14</time>PyPI 提供文件级证明</a></li>
 <li><a href="#node-trusted-npm"><time>2025.07.31</time>npm 可信发布正式可用</a></li>
+<li><a href="#node-cloudflare-config"><time>2025.11.18</time>Cloudflare 的特征文件随网络分发</a></li>
 <li><a href="#node-npm-stage"><time>2026.05</time>npm 分阶段发布</a></li>
 <li><a href="#node-dct-retire"><time>2026.06.16</time>镜像信任服务也会退役</a></li>
 </ol></details>
@@ -277,6 +283,22 @@
 <a href="../index.html#node/oci-dist">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-fastly" tabindex="-1">
+<div class="passage-top"><time datetime="2021-06-08">2021.06.08</time><small class="date-note">事件发生</small>事件<a href="#node-fastly" aria-label="定位到Fastly 复盘有效配置触发的中断">本节链接</a></div>
+<h2>Fastly 复盘有效配置触发的中断</h2>
+<div class="risk-meta"><b>中断复盘</b>
+<a href="risks.html#outage">可用性中断</a>
+</div>
+<p class="asking">客户按规则改了一份配置，为什么许多使用同一网络的站点也会受影响？</p><p>Fastly 复盘称，5 月 12 日开始部署的软件引入了一个缺陷。6 月 8 日，一次有效的客户配置变更触发问题，网络发生大范围中断。回溯共享服务故障时，需要同时保留代码上线与配置变更的时间。</p>
+<h3>举个例子</h3><p>两个下载站由不同团队维护，却共用一家内容分发服务。它们同时不可用时，可以先核对共同依赖，再分别检查文件是否齐全。</p>
+<div class="note-box"><b>证据边界</b><p>节点取中断发生日。案例涉及内容分发服务的可用性，不能由此认定客户提交了恶意配置或某个特定安装包受损。</p></div>
+<div class="paired"><b>事件对读</b><p>Fastly 的服务端缺陷由配置变化触发。Falcon 的内容更新则由客户端接收，排查位置不同。</p><a class="arrow-link" href="delivery.html#node-falcon-update">Falcon 内容配置更新故障　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[417]</span><a href="https://www.fastly.com/blog/summary-of-june-8-outage" target="_blank" rel="noopener noreferrer">Fastly · Summary of June 8 outage · 2021 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/fastly">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-k8s-sign" tabindex="-1">
 <div class="passage-top"><time datetime="2022-05-03">2022.05.03</time>发布<a href="#node-k8s-sign" aria-label="定位到Kubernetes 签署发行制品">本节链接</a></div>
 <h2>Kubernetes 签署发行制品</h2>
@@ -288,6 +310,19 @@
 <li><span>[086]</span><a href="https://docs.sigstore.dev/about/overview/" target="_blank" rel="noopener noreferrer">Sigstore · Overview · Signing and verification ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/k8s-sign">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-rekor-one" tabindex="-1">
+<div class="passage-top"><time datetime="2022-10-17">2022.10.17</time>发布<a href="#node-rekor-one" aria-label="定位到Rekor 1.0 发布">本节链接</a></div>
+<h2>Rekor 1.0 发布</h2>
+<p class="asking">拿到签名之后，还有哪里可以查到当时的记录？</p><p>Sigstore 项目发布 Rekor 1.0.0。项目文档说明，维护者和构建系统可以把签署过的元数据记入透明日志，其他参与者可以查询。接收方由此多了一份能够与交付记录交叉核对的材料。</p>
+<h3>举个例子</h3><p>供应商邮件附了一份签名，日志中也能找到一项记录。验收时把记录里的对象和身份与手中的文件逐项比对。</p>
+<div class="note-box"><b>证据边界</b><p>日期是该软件版本的发布日。日志提供可复核的记录，不能判断签署者是否应当发布这份内容，也不能代替内容审查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[420]</span><a href="https://github.com/sigstore/rekor/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Sigstore · Rekor v1.0.0 · Release ↗</a></li>
+<li><span>[087]</span><a href="https://docs.sigstore.dev/logging/overview/" target="_blank" rel="noopener noreferrer">Sigstore · Rekor · Transparency log ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/rekor-one">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-npm-provenance" tabindex="-1">
@@ -371,6 +406,22 @@
 <li><span>[093]</span><a href="https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/" target="_blank" rel="noopener noreferrer">GitHub · npm trusted publishing with OIDC is generally available ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/trusted-npm">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-cloudflare-config" tabindex="-1">
+<div class="passage-top"><time datetime="2025-11-18">2025.11.18</time><small class="date-note">事件发生</small>事件<a href="#node-cloudflare-config" aria-label="定位到Cloudflare 的特征文件随网络分发">本节链接</a></div>
+<h2>Cloudflare 的特征文件随网络分发</h2>
+<div class="risk-meta"><b>中断复盘</b>
+<a href="risks.html#outage">可用性中断</a>
+</div>
+<p class="asking">程序没有重新发布，分发的数据文件能改变运行结果吗？</p><p>Cloudflare 复盘指出，数据库权限变化使生成的机器人管理特征文件包含重复条目，文件变大后随网络分发，超出相关软件能处理的限制。服务发生大范围中断。配置数据的产生与交付也会改变运行状态。</p>
+<h3>举个例子</h3><p>应用没有换版本，但定时下发的规则表刚刚更新。排查时一起核对生成任务、文件规模、接收范围和可回退版本。</p>
+<div class="note-box"><b>证据边界</b><p>节点取故障发生日。Cloudflare 在复盘中排除了恶意攻击。这里的特征文件用于服务运行，不能据此推断模型训练数据被投毒。</p></div>
+<div class="paired"><b>事件对读</b><p>两次中断都涉及配置。一次是文件生成结果发生变化，另一次是既有软件缺陷被有效配置触发。</p><a class="arrow-link" href="delivery.html#node-fastly">Fastly 复盘有效配置触发的中断　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[422]</span><a href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener noreferrer">Cloudflare · Cloudflare outage on November 18, 2025 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/cloudflare-config">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-npm-stage" tabindex="-1">

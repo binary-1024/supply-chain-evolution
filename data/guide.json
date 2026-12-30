@@ -9,13 +9,16 @@
         "share",
         "unix",
         "gpl",
-        "osi",
         "cpan",
+        "osi",
         "maven",
         "left-pad",
-        "xz",
+        "crossenv",
         "event-stream",
         "node-ipc",
+        "pypi-ownership",
+        "redis-terms",
+        "xz",
         "shai-hulud"
       ]
     },
@@ -27,15 +30,18 @@
       "featured": [
         "trusting-trust",
         "openssh",
+        "sa12",
         "tuf",
         "rebuild",
-        "solarwinds",
-        "slsa-v1",
-        "sbom-min",
-        "log4j",
         "xcodeghost",
         "equifax",
-        "trivy"
+        "solarwinds",
+        "sbom-min",
+        "log4j",
+        "slsa-v1",
+        "ultralytics",
+        "trivy",
+        "curl-tool"
       ]
     },
     {
@@ -44,36 +50,44 @@
       "title": "权重之外，哪些材料需要同行",
       "lead": "训练集会更新，模型会被蒸馏、合并或量化，推理时还要选用加载器和模板。从具体文件出发，沿底座、数据与工具找回谱系。",
       "featured": [
+        "brown-corpus",
         "uci",
-        "bert",
+        "badnets",
         "datasheets",
-        "bloom",
+        "bert",
+        "torch-hub",
         "lora",
+        "opt",
+        "bloom",
+        "instruction-poison",
         "osaid",
         "deepseek-r1",
         "torch26",
-        "badnets",
-        "instruction-poison",
-        "nullifai"
+        "nullifai",
+        "lora-retention"
       ]
     },
     {
       "id": "agents",
       "name": "Agent 供应链",
       "title": "工具替人行动之前",
-      "lead": "Agent 可以读取文档、安装技能、联系远程工具并把任务交给其他服务。这一段历史从过去的授权原则谈起，追到每次行动的实际权限与结果。",
+      "lead": "从移动智能体、语音助手的第三方技能，读到大模型助手接入的工具和技能包。沿一条请求查清平台选中了谁、谁获得权限、最后由谁执行。",
       "featured": [
         "least",
-        "oauth",
+        "mobile-agents",
+        "actions-google",
+        "skill-squatting",
+        "dangerous-skills",
         "rag",
+        "alexa-review",
         "function",
+        "poisonedrag",
         "mcp",
+        "tool-poison",
         "a2a",
         "skills",
-        "tool-hints",
-        "poisonedrag",
-        "tool-poison",
-        "toxicskills"
+        "toxicskills",
+        "tool-hints"
       ]
     }
   ],
@@ -85,10 +99,13 @@
       "name": "共享前史",
       "question": "程序离开机房，谁有权再分发？",
       "intro": "用户组织让经验在机构间传递，大学把工具整理成磁带，GNU 与 BSD 在不同条件下推进自由分发。与此同时，访问控制和编译器研究已经提出两个长久的问题。程序该有多少权限，生成它的工具又来自哪里？",
-      "read": "从 SHARE 和 Unix 进入这段历史，再看编译器研究和 1988 年的蠕虫事件。软件由谁分发、哪些系统在复用它，逐渐成为需要一起回答的问题。",
+      "read": "读完 SHARE 和 Unix，再看布朗语料库与合同网协议。程序、训练材料和受托任务走出最初的环境时，各自要附带什么说明？",
       "featured": [
         "share",
+        "brown-corpus",
         "unix",
+        "least",
+        "contract-net",
         "trusting-trust",
         "morris",
         "gpl",
@@ -102,13 +119,15 @@
       "name": "社区与仓库",
       "question": "一个项目怎样跨过最初的维护团队？",
       "intro": "发行版开始系统整合上游，Web 项目汇集分散补丁，语言生态也有了中心索引。公共问题编号和仓库验证分别解决了消息对齐与文件取得的问题。集中管理提高了效率，也让维护权限和镜像同步的影响更广。",
-      "read": "对读 Apache 服务器入侵、OpenSSH 归档被改动与 Linux 副本异常。系统、文件和主线代码有各自的证据。",
+      "read": "比较Apache服务器入侵和 OpenSSH 归档改动。再读移动智能体报告，想一想，接收方和运行平台分别需要什么保证？",
       "featured": [
         "linux",
         "debian",
+        "wordnet",
         "cpan",
         "osi",
         "cve",
+        "mobile-agents",
         "apache-host",
         "openssh",
         "linux-cvs"
@@ -121,11 +140,13 @@
       "name": "自动解析",
       "question": "当工具替人选择版本，谁看得见完整输入？",
       "intro": "分布式代码历史与依赖解析改变了交付方式。开发者只写少量直接依赖，工具可以补齐更多层级。镜像和仓库需要证明更新仍然有效，其他人也开始尝试从源码独立重建软件。",
-      "read": "一边看 Maven 和 npm 如何选取依赖，一边看邮件过滤器怎样从输入中学习。相同代码反复运行，接收的材料可能已经变化。",
+      "read": "一边看依赖工具怎样选版本，一边看分类器怎样从样本学习。再对照当时的供应链控制要求，检查哪些上游材料需要独立验证。",
       "featured": [
         "git",
         "maven",
+        "jade",
         "spam-filter",
+        "sa12",
         "tuf",
         "spdx",
         "shrinkwrap",
@@ -140,18 +161,18 @@
       "name": "公共依赖",
       "question": "一个小组件，为什么需要许多组织一起维护？",
       "intro": "Heartbleed 暴露了基础库维护与下游响应之间的落差。left-pad 又让人看见，即使没有恶意改动，撤下一个依赖也能中断安装。这些年涌现的锁文件、资源摘要和镜像格式，让软件包能被更具体地标识。",
-      "read": "把 Struts 的修复日和 Equifax 的确认日放到同一条线上。再回看 XcodeGhost，比较组件有缺陷和构建工具被改动的差别。",
+      "read": "把 Struts 修复与 Equifax 披露放在同一条线上。再对照近名软件包、语音服务和自动化规则，辨认用户到底选中了谁、授予了什么权限。",
       "featured": [
         "heartbleed",
-        "debian-lts",
         "xcodeghost",
         "left-pad",
-        "sri",
+        "actions-google",
         "struts-fix",
         "npm-lock",
-        "oci",
-        "equifax",
-        "onnx"
+        "ifttt",
+        "crossenv",
+        "badnets",
+        "equifax"
       ]
     },
     {
@@ -159,17 +180,19 @@
       "first": 2018,
       "last": 2019,
       "name": "记录成分",
-      "question": "面对多层依赖，怎样把“里面有什么”讲清楚？",
-      "intro": "软件侧开始用可交换的清单描述组件和关系，交付证明把加工环节连接起来。机器学习侧出现数据集说明书与模型卡，预训练模型也越来越常作为外部输入。两条历史在记录来源和使用条件上相遇。",
-      "read": "并排阅读 CycloneDX、数据集说明书与模型卡，再回看 event-stream 的维护者交接。组件与材料的清单能否记录谁有权改变下一版？",
+      "question": "成分清单能说明谁收到了用户的请求吗？",
+      "intro": "软件有了可交换的组件清单，机器学习项目开始为数据集与模型编写说明。与此同时，语音助手把请求转给第三方技能。知道安装了哪些组件之后，还要知道当次选中了哪一家服务。",
+      "read": "对读 event-stream 的维护权交接和两篇语音技能研究。一个熟悉的名称背后，发布者、实际响应者和资料接收方都需要核对。",
       "featured": [
         "cyclonedx",
         "datasheets",
         "eslint",
+        "skill-squatting",
         "go-mod",
         "model-cards",
         "bert",
         "event-stream",
+        "dangerous-skills",
         "in-toto"
       ]
     },
@@ -180,11 +203,12 @@
       "name": "追溯构建",
       "question": "文件签名有效，为什么还要追问生成过程？",
       "intro": "SolarWinds 和 Codecov 把审查范围推向构建、签署之前的环境与辅助脚本。Sigstore、SLSA 和物料清单讨论提供了不同层面的证据。另一方面，检索与轻量模型适配让应用可在不替换整套参数时改变行为。",
-      "read": "将“文件是谁签的”“它是哪次构建产生的”“具体产品是否受影响”分别写下来。再读预训练权重投毒实验，看看微调以后哪些风险可能保留。",
+      "read": "将“文件是谁签的”和“它是哪次构建产生的”分开。再读语音技能审核与预训练权重研究，比较通过检查后仍可能变化的部分。",
       "featured": [
         "weight-poison",
-        "solarwinds",
         "terraform",
+        "solarwinds",
+        "alexa-review",
         "sigstore",
         "codecov",
         "oci-dist",
@@ -204,9 +228,12 @@
       "featured": [
         "soups",
         "node-ipc",
+        "opt",
+        "webshop",
         "safetensors",
         "react",
         "laion",
+        "rekor-one",
         "bloom",
         "torchtriton"
       ]
@@ -228,7 +255,8 @@
         "three-cx",
         "instruction-poison",
         "function",
-        "mlbom"
+        "mlbom",
+        "pypi-ownership"
       ]
     },
     {
@@ -248,7 +276,8 @@
         "falcon-update",
         "data-audit",
         "osaid",
-        "mcp"
+        "mcp",
+        "ultralytics"
       ]
     },
     {
@@ -264,9 +293,11 @@
         "tool-poison",
         "a2a",
         "agents-md",
-        "mcp-registry",
+        "shai-hulud",
         "postmark-mcp",
+        "llm-scale",
         "skills",
+        "cloudflare-config",
         "mcp-auth"
       ]
     },
@@ -277,7 +308,7 @@
       "name": "运行与复核",
       "question": "接入时做过的检查，执行时还成立吗？",
       "intro": "技能目录引入更多审查信号，工具协议重新安排状态与授权信息，软件包平台也在改变发布和更新节奏。监管要求分期适用。一个系统的信任判断可能随版本、权限、组织角色与时间而改变。",
-      "read": "从技能目录样本读到 Trivy 与 LiteLLM 的关联调查。审查软件的工具本身也需要追溯来源、运行时间和使用过的权限。",
+      "read": "对读 Trivy 与 LiteLLM 的调查，再看微调研究和 curl 公告。扫描器、底座和命令行工具各自需要定位到哪一份实际使用的副本？",
       "featured": [
         "toxicskills",
         "clawhub",
@@ -285,10 +316,10 @@
         "trivy",
         "litellm",
         "npm-stage",
-        "dct-retire",
+        "lora-retention",
         "mcp-stateless",
         "cra-report",
-        "harness-adapter"
+        "curl-tool"
       ]
     }
   ]

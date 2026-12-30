@@ -448,5 +448,95 @@
     "other": "postmark-mcp",
     "relation": "一个风险存在于文字所指向的外部程序，另一个在邮件工具包内。技能和软件包都有自己的发布者。",
     "case": "skill"
+  },
+  {
+    "node": "crossenv",
+    "group": "分发渠道",
+    "subject": "包名与发布主体",
+    "question": "登记在清单中的名称与原项目一致吗？",
+    "evidence": "原项目安装说明、仓库、完整包名和安装记录",
+    "other": "event-stream",
+    "relation": "近名包把请求引到另一个项目。event-stream 则在原有包名下改变了依赖。",
+    "case": "package"
+  },
+  {
+    "node": "php-repo",
+    "group": "维护权限",
+    "subject": "提交身份与托管记录",
+    "question": "异常提交有没有进入正式发布？",
+    "evidence": "前后两份通报、提交记录、发行标签与归档清单",
+    "other": "xz",
+    "relation": "PHP 通报追查仓库里的提交，XZ 通报还明确指出具体发行压缩包。两类证据能圈定的范围不同。",
+    "case": "release"
+  },
+  {
+    "node": "pypi-ownership",
+    "group": "托管平台",
+    "subject": "项目所有权",
+    "question": "失去所有权期间有没有新文件上传？",
+    "evidence": "协作者变更、上传日志、文件摘要和平台复盘",
+    "other": "eslint",
+    "relation": "PyPI 记录了所有权变化，ESLint 还记录了异常发包。确认账号被接管后，下一步要查实际操作。",
+    "case": "package"
+  },
+  {
+    "node": "pypi-files",
+    "group": "分发渠道",
+    "subject": "文件托管与缓存",
+    "question": "是项目撤走了文件，还是某条下载路径暂时失效？",
+    "evidence": "索引响应、文件请求状态、地区及缓存记录",
+    "other": "left-pad",
+    "relation": "撤包改变了仓库提供的内容，间歇性中断改变了部分请求能否到达。两者都能让新安装失败。",
+    "case": "package"
+  },
+  {
+    "node": "fastly",
+    "group": "分发渠道",
+    "subject": "共享分发服务",
+    "question": "配置变动和软件上线分别发生在何时？",
+    "evidence": "供应商部署记录、配置时间、各地区失败窗口与源站记录",
+    "other": "falcon-update",
+    "relation": "Fastly 的服务端缺陷由配置变化触发。Falcon 的内容更新则由客户端接收，排查位置不同。",
+    "case": "release"
+  },
+  {
+    "node": "ultralytics",
+    "group": "构建环境",
+    "subject": "工作流与发布令牌",
+    "question": "异常版本分别通过哪些身份进入仓库？",
+    "evidence": "工作流运行、发布主体、制品清单和下游安装窗口",
+    "other": "torchtriton",
+    "relation": "Ultralytics 的项目发布路径受损，PyTorch 夜间版事件则涉及从另一个源取得同名依赖。两者都影响使用模型的环境。",
+    "case": "release"
+  },
+  {
+    "node": "cloudflare-config",
+    "group": "分发渠道",
+    "subject": "运行时特征文件",
+    "question": "生成规则和接收端限制是否仍然匹配？",
+    "evidence": "生成任务、输入变更、文件规模与各区域恢复记录",
+    "other": "fastly",
+    "relation": "两次中断都涉及配置。一次是文件生成结果发生变化，另一次是既有软件缺陷被有效配置触发。",
+    "case": "release"
+  },
+  {
+    "node": "ariane",
+    "group": "共享组件",
+    "subject": "主备系统的软件来源",
+    "question": "备用系统是否也继承了同一项运行假设？",
+    "evidence": "型号差异、组件复用记录、试验条件和两套系统的失效时间",
+    "other": "falcon-update",
+    "relation": "前者在不同型号间复用了软件，后者向许多设备分发同一更新。两类故障都应追查共同输入。",
+    "case": "inventory"
+  },
+  {
+    "node": "curl-tool",
+    "group": "共享组件",
+    "subject": "工具与库的适用范围",
+    "question": "实际部署的是库、命令行工具，还是两者都有？",
+    "evidence": "产品清单、镜像内文件、调用记录和维护分支公告",
+    "other": "log4j",
+    "relation": "Log4j 需要区分 Core 与 API。curl 这份公告需要分辨库和命令行程序。两者都要把项目名继续拆到组件。",
+    "case": "inventory"
   }
 ]

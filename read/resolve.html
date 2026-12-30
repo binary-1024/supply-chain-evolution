@@ -29,6 +29,7 @@
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>04　版本与依赖</h2><ol>
 <li><a href="#node-maven"><time>2005</time>Maven 2 与传递依赖</a></li>
+<li><a href="#node-npm-one"><time>2011</time>npm 1.0 展示嵌套依赖树</a></li>
 <li><a href="#node-shrinkwrap"><time>2012</time>npm shrinkwrap 记录依赖树</a></li>
 <li><a href="#node-pep440"><time>2013</time>Python 版本标识</a></li>
 <li><a href="#node-cargo"><time>2015</time>Rust 1.0 与 Cargo</a></li>
@@ -37,6 +38,9 @@
 <li><a href="#node-go-sum"><time>2019</time>Go 模块镜像与校验数据库</a></li>
 <li><a href="#node-dependabot"><time>2020</time>Dependabot 批量跟进更新</a></li>
 <li><a href="#node-terraform"><time>2020</time>Terraform 锁定基础设施插件</a></li>
+<li><a href="#node-nuget-sources"><time>2021</time>NuGet 预览包来源映射</a></li>
+<li><a href="#node-go-toolchain"><time>2023</time>Go 1.21 把工具链也纳入版本选择</a></li>
+<li><a href="#node-uv-lock"><time>2024</time>uv 用一份锁文件表达多个平台的依赖</a></li>
 <li><a href="#node-pylock"><time>2025</time>PEP 751 与 pylock.toml</a></li>
 <li><a href="#node-axios"><time>2026</time>Axios 的异常发布带入新依赖</a></li>
 <li><a href="#node-cooldown"><time>2026</time>Dependabot 的更新等待期</a></li>
@@ -44,8 +48,9 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 04 章</div>
 <h1>版本与依赖</h1><p>同一份依赖声明，会装出几种结果？</p></header>
 <p>从一个直接依赖出发，解析器还要挑选它需要的其他程序。不同生态把要求、选择和校验结果写进不同文件。基础设施插件也加入了这条链。重做一次安装，哪些选择能沿用？</p>
-<details class="in-page"><summary>本章目录 · 12 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 16 篇</summary><ol>
 <li><a href="#node-maven"><time>2005.10.20</time>Maven 2 与传递依赖</a></li>
+<li><a href="#node-npm-one"><time>2011.05.01</time>npm 1.0 展示嵌套依赖树</a></li>
 <li><a href="#node-shrinkwrap"><time>2012.02.27</time>npm shrinkwrap 记录依赖树</a></li>
 <li><a href="#node-pep440"><time>2013.03.18</time>Python 版本标识</a></li>
 <li><a href="#node-cargo"><time>2015.05.15</time>Rust 1.0 与 Cargo</a></li>
@@ -54,6 +59,9 @@
 <li><a href="#node-go-sum"><time>2019.08.29</time>Go 模块镜像与校验数据库</a></li>
 <li><a href="#node-dependabot"><time>2020.06.01</time>Dependabot 批量跟进更新</a></li>
 <li><a href="#node-terraform"><time>2020.12.02</time>Terraform 锁定基础设施插件</a></li>
+<li><a href="#node-nuget-sources"><time>2021.09.15</time>NuGet 预览包来源映射</a></li>
+<li><a href="#node-go-toolchain"><time>2023.08.14</time>Go 1.21 把工具链也纳入版本选择</a></li>
+<li><a href="#node-uv-lock"><time>2024.08.20</time>uv 用一份锁文件表达多个平台的依赖</a></li>
 <li><a href="#node-pylock"><time>2025.03.31</time>PEP 751 与 pylock.toml</a></li>
 <li><a href="#node-axios"><time>2026.03.31</time>Axios 的异常发布带入新依赖</a></li>
 <li><a href="#node-cooldown"><time>2026.07.23</time>Dependabot 的更新等待期</a></li>
@@ -71,6 +79,18 @@
 <a href="../index.html#node/maven">在图谱中打开 ↗</a>
 <a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
 <a href="../index.html#tour/install">路线 · 安装来源 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-npm-one" tabindex="-1">
+<div class="passage-top"><time datetime="2011-05-01">2011.05.01</time>发布<a href="#node-npm-one" aria-label="定位到npm 1.0 展示嵌套依赖树">本节链接</a></div>
+<h2>npm 1.0 展示嵌套依赖树</h2>
+<p class="asking">同一个库被安装两次，改掉一份就够了吗？</p><p>npm 1.0 发布记录区分全局安装和本地安装，说明依赖可以嵌套，列表命令可以展示树形结构。项目中同一个包名可能出现在多个位置。维护者需要知道哪条路径使用哪一份副本。</p>
+<h3>举个例子</h3><p>网站和报表模块各自带有一个日期库。更新网站那条依赖以后，还要检查报表模块最后解析到的版本。</p>
+<div class="note-box"><b>证据边界</b><p>这是当时版本对安装布局和展示方式的说明。今天的解析、去重和锁定规则要按实际使用的客户端版本核对。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[400]</span><a href="https://nodejs.org/en/blog/npm/npm-1-0-released" target="_blank" rel="noopener noreferrer">Node.js · I. Schlueter · npm 1.0 · Released ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/npm-one">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-shrinkwrap" tabindex="-1">
@@ -180,6 +200,43 @@
 <li><span>[291]</span><a href="https://developer.hashicorp.com/terraform/language/files/dependency-lock" target="_blank" rel="noopener noreferrer">HashiCorp · Dependency Lock File ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/terraform">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-nuget-sources" tabindex="-1">
+<div class="passage-top"><time datetime="2021-09-15">2021.09.15</time>发布<a href="#node-nuget-sources" aria-label="定位到NuGet 预览包来源映射">本节链接</a></div>
+<h2>NuGet 预览包来源映射</h2>
+<p class="asking">公共源与内部源都有同名包，哪些来源可以参与选择？</p><p>微软发布 NuGet 包来源映射的首个预览版，允许项目按包标识或模式限制可以使用的源。映射也要覆盖传递依赖。这样可以在比较包版本之前，先回答从哪些仓库取包。</p>
+<h3>举个例子</h3><p>公司把一组内部组件分给专用源。升级后多出一项间接依赖，即使名称沿用内部前缀，也应确认它所在的源与预期相符。</p>
+<div class="note-box"><b>证据边界</b><p>日期取预览公告。映射约束来源选择，无法保证源内文件无误。复核具体安装还需要客户端版本、缓存和实际解析记录。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[406]</span><a href="https://devblogs.microsoft.com/nuget/introducing-package-source-mapping/" target="_blank" rel="noopener noreferrer">Microsoft · NuGet · Introducing Package Source Mapping ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/nuget-sources">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-go-toolchain" tabindex="-1">
+<div class="passage-top"><time datetime="2023-08-14">2023.08.14</time>实践<a href="#node-go-toolchain" aria-label="定位到Go 1.21 把工具链也纳入版本选择">本节链接</a></div>
+<h2>Go 1.21 把工具链也纳入版本选择</h2>
+<p class="asking">两台构建机预装相同的 Go，实际参与编译的工具就一定相同吗？</p><p>Go 团队说明，1.21 开始更严格地遵守模块所需的最低 Go 版本。根据模块要求和本地设置，go 命令可以选择其他工具链，需要时还可以下载。复核构建时要保留实际使用的工具链版本与来源。</p>
+<h3>举个例子</h3><p>开发机联网，流水线离线。两边用同一个模块文件，一边自动取得所需工具链，另一边没有相应副本。排查前先确认两边实际选择了什么。</p>
+<div class="note-box"><b>证据边界</b><p>日期取团队介绍文章。自动选择和下载受配置约束。不能凭模块里的版本声明推断构建机一定连接了外部服务。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[453]</span><a href="https://go.dev/blog/toolchain" target="_blank" rel="noopener noreferrer">Go · R. Cox · Forward Compatibility and Toolchain Management in Go 1.21 ↗</a></li>
+<li><span>[454]</span><a href="https://go.dev/doc/toolchain" target="_blank" rel="noopener noreferrer">Go · Go Toolchains · 工具链选择与下载规则 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/go-toolchain">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-uv-lock" tabindex="-1">
+<div class="passage-top"><time datetime="2024-08-20">2024.08.20</time>发布<a href="#node-uv-lock" aria-label="定位到uv 用一份锁文件表达多个平台的依赖">本节链接</a></div>
+<h2>uv 用一份锁文件表达多个平台的依赖</h2>
+<p class="asking">两台机器使用同一份锁文件，为什么仍要核对实际安装清单？</p><p>Astral 在项目管理功能公告中介绍，uv 可以根据包元数据生成跨平台锁文件并据此安装。锁文件可以同时保留多个目标环境需要的选择。只有结合操作系统、解释器和安装条件，才能说明某台机器取回哪些文件。</p>
+<h3>举个例子</h3><p>同一个项目支持两种操作系统，其中一项依赖只适用于一方。排查公告时先查锁文件，再到两套环境核对已经安装的发行件。</p>
+<div class="note-box"><b>证据边界</b><p>日期取跨平台项目管理功能公告。uv 更早已有其他安装功能。锁定解析结果也不能证明选中的文件适用于某个实际环境。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[455]</span><a href="https://astral.sh/blog/uv-unified-python-packaging" target="_blank" rel="noopener noreferrer">Astral · uv · Unified Python packaging ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/uv-lock">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-pylock" tabindex="-1">

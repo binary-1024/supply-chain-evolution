@@ -41,7 +41,10 @@
 <li><a href="#node-event-stream"><time>2018</time>event-stream 的维护权交接</a></li>
 <li><a href="#node-python-end"><time>2020</time>Python 2 结束官方支持</a></li>
 <li><a href="#node-openssf"><time>2020</time>OpenSSF 成立</a></li>
+<li><a href="#node-php-repo"><time>2021</time>PHP 修订对源码仓库异常提交的判断</a></li>
 <li><a href="#node-node-ipc"><time>2022</time>node-ipc 维护者引入破坏性代码</a></li>
+<li><a href="#node-github-2fa"><time>2023</time>GitHub 公布分批启用双因素认证的安排</a></li>
+<li><a href="#node-pypi-ownership"><time>2023</time>PyPI 复盘四个项目的所有权变更</a></li>
 <li><a href="#node-xz"><time>2024</time>XZ Utils 发布压缩包事件</a></li>
 <li><a href="#node-chalk"><time>2025</time>chalk 与 debug 等 npm 包出现异常版本</a></li>
 <li><a href="#node-shai-hulud"><time>2025</time>Shai-Hulud 与 npm 连锁发布</a></li>
@@ -50,7 +53,7 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 02 章</div>
 <h1>社区与维护权</h1><p>谁有权把下一版交给用户？</p></header>
 <p>项目扩大之后，写代码、接收贡献、维护旧分支和向用户发布逐渐由不同的人承担。维护者更替、支持期结束、凭据转移和平台规则改变，都会改变下游能依赖的承诺。</p>
-<details class="in-page"><summary>本章目录 · 18 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 21 篇</summary><ol>
 <li><a href="#node-debian"><time>1993.08.16</time>Debian 组织发行版</a></li>
 <li><a href="#node-apache"><time>1995.04</time>Apache HTTP Server 首次公开发布</a></li>
 <li><a href="#node-mozilla"><time>1998</time>Netscape 公开浏览器源码</a></li>
@@ -64,7 +67,10 @@
 <li><a href="#node-event-stream"><time>2018.11.27</time>event-stream 的维护权交接</a></li>
 <li><a href="#node-python-end"><time>2020.01.01</time>Python 2 结束官方支持</a></li>
 <li><a href="#node-openssf"><time>2020.08.03</time>OpenSSF 成立</a></li>
+<li><a href="#node-php-repo"><time>2021.04.06</time>PHP 修订对源码仓库异常提交的判断</a></li>
 <li><a href="#node-node-ipc"><time>2022.03.16</time>node-ipc 维护者引入破坏性代码</a></li>
+<li><a href="#node-github-2fa"><time>2023.03.09</time>GitHub 公布分批启用双因素认证的安排</a></li>
+<li><a href="#node-pypi-ownership"><time>2023.12.04</time>PyPI 复盘四个项目的所有权变更</a></li>
 <li><a href="#node-xz"><time>2024.03.29</time>XZ Utils 发布压缩包事件</a></li>
 <li><a href="#node-chalk"><time>2025.09.08</time>chalk 与 debug 等 npm 包出现异常版本</a></li>
 <li><a href="#node-shai-hulud"><time>2025.09.14</time>Shai-Hulud 与 npm 连锁发布</a></li>
@@ -249,6 +255,24 @@
 <a href="../index.html#node/openssf">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-php-repo" tabindex="-1">
+<div class="passage-top"><time datetime="2021-04-06">2021.04.06</time><small class="date-note">调查更新</small>事件<a href="#node-php-repo" aria-label="定位到PHP 修订对源码仓库异常提交的判断">本节链接</a></div>
+<h2>PHP 修订对源码仓库异常提交的判断</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#oss">开源软件投毒</a>
+<a href="risks.html#artifact">托管与模型文件</a>
+</div>
+<p class="asking">看见陌生改动署了熟悉的名字，能定位哪台机器失守了吗？</p><p>PHP 项目在 3 月 28 日通报两次冒用维护者名义的恶意提交，起初怀疑 Git 服务器。4 月 6 日的更新修正了这一判断，转向调查用户数据库可能泄露的情况。两份通报记录了证据如何改变归因。</p>
+<h3>举个例子</h3><p>一份应急记录先写下异常提交和初步怀疑，复盘时保留原判断，再追加支持修订的资料。下游另查自己接收的发布包。</p>
+<div class="note-box"><b>证据边界</b><p>日期取更新通报。维护者提到数据库泄露的可能性，未将其确认为唯一原因。仓库出现恶意提交也不能证明正式版本包含了它们。</p></div>
+<div class="paired"><b>事件对读</b><p>PHP 通报追查仓库里的提交，XZ 通报还明确指出具体发行压缩包。两类证据能圈定的范围不同。</p><a class="arrow-link" href="maintain.html#node-xz">XZ Utils 发布压缩包事件　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[404]</span><a href="https://news-web.php.net/php.internals/113838" target="_blank" rel="noopener noreferrer">PHP · N. Popov · Changes to Git commit workflow · 28 March 2021 ↗</a></li>
+<li><span>[405]</span><a href="https://news-web.php.net/php.internals/113981" target="_blank" rel="noopener noreferrer">PHP · N. Popov · Update on git.php.net incident · 6 April 2021 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/php-repo">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-node-ipc" tabindex="-1">
 <div class="passage-top"><time datetime="2022-03-16">2022.03.16</time><small class="date-note">公告入库</small>事件<a href="#node-node-ipc" aria-label="定位到node-ipc 维护者引入破坏性代码">本节链接</a></div>
 <h2>node-ipc 维护者引入破坏性代码</h2>
@@ -264,6 +288,34 @@
 <li><span>[333]</span><a href="https://github.com/advisories/GHSA-97m3-w2cp-4xx6" target="_blank" rel="noopener noreferrer">GitHub · Embedded Malicious Code in node-ipc · GHSA-97m3-w2cp-4xx6 ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/node-ipc">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-github-2fa" tabindex="-1">
+<div class="passage-top"><time datetime="2023-03-09">2023.03.09</time>实践<a href="#node-github-2fa" aria-label="定位到GitHub 公布分批启用双因素认证的安排">本节链接</a></div>
+<h2>GitHub 公布分批启用双因素认证的安排</h2>
+<p class="asking">负责修改源码的账号，和负责发包的账号都受保护吗？</p><p>GitHub 公告称，3 月 13 日开始分批推进面向 GitHub.com 代码贡献者的双因素认证要求。对接收软件的团队来说，托管平台的账号控制关系到谁能改变以后进入构建的源码。</p>
+<h3>举个例子</h3><p>某项目要求开发者用双因素认证登录代码托管平台，但自动发布仍依赖另一套仓库凭据。接手时要分别检查两套访问方式。</p>
+<div class="note-box"><b>证据边界</b><p>日期是计划公告日。分批推进的安排不能证明任一具体账号在当日已经启用，也不能覆盖所有发布令牌。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[408]</span><a href="https://github.blog/news-insights/product-news/raising-the-bar-for-software-security-github-2fa-begins-march-13/" target="_blank" rel="noopener noreferrer">GitHub · Raising the bar for software security · GitHub 2FA begins March 13 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/github-2fa">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-pypi-ownership" tabindex="-1">
+<div class="passage-top"><time datetime="2023-12-04">2023.12.04</time><small class="date-note">复盘发布</small>事件<a href="#node-pypi-ownership" aria-label="定位到PyPI 复盘四个项目的所有权变更">本节链接</a></div>
+<h2>PyPI 复盘四个项目的所有权变更</h2>
+<div class="risk-meta"><b>攻击事件</b>
+<a href="risks.html#artifact">托管与模型文件</a>
+</div>
+<p class="asking">所有者名单被改动，已发布文件也一定被改了吗？</p><p>PyPI 披露，一个用户账号遭接管，原维护者失去了四个项目的所有权。平台记录指出，调查涉及的项目除所有权变化外没有其他修改。发布权转移和实际发布新文件需要分别确认。</p>
+<h3>举个例子</h3><p>管理员发现一名原维护者消失。先核对所有权变更期间的上传、删除和版本记录，再判断哪些文件需要通知下游复查。</p>
+<div class="note-box"><b>证据边界</b><p>日期取平台复盘日。这里可以确认账号和所有权受损，材料没有给出这四个项目被恶意发包的证据。</p></div>
+<div class="paired"><b>事件对读</b><p>PyPI 记录了所有权变化，ESLint 还记录了异常发包。确认账号被接管后，下一步要查实际操作。</p><a class="arrow-link" href="maintain.html#node-eslint">ESLint 维护账户被用来发包　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[409]</span><a href="https://blog.pypi.org/posts/2023-12-04-account-takeover/" target="_blank" rel="noopener noreferrer">PyPI · Incident Report · User Account Takeover ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pypi-ownership">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-xz" tabindex="-1">

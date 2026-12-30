@@ -152,6 +152,31 @@
         "node": "long-run",
         "target": "progress",
         "name": "跨会话进度交接"
+      },
+      {
+        "node": "contract-net",
+        "target": "contract",
+        "name": "合同网 Contract Net"
+      },
+      {
+        "node": "jade",
+        "target": "jade",
+        "name": "JADE 与 FIPA 消息"
+      },
+      {
+        "node": "skill-squatting",
+        "target": "alexa",
+        "name": "Alexa 自定义技能"
+      },
+      {
+        "node": "webdriver",
+        "target": "webdriver",
+        "name": "WebDriver 浏览器控制"
+      },
+      {
+        "node": "webshop",
+        "target": "webshop",
+        "name": "WebShop 模拟购物"
       }
     ]
   },
@@ -273,6 +298,11 @@
         "node": "ai-profile",
         "target": "safetycase",
         "name": "安全论证与上线证据"
+      },
+      {
+        "node": "coco",
+        "target": "coco",
+        "name": "场景中的对象与实例标注"
       }
     ]
   },
@@ -394,6 +424,11 @@
         "node": "mcp-auth",
         "target": "consent",
         "name": "授权有效区间"
+      },
+      {
+        "node": "webshop",
+        "target": "webshop",
+        "name": "商品约束匹配"
       }
     ]
   }

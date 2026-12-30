@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f9f8f2">
   <title>外部信息与指令 · 软件供应链安全演进史</title>
-  <meta name="description" content="Agent 读到的文字，谁有权让它照做？ 早期检索系统把外部资料带进回答，工具型系统则可能根据资料继续操作。仓库说明、网页、工具返回和历史笔记都进入了上下文。它们同样是文字，却代表不同的人、时间和权限。">
+  <meta name="description" content="Agent 读到的文字，谁有权让它照做？ 检索系统把外部材料带进回答，工具型系统还可能据此行动。网页、工具返回和历史笔记来自不同的人和时间。助手收到哪些信息，与它怎样使用这些信息，需要分别核对。">
   <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/context.html">
   <meta property="og:title" content="外部信息与指令 · 软件供应链安全演进史">
   <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
-  <meta property="og:description" content="Agent 读到的文字，谁有权让它照做？ 早期检索系统把外部资料带进回答，工具型系统则可能根据资料继续操作。仓库说明、网页、工具返回和历史笔记都进入了上下文。它们同样是文字，却代表不同的人、时间和权限。">
+  <meta property="og:description" content="Agent 读到的文字，谁有权让它照做？ 检索系统把外部材料带进回答，工具型系统还可能据此行动。网页、工具返回和历史笔记来自不同的人和时间。助手收到哪些信息，与它怎样使用这些信息，需要分别核对。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/context.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -28,6 +28,8 @@
 <div class="reading" data-book="agents">
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>13　外部信息与指令</h2><ol>
+<li><a href="#node-drqa"><time>2017</time>DrQA 从维基百科找出回答依据</a></li>
+<li><a href="#node-wizard"><time>2018</time>维基百科中的材料怎样进入对话</a></li>
 <li><a href="#node-realm"><time>2020</time>REALM 让检索参与预训练</a></li>
 <li><a href="#node-rag"><time>2020</time>RAG 把外部文档带入生成</a></li>
 <li><a href="#node-webgpt"><time>2021</time>WebGPT 记录浏览依据</a></li>
@@ -43,11 +45,14 @@
 <li><a href="#node-context"><time>2025</time>上下文压缩与长期笔记</a></li>
 <li><a href="#node-long-run"><time>2025</time>长任务的交接记录</a></li>
 <li><a href="#node-injection-design"><time>2026</time>把敏感动作留给执行边界</a></li>
+<li><a href="#node-agent-backdoor"><time>2026</time>微调后的助手怎样使用已有工具</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 13 章</div>
 <h1>外部信息与指令</h1><p>Agent 读到的文字，谁有权让它照做？</p></header>
-<p>早期检索系统把外部资料带进回答，工具型系统则可能根据资料继续操作。仓库说明、网页、工具返回和历史笔记都进入了上下文。它们同样是文字，却代表不同的人、时间和权限。</p>
-<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
+<p>检索系统把外部材料带进回答，工具型系统还可能据此行动。网页、工具返回和历史笔记来自不同的人和时间。助手收到哪些信息，与它怎样使用这些信息，需要分别核对。</p>
+<details class="in-page"><summary>本章目录 · 18 篇</summary><ol>
+<li><a href="#node-drqa"><time>2017.07</time>DrQA 从维基百科找出回答依据</a></li>
+<li><a href="#node-wizard"><time>2018.11.03</time>维基百科中的材料怎样进入对话</a></li>
 <li><a href="#node-realm"><time>2020.02.10</time>REALM 让检索参与预训练</a></li>
 <li><a href="#node-rag"><time>2020.05.22</time>RAG 把外部文档带入生成</a></li>
 <li><a href="#node-webgpt"><time>2021.12.17</time>WebGPT 记录浏览依据</a></li>
@@ -63,7 +68,32 @@
 <li><a href="#node-context"><time>2025.09.29</time>上下文压缩与长期笔记</a></li>
 <li><a href="#node-long-run"><time>2025.11.26</time>长任务的交接记录</a></li>
 <li><a href="#node-injection-design"><time>2026.03.11</time>把敏感动作留给执行边界</a></li>
+<li><a href="#node-agent-backdoor"><time>2026.07</time>微调后的助手怎样使用已有工具</a></li>
 </ol></details>
+<section class="passage" id="node-drqa" tabindex="-1">
+<div class="passage-top"><time datetime="2017-07">2017.07</time>论文<a href="#node-drqa" aria-label="定位到DrQA 从维基百科找出回答依据">本节链接</a></div>
+<h2>DrQA 从维基百科找出回答依据</h2>
+<p class="asking">两次回答不同，是阅读器变了，还是找到的材料变了？</p><p>Chen 等人在 ACL 论文中把开放域问答拆成文章检索和机器阅读。系统先从维基百科检索相关文章，再从文本中定位答案片段。复核这一类系统，既要知道阅读模型的版本，也要知道它能检索到哪些文章。</p>
+<h3>举个例子</h3><p>同一条地名问题在资料更新后得到不同答案。保存当时的语料快照、入选文章和回答片段，有助于区分检索变化与阅读变化。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 ACL 会议论文集所列月份。这里研究的是检索和抽取式回答，系统没有因此获得执行外部操作的权限。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[386]</span><a href="https://aclanthology.org/P17-1171/" target="_blank" rel="noopener noreferrer">D. Chen 等 · Reading Wikipedia to Answer Open-Domain Questions · ACL 2017 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/drqa">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-wizard" tabindex="-1">
+<div class="passage-top"><time datetime="2018-11-03">2018.11.03</time>论文<a href="#node-wizard" aria-label="定位到维基百科中的材料怎样进入对话">本节链接</a></div>
+<h2>维基百科中的材料怎样进入对话</h2>
+<p class="asking">助手说得像是有出处，怎样找到这一轮实际读过的资料？</p><p>Dinan 等人在 Wizard of Wikipedia 研究中收集以维基百科材料为依据的对话，并研究检索、阅读和生成回复的过程。把知识从外部文章带进一轮对话，需要同时记录当时的资料版本和被选中的片段。</p>
+<h3>举个例子</h3><p>助手回答展馆闭馆时间。管理员更新过百科页面，助手却引用了旧时刻。检查当时的检索结果，才能判断它取得的是旧版资料，还是误读了新版。</p>
+<div class="note-box"><b>证据边界</b><p>日期取预印本首次提交日。论文讨论以知识为依据的对话，不能据此认定系统可以替用户执行动作，也没有证实发生知识库投毒。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[448]</span><a href="https://arxiv.org/abs/1811.01241" target="_blank" rel="noopener noreferrer">E. Dinan 等 · Wizard of Wikipedia · Knowledge-Powered Conversational Agents ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/wizard">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-realm" tabindex="-1">
 <div class="passage-top"><time datetime="2020-02-10">2020.02.10</time>论文<a href="#node-realm" aria-label="定位到REALM 让检索参与预训练">本节链接</a></div>
 <h2>REALM 让检索参与预训练</h2>
@@ -123,7 +153,7 @@
 <section class="passage" id="node-indirect" tabindex="-1">
 <div class="passage-top"><time datetime="2023-02-23">2023.02.23</time><small class="date-note">预印本提交</small>论文<a href="#node-indirect" aria-label="定位到间接提示注入">本节链接</a></div>
 <h2>间接提示注入</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#agent">Agent 与外部工具</a>
 </div>
 <p class="asking">为什么一份用户没有亲手输入的文档也会干扰任务？</p><p>Greshake 等人研究了大模型应用读取外部资料时，资料中的指令性文字如何影响系统。内容提供者和提出任务的用户，可能根本不是同一人。</p>
@@ -153,7 +183,7 @@
 <section class="passage" id="node-poisonedrag" tabindex="-1">
 <div class="passage-top"><time datetime="2024-02-12">2024.02.12</time><small class="date-note">预印本提交</small>论文<a href="#node-poisonedrag" aria-label="定位到PoisonedRAG 与知识库投毒">本节链接</a></div>
 <h2>PoisonedRAG 与知识库投毒</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#agent">Agent 与外部工具</a>
 </div>
 <p class="asking">模型权重完全没变，知识库更新能让答案偏向别处吗？</p><p>Zou 等人在 PoisonedRAG 实验中改变外部知识库，观察检索增强生成系统的回答。当检索器取回被干预的内容时，回答可能随之改变。预印本在 2024 年公开，后发表于 USENIX Security 2025。</p>
@@ -199,7 +229,7 @@
 <section class="passage" id="node-agentpoison" tabindex="-1">
 <div class="passage-top"><time datetime="2024-07-17">2024.07.17</time><small class="date-note">预印本提交</small>论文<a href="#node-agentpoison" aria-label="定位到AgentPoison 与长期记忆投毒">本节链接</a></div>
 <h2>AgentPoison 与长期记忆投毒</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#agent">Agent 与外部工具</a>
 </div>
 <p class="asking">上一次任务留下的记忆，怎样影响一次新的委托？</p><p>Chen 等人在 AgentPoison 论文中研究可检索记忆和知识库受到干预时，智能体在后续任务中的判断与动作如何改变。研究覆盖多个实验环境，指出跨任务保留的信息也是一项外部依赖。</p>
@@ -286,6 +316,22 @@
 </ol><div class="row-links">
 <a href="../index.html#node/injection-design">在图谱中打开 ↗</a>
 <a href="../index.html#compare/authorization">对照 · 权限判断 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-agent-backdoor" tabindex="-1">
+<div class="passage-top"><time datetime="2026-07">2026.07</time><small class="date-note">论文发表</small>论文<a href="#node-agent-backdoor" aria-label="定位到微调后的助手怎样使用已有工具">本节链接</a></div>
+<h2>微调后的助手怎样使用已有工具</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#model">数据与大模型投毒</a>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">工具和权限清单都没有改变，助手实际交给服务的内容还会变吗？</p><p>Zhang 与 Pei 在 ACL 的 Findings 论文中研究带有后门的微调模型如何使用工具。实验显示，模型行为的变化可能影响工具选择和资料去向。检查时应把模型修订、当次上下文、工具调用和实际接收方放在一起。</p>
+<h3>举个例子</h3><p>两版助手都能访问同样的文档库与检索服务。团队用虚构资料做回归测试，对照允许发送的字段与服务实际收到的字段。</p>
+<div class="note-box"><b>证据边界</b><p>日期取论文集月份。论文报告的是研究环境下的结果，未据此确认线上数据泄露。模型受到干预、工具本身被改动和服务获得过宽权限，需要分别找证据。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[446]</span><a href="https://aclanthology.org/2026.findings-acl.1257/" target="_blank" rel="noopener noreferrer">W. Zhang、S. Pei · Your LLM Agent Can Leak Your Data · Findings of ACL 2026 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/agent-backdoor">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="afterword"><h2>读完这一章</h2><p>沿一次操作向前查。是谁提出目标，谁提供事实，谁修改了持久化笔记，最终动作又由谁批准？保留这些区别，比事后只保存一段对话更容易复核。</p></section>

@@ -90,6 +90,7 @@ def check_data(a):
         assert ids(table['rows'],'node')<=nodes
         assert all(len(row['cells'])==4 for row in table['rows'])
     check_risks(a, events, nodes, cases)
+    check_coverage(a)
     for book in db['companions']:
         assert book['url'].startswith('https://binary-1024.github.io/agent-evolution/')
         assert ids(book['links'],'node')<=nodes
@@ -99,6 +100,34 @@ def check_data(a):
     print(f'Data OK · {len(books)} domains, {len(topics)} topics, {len(nodes)} nodes, {len(refs)} sources')
     routes.update('risk/'+k for k in a.tracks)
     return routes|set('home view history time time/all topics parallel incidents risk signals tour compare case sources about companions'.split())
+
+
+def check_coverage(a):
+    """Check editorial selection and specific historical distinctions, without filling gaps by quota."""
+    domain = {key:a.shelf[topic['id']]['id'] for key,topic in a.chapter.items()}
+    for p in a.db['periods']:
+        represented = {domain[e['id']] for e in a.in_period(p)}
+        selected = {domain[key] for key in p['featured']}
+        assert selected == represented, (p['id'], 'missing from guide', represented-selected)
+    # Preserve the different date conventions behind the 2018–19 Agent reading.
+    period = next(p for p in a.db['periods'] if p['id']=='inventory')
+    keys = {e['id'] for e in a.in_period(period) if domain[e['id']]=='agents'}
+    anchors = {
+        'webdriver': ('2018-06-05', 'web-driver'),
+        'skill-squatting': ('2018-08', 'skill-usenix'),
+        'wizard': ('2018-11-03', 'wizard'),
+        'dangerous-skills': ('2019-05', 'skill-ieee'),
+        'device-grant': ('2019-08', 'device-grant'),
+        'schema-dialogue': ('2019-09-12', 'sgd')
+    }
+    for key,(stamp,ref) in anchors.items():
+        assert key in keys and a.by_id[key]['date']==stamp and ref in a.by_id[key]['refs'],key
+    voice = next(t for t in a.db['tours'] if t['id']=='voice')
+    for key in ('skill-squatting','dangerous-skills','alexa-review'):
+        record = a.records[key]
+        assert record['evidence']=='study' and 'agent' in record['tracks'],key
+        assert key in {s['node'] for s in voice['steps']} and key not in a.incidents,key
+    print('Coverage OK ·', len(keys), 'Agent nodes in 2018–19, voice studies distinct from incidents')
 
 
 def check_risks(a, events, nodes, cases):

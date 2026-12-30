@@ -31,6 +31,9 @@
 <li><a href="#node-model-cards"><time>2018</time>模型卡记录用途和评测条件</a></li>
 <li><a href="#node-bert"><time>2018</time>BERT 让预训练成为可接收的上游</a></li>
 <li><a href="#node-gpt2"><time>2019</time>GPT-2 分阶段发布完成</a></li>
+<li><a href="#node-api-2020"><time>2020</time>OpenAI 通过接口提供模型访问</a></li>
+<li><a href="#node-gpt-neo"><time>2021</time>GPT-Neo 同时提供训练说明、权重和配置</a></li>
+<li><a href="#node-opt"><time>2022</time>OPT 区分模型访问条件与训练记录</a></li>
 <li><a href="#node-bloom"><time>2022</time>BLOOM 与协作式发布</a></li>
 <li><a href="#node-llama"><time>2023</time>LLaMA 的申请式开放</a></li>
 <li><a href="#node-llama2"><time>2023</time>Llama 2 的社区许可</a></li>
@@ -45,10 +48,13 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 10 章</div>
 <h1>大模型开放与许可</h1><p>下载到权重，离复现训练还有多远？</p></header>
 <p>一份发布可能只提供调用接口，也可能附带权重、推理代码、训练脚本、数据说明或中间检查点。开放程度要逐项描述，许可条件也要逐项阅读。能运行、能研究、能改造和能再分发各自需要材料。</p>
-<details class="in-page"><summary>本章目录 · 13 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 16 篇</summary><ol>
 <li><a href="#node-model-cards"><time>2018.10.05</time>模型卡记录用途和评测条件</a></li>
 <li><a href="#node-bert"><time>2018.10.11</time>BERT 让预训练成为可接收的上游</a></li>
 <li><a href="#node-gpt2"><time>2019.11.05</time>GPT-2 分阶段发布完成</a></li>
+<li><a href="#node-api-2020"><time>2020.06.11</time>OpenAI 通过接口提供模型访问</a></li>
+<li><a href="#node-gpt-neo"><time>2021.03.21</time>GPT-Neo 同时提供训练说明、权重和配置</a></li>
+<li><a href="#node-opt"><time>2022.05.03</time>OPT 区分模型访问条件与训练记录</a></li>
 <li><a href="#node-bloom"><time>2022.11.09</time>BLOOM 与协作式发布</a></li>
 <li><a href="#node-llama"><time>2023.02.24</time>LLaMA 的申请式开放</a></li>
 <li><a href="#node-llama2"><time>2023.07.18</time>Llama 2 的社区许可</a></li>
@@ -102,6 +108,44 @@
 <li><span>[156]</span><a href="https://openai.com/index/gpt-2-1-5b-release/" target="_blank" rel="noopener noreferrer">OpenAI · GPT-2 · 1.5B release ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/gpt2">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-api-2020" tabindex="-1">
+<div class="passage-top"><time datetime="2020-06-11">2020.06.11</time>发布<a href="#node-api-2020" aria-label="定位到OpenAI 通过接口提供模型访问">本节链接</a></div>
+<h2>OpenAI 通过接口提供模型访问</h2>
+<p class="asking">团队可以调用一项模型服务，就能自行保管和复现这版模型吗？</p><p>OpenAI 公布 API 私测，说明当时的服务使用 GPT-3 系列模型的权重。客户通过接口取得模型输出，服务方管理模型和运行环境。记录一次交付时，客户需要保存接口、可见的版本标识、请求条件和结果。</p>
+<h3>举个例子</h3><p>一个月后，应用的依赖清单没有变，外部服务的输出却变了。先取回当时的请求、服务版本说明和响应，再界定哪些环节可以在本地复核。</p>
+<div class="note-box"><b>证据边界</b><p>日期取当时的私测公告。这里用服务访问与权重交付作对照，不把接口开放计为开放权重，也不据此推断今天的产品安排。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[458]</span><a href="https://openai.com/index/openai-api/" target="_blank" rel="noopener noreferrer">OpenAI · OpenAI API · 2020 年发布说明 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/api-2020">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-gpt-neo" tabindex="-1">
+<div class="passage-top"><time datetime="2021-03-21">2021.03.21</time>发布<a href="#node-gpt-neo" aria-label="定位到GPT-Neo 同时提供训练说明、权重和配置">本节链接</a></div>
+<h2>GPT-Neo 同时提供训练说明、权重和配置</h2>
+<p class="asking">项目原有训练代码停止维护后，复用旧权重还需要保留什么？</p><p>EleutherAI 在项目更新中宣布提供两个使用 The Pile 训练的 GPT-Neo 模型及其权重与配置。仓库后来注明，原代码从 2021 年 8 月起不再维护。已经发布的模型仍可能在其他软件中被继续加载。</p>
+<h3>举个例子</h3><p>下游只归档了权重。更换加载软件后，团队还需找回匹配的配置和模型说明，才能判断输入长度及运行参数是否与原来相同。</p>
+<div class="note-box"><b>证据边界</b><p>日期取项目记录中的模型发布更新。原代码停止维护不等于所有加载实现都停止维护，也不能用某一份模型卡代替训练数据的逐项许可说明。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[459]</span><a href="https://github.com/EleutherAI/gpt-neo" target="_blank" rel="noopener noreferrer">EleutherAI · GPT Neo · Pretrained Models 与项目存档说明 ↗</a></li>
+<li><span>[460]</span><a href="https://huggingface.co/EleutherAI/gpt-neo-2.7B" target="_blank" rel="noopener noreferrer">EleutherAI · GPT Neo 2.7B · Model Description and Training Data ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/gpt-neo">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-opt" tabindex="-1">
+<div class="passage-top"><time datetime="2022-05-03">2022.05.03</time>发布<a href="#node-opt" aria-label="定位到OPT 区分模型访问条件与训练记录">本节链接</a></div>
+<h2>OPT 区分模型访问条件与训练记录</h2>
+<p class="asking">可以阅读训练日志，是否也可以自由再分发权重？</p><p>Meta AI 发布 OPT 系列的说明，介绍 OPT-175B 的非商业研究许可、访问对象和训练日志。开放训练过程的材料，可以帮助读者了解模型怎样形成。权重如何取得和使用，还要回到具体许可。</p>
+<h3>举个例子</h3><p>研究组能阅读训练日志，也获准下载一个检查点。把它随收费服务交付给客户之前，需要重新核对许可范围和所选版本。</p>
+<div class="note-box"><b>证据边界</b><p>日期取发布说明。这里谈的是当时对 OPT-175B 的安排。不能把同一系列下所有规模、版本和派生产物的条件视为一致。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[435]</span><a href="https://ai.meta.com/blog/democratizing-access-to-large-scale-language-models-with-opt-175b/" target="_blank" rel="noopener noreferrer">Meta AI · Democratizing access to large-scale language models with OPT-175B ↗</a></li>
+<li><span>[436]</span><a href="https://arxiv.org/abs/2205.01068" target="_blank" rel="noopener noreferrer">S. Zhang 等 · OPT · Open Pre-trained Transformer Language Models ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/opt">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-bloom" tabindex="-1">

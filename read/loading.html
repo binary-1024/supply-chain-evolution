@@ -28,6 +28,8 @@
 <div class="reading" data-book="models">
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>12　加载与验证</h2><ol>
+<li><a href="#node-pmml"><time>2009</time>PMML 让模型跨应用交付</a></li>
+<li><a href="#node-torch-hub"><time>2019</time>PyTorch Hub 把入口代码与权重一起交付</a></li>
 <li><a href="#node-mlperf"><time>2019</time>MLPerf 把训练系统放在一起比较</a></li>
 <li><a href="#node-ml-reproduce"><time>2020</time>NeurIPS 复现计划的经验</a></li>
 <li><a href="#node-safetensors"><time>2022</time>Safetensors 的早期发行</a></li>
@@ -46,7 +48,9 @@
 <header class="reading-title"><div class="crumb">研读手册　 /　 开放模型　 /　 第 12 章</div>
 <h1>加载与验证</h1><p>读入一份模型时，机器还会执行什么？</p></header>
 <p>复现实验时，硬件、软件、权重与脚本缺一不可。今天，下载来的模型还可能携带自定义代码。沿加载路径核实每份输入，再把成分清单、签名与实际运行记录对照。</p>
-<details class="in-page"><summary>本章目录 · 14 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 16 篇</summary><ol>
+<li><a href="#node-pmml"><time>2009.06</time>PMML 让模型跨应用交付</a></li>
+<li><a href="#node-torch-hub"><time>2019.06.10</time>PyTorch Hub 把入口代码与权重一起交付</a></li>
 <li><a href="#node-mlperf"><time>2019.10.02</time>MLPerf 把训练系统放在一起比较</a></li>
 <li><a href="#node-ml-reproduce"><time>2020.03.27</time>NeurIPS 复现计划的经验</a></li>
 <li><a href="#node-safetensors"><time>2022.09</time>Safetensors 的早期发行</a></li>
@@ -62,6 +66,30 @@
 <li><a href="#node-torch-load"><time>2025.04.17</time>PyTorch 受限加载路径的漏洞</a></li>
 <li><a href="#node-hf-incident"><time>2026.07.16</time>Hugging Face 披露数据处理平台入侵</a></li>
 </ol></details>
+<section class="passage" id="node-pmml" tabindex="-1">
+<div class="passage-top"><time datetime="2009-06">2009.06</time>论文<a href="#node-pmml" aria-label="定位到PMML 让模型跨应用交付">本节链接</a></div>
+<h2>PMML 让模型跨应用交付</h2>
+<p class="asking">同一份模型换到另一个程序里读取，输入要怎样解释？</p><p>Guazzelli 等人在 The R Journal 介绍如何把 R 中的模型导出为 PMML，用开放的格式在应用间交换。除了模型本身，接收方还要知道字段、数据类型和转换约定，才能核对推理结果。</p>
+<h3>举个例子</h3><p>训练程序把收入按年统计，接收程序却按月传入。同一份模型可以正常加载，计算结果却出现系统性偏差。</p>
+<div class="note-box"><b>证据边界</b><p>日期取这篇应用论文的发表月份。PMML 的历史更早。格式公开只说明表达方式可查，模型和数据的许可还要分别确认。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[427]</span><a href="https://journal.r-project.org/archive/2009/RJ-2009-010/index.html" target="_blank" rel="noopener noreferrer">A. Guazzelli 等 · PMML · An Open Standard for Sharing Models, The R Journal ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/pmml">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-torch-hub" tabindex="-1">
+<div class="passage-top"><time datetime="2019-06-10">2019.06.10</time>发布<a href="#node-torch-hub" aria-label="定位到PyTorch Hub 把入口代码与权重一起交付">本节链接</a></div>
+<h2>PyTorch Hub 把入口代码与权重一起交付</h2>
+<p class="asking">用户以为自己下载了一组参数，实际还依赖了什么？</p><p>PyTorch 在介绍 Hub 时说明，发布者可以通过代码仓库中的 hubconf.py 列出模型入口和所需依赖，提供模型定义与预训练权重。接收方要保存的对象包括仓库修订、入口代码、依赖和取得的权重文件。</p>
+<h3>举个例子</h3><p>团队留存了一个模型权重，却丢失了当时的入口代码。后来同名入口调整了默认参数，即使权重相同也未必能恢复原实验。</p>
+<div class="note-box"><b>证据边界</b><p>日期采用项目文章发布日。这里描述模型分发与加载方式，不能据此认定某个仓库实施过恶意行为。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[430]</span><a href="https://pytorch.org/blog/towards-reproducible-research-with-pytorch-hub/" target="_blank" rel="noopener noreferrer">PyTorch · Towards Reproducible Research with PyTorch Hub ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/torch-hub">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-mlperf" tabindex="-1">
 <div class="passage-top"><time datetime="2019-10-02">2019.10.02</time>论文<a href="#node-mlperf" aria-label="定位到MLPerf 把训练系统放在一起比较">本节链接</a></div>
 <h2>MLPerf 把训练系统放在一起比较</h2>

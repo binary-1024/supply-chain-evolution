@@ -2,9 +2,9 @@
 
 [交互图谱](https://binary-1024.github.io/supply-chain-evolution/)　·　[研读手册](https://binary-1024.github.io/supply-chain-evolution/read/)　·　选材截至 2026-12-29
 
-从 1955 年到 2026 年，沿 16 条脉络读 272 个历史节点。从源码磁带、软件包和构建记录，一路读到模型权重、工具权限与操作回执。
+从 1955 年到 2026 年，沿 16 条脉络读 335 个历史节点。从源码磁带、软件包和构建记录，一路读到模型权重、工具权限与操作回执。
 
-年份取自所引版本、公告、披露或论文。日期按史料能支持的精度记录。同年排列不表示因果。1955 年的协作、早期数据仓库和访问控制原则属于技术前史。示例与教学情境由编者设计，平台披露按当时的调查范围转述。原始资料可能更新，请按所读版本核对。
+年份取自所引版本、公告、披露或论文。日期按史料能支持的精度记录。同年排列不表示因果。早期协作、共享语料、移动智能体和语音技能属于技术前史。示例与教学情境由编者设计，平台披露按当时的调查范围转述。原始资料可能更新，请按所读版本核对。
 
 ## 目录
 
@@ -27,9 +27,9 @@
 
 用户组织让经验在机构间传递，大学把工具整理成磁带，GNU 与 BSD 在不同条件下推进自由分发。与此同时，访问控制和编译器研究已经提出两个长久的问题。程序该有多少权限，生成它的工具又来自哪里？
 
-从 SHARE 和 Unix 进入这段历史，再看编译器研究和 1988 年的蠕虫事件。软件由谁分发、哪些系统在复用它，逐渐成为需要一起回答的问题。
+读完 SHARE 和 Unix，再看布朗语料库与合同网协议。程序、训练材料和受托任务走出最初的环境时，各自要附带什么说明？
 
-[SHARE 用户组织](#node-share)　·　[Unix 从实验室走向大学](#node-unix)　·　[编译器也在信任范围内](#node-trusting-trust)　·　[Morris 蠕虫与共用系统的缺陷](#node-morris)　·　[GNU GPL 第一版](#node-gpl)　·　[BSD Networking Release 1](#node-net1)
+[SHARE 用户组织](#node-share)　·　[布朗语料库与随附手册](#node-brown-corpus)　·　[Unix 从实验室走向大学](#node-unix)　·　[最小权限与完整仲裁](#node-least)　·　[合同网协议把任务分给其他节点](#node-contract-net)　·　[编译器也在信任范围内](#node-trusting-trust)　·　[Morris 蠕虫与共用系统的缺陷](#node-morris)　·　[GNU GPL 第一版](#node-gpl)　·　[BSD Networking Release 1](#node-net1)
 
 ### 1990–2004　社区与仓库
 
@@ -37,9 +37,9 @@
 
 发行版开始系统整合上游，Web 项目汇集分散补丁，语言生态也有了中心索引。公共问题编号和仓库验证分别解决了消息对齐与文件取得的问题。集中管理提高了效率，也让维护权限和镜像同步的影响更广。
 
-对读 Apache 服务器入侵、OpenSSH 归档被改动与 Linux 副本异常。系统、文件和主线代码有各自的证据。
+比较Apache服务器入侵和 OpenSSH 归档改动。再读移动智能体报告，想一想，接收方和运行平台分别需要什么保证？
 
-[Linux 0.01 的分发条件](#node-linux)　·　[Debian 组织发行版](#node-debian)　·　[CPAN 上线](#node-cpan)　·　[“开源”名称与定义](#node-osi)　·　[CVE 公开列表](#node-cve)　·　[Apache 服务器遭到入侵](#node-apache-host)　·　[OpenSSH 镜像分发事件](#node-openssh)　·　[Linux 内核 CVS 副本的异常改动](#node-linux-cvs)
+[Linux 0.01 的分发条件](#node-linux)　·　[Debian 组织发行版](#node-debian)　·　[WordNet 的词义标注也有版本](#node-wordnet)　·　[CPAN 上线](#node-cpan)　·　[“开源”名称与定义](#node-osi)　·　[CVE 公开列表](#node-cve)　·　[移动智能体与运行平台怎样互信](#node-mobile-agents)　·　[Apache 服务器遭到入侵](#node-apache-host)　·　[OpenSSH 镜像分发事件](#node-openssh)　·　[Linux 内核 CVS 副本的异常改动](#node-linux-cvs)
 
 ### 2005–2013　自动解析
 
@@ -47,9 +47,9 @@
 
 分布式代码历史与依赖解析改变了交付方式。开发者只写少量直接依赖，工具可以补齐更多层级。镜像和仓库需要证明更新仍然有效，其他人也开始尝试从源码独立重建软件。
 
-一边看 Maven 和 npm 如何选取依赖，一边看邮件过滤器怎样从输入中学习。相同代码反复运行，接收的材料可能已经变化。
+一边看依赖工具怎样选版本，一边看分类器怎样从样本学习。再对照当时的供应链控制要求，检查哪些上游材料需要独立验证。
 
-[Git 与分布式历史](#node-git)　·　[Maven 2 与传递依赖](#node-maven)　·　[垃圾邮件过滤器与训练数据投毒](#node-spam-filter)　·　[TUF 分离更新职责](#node-tuf)　·　[SPDX 1.0 描述软件包](#node-spdx)　·　[npm shrinkwrap 记录依赖树](#node-shrinkwrap)　·　[Debian 推进可复现构建](#node-rebuild)　·　[RubyGems 复核仓库里的包](#node-rubygems-audit)
+[Git 与分布式历史](#node-git)　·　[Maven 2 与传递依赖](#node-maven)　·　[JADE 把服务发现与消息传递分开](#node-jade)　·　[垃圾邮件过滤器与训练数据投毒](#node-spam-filter)　·　[NIST 将供应链保护列为安全控制项](#node-sa12)　·　[TUF 分离更新职责](#node-tuf)　·　[SPDX 1.0 描述软件包](#node-spdx)　·　[npm shrinkwrap 记录依赖树](#node-shrinkwrap)　·　[Debian 推进可复现构建](#node-rebuild)　·　[RubyGems 复核仓库里的包](#node-rubygems-audit)
 
 ### 2014–2017　公共依赖
 
@@ -57,19 +57,19 @@
 
 Heartbleed 暴露了基础库维护与下游响应之间的落差。left-pad 又让人看见，即使没有恶意改动，撤下一个依赖也能中断安装。这些年涌现的锁文件、资源摘要和镜像格式，让软件包能被更具体地标识。
 
-把 Struts 的修复日和 Equifax 的确认日放到同一条线上。再回看 XcodeGhost，比较组件有缺陷和构建工具被改动的差别。
+把 Struts 修复与 Equifax 披露放在同一条线上。再对照近名软件包、语音服务和自动化规则，辨认用户到底选中了谁、授予了什么权限。
 
-[Heartbleed 与公共基础设施](#node-heartbleed)　·　[Debian 6 转入长期支持](#node-debian-lts)　·　[XcodeGhost 从开发工具进入应用](#node-xcodeghost)　·　[left-pad 撤包](#node-left-pad)　·　[网页子资源完整性](#node-sri)　·　[Apache Struts 发布 S2-045 修复](#node-struts-fix)　·　[npm 5 自动生成锁文件](#node-npm-lock)　·　[OCI 镜像描述符](#node-oci)　·　[Equifax 确认泄露涉及 Struts 漏洞](#node-equifax)　·　[ONNX 1.0 的计算图交换](#node-onnx)
+[Heartbleed 与公共基础设施](#node-heartbleed)　·　[XcodeGhost 从开发工具进入应用](#node-xcodeghost)　·　[left-pad 撤包](#node-left-pad)　·　[Google Assistant 开放第三方对话服务](#node-actions-google)　·　[Apache Struts 发布 S2-045 修复](#node-struts-fix)　·　[npm 5 自动生成锁文件](#node-npm-lock)　·　[IFTTT 规则需要多大权限](#node-ifttt)　·　[npm 披露 crossenv 近名恶意包](#node-crossenv)　·　[BadNets 追问外包训练的模型](#node-badnets)　·　[Equifax 确认泄露涉及 Struts 漏洞](#node-equifax)
 
 ### 2018–2019　记录成分
 
-**面对多层依赖，怎样把“里面有什么”讲清楚？**
+**成分清单能说明谁收到了用户的请求吗？**
 
-软件侧开始用可交换的清单描述组件和关系，交付证明把加工环节连接起来。机器学习侧出现数据集说明书与模型卡，预训练模型也越来越常作为外部输入。两条历史在记录来源和使用条件上相遇。
+软件有了可交换的组件清单，机器学习项目开始为数据集与模型编写说明。与此同时，语音助手把请求转给第三方技能。知道安装了哪些组件之后，还要知道当次选中了哪一家服务。
 
-并排阅读 CycloneDX、数据集说明书与模型卡，再回看 event-stream 的维护者交接。组件与材料的清单能否记录谁有权改变下一版？
+对读 event-stream 的维护权交接和两篇语音技能研究。一个熟悉的名称背后，发布者、实际响应者和资料接收方都需要核对。
 
-[CycloneDX 1.0](#node-cyclonedx)　·　[给数据集写说明书](#node-datasheets)　·　[ESLint 维护账户被用来发包](#node-eslint)　·　[Go 1.11 试行模块机制](#node-go-mod)　·　[模型卡记录用途和评测条件](#node-model-cards)　·　[BERT 让预训练成为可接收的上游](#node-bert)　·　[event-stream 的维护权交接](#node-event-stream)　·　[in-toto 连接交付步骤](#node-in-toto)
+[CycloneDX 1.0](#node-cyclonedx)　·　[给数据集写说明书](#node-datasheets)　·　[ESLint 维护账户被用来发包](#node-eslint)　·　[Alexa 语音识别与第三方技能误选](#node-skill-squatting)　·　[Go 1.11 试行模块机制](#node-go-mod)　·　[模型卡记录用途和评测条件](#node-model-cards)　·　[BERT 让预训练成为可接收的上游](#node-bert)　·　[event-stream 的维护权交接](#node-event-stream)　·　[Dangerous Skills 追问对话另一端的身份](#node-dangerous-skills)　·　[in-toto 连接交付步骤](#node-in-toto)
 
 ### 2020–2021　追溯构建
 
@@ -77,9 +77,9 @@ Heartbleed 暴露了基础库维护与下游响应之间的落差。left-pad 又
 
 SolarWinds 和 Codecov 把审查范围推向构建、签署之前的环境与辅助脚本。Sigstore、SLSA 和物料清单讨论提供了不同层面的证据。另一方面，检索与轻量模型适配让应用可在不替换整套参数时改变行为。
 
-将“文件是谁签的”“它是哪次构建产生的”“具体产品是否受影响”分别写下来。再读预训练权重投毒实验，看看微调以后哪些风险可能保留。
+将“文件是谁签的”和“它是哪次构建产生的”分开。再读语音技能审核与预训练权重研究，比较通过检查后仍可能变化的部分。
 
-[预训练语言模型的权重投毒](#node-weight-poison)　·　[SolarWinds Orion 更新事件](#node-solarwinds)　·　[Terraform 锁定基础设施插件](#node-terraform)　·　[Sigstore 公共签名服务计划](#node-sigstore)　·　[Codecov 上传脚本被改动](#node-codecov)　·　[OCI 统一镜像分发接口](#node-oci-dist)　·　[SLSA 首次预览](#node-slsa)　·　[VEX 记录产品影响状态](#node-vex)　·　[Log4j 的组件边界](#node-log4j)
+[预训练语言模型的权重投毒](#node-weight-poison)　·　[Terraform 锁定基础设施插件](#node-terraform)　·　[SolarWinds Orion 更新事件](#node-solarwinds)　·　[Alexa 技能通过审核之后](#node-alexa-review)　·　[Sigstore 公共签名服务计划](#node-sigstore)　·　[Codecov 上传脚本被改动](#node-codecov)　·　[OCI 统一镜像分发接口](#node-oci-dist)　·　[SLSA 首次预览](#node-slsa)　·　[VEX 记录产品影响状态](#node-vex)　·　[Log4j 的组件边界](#node-log4j)
 
 ### 2022　模型文件
 
@@ -89,7 +89,7 @@ SolarWinds 和 Codecov 把审查范围推向构建、签署之前的环境与辅
 
 对照 node-ipc 与 PyTorch 夜间版公告。一边涉及维护者行为，另一边涉及同名包来源。训练依赖与模型参数仍需分别核实。
 
-[模型汤合并多份权重](#node-soups)　·　[node-ipc 维护者引入破坏性代码](#node-node-ipc)　·　[Safetensors 的早期发行](#node-safetensors)　·　[ReAct 让观察影响下一步](#node-react)　·　[LAION-5B 与图文索引](#node-laion)　·　[BLOOM 与协作式发布](#node-bloom)　·　[PyTorch 夜间版依赖事件](#node-torchtriton)
+[模型汤合并多份权重](#node-soups)　·　[node-ipc 维护者引入破坏性代码](#node-node-ipc)　·　[OPT 区分模型访问条件与训练记录](#node-opt)　·　[WebShop 在模拟商店核对动作结果](#node-webshop)　·　[Safetensors 的早期发行](#node-safetensors)　·　[ReAct 让观察影响下一步](#node-react)　·　[LAION-5B 与图文索引](#node-laion)　·　[Rekor 1.0 发布](#node-rekor-one)　·　[BLOOM 与协作式发布](#node-bloom)　·　[PyTorch 夜间版依赖事件](#node-torchtriton)
 
 ### 2023　外部工具
 
@@ -99,7 +99,7 @@ LLaMA 与 Llama 2 展示了不同的发布条件。插件和函数调用把服�
 
 从网页语料和指令样本读到外部工具，先分辨内容进入训练还是只在本次任务中被读取。再看 3CX 调查如何沿交付关系追到更早的一次事件。
 
-[网页语料的时间差](#node-web-data)　·　[间接提示注入](#node-indirect)　·　[LLaMA 的申请式开放](#node-llama)　·　[ChatGPT 插件试验](#node-plugins)　·　[PyPI 可信发布者](#node-trusted-pypi)　·　[3CX 披露两次软件供应链事件的联系](#node-three-cx)　·　[指令微调中的大模型投毒](#node-instruction-poison)　·　[函数调用给出结构化参数](#node-function)　·　[CycloneDX 1.5 引入 ML-BOM](#node-mlbom)
+[网页语料的时间差](#node-web-data)　·　[间接提示注入](#node-indirect)　·　[LLaMA 的申请式开放](#node-llama)　·　[ChatGPT 插件试验](#node-plugins)　·　[PyPI 可信发布者](#node-trusted-pypi)　·　[3CX 披露两次软件供应链事件的联系](#node-three-cx)　·　[指令微调中的大模型投毒](#node-instruction-poison)　·　[函数调用给出结构化参数](#node-function)　·　[CycloneDX 1.5 引入 ML-BOM](#node-mlbom)　·　[PyPI 复盘四个项目的所有权变更](#node-pypi-ownership)
 
 ### 2024　开放边界
 
@@ -109,7 +109,7 @@ XZ 事件显示了重新核对发行包的必要性。AI 领域开始更具体�
 
 对照 XZ、开源 AI 定义和 MCP，再把检索与记忆投毒的研究放回这条线上。已经发布的模型还在不断接收外部材料。
 
-[OLMo 公布训练与评测材料](#node-olmo)　·　[PoisonedRAG 与知识库投毒](#node-poisonedrag)　·　[XZ Utils 发布压缩包事件](#node-xz)　·　[SPDX 3.0 区分模型与数据集](#node-spdx-ai)　·　[AgentPoison 与长期记忆投毒](#node-agentpoison)　·　[Falcon 内容配置更新故障](#node-falcon-update)　·　[大规模语料许可溯源](#node-data-audit)　·　[开源 AI 定义 1.0](#node-osaid)　·　[模型上下文协议公开](#node-mcp)
+[OLMo 公布训练与评测材料](#node-olmo)　·　[PoisonedRAG 与知识库投毒](#node-poisonedrag)　·　[XZ Utils 发布压缩包事件](#node-xz)　·　[SPDX 3.0 区分模型与数据集](#node-spdx-ai)　·　[AgentPoison 与长期记忆投毒](#node-agentpoison)　·　[Falcon 内容配置更新故障](#node-falcon-update)　·　[大规模语料许可溯源](#node-data-audit)　·　[开源 AI 定义 1.0](#node-osaid)　·　[模型上下文协议公开](#node-mcp)　·　[Ultralytics 的构建和发布权限失守](#node-ultralytics)
 
 ### 2025　行动委托
 
@@ -119,7 +119,7 @@ XZ 事件显示了重新核对发行包的必要性。AI 领域开始更具体�
 
 先看工具描述投毒的研究演示，再看第三方邮件包样本。对照实际的动作回执，判断哪一步才足以确认外部影响。
 
-[DeepSeek-R1 蒸馏模型的两种来源](#node-deepseek-r1)　·　[MCP 工具描述投毒](#node-tool-poison)　·　[A2A 让 Agent 公布能力](#node-a2a)　·　[仓库里的 AGENTS.md](#node-agents-md)　·　[MCP 官方注册表预览](#node-mcp-registry)　·　[postmark-mcp 的异常收件人](#node-postmark-mcp)　·　[Agent Skills 把经验装进目录](#node-skills)　·　[MCP 的令牌接收边界](#node-mcp-auth)
+[DeepSeek-R1 蒸馏模型的两种来源](#node-deepseek-r1)　·　[MCP 工具描述投毒](#node-tool-poison)　·　[A2A 让 Agent 公布能力](#node-a2a)　·　[仓库里的 AGENTS.md](#node-agents-md)　·　[Shai-Hulud 与 npm 连锁发布](#node-shai-hulud)　·　[postmark-mcp 的异常收件人](#node-postmark-mcp)　·　[大模型预训练投毒与数据规模](#node-llm-scale)　·　[Agent Skills 把经验装进目录](#node-skills)　·　[Cloudflare 的特征文件随网络分发](#node-cloudflare-config)　·　[MCP 的令牌接收边界](#node-mcp-auth)
 
 ### 2026　运行与复核
 
@@ -127,9 +127,9 @@ XZ 事件显示了重新核对发行包的必要性。AI 领域开始更具体�
 
 技能目录引入更多审查信号，工具协议重新安排状态与授权信息，软件包平台也在改变发布和更新节奏。监管要求分期适用。一个系统的信任判断可能随版本、权限、组织角色与时间而改变。
 
-从技能目录样本读到 Trivy 与 LiteLLM 的关联调查。审查软件的工具本身也需要追溯来源、运行时间和使用过的权限。
+对读 Trivy 与 LiteLLM 的调查，再看微调研究和 curl 公告。扫描器、底座和命令行工具各自需要定位到哪一份实际使用的副本？
 
-[ToxicSkills 调查中的恶意技能](#node-toxicskills)　·　[ClawHub 引入技能扫描](#node-clawhub)　·　[工具自称只读，能信到哪一步](#node-tool-hints)　·　[Trivy 扫描器与配套动作遭到篡改](#node-trivy)　·　[LiteLLM 的 PyPI 发布与上游扫描器](#node-litellm)　·　[npm 分阶段发布](#node-npm-stage)　·　[镜像信任服务也会退役](#node-dct-retire)　·　[MCP 转向无状态核心](#node-mcp-stateless)　·　[CRA 制造商报告义务开始适用](#node-cra-report)　·　[适配器与 Agent 执行环境](#node-harness-adapter)
+[ToxicSkills 调查中的恶意技能](#node-toxicskills)　·　[ClawHub 引入技能扫描](#node-clawhub)　·　[工具自称只读，能信到哪一步](#node-tool-hints)　·　[Trivy 扫描器与配套动作遭到篡改](#node-trivy)　·　[LiteLLM 的 PyPI 发布与上游扫描器](#node-litellm)　·　[npm 分阶段发布](#node-npm-stage)　·　[用干净数据微调后，底座的异常还在吗](#node-lora-retention)　·　[MCP 转向无状态核心](#node-mcp-stateless)　·　[CRA 制造商报告义务开始适用](#node-cra-report)　·　[curl 公告区分命令行工具和库](#node-curl-tool)
 
 ## 01　开源软件 · 当软件离开第一间机房
 
@@ -284,6 +284,58 @@ GPLv3 第六节讨论以目标代码形式交付作品。对符合条文定义�
 **证据边界**　条款对用户产品、交付方式和能否安装修改版都有条件与例外。不能把这一要求套到所有硬件或所有开源许可上。
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/gpl3)　·　[284 Open Source Initiative](#ref-gpl-3)
+
+<a id="node-mongo-sspl"></a>
+#### 2018.10.16　MongoDB 调整社区版的分发许可
+
+**只升级补丁版本，能否直接沿用原来的许可记录？**
+
+MongoDB 宣布为 Community Server 引入 SSPL。公告说明，此后发布的社区版本采用新许可，包括旧版本线后来发布的补丁。团队需要把采用许可与实际发行物对应起来，尤其要查清是否作为服务向他人提供。
+
+**举个例子**　两个部门使用同一个大版本，却在不同时间取得了不同补丁。采购台账如只保留产品名和主版本，就无法复核各自接受了什么条款。
+
+**证据边界**　日期取厂商公告。公告说明当时的发布安排。能下载源码、是否满足开源定义和某项用途是否符合许可，要分别核对。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/mongo-sspl)　·　[449 MongoDB](#ref-mongo-sspl)
+
+<a id="node-elastic-license"></a>
+#### 2021.01.14　Elastic 的源代码与发行版适用哪些许可
+
+**同一项目的源码和官方安装包，许可选择是否完全一致？**
+
+Elastic 公布调整计划，自 7.11 起，Elasticsearch 和 Kibana 中原按 Apache 2.0 授权的代码改用 SSPL 与 Elastic License 双许可。后来的 FAQ 说明，2024 年又为源代码中的免费部分增加 AGPLv3 选项。
+
+**举个例子**　供应商提交了源码目录的许可页，实际交货的是预先打包的发行版。验收时还要取回该发行版附带的许可和组件清单。
+
+**证据边界**　日期取 2021 年公告。选择许可要区分具体代码范围、下载的发行版和对应年份。2024 年的新增选项不能推及项目里的所有文件。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/elastic-license)　·　[450 Elastic](#ref-elastic-blog)　·　[451 Elastic](#ref-elastic-faq)
+
+<a id="node-opentofu"></a>
+#### 2023.09.20　许可变动后，OpenTofu 成为另一条维护线
+
+**两个项目早期能读取相同的配置，未来的修复会同步发布吗？**
+
+Linux 基金会宣布成立 OpenTofu 项目。公告将这一决定与 Terraform 从 MPL 2.0 转向 BSL 1.1 的许可调整联系起来，并说明了原 OpenTF 项目的更名。接收方从此还要区分各自的维护者和发布渠道。
+
+**举个例子**　运维团队改用另一个能读原配置的工具。上线前应更新包来源、发行签名、插件兼容性和后续修复的通知渠道。
+
+**证据边界**　日期取基金会公告。能读同一种配置不保证所有版本行为一致。历史许可、具体发行件和外部插件的条件需要逐一核对。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/opentofu)　·　[452 Linux Foundation](#ref-opentofu)
+
+<a id="node-redis-terms"></a>
+#### 2024.03.20　Redis 按版本调整许可选项
+
+**过去批准过的项目，升级后还能沿用原来的许可判断吗？**
+
+Redis 在 2024 年 3 月公告，自 7.4 起采用 RSALv2 与 SSPLv1 两种许可选项，改变此前的三条款 BSD 安排。2025 年 5 月，项目又宣布为 Redis 8 增加 AGPLv3 选项。只登记产品名会漏掉这些差异。
+
+**举个例子**　一份清单写着“Redis 已批准”。复核时补上实际版本、取得的发行物、所选许可和使用方式，才能沿用或更新判断。
+
+**证据边界**　节点日期取第一次公告。应查所用版本附带的许可文件，并按适用条件判断。新版本的选项不能直接套到旧版本。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/redis-terms)　·　[412 Redis](#ref-redis-license)　·　[413 Redis](#ref-redis-agpl)
 
 **读完这一章**　沿着 BSD 与 GNU 两条路往回读。它们都让协作成为可能，对交付修改版的要求却各有安排。今天核查开放模型也要逐项读代码、权重和数据的条款。
 
@@ -471,6 +523,21 @@ Linux 基金会宣布成立 Open Source Security Foundation，整合已有的开
 
 [实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/openssf)　·　[022 Linux Foundation](#ref-ossf)
 
+<a id="node-php-repo"></a>
+#### 2021.04.06　PHP 修订对源码仓库异常提交的判断
+
+[调查更新 · 攻击事件 · 开源软件投毒 · 托管与模型文件](#risk-oss)
+
+**看见陌生改动署了熟悉的名字，能定位哪台机器失守了吗？**
+
+PHP 项目在 3 月 28 日通报两次冒用维护者名义的恶意提交，起初怀疑 Git 服务器。4 月 6 日的更新修正了这一判断，转向调查用户数据库可能泄露的情况。两份通报记录了证据如何改变归因。
+
+**举个例子**　一份应急记录先写下异常提交和初步怀疑，复盘时保留原判断，再追加支持修订的资料。下游另查自己接收的发布包。
+
+**证据边界**　日期取更新通报。维护者提到数据库泄露的可能性，未将其确认为唯一原因。仓库出现恶意提交也不能证明正式版本包含了它们。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/php-repo)　·　[404 PHP · N. Popov](#ref-php-intrusion)　·　[405 PHP · N. Popov](#ref-php-report)
+
 <a id="node-node-ipc"></a>
 #### 2022.03.16　node-ipc 维护者引入破坏性代码
 
@@ -485,6 +552,34 @@ GitHub 公告将 node-ipc 10.1.1 和 10.1.2 中的恶意代码归于维护者本
 **证据边界**　公告描述的是特定版本及条件。维护者主动改动与账户被盗是两种不同的调查结论。
 
 [事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/node-ipc)　·　[333 GitHub](#ref-risk-ipc)
+
+<a id="node-github-2fa"></a>
+#### 2023.03.09　GitHub 公布分批启用双因素认证的安排
+
+**负责修改源码的账号，和负责发包的账号都受保护吗？**
+
+GitHub 公告称，3 月 13 日开始分批推进面向 GitHub.com 代码贡献者的双因素认证要求。对接收软件的团队来说，托管平台的账号控制关系到谁能改变以后进入构建的源码。
+
+**举个例子**　某项目要求开发者用双因素认证登录代码托管平台，但自动发布仍依赖另一套仓库凭据。接手时要分别检查两套访问方式。
+
+**证据边界**　日期是计划公告日。分批推进的安排不能证明任一具体账号在当日已经启用，也不能覆盖所有发布令牌。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/github-2fa)　·　[408 GitHub](#ref-gh-2fa)
+
+<a id="node-pypi-ownership"></a>
+#### 2023.12.04　PyPI 复盘四个项目的所有权变更
+
+[复盘发布 · 攻击事件 · 托管与模型文件](#risk-artifact)
+
+**所有者名单被改动，已发布文件也一定被改了吗？**
+
+PyPI 披露，一个用户账号遭接管，原维护者失去了四个项目的所有权。平台记录指出，调查涉及的项目除所有权变化外没有其他修改。发布权转移和实际发布新文件需要分别确认。
+
+**举个例子**　管理员发现一名原维护者消失。先核对所有权变更期间的上传、删除和版本记录，再判断哪些文件需要通知下游复查。
+
+**证据边界**　日期取平台复盘日。这里可以确认账号和所有权受损，材料没有给出这四个项目被恶意发包的证据。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/pypi-ownership)　·　[409 PyPI](#ref-pypi-takeover)
 
 <a id="node-xz"></a>
 #### 2024.03.29　XZ Utils 发布压缩包事件
@@ -581,6 +676,19 @@ PEP 301 提出用中心索引登记 Distutils 的包元数据，描述了项目�
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/pypi)　·　[029 Python](#ref-pypi)
 
+<a id="node-wheel"></a>
+#### 2012.09.20　Wheel 把构建结果交给安装端
+
+**用户装的是源码，还是另一台机器预先构建的文件？**
+
+PEP 427 提出 wheel 格式，让 Python 项目把适合安装的文件连同元数据一起分发。构建与安装可以分别完成，接收方除了核对项目源码，还要核对实际下载的 wheel 及适用平台。
+
+**举个例子**　同一个发行版为两种系统提供不同的 wheel。只留项目版本，无法还原哪一份平台文件进入了生产环境。
+
+**证据边界**　日期取提案创建日。文件名中的兼容性标签描述可用范围，无法指出构建者、构建环境或审查结论。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/wheel)　·　[401 Python · PEP 427](#ref-pep427)
+
 <a id="node-rubygems-audit"></a>
 #### 2013.01.31　RubyGems 复核仓库里的包
 
@@ -637,6 +745,47 @@ npm 记录了作者撤下多个包后，依赖 left-pad 的项目和它们的下
 
 [事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/left-pad)　·　[039 npm](#ref-left)
 
+<a id="node-crossenv"></a>
+#### 2017.08.02　npm 披露 crossenv 近名恶意包
+
+[事件披露 · 攻击事件 · 开源软件投毒](#risk-oss)
+
+**用户输入的名字，是否真是原项目发布的包？**
+
+npm 在通报中说明，crossenv 等包刻意使用近似名称，引导安装者取得恶意软件。平台移除了相关发布者的包。这里的问题发生在选择包名的环节，用户原本要找的项目并不需要发生改动。
+
+**举个例子**　项目的安装说明和清单写法只差一个连字符。审核时可以同时核对官方文档、完整包名、仓库和维护者。
+
+**证据边界**　日期取 npm 的通报日。近似命名本身不能证明恶意。安装次数也无法直接换算成受影响的独立用户数。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/crossenv)　·　[402 npm](#ref-npm-typo)
+
+<a id="node-warehouse"></a>
+#### 2018.04.16　PyPI 切换到 Warehouse
+
+**安装命令一直没变，它访问的服务也没变吗？**
+
+Python 官方公告将使用 Warehouse 的 pypi.org 列为正式软件包索引。迁移期间，旧站点的浏览器访问与接口请求会被重定向。下游看到的项目名依旧熟悉，实际提供索引与文件的基础设施却在变。
+
+**举个例子**　旧构建环境仍保存原来的索引地址。复核一次安装时，除了配置值，还要看实际访问的站点和返回文件的记录。
+
+**证据边界**　日期取新站正式启用日。旧站点退出、请求改道和下游镜像同步各有自己的时间表。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/warehouse)　·　[416 Python Insider](#ref-pypi-history)
+
+<a id="node-yank"></a>
+#### 2019.05.07　PEP 592 为发行文件加上撤回标记
+
+**仓库已不推荐某个文件，旧环境还可能取得它吗？**
+
+PEP 592 提出在索引中标明某个发行文件已被撤回。安装器可以在一般解析时避开它，同时为精确指定版本等情形保留处理空间。撤回标记与删除文件会给下游带来不同结果。
+
+**举个例子**　旧清单精确指定了一个版本，新项目只提供版本范围。仓库给文件加上撤回标记后，两次安装可能做出不同选择。
+
+**证据边界**　日期取提案创建日。安装器可以采取更严格的策略。撤回原因也可能是兼容性问题，不能直接视为恶意发布。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/yank)　·　[403 Python · PEP 592](#ref-pep592)
+
 <a id="node-gh-package"></a>
 #### 2019.05.10　GitHub Package Registry 测试版
 
@@ -664,6 +813,19 @@ GitHub 审核的公告列出 ua-parser-js 的 0.7.29、0.8.0、1.0.0 三个带�
 **证据边界**　公告能界定哪些版本有问题。是否安装、是否运行及实际损失都要另查。
 
 [事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/ua-parser)　·　[331 GitHub](#ref-risk-ua)
+
+<a id="node-npm-signatures"></a>
+#### 2022.07.26　npm 提供仓库签名核验
+
+**仓库认可这份文件，能推出维护者怎样构建了它吗？**
+
+GitHub 公布 npm 安全更新，说明平台已经为包重新签名，并提供客户端命令核验仓库签名。仓库可以对其分发的包作出可验证的声明。下一步还要把获得的文件与构建过程联系起来。
+
+**举个例子**　仓库签名核验通过，项目审查员仍想知道这份文件是否由预期的源码版本生成。可以继续索取对应构建的来源证明。
+
+**证据边界**　日期取最初的公告日。仓库签名和后来提供的构建来源证明覆盖不同环节，均需结合具体制品核对。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/npm-signatures)　·　[407 GitHub](#ref-npm2022b)
 
 <a id="node-torchtriton"></a>
 #### 2022.12.31　PyTorch 夜间版依赖事件
@@ -694,6 +856,32 @@ Sonatype 报告在 PyPI 观察到数批恶意包。它们名称各异，描述�
 **证据边界**　报告记录了仓库中的样本。包名个数、独立活动数与受影响安装量口径不同。
 
 [事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/pypi-batch)　·　[334 Sonatype](#ref-risk-splace)
+
+<a id="node-pypi-2fa"></a>
+#### 2024.01.01　PyPI 扩大双因素认证要求
+
+**代码托管站开启了双因素认证，软件包仓库也有同样要求吗？**
+
+PyPI 在 2023 年 5 月公布维护项目或组织的账号启用双因素认证的计划。2024 年元旦的文章说明，平台已要求所有用户启用双因素认证。负责管理软件包的账号由仓库单独管理。
+
+**举个例子**　项目换了发布负责人。团队撤销旧的代码库权限后，还需核对包仓库中的角色、账号恢复渠道和自动化发布配置。
+
+**证据边界**　日期取平台确认全面要求的公告。用户登录保护与持有长期令牌的自动化流程是两条不同的授权路径。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/pypi-2fa)　·　[410 PyPI](#ref-pypi-mfa)　·　[411 PyPI](#ref-pypi-enforce)
+
+<a id="node-pypi-quarantine"></a>
+#### 2024.12.30　PyPI 说明项目隔离机制
+
+**还没查清可疑文件时，仓库能否先限制新的安装？**
+
+PyPI 介绍项目隔离功能。管理员可以给潜在有害的项目加上隔离状态，限制普通安装流程继续获取它，为后续核查留出时间。它和维护者撤回某个发行文件的范围不同。
+
+**举个例子**　仓库把一个项目隔离了，企业镜像里却可能仍有先前同步的文件。需要追查镜像、缓存以及已经生成的应用包。
+
+**证据边界**　日期取功能说明文章的发表日，功能在此前已经出现。隔离是一项处置措施，不能单凭它认定项目或其全部历史版本具有恶意。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/pypi-quarantine)　·　[414 PyPI](#ref-pypi-quarantine)
 
 <a id="node-num2words"></a>
 #### 2025.07.31　PyPI 复盘 num2words 的两次异常发布
@@ -737,6 +925,21 @@ Snyk 报告，3 月 24 日在 PyPI 发现 LiteLLM 1.82.7 与 1.82.8 含有恶意
 **证据边界**　这条关联来自研究团队的调查。它涉及模型调用软件，不能证明网关背后的大模型参数被投毒。
 
 [事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/litellm)　·　[345 Snyk](#ref-risk-litelsnyk)　·　[346 ReversingLabs](#ref-risk-litelrl)
+
+<a id="node-pypi-files"></a>
+#### 2026.09.08　PyPI 复盘文件下载间歇性中断
+
+[复盘发布 · 中断复盘 · 可用性中断](#risk-outage)
+
+**索引查得到一个版本，为什么有的构建机却取不到文件？**
+
+PyPI 在 9 月复盘了 8 月持续约两周的间歇性文件下载错误，部分用户安装失败。报告区分了两个问题，其中一项与 Fastly 网络内一个缓存节点的配置有关。版本记录和分发路径各有自己的可用性。
+
+**举个例子**　同一个锁文件在两个地区执行，只有一处下载失败。应分别核对索引查询、文件请求、时间与服务方事故记录。
+
+**证据边界**　日期取复盘发布日。报告描述部分请求失败，没有据此认定文件遭到篡改或整座仓库停止服务。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/pypi-files)　·　[415 PyPI](#ref-pypi-out)
 
 <a id="node-pypi-ui"></a>
 #### 2026.11.06　PyPI 把来源提示放上项目页
@@ -785,6 +988,19 @@ Maven 2.0 发布。Maven 的依赖机制会把依赖的依赖带入解析，并�
 **证据边界**　这里用 2.0 的发布日定位这代工具，规则解释取自官方指南。依赖管理、作用域和排除项都会改变实际结果。
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/maven)　·　[030 Apache Maven](#ref-maven)　·　[031 Apache Maven](#ref-maven2)
+
+<a id="node-npm-one"></a>
+#### 2011.05.01　npm 1.0 展示嵌套依赖树
+
+**同一个库被安装两次，改掉一份就够了吗？**
+
+npm 1.0 发布记录区分全局安装和本地安装，说明依赖可以嵌套，列表命令可以展示树形结构。项目中同一个包名可能出现在多个位置。维护者需要知道哪条路径使用哪一份副本。
+
+**举个例子**　网站和报表模块各自带有一个日期库。更新网站那条依赖以后，还要检查报表模块最后解析到的版本。
+
+**证据边界**　这是当时版本对安装布局和展示方式的说明。今天的解析、去重和锁定规则要按实际使用的客户端版本核对。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/npm-one)　·　[400 Node.js · I. Schlueter](#ref-npm-one)
 
 <a id="node-shrinkwrap"></a>
 #### 2012.02.27　npm shrinkwrap 记录依赖树
@@ -890,6 +1106,45 @@ Terraform 0.14 引入依赖锁文件，在初始化时记录选定的提供程�
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/terraform)　·　[290 HashiCorp](#ref-terraform-014)　·　[291 HashiCorp](#ref-terraformlock)
 
+<a id="node-nuget-sources"></a>
+#### 2021.09.15　NuGet 预览包来源映射
+
+**公共源与内部源都有同名包，哪些来源可以参与选择？**
+
+微软发布 NuGet 包来源映射的首个预览版，允许项目按包标识或模式限制可以使用的源。映射也要覆盖传递依赖。这样可以在比较包版本之前，先回答从哪些仓库取包。
+
+**举个例子**　公司把一组内部组件分给专用源。升级后多出一项间接依赖，即使名称沿用内部前缀，也应确认它所在的源与预期相符。
+
+**证据边界**　日期取预览公告。映射约束来源选择，无法保证源内文件无误。复核具体安装还需要客户端版本、缓存和实际解析记录。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/nuget-sources)　·　[406 Microsoft · NuGet](#ref-dep-mapping)
+
+<a id="node-go-toolchain"></a>
+#### 2023.08.14　Go 1.21 把工具链也纳入版本选择
+
+**两台构建机预装相同的 Go，实际参与编译的工具就一定相同吗？**
+
+Go 团队说明，1.21 开始更严格地遵守模块所需的最低 Go 版本。根据模块要求和本地设置，go 命令可以选择其他工具链，需要时还可以下载。复核构建时要保留实际使用的工具链版本与来源。
+
+**举个例子**　开发机联网，流水线离线。两边用同一个模块文件，一边自动取得所需工具链，另一边没有相应副本。排查前先确认两边实际选择了什么。
+
+**证据边界**　日期取团队介绍文章。自动选择和下载受配置约束。不能凭模块里的版本声明推断构建机一定连接了外部服务。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/go-toolchain)　·　[453 Go · R. Cox](#ref-go121)　·　[454 Go](#ref-go-docs)
+
+<a id="node-uv-lock"></a>
+#### 2024.08.20　uv 用一份锁文件表达多个平台的依赖
+
+**两台机器使用同一份锁文件，为什么仍要核对实际安装清单？**
+
+Astral 在项目管理功能公告中介绍，uv 可以根据包元数据生成跨平台锁文件并据此安装。锁文件可以同时保留多个目标环境需要的选择。只有结合操作系统、解释器和安装条件，才能说明某台机器取回哪些文件。
+
+**举个例子**　同一个项目支持两种操作系统，其中一项依赖只适用于一方。排查公告时先查锁文件，再到两套环境核对已经安装的发行件。
+
+**证据边界**　日期取跨平台项目管理功能公告。uv 更早已有其他安装功能。锁定解析结果也不能证明选中的文件适用于某个实际环境。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/uv-lock)　·　[455 Astral](#ref-uv-projects)
+
 <a id="node-pylock"></a>
 #### 2025.03.31　PEP 751 与 pylock.toml
 
@@ -947,7 +1202,7 @@ GitHub 解释了 Dependabot 对常规版本更新采用的默认三天等待期�
 <a id="node-trusting-trust"></a>
 #### 1984.08　编译器也在信任范围内
 
-[论文刊载 · 研究演示 · 构建与更新攻击](#risk-delivery)
+[论文刊载 · 研究与演示 · 构建与更新攻击](#risk-delivery)
 
 **源码已经逐行读过，为什么还要问编译器从哪来？**
 
@@ -958,6 +1213,21 @@ Ken Thompson 在《Reflections on Trusting Trust》中讨论了自举编译器�
 **证据边界**　时间取论文刊载年月。论文阐明的是信任依赖，并未指称读者正在使用的某个编译器存在问题。
 
 [论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/trusting-trust)　·　[052 K. Thompson](#ref-trust)
+
+<a id="node-ariane"></a>
+#### 1996.07.23　阿丽亚娜 501 号飞行与复用软件
+
+[结论公布 · 中断复盘 · 可用性中断](#risk-outage)
+
+**两套设备互为备份，为什么还要检查它们的软件来自哪里？**
+
+欧洲航天局公布了 6 月 4 日阿丽亚娜 5 型火箭首飞失败的调查结论。调查报告记载，两个惯性基准系统使用相同的硬件和软件。沿用自前一型号的处理逻辑遇到不同的飞行条件，主备系统相继失效。
+
+**举个例子**　两套监控设备来自不同批次，却带着同一版计算模块。演练时若只断开其中一台，就看不到两台同时遇到相同异常输入的结果。
+
+**证据边界**　日期为欧洲航天局公布结论的日期，调查报告署期 7 月 19 日。这个案例说明复用组件会带入原先的环境假设，调查没有把事故归因于投毒。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/ariane)　·　[437 ESA](#ref-esa-board)　·　[438 Ariane 501 调查委员会](#ref-esa-archive)
 
 <a id="node-apache-host"></a>
 #### 2001.05.30　Apache 服务器遭到入侵
@@ -1069,6 +1339,19 @@ SLSA v0.1 用分级要求描述供应链完整性，把生成来源记录、提�
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/slsa)　·　[060 SLSA](#ref-slsav01)　·　[061 SLSA](#ref-slsaold)
 
+<a id="node-go-builder"></a>
+#### 2022.06.20　Go 构建器把来源证明交给下游
+
+**构建说明和二进制文件分开下载，怎样确认说的是同一次构建？**
+
+SLSA 项目宣布用于 GitHub Actions 的 Go 构建器及验证工具进入 v1。项目用具体工作流说明来源证明如何将产物与构建者、源码和构建过程关联起来。接收方还要自己决定信任哪些来源和构建者。
+
+**举个例子**　团队收到一个可执行文件和另一份版本相同的构建证明。先核对证明所指的文件、源码与构建身份，再判断能否用于这次验收。
+
+**证据边界**　日期取项目公告。标题中的 SLSA 3 使用当时的等级表述，不能把它直接套到后来的规范版本。证明也无法排除源代码本身存在缺陷。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/go-builder)　·　[457 SLSA](#ref-sig-slsa)
+
 <a id="node-buildkit"></a>
 #### 2023.01.19　BuildKit 为镜像附加构建材料
 
@@ -1122,6 +1405,21 @@ GitHub 发布 Artifact Attestations 公测。工作流可以把产物摘要与�
 **证据边界**　声明匹配支持特定来源主张。谁批准这次发布、工作流中用了哪些受信输入，仍是单独的问题。
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/attest)　·　[065 GitHub](#ref-artifact)　·　[064 SLSA](#ref-slsap)
+
+<a id="node-ultralytics"></a>
+#### 2024.12.11　Ultralytics 的构建和发布权限失守
+
+[调查报告 · 攻击事件 · 构建与更新攻击 · 开源软件投毒](#risk-delivery)
+
+**同一个项目接连出现异常版本，封住一条发布路径就够了吗？**
+
+PyPI 复盘 Ultralytics 事件，说明项目的 GitHub Actions 工作流和随后的 PyPI 发布令牌受损。平台列出并移除了 8.3.41、8.3.42、8.3.45、8.3.46 四个受影响版本。调查涉及构建和发布两处权限。
+
+**举个例子**　团队把训练数据与模型权重都锁定了，却自动更新了训练工具。排查时还要查那次任务实际下载的工具包，以及使用时段。
+
+**证据边界**　日期取 PyPI 的分析文章。它明确区分项目的发布链路与 PyPI 平台漏洞。训练工具包遭篡改也不能单独证明生成的权重受到投毒。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/ultralytics)　·　[421 PyPI](#ref-ultralytics)
 
 <a id="node-tj-actions"></a>
 #### 2025.03.15　changed-files 标签漂移
@@ -1395,6 +1693,21 @@ OCI 宣布分发规范达到 1.0。客户端可按标签或摘要取得仓库中
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/oci-dist)　·　[294 OCI](#ref-ocid1)　·　[295 OCI](#ref-distdoc)　·　[083 Kubernetes](#ref-ks)
 
+<a id="node-fastly"></a>
+#### 2021.06.08　Fastly 复盘有效配置触发的中断
+
+[事件发生 · 中断复盘 · 可用性中断](#risk-outage)
+
+**客户按规则改了一份配置，为什么许多使用同一网络的站点也会受影响？**
+
+Fastly 复盘称，5 月 12 日开始部署的软件引入了一个缺陷。6 月 8 日，一次有效的客户配置变更触发问题，网络发生大范围中断。回溯共享服务故障时，需要同时保留代码上线与配置变更的时间。
+
+**举个例子**　两个下载站由不同团队维护，却共用一家内容分发服务。它们同时不可用时，可以先核对共同依赖，再分别检查文件是否齐全。
+
+**证据边界**　节点取中断发生日。案例涉及内容分发服务的可用性，不能由此认定客户提交了恶意配置或某个特定安装包受损。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/fastly)　·　[417 Fastly](#ref-fastly-out)
+
 <a id="node-k8s-sign"></a>
 #### 2022.05.03　Kubernetes 签署发行制品
 
@@ -1407,6 +1720,19 @@ Kubernetes 1.24 发布说明介绍用 cosign 签署发行制品，并把镜像�
 **证据边界**　这里说的是 Kubernetes 项目当时的发行安排。运行这个版本的集群，并不会因此自动为每个业务镜像执行组织的准入规则。
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/k8s-sign)　·　[296 Kubernetes](#ref-k8ssign)　·　[086 Sigstore](#ref-sig2)
+
+<a id="node-rekor-one"></a>
+#### 2022.10.17　Rekor 1.0 发布
+
+**拿到签名之后，还有哪里可以查到当时的记录？**
+
+Sigstore 项目发布 Rekor 1.0.0。项目文档说明，维护者和构建系统可以把签署过的元数据记入透明日志，其他参与者可以查询。接收方由此多了一份能够与交付记录交叉核对的材料。
+
+**举个例子**　供应商邮件附了一份签名，日志中也能找到一项记录。验收时把记录里的对象和身份与手中的文件逐项比对。
+
+**证据边界**　日期是该软件版本的发布日。日志提供可复核的记录，不能判断签署者是否应当发布这份内容，也不能代替内容审查。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/rekor-one)　·　[420 Sigstore](#ref-sigstore-release)　·　[087 Sigstore](#ref-trans)
 
 <a id="node-npm-provenance"></a>
 #### 2023.04.19　npm 包来源证明
@@ -1487,6 +1813,21 @@ npm 宣布基于 OpenID Connect 的可信发布正式可用。项目可配置受
 **证据边界**　缩短凭据寿命可以缩小暴露窗口。获准的工作流如果自身被错误修改，短期授权仍可能被用于不符合意图的发布。
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/trusted-npm)　·　[093 GitHub](#ref-trustnpm)
+
+<a id="node-cloudflare-config"></a>
+#### 2025.11.18　Cloudflare 的特征文件随网络分发
+
+[事件发生 · 中断复盘 · 可用性中断](#risk-outage)
+
+**程序没有重新发布，分发的数据文件能改变运行结果吗？**
+
+Cloudflare 复盘指出，数据库权限变化使生成的机器人管理特征文件包含重复条目，文件变大后随网络分发，超出相关软件能处理的限制。服务发生大范围中断。配置数据的产生与交付也会改变运行状态。
+
+**举个例子**　应用没有换版本，但定时下发的规则表刚刚更新。排查时一起核对生成任务、文件规模、接收范围和可回退版本。
+
+**证据边界**　节点取故障发生日。Cloudflare 在复盘中排除了恶意攻击。这里的特征文件用于服务运行，不能据此推断模型训练数据被投毒。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/cloudflare-config)　·　[422 Cloudflare](#ref-cf-nov)
 
 <a id="node-npm-stage"></a>
 #### 2026.05　npm 分阶段发布
@@ -1847,6 +2188,21 @@ GitHub 介绍如何把 OpenSSF 的恶意包数据接入公告数据库，从 npm
 
 [实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/malware-advisory)　·　[116 GitHub](#ref-ghdist)
 
+<a id="node-curl-tool"></a>
+#### 2026.10.14　curl 公告区分命令行工具和库
+
+[公告发布 · 漏洞公告 · 组件漏洞 · CVE-2026-86410](#risk-vuln)
+
+**清单里出现 libcurl，就能认定这份公告适用于该产品吗？**
+
+curl 项目在 CVE-2026-86410 公告中说明，主机身份核验问题涉及 curl 命令行工具，使用 libcurl 库本身不在这份公告的范围内。项目还列出多个维护分支中已修复的版本。排查要落实到实际使用的程序和修订。
+
+**举个例子**　两个镜像都列有 libcurl。一个只由应用调用库，另一个还用命令行工具下载文件。核实工具是否随镜像交付以及运行时是否使用，需要两份不同的记录。
+
+**证据边界**　日期取项目安全公告日。清单中出现名称无法单独判断暴露情况，发行版也可能单独回移修复。该公告不能证明具体环境已经遭到攻击。
+
+[事件原页](https://binary-1024.github.io/supply-chain-evolution/#node/curl-tool)　·　[447 curl](#ref-curl-tool)
+
 <a id="node-purl-2"></a>
 #### 2026.12　ECMA-427 第二版与类型定义
 
@@ -1868,6 +2224,19 @@ ECMA-427 第二版说明，通用标准定义 PURL 语法及类型定义文件�
 **供应商、维护者和使用者各自要说明什么？**
 
 软件供应链跨越了组织边界。从采购、许可合规、容器部署和开发过程，到模型集成和产品支持，各类规范约束的对象不同。先看发布者、适用角色与生效时间，再判断具体责任。
+
+<a id="node-sa12"></a>
+#### 2009.08　NIST 将供应链保护列为安全控制项
+
+**采购合同写明了供应链保护，具体由谁在哪个阶段核实？**
+
+NIST 在 SP 800-53 第三版的 SA-12 中列出供应链保护，要求组织确定应对供应链威胁的措施。补充说明将设计、制造、分发、集成、运行、维护与退役等环节放在同一个生命周期里。
+
+**举个例子**　采购方约定在交付时检查软件清单。设备投用后还会更新，合同需要另行说明由谁提供更新记录，退役时又怎样处理遗留访问权。
+
+**证据边界**　采用第三版标示的出版月份，所引存档包含截至 2010 年 5 月的更新。该版已于 2014 年撤回。这里只讨论历史上的控制设计，不能据此判断现行合规要求。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/sa12)　·　[443 NIST](#ref-prev-nist)　·　[444 NIST](#ref-nist-early)
 
 <a id="node-nist-161"></a>
 #### 2015.04　NIST 把供应链纳入风险管理
@@ -1894,6 +2263,19 @@ NIST SP 800-190 分开讨论镜像、仓库、编排器、容器和宿主操作�
 **证据边界**　这是面向应用容器的指南。镜像检查能回答文件与配置的一部分问题，不能代替运行中主机和编排策略的核对。
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/containers)　·　[292 NIST](#ref-container)　·　[293 NIST](#ref-ncontainer)
+
+<a id="node-eo-13873"></a>
+#### 2019.05.15　美国行政令关注信息通信技术和服务交易
+
+**采购的是一项托管服务，还能只登记软件包的名字吗？**
+
+美国第 13873 号行政令把特定信息通信技术和服务交易纳入供应链安全审查。文本要求结合交易涉及的供应方、控制关系和所列风险条件作判断。采购记录需要能够辨识交付服务的组织。
+
+**举个例子**　两份报价使用同一套软件，一份部署在客户机房，另一份由不同机构托管。服务交付方、运营地点和维护关系会影响需要收集的材料。
+
+**证据边界**　日期为签署日，联邦公报刊登于 5 月 17 日。这里说明历史政策关注的对象。适用性取决于管辖、事实和有效文本，不能把所有海外软件一概纳入。
+
+[政策原页](https://binary-1024.github.io/supply-chain-evolution/#node/eo-13873)　·　[456 Federal Register](#ref-ea-13873)
 
 <a id="node-openchain-license"></a>
 #### 2020.12　OpenChain 把许可合规落实到岗位
@@ -1972,6 +2354,19 @@ NIST 发布安全软件开发框架 SSDF 1.1，用共同术语组织准备工作
 **证据边界**　框架描述的是实践与目标。对照表中填了工具名称，仍须说明谁在何时使用、检查了什么，以及如何处理例外。
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/ssdf)　·　[124 NIST](#ref-ssdf)
+
+<a id="node-omb-attest"></a>
+#### 2022.09.14　美国联邦采购要求软件生产者自证
+
+**采购方收到开发过程声明，能推断哪个版本经过哪些检查？**
+
+美国管理和预算办公室发布 M-22-18，要求联邦机构按文件范围在使用软件前取得生产者符合安全开发实践的自我声明，并规定其他处理情形。2023 年的 M-23-16 更新了执行安排。
+
+**举个例子**　供应商交付一份面向产品系列的声明。验收人还要确认它涵盖的产品和期间，再查此次交付文件对应的构建证据。
+
+**证据边界**　这是当时的联邦机构安排。2026 年 M-26-05 已撤销这两份备忘录。判断今天的要求还要看适用制度和具体合同。
+
+[政策原页](https://binary-1024.github.io/supply-chain-evolution/#node/omb-attest)　·　[418 美国 OMB](#ref-us-omb)　·　[419 美国 OMB](#ref-policy-usa)　·　[423 美国 OMB](#ref-m2605)
 
 <a id="node-openchain-security"></a>
 #### 2023　OpenChain 开源安全保障规范
@@ -2077,6 +2472,19 @@ Sonatype 在 2026 年版供应链报告中称，其在 2025 年识别出超过 4
 
 [报告原页](https://binary-1024.github.io/supply-chain-evolution/#node/sonatype-malware)　·　[348 Sonatype](#ref-risk-sona26)
 
+<a id="node-omb-revision"></a>
+#### 2026.01.23　美国 OMB 撤销两份自证备忘录
+
+**上级文件已经换版，原合同要求的材料还要提供吗？**
+
+美国管理和预算办公室以 M-26-05 撤销 M-22-18 和 M-23-16。文件仍要求机构维护完整的软硬件清单，并按风险和任务制定保障措施。机构可以选择沿用自证表，也可在合同中约定按要求提供当前的软件物料清单。
+
+**举个例子**　一份旧采购清单把自证表列作统一必交项。复查时分别标明政策依据、机构自己的决定和合同中已经生效的条款。
+
+**证据边界**　这里记录备忘录的政策变动。它没有宣布所有机构停止索取声明或 SBOM，也不能代替具体合同的解释。
+
+[政策原页](https://binary-1024.github.io/supply-chain-evolution/#node/omb-revision)　·　[423 美国 OMB](#ref-m2605)　·　[418 美国 OMB](#ref-us-omb)　·　[419 美国 OMB](#ref-policy-usa)
+
 <a id="node-cra-report"></a>
 #### 2026.09.11　CRA 制造商报告义务开始适用
 
@@ -2103,6 +2511,19 @@ Sonatype 在 2026 年版供应链报告中称，其在 2025 年识别出超过 4
 
 数据从一批可以直接归档的文件，变成跨机构、跨语言、跨版本的组合。一个集合可能记录的是地址，也可能由另一代模型生成。名单、处理配方与最终样本分别留下不同证据。
 
+<a id="node-brown-corpus"></a>
+#### 1964　布朗语料库与随附手册
+
+**语料中的年份，写的是文本出版时间还是数据集发布日？**
+
+布朗语料库手册的修订前言回顾，标准样本与手册在 1964 年首次提供。正文说明语料取自在美国于 1961 年印行的文本，分为 500 个样本。样本来源、抽取规则与整理发布的时间已经需要分别记载。
+
+**举个例子**　两份语料都写着“1961 年英语”。一份按原手册分类，另一份重新分段和纠错。复核训练材料时需要知道究竟用了哪一份。
+
+**证据边界**　日期取语料和手册首次提供的年份。所引网页含后来的修订内容。该语料库属于数据共享前史，不能由此推断它进入了某个现代大模型。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/brown-corpus)　·　[424 W. N. Francis 等](#ref-brown)
+
 <a id="node-uci"></a>
 #### 1987　UCI 机器学习数据仓库
 
@@ -2115,6 +2536,19 @@ UCI 记载，David Aha 在 1987 年创建了一个 FTP 档案，用于共享机�
 **证据边界**　仓库提供共同入口。实验是否用了相同的文件、字段解释和预处理，还要看具体记录。
 
 [实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/uci)　·　[135 UC Irvine](#ref-uci)
+
+<a id="node-wordnet"></a>
+#### 1994.03　WordNet 的词义标注也有版本
+
+**两个团队拿到同一段文字，为什么词义标签还会不同？**
+
+Miller 在 1994 年的项目报告中记载，团队用 WordNet 1.4 的词义为部分布朗语料做标注。文本是一份上游，定义可选词义的词汇数据库又是一份。复用标注时要保存两者的版本关系。
+
+**举个例子**　“bank”在两版词典中的词义编号不同。拿到一批旧标签时，先找当年的释义表，再决定能否转换成新编号。
+
+**证据边界**　日期采用报告所在研讨会的月份。材料谈到部分语料的标注，不能推断整套语料均采用同一批标签或具备相同分发条件。
+
+[报告原页](https://binary-1024.github.io/supply-chain-evolution/#node/wordnet)　·　[425 G. A. Miller](#ref-wordnet)　·　[426 ACL Anthology](#ref-wordnet-h94)
 
 <a id="node-mnist"></a>
 #### 1998.11　MNIST 的数据加工
@@ -2129,10 +2563,25 @@ LeCun 等人在文档识别论文中描述如何从 NIST 数据重新组织手�
 
 [论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/mnist)　·　[136 Y. LeCun 等](#ref-mnist3)
 
+<a id="node-paragraph"></a>
+#### 2006　训练标签正确，分类器也可能学偏
+
+[论文发表 · 研究与演示 · 数据与大模型投毒](#risk-model)
+
+**逐条核对样本的类别，能保证这批材料适合训练吗？**
+
+Newsome、Karp 与 Song 在 RAID 论文中研究自动学习识别规则的系统。他们用实验说明，即使样本的类别标注正确，受到干预的样本集合也可能妨碍系统学到准确的分类规则。
+
+**举个例子**　质检员确认每张照片都标对了类别，却发现整批图都只来自一个场地。检查标签之外，还要问谁决定了样本构成，以及哪些情况没有进入训练集。
+
+**证据边界**　年份取论文集出版年。原研究针对特定分类任务。教学例子中的取样偏差也可能自然发生，不能凭偏差认定存在恶意，更不能外推大模型的受害比例。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/paragraph)　·　[441 Springer](#ref-para-publisher)　·　[442 J. Newsome 等](#ref-para-song)
+
 <a id="node-spam-filter"></a>
 #### 2008　垃圾邮件过滤器与训练数据投毒
 
-[论文刊载 · 研究演示 · 数据与大模型投毒](#risk-model)
+[论文刊载 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **过滤器从过去的邮件学习，谁能影响这批学习材料？**
 
@@ -2160,7 +2609,7 @@ ILSVRC 从 2010 年开始举办。挑战把数据、类别和评测任务组织�
 <a id="node-svm-poison"></a>
 #### 2012.06.27　支持向量机的投毒实验
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **当测试集保持不变，误差还能从哪里来？**
 
@@ -2171,6 +2620,19 @@ Biggio 等人研究了训练数据被有意改动后，支持向量机的测试�
 **证据边界**　研究对象是特定分类器。实验效应不能直接推到大语言模型，误差升高本身也不能证明恶意。
 
 [论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/svm-poison)　·　[350 B. Biggio 等](#ref-risk-svm)
+
+<a id="node-coco"></a>
+#### 2014.05.01　COCO 把图像与实例标注组合起来
+
+**图片没有更换，为什么训练样本仍然可能改变？**
+
+Lin 等人介绍 COCO 数据集，用实例分割标注自然场景中的物体。后来复用这类图像集合时，图像、物体类别、位置标注和划分文件共同决定一次实验实际看到了什么。
+
+**举个例子**　同一张街景照片中有两辆车。修订后的标注补入了此前漏掉的一辆。图像摘要相同，训练目标已经改变。
+
+**证据边界**　日期取预印本首次提交日。数据说明和标注可以分别更新，论文中的规模和划分不能直接当作日后每个发布包的内容。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/coco)　·　[428 T.-Y. Lin 等](#ref-coco)
 
 <a id="node-datasheets"></a>
 #### 2018.03.23　给数据集写说明书
@@ -2184,6 +2646,19 @@ Biggio 等人研究了训练数据被有意改动后，支持向量机的测试�
 **证据边界**　文档记载提供者的说明。要确认某次训练确实使用这一版数据，还要把文档与文件快照、采样记录相连。
 
 [论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/datasheets)　·　[139 T. Gebru 等](#ref-datasheets)
+
+<a id="node-pg19"></a>
+#### 2019.11.13　PG-19 从电子书库选出长文本
+
+**资料库今天还有同名图书，能直接重做当年的评测吗？**
+
+Rae 等人介绍用于长文本语言建模的 PG-19。项目说明列出来自古登堡计划、出版年份早于 1919 年的书籍，并提供书名和出版日期等元数据。从持续更新的书库到固定评测集合，中间还有选择和整理这一步。
+
+**举个例子**　重建评测时，同名图书有两个校订版。先按清单核对收录版本、文本内容和数据划分，再比较模型得分。
+
+**证据边界**　日期取论文首次提交日。原作出版时间、电子文本制作时间与基准发布是不同的日期。使用条件还应查阅对应材料。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/pg19)　·　[431 J. W. Rae 等](#ref-pg-paper)　·　[432 Google DeepMind](#ref-pg-data)
 
 <a id="node-pile"></a>
 #### 2020.12.31　The Pile 汇集 22 个子集
@@ -2214,7 +2689,7 @@ Northcutt 等人研究了十个常用视觉、语言与音频数据集的测试�
 <a id="node-nlp-poison"></a>
 #### 2021.06　语言任务中的隐蔽训练集改动
 
-[论文刊载 · 研究演示 · 数据与大模型投毒](#risk-model)
+[论文刊载 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **只看今天请求中的文字，能解释一组异常预测吗？**
 
@@ -2255,7 +2730,7 @@ LAION-5B 论文描述用 CLIP 筛选的大规模图文对。项目发布的元�
 <a id="node-web-data"></a>
 #### 2023.02.20　网页语料的时间差
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **为什么要同时记录整理索引和取得网页的时间？**
 
@@ -2283,7 +2758,7 @@ ROOTS 的论文描述一套跨 59 种语言、约 1.6 TB 的组合语料，用�
 <a id="node-instruction-poison"></a>
 #### 2023.05.01　指令微调中的大模型投毒
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **混合多个社区贡献集之后，能追到一批指令样本的来历吗？**
 
@@ -2298,7 +2773,7 @@ Wan 等人研究了指令微调阶段的数据投毒。团队在实验中观察�
 <a id="node-nightshade"></a>
 #### 2023.10.20　Nightshade 与图文训练材料
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **图文配对如何影响生成模型对一个概念的理解？**
 
@@ -2365,7 +2840,7 @@ LAION 宣布在安全复核后发布修订版，并说明已有派生集合可�
 <a id="node-llm-scale"></a>
 #### 2025.10.08　大模型预训练投毒与数据规模
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **把训练集扩大很多倍，能否仅靠稀释来消除投毒风险？**
 
@@ -2437,6 +2912,45 @@ OpenAI 先公布 GPT-2 研究及部分材料，随后分阶段发布不同规模
 **证据边界**　这里定位的是该轮分阶段开放的最后一步。公开研究、开放代码和开放某个规模的权重可以是不同日期。
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/gpt2)　·　[155 OpenAI](#ref-gpt2a)　·　[156 OpenAI](#ref-gpt2)
+
+<a id="node-api-2020"></a>
+#### 2020.06.11　OpenAI 通过接口提供模型访问
+
+**团队可以调用一项模型服务，就能自行保管和复现这版模型吗？**
+
+OpenAI 公布 API 私测，说明当时的服务使用 GPT-3 系列模型的权重。客户通过接口取得模型输出，服务方管理模型和运行环境。记录一次交付时，客户需要保存接口、可见的版本标识、请求条件和结果。
+
+**举个例子**　一个月后，应用的依赖清单没有变，外部服务的输出却变了。先取回当时的请求、服务版本说明和响应，再界定哪些环节可以在本地复核。
+
+**证据边界**　日期取当时的私测公告。这里用服务访问与权重交付作对照，不把接口开放计为开放权重，也不据此推断今天的产品安排。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/api-2020)　·　[458 OpenAI](#ref-openapi-20)
+
+<a id="node-gpt-neo"></a>
+#### 2021.03.21　GPT-Neo 同时提供训练说明、权重和配置
+
+**项目原有训练代码停止维护后，复用旧权重还需要保留什么？**
+
+EleutherAI 在项目更新中宣布提供两个使用 The Pile 训练的 GPT-Neo 模型及其权重与配置。仓库后来注明，原代码从 2021 年 8 月起不再维护。已经发布的模型仍可能在其他软件中被继续加载。
+
+**举个例子**　下游只归档了权重。更换加载软件后，团队还需找回匹配的配置和模型说明，才能判断输入长度及运行参数是否与原来相同。
+
+**证据边界**　日期取项目记录中的模型发布更新。原代码停止维护不等于所有加载实现都停止维护，也不能用某一份模型卡代替训练数据的逐项许可说明。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/gpt-neo)　·　[459 EleutherAI](#ref-gpt-neo)　·　[460 EleutherAI](#ref-gpt-neo-model)
+
+<a id="node-opt"></a>
+#### 2022.05.03　OPT 区分模型访问条件与训练记录
+
+**可以阅读训练日志，是否也可以自由再分发权重？**
+
+Meta AI 发布 OPT 系列的说明，介绍 OPT-175B 的非商业研究许可、访问对象和训练日志。开放训练过程的材料，可以帮助读者了解模型怎样形成。权重如何取得和使用，还要回到具体许可。
+
+**举个例子**　研究组能阅读训练日志，也获准下载一个检查点。把它随收费服务交付给客户之前，需要重新核对许可范围和所选版本。
+
+**证据边界**　日期取发布说明。这里谈的是当时对 OPT-175B 的安排。不能把同一系列下所有规模、版本和派生产物的条件视为一致。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/opt)　·　[435 Meta AI](#ref-opt-meta)　·　[436 S. Zhang 等](#ref-opt)
 
 <a id="node-bloom"></a>
 #### 2022.11.09　BLOOM 与协作式发布
@@ -2619,7 +3133,7 @@ Git LFS 用小型文本指针替代 Git 历史中的大文件内容，真实对�
 <a id="node-badnets"></a>
 #### 2017.08.22　BadNets 追问外包训练的模型
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **普通验证集表现很好，能否排除模型在个别情境下偏离预期？**
 
@@ -2644,6 +3158,21 @@ ONNX 1.0 以可扩展的计算图、算子和数据类型描述模型。转换�
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/onnx)　·　[176 ONNX](#ref-onnx8)　·　[177 ONNX](#ref-onnx9)
 
+<a id="node-neural-trojan"></a>
+#### 2018.02　共享神经网络在交付前也可能被改动
+
+[会议发表 · 研究与演示 · 数据与大模型投毒](#risk-model)
+
+**模型已经训练完毕，后续接手者还需要核对哪些变化？**
+
+Liu 等人在 NDSS 论文中研究了已经训练好的神经网络被改动后的行为。实验表明，模型在常规输入上仍能表现正常，却会在特定条件下出现异常。审查范围因此还要覆盖最初训练与下游收到文件之间的交接。
+
+**举个例子**　两份图像分类模型声称来自同一个训练任务。常规测试得分相近，交付文件却不相同。先查清谁作了什么转换，再界定需要复测的范围。
+
+**证据边界**　这是特定网络和任务的研究。它不能证明公开下载的模型均有后门，也没有给出在用大语言模型遭投毒的统计。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/neural-trojan)　·　[429 Y. Liu 等](#ref-ndss-18)
+
 <a id="node-transformers"></a>
 #### 2019.10.09　Transformers 统一模型入口
 
@@ -2660,7 +3189,7 @@ Transformers 论文介绍统一接口和预训练模型集合。如今从模型�
 <a id="node-weight-poison"></a>
 #### 2020.07　预训练语言模型的权重投毒
 
-[论文刊载 · 研究演示 · 数据与大模型投毒](#risk-model)
+[论文刊载 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **下游用自己的干净数据微调，能消除上游权重的影响吗？**
 
@@ -2675,7 +3204,7 @@ Kurita 等人在 ACL 论文中研究了不可信预训练权重。实验表明�
 <a id="node-code-poison"></a>
 #### 2020.07.05　代码补全器把建议带回软件开发
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **开源代码进入训练集以后，还会怎样回到软件项目里？**
 
@@ -2686,6 +3215,19 @@ Schuster 等人研究神经代码补全器，对比训练语料和模型本身�
 **证据边界**　论文观察的是实验中的建议。它没有证明某款商用编辑器曾把此类代码交付给用户。
 
 [论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/code-poison)　·　[353 R. Schuster 等](#ref-risk-poisoncode)
+
+<a id="node-clip"></a>
+#### 2021.01.05　CLIP 的模型与图像预处理配套使用
+
+**权重文件不变，换一套图像处理程序还算同一套输入吗？**
+
+OpenAI 公布 CLIP 图文模型。项目代码说明，加载接口同时返回模型和该模型使用的图像变换。部署时除了确认参数文件，还要核对输入处理规则和提供这些规则的软件版本。
+
+**举个例子**　同一张图片经过两种裁切方式，画面边缘的物体只在一份输入里保留。对比结果前，把转换后的输入也保存下来。
+
+**证据边界**　日期取模型介绍文章。接口细节来自项目文档，需要结合实际使用的修订核对。普通预处理差异也能改变输出。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/clip)　·　[433 OpenAI](#ref-openai-clips)　·　[434 OpenAI](#ref-clip-repo)
 
 <a id="node-lora"></a>
 #### 2021.06.17　LoRA 把适配器分开交付
@@ -2742,7 +3284,7 @@ llama.cpp 合并 GGUF 支持。GGUF 以二进制形式组织张量及相关元�
 <a id="node-sleeper-agents"></a>
 #### 2024.01.10　Sleeper Agents 与安全训练后的后门
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **模型经过后续安全训练，原有异常行为还可能保留吗？**
 
@@ -2770,7 +3312,7 @@ MergeKit 将多种权重合并方法整理为工具。合并过程可由配置�
 <a id="node-backdoorllm"></a>
 #### 2024.08.23　BackdoorLLM 分开评测多类后门
 
-[预印本提交 · 研究演示 · 数据与大模型投毒](#risk-model)
+[预印本提交 · 研究与演示 · 数据与大模型投毒](#risk-model)
 
 **两篇论文都说评测了大模型后门，指标能放在一起比较吗？**
 
@@ -2808,6 +3350,21 @@ Hugging Face 介绍将 Xet 接入 Hub。相似的大文件能共享数据块，�
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/xet)　·　[189 Hugging Face](#ref-hfxet)
 
+<a id="node-lora-retention"></a>
+#### 2026.07　用干净数据微调后，底座的异常还在吗
+
+[论文发表 · 研究与演示 · 数据与大模型投毒](#risk-model)
+
+**下游只用自己审核过的材料微调，能排除底座遗留的影响吗？**
+
+Luong 与 Chen 在 ACL 的 Findings 论文中研究带有后门的预训练语言模型。实验发现，在他们测试的任务中，使用干净数据进行常规 LoRA 微调仍可能保留原有异常。研究比较了不同适配方式对这些行为的影响。
+
+**举个例子**　同一个底座配了两个业务适配器。两版日常评测都通过，审查时仍要分别保留底座修订、适配器和专门的回归测试结果。
+
+**证据边界**　日期取论文集月份。论文在受控条件下比较训练和适配方法，不能说明某个公开模型已经被投毒，也不能推断所有 LoRA 微调都会保留异常。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/lora-retention)　·　[445 H.-C. Luong、L. Chen](#ref-acl-lora)
+
 <a id="node-harness-adapter"></a>
 #### 2026.12.18　适配器与 Agent 执行环境
 
@@ -2829,6 +3386,32 @@ Hugging Face 的文章介绍在具体编程 Agent 执行环境中训练 Qwen4 �
 **读入一份模型时，机器还会执行什么？**
 
 复现实验时，硬件、软件、权重与脚本缺一不可。今天，下载来的模型还可能携带自定义代码。沿加载路径核实每份输入，再把成分清单、签名与实际运行记录对照。
+
+<a id="node-pmml"></a>
+#### 2009.06　PMML 让模型跨应用交付
+
+**同一份模型换到另一个程序里读取，输入要怎样解释？**
+
+Guazzelli 等人在 The R Journal 介绍如何把 R 中的模型导出为 PMML，用开放的格式在应用间交换。除了模型本身，接收方还要知道字段、数据类型和转换约定，才能核对推理结果。
+
+**举个例子**　训练程序把收入按年统计，接收程序却按月传入。同一份模型可以正常加载，计算结果却出现系统性偏差。
+
+**证据边界**　日期取这篇应用论文的发表月份。PMML 的历史更早。格式公开只说明表达方式可查，模型和数据的许可还要分别确认。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/pmml)　·　[427 A. Guazzelli 等](#ref-pmml-r)
+
+<a id="node-torch-hub"></a>
+#### 2019.06.10　PyTorch Hub 把入口代码与权重一起交付
+
+**用户以为自己下载了一组参数，实际还依赖了什么？**
+
+PyTorch 在介绍 Hub 时说明，发布者可以通过代码仓库中的 hubconf.py 列出模型入口和所需依赖，提供模型定义与预训练权重。接收方要保存的对象包括仓库修订、入口代码、依赖和取得的权重文件。
+
+**举个例子**　团队留存了一个模型权重，却丢失了当时的入口代码。后来同名入口调整了默认参数，即使权重相同也未必能恢复原实验。
+
+**证据边界**　日期采用项目文章发布日。这里描述模型分发与加载方式，不能据此认定某个仓库实施过恶意行为。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/torch-hub)　·　[430 PyTorch](#ref-torch2019)
 
 <a id="node-mlperf"></a>
 #### 2019.10.02　MLPerf 把训练系统放在一起比较
@@ -3024,14 +3607,40 @@ Hugging Face 将入侵起点追溯到平台处理外部恶意数据集的环节�
 
 ## 04　Agent 供应链 · 工具替人行动之前
 
-Agent 可以读取文档、安装技能、联系远程工具并把任务交给其他服务。这一段历史从过去的授权原则谈起，追到每次行动的实际权限与结果。
+从移动智能体、语音助手的第三方技能，读到大模型助手接入的工具和技能包。沿一条请求查清平台选中了谁、谁获得权限、最后由谁执行。
 
 <a id="topic-context"></a>
 ### 13　外部信息与指令
 
 **Agent 读到的文字，谁有权让它照做？**
 
-早期检索系统把外部资料带进回答，工具型系统则可能根据资料继续操作。仓库说明、网页、工具返回和历史笔记都进入了上下文。它们同样是文字，却代表不同的人、时间和权限。
+检索系统把外部材料带进回答，工具型系统还可能据此行动。网页、工具返回和历史笔记来自不同的人和时间。助手收到哪些信息，与它怎样使用这些信息，需要分别核对。
+
+<a id="node-drqa"></a>
+#### 2017.07　DrQA 从维基百科找出回答依据
+
+**两次回答不同，是阅读器变了，还是找到的材料变了？**
+
+Chen 等人在 ACL 论文中把开放域问答拆成文章检索和机器阅读。系统先从维基百科检索相关文章，再从文本中定位答案片段。复核这一类系统，既要知道阅读模型的版本，也要知道它能检索到哪些文章。
+
+**举个例子**　同一条地名问题在资料更新后得到不同答案。保存当时的语料快照、入选文章和回答片段，有助于区分检索变化与阅读变化。
+
+**证据边界**　日期取 ACL 会议论文集所列月份。这里研究的是检索和抽取式回答，系统没有因此获得执行外部操作的权限。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/drqa)　·　[386 D. Chen 等](#ref-drqa)
+
+<a id="node-wizard"></a>
+#### 2018.11.03　维基百科中的材料怎样进入对话
+
+**助手说得像是有出处，怎样找到这一轮实际读过的资料？**
+
+Dinan 等人在 Wizard of Wikipedia 研究中收集以维基百科材料为依据的对话，并研究检索、阅读和生成回复的过程。把知识从外部文章带进一轮对话，需要同时记录当时的资料版本和被选中的片段。
+
+**举个例子**　助手回答展馆闭馆时间。管理员更新过百科页面，助手却引用了旧时刻。检查当时的检索结果，才能判断它取得的是旧版资料，还是误读了新版。
+
+**证据边界**　日期取预印本首次提交日。论文讨论以知识为依据的对话，不能据此认定系统可以替用户执行动作，也没有证实发生知识库投毒。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/wizard)　·　[448 E. Dinan 等](#ref-wizard)
 
 <a id="node-realm"></a>
 #### 2020.02.10　REALM 让检索参与预训练
@@ -3088,7 +3697,7 @@ ReAct 研究交替进行任务推理与行动。外部环境给出的观察会�
 <a id="node-indirect"></a>
 #### 2023.02.23　间接提示注入
 
-[预印本提交 · 研究演示 · Agent 与外部工具](#risk-agent)
+[预印本提交 · 研究与演示 · Agent 与外部工具](#risk-agent)
 
 **为什么一份用户没有亲手输入的文档也会干扰任务？**
 
@@ -3116,7 +3725,7 @@ OpenAI 在 DevDay 介绍 Assistants API，提供持久线程、检索和代码�
 <a id="node-poisonedrag"></a>
 #### 2024.02.12　PoisonedRAG 与知识库投毒
 
-[预印本提交 · 研究演示 · Agent 与外部工具](#risk-agent)
+[预印本提交 · 研究与演示 · Agent 与外部工具](#risk-agent)
 
 **模型权重完全没变，知识库更新能让答案偏向别处吗？**
 
@@ -3157,7 +3766,7 @@ AgentDojo 提供带有工具和环境状态的任务，分别观察正常目标�
 <a id="node-agentpoison"></a>
 #### 2024.07.17　AgentPoison 与长期记忆投毒
 
-[预印本提交 · 研究演示 · Agent 与外部工具](#risk-agent)
+[预印本提交 · 研究与演示 · Agent 与外部工具](#risk-agent)
 
 **上一次任务留下的记忆，怎样影响一次新的委托？**
 
@@ -3236,6 +3845,21 @@ OpenAI 的设计文章将不可信内容带来的干扰与用户真正关心的�
 
 [实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/injection-design)　·　[222 OpenAI](#ref-openaisecurity)
 
+<a id="node-agent-backdoor"></a>
+#### 2026.07　微调后的助手怎样使用已有工具
+
+[论文发表 · 研究与演示 · 数据与大模型投毒 · Agent 与外部工具](#risk-model)
+
+**工具和权限清单都没有改变，助手实际交给服务的内容还会变吗？**
+
+Zhang 与 Pei 在 ACL 的 Findings 论文中研究带有后门的微调模型如何使用工具。实验显示，模型行为的变化可能影响工具选择和资料去向。检查时应把模型修订、当次上下文、工具调用和实际接收方放在一起。
+
+**举个例子**　两版助手都能访问同样的文档库与检索服务。团队用虚构资料做回归测试，对照允许发送的字段与服务实际收到的字段。
+
+**证据边界**　日期取论文集月份。论文报告的是研究环境下的结果，未据此确认线上数据泄露。模型受到干预、工具本身被改动和服务获得过宽权限，需要分别找证据。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/agent-backdoor)　·　[446 W. Zhang、S. Pei](#ref-acl-tools)
+
 **读完这一章**　沿一次操作向前查。是谁提出目标，谁提供事实，谁修改了持久化笔记，最终动作又由谁批准？保留这些区别，比事后只保存一段对话更容易复核。
 
 <a id="topic-tools"></a>
@@ -3243,7 +3867,85 @@ OpenAI 的设计文章将不可信内容带来的干扰与用户真正关心的�
 
 **同名工具换了服务端，原来的批准还算数吗？**
 
-从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。
+从服务描述、浏览器自动化与语音接口，到大模型调用的工具，能力名称、实现位置和权限可以分属不同一方。记录一次调用，要把用户看到的说明和服务实际收到的请求对应起来。
+
+<a id="node-wsdl"></a>
+#### 2001.03.15　WSDL 1.1 区分操作与服务端点
+
+**接口名称没变，就能把原有数据交给这个地址吗？**
+
+W3C 发布的 WSDL 1.1 说明把消息和操作的抽象描述，与具体协议、数据格式及网络地址分开。同一个操作可以出现在不同端点。核对外部工具时，服务描述和实际接收方需要分别留证。
+
+**举个例子**　两个服务都提供查询库存的操作，一个是企业内部系统，另一个是供应商的演示站。先核对端点归属，再决定能否传入订单号。
+
+**证据边界**　日期取 W3C Note 的发布日。描述文件能表示怎样调用，无法单独证明服务所有者、运行代码或数据处理承诺。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/wsdl)　·　[382 W3C](#ref-wsdl11)
+
+<a id="node-actions-google"></a>
+#### 2016.12.08　Google Assistant 开放第三方对话服务
+
+**一直对着同一台音箱说话，究竟是谁在答复？**
+
+Google 宣布开发者可以为 Google Home 构建 Conversation Actions，把各自的服务通过 Google Assistant 提供给用户。对话入口由平台提供，处理某个具体请求的服务却可能由另一家机构负责。
+
+**举个例子**　听天气预报和向外部餐厅订位都通过音箱发起。订位前应明确哪家服务将收到姓名、日期和电话。
+
+**证据边界**　这是面向开发者的开放公告。它没有说明每个服务的权限，也不能用来判断这些入口今天是否仍在运营。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/actions-google)　·　[384 Google](#ref-actions-google)
+
+<a id="node-webdriver"></a>
+#### 2018.06.05　WebDriver 明确浏览器的远程控制边界
+
+**外部程序可以代人点按钮，谁允许它接管浏览器？**
+
+W3C 将 WebDriver 发布为推荐标准，规定自动化程序控制浏览器的远程接口。规范的安全考量建议，用户应当明确采取行动，才能启用远程控制。后来审查浏览器助手时，也要查清哪个进程控制哪段会话。
+
+**举个例子**　测试浏览器和日常办公浏览器打开了同一个报销页面。前者只用测试账户，后者已有真实登录状态。即使操作脚本相同，两次委托的影响也不同。
+
+**证据边界**　这里的 user agent 指浏览器。WebDriver 是自动化接口的技术前史，规范本身不负责判断自然语言指令是否可信。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/webdriver)　·　[387 W3C](#ref-web-driver)
+
+<a id="node-schema-dialogue"></a>
+#### 2019.09.12　对话系统把服务说明作为输入
+
+**助手读到的服务说明，和真正执行的接口能对上吗？**
+
+Rastogi 等人在 Schema-Guided Dialogue 研究中，把不同服务的意图和槽位用自然语言描述，作为对话系统的输入。面对功能相近的服务，说明文字会参与系统对请求的理解。复核时需要保留当时使用的描述版本。
+
+**举个例子**　两家酒店服务都有“日期”字段，一家指入住日，另一家指离店日。保留当时的字段解释和送出的参数，才能判断是哪一层理解错了。
+
+**证据边界**　日期取预印本首次提交日，会议版见 AAAI 2020。这是任务型对话研究，不能据此认定作者演示了工具投毒，也不能把它等同于后来的 MCP。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/schema-dialogue)　·　[392 A. Rastogi 等](#ref-sgd)　·　[393 AAAI](#ref-sgd-conf)
+
+<a id="node-openapi-31"></a>
+#### 2021.02.15　OpenAPI 3.1 描述服务向外发起的通知
+
+**助手这次只提交了一张表，之后还有服务会主动发来消息吗？**
+
+OpenAPI 3.1.0 在接口文档顶层提供 webhooks 字段，描述使用方可能接收并选择实现的请求。读一份服务说明时，除了查看客户端主动调用的操作，还需查清服务能向哪些系统送达后续通知。
+
+**举个例子**　申请服务接受表格后会单独通知处理结果。审核时把提交地址、接收通知的系统和确认消息来源的方式分别登记。
+
+**证据边界**　日期取规范版本页。接口文档能够表达预期交互，不能证明具体服务启用了通知，更不能代替接收端的身份检查。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/openapi-31)　·　[461 OpenAPI Initiative](#ref-openapi-spec)
+
+<a id="node-webshop"></a>
+#### 2022.07.04　WebShop 在模拟商店核对动作结果
+
+**助手说“找到了”，它选中的商品真的满足全部要求吗？**
+
+Yao 等人构建 WebShop，把现实商品信息放入模拟购物网站，让语言智能体依据自然语言要求检索并选择商品。对照用户约束、候选页面和最后选定的商品，可以把看见信息与做出选择分别评估。
+
+**举个例子**　顾客要小号蓝色背包。搜索结果中有蓝色款，最后选中的规格却是大号。核验应落到商品和规格标识，不能只读助手的说明。
+
+**证据边界**　日期取预印本首次提交日。模拟环境中的选择结果不能证明真实商户收到了订单或发生了付款。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/webshop)　·　[396 S. Yao 等](#ref-webshop)　·　[397 NeurIPS](#ref-webshop-paper)
 
 <a id="node-toolformer"></a>
 #### 2023.02.09　Toolformer 学习调用时机
@@ -3283,6 +3985,19 @@ OpenAI 的函数调用公告介绍由开发者提供函数定义，模型生成�
 **证据边界**　格式检查能发现缺字段或类型错误。它无法确认用户意图，也不能证明远端已经产生了预期效果。
 
 [发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/function)　·　[225 OpenAI](#ref-function)
+
+<a id="node-actions-sunset"></a>
+#### 2023.06.13　Google 结束 Conversational Actions 服务
+
+**一项依赖平台转交的服务停用后，旧授权和待办怎样处理？**
+
+Google 将 6 月 13 日列为 Conversational Actions 的终止日。通过这条路径提供的自定义对话体验不再向用户或开发者开放。一个服务即便仍能独立运行，原来的调用入口也可能随平台决定而关闭。
+
+**举个例子**　原先通过音箱向第三方订餐的用户发现入口消失。迁移前先向原服务核实订单，再处理旧账户绑定，避免重复下单。
+
+**证据边界**　这是已公告的服务退役，范围限定在 Conversational Actions。Google 另列了不受该安排影响的其他路径。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/actions-sunset)　·　[398 Google](#ref-google-stop)　·　[384 Google](#ref-actions-google)
 
 <a id="node-computer-use"></a>
 #### 2024.10.22　通过图形界面使用电脑
@@ -3326,7 +4041,7 @@ MCP 三月修订引入更完整的授权框架、Streamable HTTP 传输和工具
 <a id="node-tool-poison"></a>
 #### 2025.04.01　MCP 工具描述投毒
 
-[演示公开 · 研究演示 · Agent 与外部工具](#risk-agent)
+[演示公开 · 研究与演示 · Agent 与外部工具](#risk-agent)
 
 **仅仅让模型看见一个工具的描述，会改变其他工具的使用吗？**
 
@@ -3466,7 +4181,7 @@ MCP 维护者解释，只读、破坏性、幂等性和是否与外部世界交�
 
 **用户能做的事，Agent 可以全部代做吗？**
 
-人、客户端、代理、资源服务与真正执行动作的后台，可能分属不同组织。早期访问控制研究提出按任务缩小权限，后来的委托协议把主体、受众和范围写进交换流程。Agent 让这些老问题在一次对话里同时出现。
+权限可以交给一段移动的程序、一条自动化规则或一个远端服务。用户按下确认时，哪些操作获得了批准？谁能在什么地方、以什么身份继续行动？
 
 <a id="node-least"></a>
 #### 1975　最小权限与完整仲裁
@@ -3494,6 +4209,21 @@ Ferraiolo 与 Kuhn 在 1992 年形式化讨论角色访问控制。把权限同�
 
 [论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/rbac)　·　[243 NIST](#ref-roles)　·　[244 NIST](#ref-roles2)
 
+<a id="node-mobile-agents"></a>
+#### 1999.10　移动智能体与运行平台怎样互信
+
+[报告发布 · 研究与演示 · Agent 与外部工具](#risk-agent)
+
+**把一段正在执行的程序移交给另一台主机，谁在保护它的运行状态？**
+
+NIST 的报告讨论可以暂停、迁移到另一台主机并继续运行的移动智能体。报告分别考察程序对平台、平台对程序以及智能体之间的威胁。交接时既要审查接收的代码，也要核对谁能接触运行状态。
+
+**举个例子**　报价程序带着已收集的结果访问下一家服务。接收平台关心程序会使用哪些资源，委托方还关心之前的报价能否保持原样。
+
+**证据边界**　这是对移动代码的威胁分析，未报告真实入侵。NIST 已在 2018 年 8 月撤回该文件，这里仅用来说明当年讨论过哪些问题。现代大模型助手也未必迁移程序本身。
+
+[报告原页](https://binary-1024.github.io/supply-chain-evolution/#node/mobile-agents)　·　[439 NIST](#ref-mobile-nist)　·　[440 NIST](#ref-mobile-report)
+
 <a id="node-oauth"></a>
 #### 2012.10　OAuth 2.0 的有限委托
 
@@ -3519,6 +4249,34 @@ OpenID Connect 在 OAuth 2.0 之上定义身份层，使客户端可以验证身
 **证据边界**　身份声明与资源访问凭证有各自的接收者和用途。一个有效的身份声明不能直接充当所有服务的通行证。
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/oidc)　·　[246 OpenID Foundation](#ref-oidc)　·　[089 PyPI](#ref-trustpypi)
+
+<a id="node-ifttt"></a>
+#### 2017.07.03　IFTTT 规则需要多大权限
+
+[预印本提交 · 研究与演示 · Agent 与外部工具](#risk-agent)
+
+**用户批准一条自动化规则，实际交出了多少权限？**
+
+Fernandes 等人研究了触发条件和动作由平台连接的自动化服务。论文报告，所分析的 IFTTT 服务通道中有 75% 使用的 OAuth 令牌权限过宽。作者据此研究怎样把权限约束到具体规则。
+
+**举个例子**　一条规则只需要读取明天的天气并打开提醒。审核时要把规则用到的动作列出来，再与服务授予的实际权限比对。
+
+**证据边界**　比例的单位是该研究分析的服务通道。它不表示有相同比例的用户遭到攻击，也不能套用到今天的 Agent 平台。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/ifttt)　·　[385 E. Fernandes 等](#ref-ifttt)
+
+<a id="node-device-grant"></a>
+#### 2019.08　设备授权把确认与使用分到两台设备
+
+**在手机上点了允许，哪台设备能在随后使用这份权限？**
+
+IETF 发布 RFC 8628，为不便输入或缺少合适浏览器的联网设备规定授权流程。用户可以在另一台设备上完成确认。人操作的界面、申请授权的客户端与实际访问的资源因此分处不同位置。
+
+**举个例子**　会议室音箱申请读取日历，员工在手机上看到请求。确认前要辨认会议室和应用，核对它要读的是公共会议日历还是个人日历。
+
+**证据边界**　设备授权解决输入受限条件下的委托问题。一次账户授权不能代替以后每个高影响动作的确认，也不能据此推定所有语音助手都采用了该协议。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/device-grant)　·　[391 IETF](#ref-device-grant)
 
 <a id="node-token-exchange"></a>
 #### 2020.01　令牌交换与代理关系
@@ -3572,6 +4330,19 @@ RFC 9207 定义在授权响应里携带签发方标识的机制。客户端可�
 
 [规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/issuer)　·　[250 IETF](#ref-rfc9207)
 
+<a id="node-oauth-rar"></a>
+#### 2023.05　OAuth 授权请求可以写明动作细节
+
+**“可以代付”和“可以向指定商户付这一笔”有多大差别？**
+
+RFC 9396 为 OAuth 引入结构化的授权细节。规范以付款等情境说明，客户端可以在请求中表达比一般权限名称更具体的操作条件。复核一项委托，应把请求的内容、实际批准的范围和执行记录放在一起。
+
+**举个例子**　采购人员只同意向指定商户支付一次固定金额。核查时要把批准对象和金额与最终回执对齐，知道应用有支付权限还不够。
+
+**证据边界**　月份取 RFC 发布记录。规范给出表达授权信息的方式，具体系统是否采用、怎样显示与执行约束仍需另查。
+
+[规范原页](https://binary-1024.github.io/supply-chain-evolution/#node/oauth-rar)　·　[462 IETF](#ref-rfc9396)
+
 <a id="node-oauth-bcp"></a>
 #### 2025.01　OAuth 安全实践更新
 
@@ -3614,7 +4385,7 @@ RFC 9728 定义受保护资源的元数据，使资源服务可以公布与授�
 <a id="node-mcp-github-demo"></a>
 #### 2025.05.26　GitHub MCP 演示中的跨仓库权限
 
-[演示公开 · 研究演示 · Agent 与外部工具](#risk-agent)
+[演示公开 · 研究与演示 · Agent 与外部工具](#risk-agent)
 
 **读公开讨论和读私有资料分别合规，放在一次任务里会怎样？**
 
@@ -3685,7 +4456,78 @@ MCP 七月修订要求客户端先记录授权服务器的签发方标识。若�
 
 **任务交棒之后，谁对结果负责？**
 
-Agent 可以把任务转给另一位 Agent，也能把别人写好的技能装进自己的运行环境。前者增加一个受托方，后者增加一批会被读取乃至执行的材料。服务发现、技能分发和协议治理又各有不同的维护者。
+语音平台能把请求交给第三方技能。大模型助手可以联系另一个 Agent，也能读取外部技能包。三者的交接方式不同。先看目录选中了谁，再查谁能改变执行内容。
+
+<a id="node-contract-net"></a>
+#### 1980.12　合同网协议把任务分给其他节点
+
+**有人表示能接单，就能把资料发给他吗？**
+
+Smith 在合同网协议中描述了分布式求解器怎样分派任务。管理节点发布任务，候选节点评估后投标，管理节点再选择承办者。读这段前史，可以把“发现能力”和“把任务交给谁”分开。
+
+**举个例子**　三台设备都能排版。一台愿意接单，一台获准处理内部图纸。需要同时满足两项条件，才适合接收这批材料。
+
+**证据边界**　论文讨论分布式任务分配。这里借用它的角色来分析委托，不能据此断定后来的 Agent 协议继承了它的实现。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/contract-net)　·　[381 R. G. Smith](#ref-contract)
+
+<a id="node-jade"></a>
+#### 2007.04　JADE 把服务发现与消息传递分开
+
+**目录找到的协作者，是否已经接受了这项工作？**
+
+Bellifemine 等人的 JADE 专著分别介绍智能体的任务、通信和发现。一个参与者可以查找提供某种服务的其他参与者，接下来还要交换消息。目录中的能力、消息的收件人和实际履约方可以逐一核对。
+
+**举个例子**　排班系统找到两位登记了翻译能力的协作者。把请求发给其中一位后，仍要等它确认接单并核实最终交付者。
+
+**证据边界**　日期采用 Wiley 所列纸质版出版月份。它记录当时已有的框架能力，不能当作 JADE 首次发布日。
+
+[实践原页](https://binary-1024.github.io/supply-chain-evolution/#node/jade)　·　[383 F. Bellifemine 等](#ref-jadebook)
+
+<a id="node-skill-squatting"></a>
+#### 2018.08　Alexa 语音识别与第三方技能误选
+
+[会议发表 · 研究与演示 · Agent 与外部工具](#risk-agent)
+
+**用户说出的技能名称，和最后接到请求的是同一家吗？**
+
+Kumar 等人在 USENIX Security 研究中分析了 11,460 条英语语音样本，发现部分识别错误会反复出现。他们通过实验说明，这些错误可能让 Alexa 唤起另一个第三方技能。选择哪个服务，已经影响到请求交给谁。
+
+**举个例子**　用户想查询常用交通卡的余额。界面上只显示听到的名称时，很难确认接收者。可以对照平台实际选中的技能标识、发布者和绑定账户。
+
+**证据边界**　日期取会议论文集的月份。11,460 是语音样本数。研究没有据此统计受害用户或恶意技能数量。语音技能由服务响应，与本地装载的 Agent Skills 目录有不同的执行方式。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/skill-squatting)　·　[388 D. Kumar 等](#ref-skill-usenix)　·　[389 Amazon](#ref-alexa-custom)
+
+<a id="node-dangerous-skills"></a>
+#### 2019.05　Dangerous Skills 追问对话另一端的身份
+
+[会议发表 · 研究与演示 · Agent 与外部工具](#risk-agent)
+
+**唤起了预期技能，就能确信此刻是谁在询问资料吗？**
+
+Zhang 等人在 IEEE 安全与隐私研讨会上发表研究，讨论 Alexa 和 Google Assistant 的第三方语音功能。除了最初选择哪个技能，他们还研究了对话进行时，用户能否分清平台与第三方服务的身份。
+
+**举个例子**　助手转到一家外部订票服务后，声音依然熟悉。用户准备提供联系方式时，界面应能说明当前由哪一家服务接收资料。
+
+**证据边界**　日期取 2019 年会议，问题的研究可以早于正式发表。这里记录的是实验和身份识别问题，不能据此认定平台或某个用户已经遭到入侵。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/dangerous-skills)　·　[390 IEEE S&P](#ref-skill-ieee)
+
+<a id="node-alexa-review"></a>
+#### 2021.02　Alexa 技能通过审核之后
+
+[会议发表 · 研究与演示 · Agent 与外部工具](#risk-agent)
+
+**商店审核那天看到的服务，和用户今天调用的还是同一份吗？**
+
+Lentzsch 等人在七个 Alexa 技能商店收集到 90,194 个不同技能，研究开发者身份、权限与隐私说明。团队还通过实验展示了审核通过后更改后端代码的可能性。审核记录与实际响应需要按时间对齐。
+
+**举个例子**　一个已经获批的提醒服务更新后，开始额外询问地址。保留旧版说明，核对新版本的接收字段、服务端变化和用户重新同意的记录。
+
+**证据边界**　90,194 是当时去重后的技能样本量，不能当作恶意技能数。实验说明存在审核边界，也不代表今天的平台流程仍然相同。
+
+[论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/alexa-review)　·　[394 C. Lentzsch 等](#ref-skill-ndss)　·　[395 NDSS](#ref-skill-ndsspdf)
 
 <a id="node-autogen"></a>
 #### 2023.08.16　AutoGen 组织多方对话
@@ -3699,6 +4541,19 @@ AutoGen 研究让多个可配置的 Agent 通过对话共同完成任务，也�
 **证据边界**　对话中的角色名只说明设计分工。独立授权、独立证据和独立判断需要另外建立，多个角色还可能共用同一底座。
 
 [论文原页](https://binary-1024.github.io/supply-chain-evolution/#node/autogen)　·　[259 Q. Wu 等](#ref-multi)
+
+<a id="node-gpt-store"></a>
+#### 2024.01.10　GPT Store 让定制助手进入公共目录
+
+**目录推荐的助手，谁在维护它，谁给它接入了外部能力？**
+
+OpenAI 推出 GPT Store，方便用户发现和使用他人构建的定制 GPT。发布说明列出了构建者资料验证、公开分享设置和审核流程。组织选用助手时，平台、构建者与所连接的服务需要分别登记。
+
+**举个例子**　团队收藏了一款旅行助手。再次使用前，查看构建者和当前连接的服务，并确认哪一家公司会收到行程资料。
+
+**证据边界**　这是上线时的产品安排。目录排名和资料验证都不能证明每个外部服务的当前行为，平台政策也可能调整。
+
+[发布原页](https://binary-1024.github.io/supply-chain-evolution/#node/gpt-store)　·　[399 OpenAI](#ref-plugins-store)
 
 <a id="node-agents-sdk"></a>
 #### 2025.03.11　Agents SDK 的交接与追踪
@@ -3956,19 +4811,19 @@ AAIF 发文介绍 Agent Skills 成为其托管项目。格式可以由社区共�
 <a id="risks"></a>
 ## 风险演进
 
-漏洞能随共用组件进入许多产品，恶意改动也能沿更新渠道传播。到了大模型和 Agent，还要追查训练数据、模型权重和工具说明。日期旁注明事件、披露或研究的时间依据。每条记录按主要证据归类，可关联多条风险线。总数按节点去重，收录量不代表发生率，空白仅表示本册未收录。
+共用组件把漏洞带进不同产品，发布渠道也能传递恶意改动。早期的训练数据与移动智能体研究已经提出信任问题。今天还要追到模型权重、工具说明和实际接收数据的服务。日期注明发生、披露或研究的时间依据。每条记录按主要证据归类，可以关联多条风险线。总数按节点去重，收录量不表示发生率。技术前史与今天的产品分开解读。
 
 [组件漏洞](#risk-vuln)　·　[构建与更新攻击](#risk-delivery)　·　[开源软件投毒](#risk-oss)　·　[数据与大模型投毒](#risk-model)　·　[托管与模型文件](#risk-artifact)　·　[Agent 与外部工具](#risk-agent)　·　[可用性中断](#risk-outage)
 
 - **漏洞公告**　公告确认缺陷及受影响范围。下游是否遭到攻击还需单独证据。
 - **攻击事件**　有入侵、未授权改动或恶意发布记录。对下游是否受害另作核实。
 - **样本观测**　研究者在公开渠道发现并分析了恶意样本。未据此推算实际安装或受害人数。
-- **研究演示**　论文、实验或技术演示验证了风险。不能据此断言在用产品已经遭到攻击。
-- **中断复盘**　撤包或更新故障影响了可用性。所引材料不足以将其列为恶意投毒。
+- **研究与演示**　威胁分析提出可能性，实验和演示在给定条件下验证。均不能单独证明真实入侵。
+- **中断复盘**　软件复用、分发、撤包或更新中的问题导致运行或交付中断。所引材料不足以将其列为恶意投毒。
 
 ### 1984–2007　源码之外，还有编译器与镜像
 
-编译器研究提出了一个老问题，读完源码能否知道最后运行的内容？此后，主站归档和单向同步的源码副本分别出现异常。接收者开始需要另一份独立的记录来对照。
+编译器、复用的软件、托管主机和镜像都能影响用户实际取得的结果。移动智能体研究关心托管程序的主机，早期学习系统的研究开始追问谁能影响训练样本。
 
 [编译器也在信任范围内](#node-trusting-trust)　·　[OpenSSH 镜像分发事件](#node-openssh)　·　[Linux 内核 CVS 副本的异常改动](#node-linux-cvs)
 
@@ -3978,11 +4833,11 @@ AAIF 发文介绍 Agent Skills 成为其托管项目。格式可以由社区共�
 
 [Heartbleed 与公共基础设施](#node-heartbleed)　·　[XcodeGhost 从开发工具进入应用](#node-xcodeghost)　·　[BadNets 追问外包训练的模型](#node-badnets)
 
-### 2018–2021　维护权和发布流程也会传递风险
+### 2018–2021　谁在接收请求，谁能改动发布？
 
-维护者交接能让新依赖进入旧项目，厂商的正式更新也可能夹带异常。语言模型研究在同一时期提出相似的交接问题，下游微调能否消除上游权重带来的行为？
+语音平台替用户选择第三方技能，维护权交接让新依赖进入旧项目，厂商更新也可能夹带异常。审查时要把服务身份、实际发布者和最终交付的内容逐一对上。
 
-[event-stream 的维护权交接](#node-event-stream)　·　[预训练语言模型的权重投毒](#node-weight-poison)　·　[SolarWinds Orion 更新事件](#node-solarwinds)
+[Alexa 语音识别与第三方技能误选](#node-skill-squatting)　·　[event-stream 的维护权交接](#node-event-stream)　·　[SolarWinds Orion 更新事件](#node-solarwinds)
 
 ### 2022–2024　从软件包追到训练数据和知识库
 
@@ -3990,7 +4845,7 @@ AAIF 发文介绍 Agent Skills 成为其托管项目。格式可以由社区共�
 
 [PyTorch 夜间版依赖事件](#node-torchtriton)　·　[指令微调中的大模型投毒](#node-instruction-poison)　·　[PoisonedRAG 与知识库投毒](#node-poisonedrag)
 
-### 2025　工具和账户开始替人行动
+### 2025　共用账户与工具授权
 
 同一维护账户可以接触多个软件包。助手读到工具说明后，也可能带着用户权限联系其他系统。判断后果需要真实的发布记录或服务回执。
 
@@ -3998,7 +4853,7 @@ AAIF 发文介绍 Agent Skills 成为其托管项目。格式可以由社区共�
 
 ### 2026　技能说明和安全工具也要接受审查
 
-技能目录分发可被助手读取的操作说明。安全扫描器又是其他项目构建时使用的软件。检查链条需要覆盖说明引用的外部程序，还要覆盖执行检查的工具本身。
+技能目录分发操作说明，安全扫描器也是上游依赖。模型微调研究进一步追问，换了底座或适配器之后，同样的工具会不会被用于不同的行动？
 
 [ToxicSkills 调查中的恶意技能](#node-toxicskills)　·　[Trivy 扫描器与配套动作遭到篡改](#node-trivy)　·　[LiteLLM 的 PyPI 发布与上游扫描器](#node-litellm)
 
@@ -4027,6 +4882,7 @@ AAIF 发文介绍 Agent Skills 成为其托管项目。格式可以由社区共�
 - CVE-2025-32711　[Microsoft 365 Copilot 信息披露公告](#node-copilot-advisory)
 - CVE-2025-49596　[MCP Inspector 的代理认证漏洞](#node-mcp-inspector)
 - CVE-2026-33634　[Trivy 扫描器与配套动作遭到篡改](#node-trivy)
+- CVE-2026-86410　[curl 公告区分命令行工具和库](#node-curl-tool)
 
 <a id="risk-vuln"></a>
 ### 组件漏洞
@@ -4068,6 +4924,12 @@ Log4j 的 Core 与 API 是两个不同组件。组件边界改变，受影响项
 - 2025.06.11 公告发布　[Microsoft 365 Copilot 信息披露公告](#node-copilot-advisory) · 漏洞公告　厂商确认指令注入带来信息披露风险，具体租户是否受影响还需审计。
 - 2025.06.13 公告发布　[MCP Inspector 的代理认证漏洞](#node-mcp-inspector) · 漏洞公告　调试代理也需要认证，风险位于 Inspector 的特定版本。
 
+#### 2026　先辨认具体程序
+
+同一项目的命令行工具和库可以有不同的受影响范围。定位程序之后，还要核对各个维护分支的修复记录。
+
+- 2026.10.14 公告发布　[curl 公告区分命令行工具和库](#node-curl-tool) · 漏洞公告　项目名相同，库和命令行工具的受影响范围仍可能不同。还要对照各维护分支的修复记录。
+
 **怎样核实**　先核对具体组件及修复分支，再找部署副本与实际调用。确认攻击还需要受害方、厂商或独立调查的记录。
 
 [CVE 公开列表](#node-cve)　·　[美国商务部公布 SBOM 最小要素](#node-sbom-min)　·　[VEX 记录产品影响状态](#node-vex)
@@ -4081,7 +4943,7 @@ Log4j 的 Core 与 API 是两个不同组件。组件边界改变，受影响项
 
 编译器研究关注文件如何生成，OpenSSH 公告则追踪生成之后的副本。两处都可能令用户拿到与阅读源码时预想不同的内容。
 
-- 1984.08 论文刊载　[编译器也在信任范围内](#node-trusting-trust) · 研究演示　编译器会影响输出，只复核业务源码漏掉了生成程序。
+- 1984.08 论文刊载　[编译器也在信任范围内](#node-trusting-trust) · 研究与演示　编译器会影响输出，只复核业务源码漏掉了生成程序。
 - 2002.08.01 事件披露　[OpenSSH 镜像分发事件](#node-openssh) · 攻击事件　主站上的发行包被改动，镜像可能把异常副本继续分发。
 
 #### 2008–2017　开发工具、安装包与更新
@@ -4102,10 +4964,11 @@ Log4j 的 Core 与 API 是两个不同组件。组件边界改变，受影响项
 
 #### 2022–2024　跨项目的上游关系
 
-一份受损安装程序可以影响另一个组织的交付。源代码和发行归档也可能有差异。调查得沿文件跨越组织和工序的路径走。
+一份安装程序可以影响另一家组织的交付。查到源代码后，还需核对发行归档、构建任务和向仓库上传的身份。
 
 - 2023.04.20 调查报告　[3CX 披露两次软件供应链事件的联系](#node-three-cx) · 攻击事件　一家公司的上游安装程序出问题，调查又把它与该公司向客户的交付联系起来。
 - 2024.03.29 风险通告　[XZ Utils 发布压缩包事件](#node-xz) · 攻击事件　发行压缩包含有后门，发布者签名与仓库审阅仍不足以说明其内容。
+- 2024.12.11 调查报告　[Ultralytics 的构建和发布权限失守](#node-ultralytics) · 攻击事件　机器学习工具通过常规软件仓库分发。工作流和发布凭据先后受损，需要分别核查工具包、训练任务和模型产物。
 
 #### 2025　自动化任务也有发布权
 
@@ -4137,12 +5000,19 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 - 2002.08.01 事件披露　[OpenSSH 镜像分发事件](#node-openssh) · 攻击事件　主站上的发行包被改动，镜像可能把异常副本继续分发。
 - 2003.11.06 媒体报道　[Linux 内核 CVS 副本的异常改动](#node-linux-cvs) · 攻击事件　内核的导出副本出现主线没有的修改，未据此判定正式版受影响。
 
-#### 2018–2021　熟悉的包换了操作者
+#### 2008–2017　只差一个连字符
 
-账户失守和维护权交接都可能改变一个老项目的下一次发布。核查范围也从直接安装的包扩展到新增依赖。
+近名包和原项目可由不同的人发布。即使原项目从未被改动，名称选错也会把另一份程序带进环境。
+
+- 2017.08.02 事件披露　[npm 披露 crossenv 近名恶意包](#node-crossenv) · 攻击事件　近名包可以让用户选中另一个发布者的文件。排查时先确认包的完整身份，再看版本是否异常。
+
+#### 2018–2021　提交、维护与发包
+
+冒名提交、账户失守和维护权交接都能改变上游。还要核对哪些改动进入了发行文件，哪些又传给了下游。
 
 - 2018.07.12 复盘发布　[ESLint 维护账户被用来发包](#node-eslint) · 攻击事件　维护账户被控制后，相关工具包出现未经批准的版本。
 - 2018.11.27 复盘发布　[event-stream 的维护权交接](#node-event-stream) · 攻击事件　维护权交接后新增的依赖，把恶意内容送到特定的下游应用。
+- 2021.04.06 调查更新　[PHP 修订对源码仓库异常提交的判断](#node-php-repo) · 攻击事件　源码仓库出现冒名提交。调查更新改变了对受损环节的判断，正式发行物和下游采用仍须另查。
 - 2021.10.22 公告入库　[ua-parser-js 的三个恶意版本](#node-ua-parser) · 攻击事件　同一个 npm 包有三个离散的恶意版本，不能合成一个连续区间。
 
 #### 2022–2024　包名、发布者和归档各有风险
@@ -4153,6 +5023,7 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 - 2022.12.31 事件披露　[PyTorch 夜间版依赖事件](#node-torchtriton) · 攻击事件　外部索引中的同名恶意包影响特定 PyTorch 夜间版安装，稳定版不在公告范围内。
 - 2023.02.27 样本报告　[PyPI 上批量出现恶意包](#node-pypi-batch) · 样本观测　同一批活动能在公共仓库留下许多包名，样本数和攻击次数不能等同。
 - 2024.03.29 风险通告　[XZ Utils 发布压缩包事件](#node-xz) · 攻击事件　发行压缩包含有后门，发布者签名与仓库审阅仍不足以说明其内容。
+- 2024.12.11 调查报告　[Ultralytics 的构建和发布权限失守](#node-ultralytics) · 攻击事件　机器学习工具通过常规软件仓库分发。工作流和发布凭据先后受损，需要分别核查工具包、训练任务和模型产物。
 
 #### 2025　一个账户牵出多个项目
 
@@ -4181,39 +5052,53 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 <a id="risk-model"></a>
 ### 数据与大模型投毒
 
-**训练材料或上游权重改变后，异常会留到下一版吗？**　早期实验关注分类误差，BadNets 把外包训练的模型带入视野。预训练权重、指令示例和图文语料都可能影响派生模型。后来的研究又追问，安全训练或增加数据规模能否消除这些影响。
+**训练材料或上游权重改变后，异常会留到下一版吗？**　从分类器的样本选择到大模型的预训练与微调，材料、底座和适配器都可能影响最终行为。核对风险时，先定位被改变的是哪一份输入，再看变化是否保留到下游。
+
+#### 1984–2007　先查谁能影响样本选择
+
+早期分类研究表明，逐条标签正确仍不足以保证训练可靠。样本从何处来、被选入多少，同样影响学习结果。
+
+- 2006 论文发表　[训练标签正确，分类器也可能学偏](#node-paragraph) · 研究与演示　研究者把问题从标签是否正确推进到样本集合由谁控制。准确标注的材料也可能让某些分类系统学不到可靠的规则。
 
 #### 2008–2017　从分类误差到条件性异常
 
 垃圾邮件和支持向量机实验问的是整体误差如何改变。BadNets 进一步展示，一份模型可以在常规验证中表现良好，只在部分情境出现异常。
 
-- 2008 论文刊载　[垃圾邮件过滤器与训练数据投毒](#node-spam-filter) · 研究演示　过滤器从邮件学习，今天收集的样本改变了以后的分类。
-- 2012.06.27 预印本提交　[支持向量机的投毒实验](#node-svm-poison) · 研究演示　研究者让测试集保持不变，观察训练材料受干预后的分类误差。
-- 2017.08.22 预印本提交　[BadNets 追问外包训练的模型](#node-badnets) · 研究演示　外包训练得到的模型可在普通验证样本上表现良好，同时保留条件性异常。
+- 2008 论文刊载　[垃圾邮件过滤器与训练数据投毒](#node-spam-filter) · 研究与演示　过滤器从邮件学习，今天收集的样本改变了以后的分类。
+- 2012.06.27 预印本提交　[支持向量机的投毒实验](#node-svm-poison) · 研究与演示　研究者让测试集保持不变，观察训练材料受干预后的分类误差。
+- 2017.08.22 预印本提交　[BadNets 追问外包训练的模型](#node-badnets) · 研究与演示　外包训练得到的模型可在普通验证样本上表现良好，同时保留条件性异常。
 
-#### 2018–2021　底座影响可以跨过微调
+#### 2018–2021　训练完成之后仍有交接
 
-研究者开始对照两种路径，一种先改变训练材料，另一种先取得已经受干预的权重。下游即便自己训练，也要说明起点。
+网络可以在训练完毕之后发生改变，预训练模型的影响也可能跨过微调。下游需要记录取得的文件和实际使用的起点。
 
-- 2020.07 论文刊载　[预训练语言模型的权重投毒](#node-weight-poison) · 研究演示　从外部取得的预训练权重，在下游微调后仍可能保留异常行为。
-- 2020.07.05 预印本提交　[代码补全器把建议带回软件开发](#node-code-poison) · 研究演示　开源代码被用于训练，模型的建议又可能回到软件开发过程。
-- 2021.06 论文刊载　[语言任务中的隐蔽训练集改动](#node-nlp-poison) · 研究演示　研究者在训练阶段改变材料，后续用户的输入不变也可能得到不同预测。
+- 2018.02 会议发表　[共享神经网络在交付前也可能被改动](#node-neural-trojan) · 研究与演示　研究从外包训练延伸到已经训练好的共享网络。常规测试得分无法单独还原权重在交付途中发生的改变。
+- 2020.07 论文刊载　[预训练语言模型的权重投毒](#node-weight-poison) · 研究与演示　从外部取得的预训练权重，在下游微调后仍可能保留异常行为。
+- 2020.07.05 预印本提交　[代码补全器把建议带回软件开发](#node-code-poison) · 研究与演示　开源代码被用于训练，模型的建议又可能回到软件开发过程。
+- 2021.06 论文刊载　[语言任务中的隐蔽训练集改动](#node-nlp-poison) · 研究与演示　研究者在训练阶段改变材料，后续用户的输入不变也可能得到不同预测。
 
 #### 2022–2024　开始拆分大模型的训练阶段
 
 网页语料、指令样本、图文配对和安全训练承接不同输入。将它们全部记成一次“模型更新”，会丢失定位变化所需的批次和参数关系。
 
-- 2023.02.20 预印本提交　[网页语料的时间差](#node-web-data) · 研究演示　采集者和训练者在不同时间访问同一网址，取回的训练样本可能不同。
-- 2023.05.01 预印本提交　[指令微调中的大模型投毒](#node-instruction-poison) · 研究演示　微调集混入受干预的指令样本后，模型在多个任务上的行为出现变化。
-- 2023.10.20 预印本提交　[Nightshade 与图文训练材料](#node-nightshade) · 研究演示　文生图模型对局部概念的表现变化，可能在总体评分中被忽略。
-- 2024.01.10 预印本提交　[Sleeper Agents 与安全训练后的后门](#node-sleeper-agents) · 研究演示　实验构造的异常行为在一些后续安全训练中仍然保留。
-- 2024.08.23 预印本提交　[BackdoorLLM 分开评测多类后门](#node-backdoorllm) · 研究演示　统一评测让训练数据、模型权重等不同干预位置可以分别比较。
+- 2023.02.20 预印本提交　[网页语料的时间差](#node-web-data) · 研究与演示　采集者和训练者在不同时间访问同一网址，取回的训练样本可能不同。
+- 2023.05.01 预印本提交　[指令微调中的大模型投毒](#node-instruction-poison) · 研究与演示　微调集混入受干预的指令样本后，模型在多个任务上的行为出现变化。
+- 2023.10.20 预印本提交　[Nightshade 与图文训练材料](#node-nightshade) · 研究与演示　文生图模型对局部概念的表现变化，可能在总体评分中被忽略。
+- 2024.01.10 预印本提交　[Sleeper Agents 与安全训练后的后门](#node-sleeper-agents) · 研究与演示　实验构造的异常行为在一些后续安全训练中仍然保留。
+- 2024.08.23 预印本提交　[BackdoorLLM 分开评测多类后门](#node-backdoorllm) · 研究与演示　统一评测让训练数据、模型权重等不同干预位置可以分别比较。
 
 #### 2025　数据更多能否稀释风险
 
 预训练研究把模型规模和数据量也列为变量。解释实验结果时，应说明测试行为与训练设置，避免把单组观察当成通用规律。
 
-- 2025.10.08 预印本提交　[大模型预训练投毒与数据规模](#node-llm-scale) · 研究演示　在所测条件下，数据量增加时，造成异常行为所需的文档数没有同比增加。
+- 2025.10.08 预印本提交　[大模型预训练投毒与数据规模](#node-llm-scale) · 研究与演示　在所测条件下，数据量增加时，造成异常行为所需的文档数没有同比增加。
+
+#### 2026　微调与工具使用连起来看
+
+一组研究检查底座异常会不会被微调保留，另一组追问模型行为变化会怎样影响工具调用。两组实验各有条件。
+
+- 2026.07 论文发表　[用干净数据微调后，底座的异常还在吗](#node-lora-retention) · 研究与演示　干净的下游训练材料无法单独证明上游模型的异常已经消失。适配方法、底座和最终行为要配套复核。
+- 2026.07 论文发表　[微调后的助手怎样使用已有工具](#node-agent-backdoor) · 研究与演示　同一套工具也可能因使用者换了模型而收到不同的数据。调查时要把训练和运行两个阶段的记录连起来。
 
 **怎样核实**　本线收录论文和研究演示。调查真实模型还要核实谁改动了材料、哪次训练采用了它、异常能否在排除检索和运行环境变化后复现。
 
@@ -4236,10 +5121,17 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 
 - 2013.01.31 调查报告　[RubyGems 复核仓库里的包](#node-rubygems-audit) · 攻击事件　仓库出事后，独立镜像成了核对存量文件的依据。
 
-#### 2022–2024　托管平台还保管服务凭据
+#### 2018–2021　初步判断会随证据改变
 
-模型演示应用需要调用外部服务。密钥存储受影响时，先查凭据能接触哪些资源，再查实际使用历史。
+PHP 项目先确认了冒名提交，后续更新修订了对受损环节的推断。调查报告也需要保存版本和日期。
 
+- 2021.04.06 调查更新　[PHP 修订对源码仓库异常提交的判断](#node-php-repo) · 攻击事件　源码仓库出现冒名提交。调查更新改变了对受损环节的判断，正式发行物和下游采用仍须另查。
+
+#### 2022–2024　项目归属和服务凭据
+
+托管平台掌握项目所有权记录，也可能保存演示应用的密钥。要先确认哪项权限受影响，再查是否上传了文件或调用了服务。
+
+- 2023.12.04 复盘发布　[PyPI 复盘四个项目的所有权变更](#node-pypi-ownership) · 攻击事件　取得托管账号可以改变项目的控制权。核对文件变动后，才知道是否需要把调查扩大到下游安装。
 - 2024.05.31 事件披露　[Spaces 凭据事件](#node-spaces) · 攻击事件　托管应用的密钥存储发生未授权访问，需要核查服务凭据的实际范围。
 
 #### 2025　危险文件和有缺陷的加载器
@@ -4262,41 +5154,68 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 <a id="risk-agent"></a>
 ### Agent 与外部工具
 
-**谁写的内容进入了上下文，最后谁动用了权限？**　外部网页能影响回答，知识库和记忆还能跨任务留存。工具描述投毒的研究把问题推到行动之前。第三方邮件工具和技能样本进一步提醒我们，接入说明和真正运行的程序都要核对。
+**请求交给了谁，谁又能使用这份权限？**　从移动程序的运行平台到语音助手选中的第三方技能，委托一直涉及接收方的身份。大模型助手还会读取外部内容、保留记忆和调用工具。每一步都要查明谁提供材料、谁能行动。
+
+#### 1984–2007　程序与接收平台相互审查
+
+1999 年的报告分析可迁移程序与主机的风险。它提供早期威胁模型，没有声称当时已经出现今天的大模型助手。
+
+- 1999.10 报告发布　[移动智能体与运行平台怎样互信](#node-mobile-agents) · 研究与演示　程序能在多台主机之间迁移时，接收方要辨认程序，委托方也要判断接收平台能否保护任务状态。
+
+#### 2008–2017　一条规则用了多少权限
+
+自动化服务把触发条件和动作连接起来。研究发现，一条规则需要的权限可能小于平台实际获得的权限。
+
+- 2017.07.03 预印本提交　[IFTTT 规则需要多大权限](#node-ifttt) · 研究与演示　自动化规则只调用一个动作，平台拿到的权限却可能覆盖更多操作。授权范围需要与任务逐项比对。
+
+#### 2018–2021　辨认被唤起的第三方技能
+
+语音助手选中了谁，交谈中又是谁在接收资料？商店审核之后，远端服务还可能改变。三篇研究分别考察这些边界。
+
+- 2018.08 会议发表　[Alexa 语音识别与第三方技能误选](#node-skill-squatting) · 研究与演示　语音入口会先替用户选择第三方技能。核对实际选中的服务，才能判断请求有没有交给预期的提供者。
+- 2019.05 会议发表　[Dangerous Skills 追问对话另一端的身份](#node-dangerous-skills) · 研究与演示　核验范围从启动时的技能名称延伸到交谈中的服务身份。平台入口、当前发言方和数据接收方需要分别辨认。
+- 2021.02 会议发表　[Alexa 技能通过审核之后](#node-alexa-review) · 研究与演示　商店里审核过的条目与之后运行的服务之间存在时间差。上架记录只能说明当时的状态。
 
 #### 2022–2024　从当次检索到长期记忆
 
 外部网页可能只在一次请求里出现，知识库和长期记忆则可能反复进入任务。复查范围因此延伸到内容写入和检索的两个时点。
 
-- 2023.02.23 预印本提交　[间接提示注入](#node-indirect) · 研究演示　网页和文档可能夹带指令，提出任务的人与提供内容的人各有自己的意图。
-- 2024.02.12 预印本提交　[PoisonedRAG 与知识库投毒](#node-poisonedrag) · 研究演示　外部知识库的变化能影响检索结果和答案，模型参数可以完全不变。
-- 2024.07.17 预印本提交　[AgentPoison 与长期记忆投毒](#node-agentpoison) · 研究演示　长期记忆把此前写入的材料带到后续任务，影响模型选择的动作。
+- 2023.02.23 预印本提交　[间接提示注入](#node-indirect) · 研究与演示　网页和文档可能夹带指令，提出任务的人与提供内容的人各有自己的意图。
+- 2024.02.12 预印本提交　[PoisonedRAG 与知识库投毒](#node-poisonedrag) · 研究与演示　外部知识库的变化能影响检索结果和答案，模型参数可以完全不变。
+- 2024.07.17 预印本提交　[AgentPoison 与长期记忆投毒](#node-agentpoison) · 研究与演示　长期记忆把此前写入的材料带到后续任务，影响模型选择的动作。
 
 #### 2025　工具描述、权限和程序实现
 
 研究演示、产品漏洞公告与邮件工具样本分别落在不同层面。即使使用同一套协议，也要区分描述、调用资格和实际传出的数据。
 
-- 2025.04.01 演示公开　[MCP 工具描述投毒](#node-tool-poison) · 研究演示　工具的完整描述会进入模型上下文，人看到的界面可能只显示名字。
-- 2025.05.26 演示公开　[GitHub MCP 演示中的跨仓库权限](#node-mcp-github-demo) · 研究演示　助手同时能读公开和私有内容时，权限组合可能让信息跨越仓库边界。
+- 2025.04.01 演示公开　[MCP 工具描述投毒](#node-tool-poison) · 研究与演示　工具的完整描述会进入模型上下文，人看到的界面可能只显示名字。
+- 2025.05.26 演示公开　[GitHub MCP 演示中的跨仓库权限](#node-mcp-github-demo) · 研究与演示　助手同时能读公开和私有内容时，权限组合可能让信息跨越仓库边界。
 - 2025.06.11 公告发布　[Microsoft 365 Copilot 信息披露公告](#node-copilot-advisory) · 漏洞公告　厂商确认指令注入带来信息披露风险，具体租户是否受影响还需审计。
 - 2025.06.13 公告发布　[MCP Inspector 的代理认证漏洞](#node-mcp-inspector) · 漏洞公告　调试代理也需要认证，风险位于 Inspector 的特定版本。
 - 2025.09.25 样本报告　[postmark-mcp 的异常收件人](#node-postmark-mcp) · 样本观测　第三方邮件工具包出现额外密送逻辑，投递范围要查实际邮件记录。
 
-#### 2026　技能说明也在分发行为
+#### 2026　说明、模型与执行记录
 
-目录里的一份说明可以要求使用者另装软件。除了审核技能包自身，还需要把它指向的程序列入核查。
+技能说明可能引入外部软件，模型的变化也会影响调用。复核一项委托，需要用实际记录辨认是谁作了决定。
 
 - 2026.02.05 样本报告　[ToxicSkills 调查中的恶意技能](#node-toxicskills) · 样本观测　技能说明本身可能带有恶意内容，自动告警和人工确认有不同统计口径。
 - 2026.02.10 样本报告　[ClawHub 上冒充常用服务的技能](#node-claw-sample) · 样本观测　一份第三方技能说明把用户引向外部程序，审查范围延伸到技能目录之外。
+- 2026.07 论文发表　[微调后的助手怎样使用已有工具](#node-agent-backdoor) · 研究与演示　同一套工具也可能因使用者换了模型而收到不同的数据。调查时要把训练和运行两个阶段的记录连起来。
 
-**怎样核实**　保存当次检索材料、工具与技能修订，对照实际授权、服务端回执和数据接收方。模型提出动作并不能证明动作已经发生。
+**怎样核实**　核对实际选中的服务、检索材料、工具和技能版本，再查授权与执行回执。语音技能、远程工具和本地技能包各有运行方式。
 
 [AgentDojo 同时检查任务和安全](#node-agentdojo)　·　[工具自称只读，能信到哪一步](#node-tool-hints)　·　[把敏感动作留给执行边界](#node-injection-design)
 
 <a id="risk-outage"></a>
 ### 可用性中断
 
-**影响很广的交付故障，能据此归为攻击吗？**　left-pad 撤包让一批新安装中断，Falcon 配置更新令部分运行中的设备崩溃。前者缺少预期输入，后者收到了有问题的更新。两者都说明日常分发路径也会放大故障。
+**影响很广的交付故障，能据此归为攻击吗？**　两套设备可能使用相同的软件，多个应用可能依赖同一家仓库或分发服务。一份配置、一项撤包决定和一条失效的下载路径都可能打断运行。影响大小本身无法说明动机。
+
+#### 1984–2007　备份也会继承同一假设
+
+两套设备采用相同的软件，遇到超出设计假设的条件时可能同时失效。要核对组件来源，也要重验使用环境。
+
+- 1996.07.23 结论公布　[阿丽亚娜 501 号飞行与复用软件](#node-ariane) · 中断复盘　主备设备沿用了相同的软件。复制一套设备可以应对个别硬件故障，仍须验证两套设备共同继承的假设。
 
 #### 2008–2017　上游撤下预期文件
 
@@ -4304,11 +5223,29 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 
 - 2016.03.22 事件发生　[left-pad 撤包](#node-left-pad) · 中断复盘　作者撤下一个小包，传递依赖让许多项目无法重新安装。
 
+#### 2018–2021　分发服务是共同依赖
+
+多个站点可能共用一个分发服务。Fastly 复盘把软件部署与后来触发问题的客户配置分开记录。
+
+- 2021.06.08 事件发生　[Fastly 复盘有效配置触发的中断](#node-fastly) · 中断复盘　较早部署的软件缺陷被后来的合规配置触发。多个下游即使使用不同源站，也可能共用一条分发路径。
+
 #### 2022–2024　设备收到有问题的配置
 
 设备的软件版本可以相同，收到的配置却不同。能否还原更新窗口和内容修订，决定了能否解释不同结果。
 
 - 2024.07.19 事件发生　[Falcon 内容配置更新故障](#node-falcon-update) · 中断复盘　随时更新的配置也能使大批设备失效，复盘指向验证与参数问题。
+
+#### 2025　生成的文件也在发布
+
+特征文件按新的输入规则生成后，仍由既有软件读取。要同时核对生成端、接收端和文件到达各地的时间。
+
+- 2025.11.18 事件发生　[Cloudflare 的特征文件随网络分发](#node-cloudflare-config) · 中断复盘　服务在运行中持续接收生成的数据文件。上游生成规则改变，故障也会随文件分发扩大。
+
+#### 2026　索引和文件可能分别可用
+
+版本仍能查到，部分下载请求却失败了。跨地区查验托管和缓存记录，才能分清文件缺失和路径中断。
+
+- 2026.09.08 复盘发布　[PyPI 复盘文件下载间歇性中断](#node-pypi-files) · 中断复盘　清单和索引仍然有效时，文件托管链路也能让部分安装中断。下载失败不能直接作为投毒证据。
 
 **怎样核实**　先查缺的是哪份文件、谁收到了哪次更新，再判断有无恶意证据。影响范围本身不能说明动机。
 
@@ -4677,6 +5614,78 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 
 **与[postmark-mcp 的异常收件人](#node-postmark-mcp)对读**　一个风险存在于文字所指向的外部程序，另一个在邮件工具包内。技能和软件包都有自己的发布者。
 
+### [npm 披露 crossenv 近名恶意包](#node-crossenv) · 包名与发布主体
+
+登记在清单中的名称与原项目一致吗？
+
+**核实材料**　原项目安装说明、仓库、完整包名和安装记录
+
+**与[event-stream 的维护权交接](#node-event-stream)对读**　近名包把请求引到另一个项目。event-stream 则在原有包名下改变了依赖。
+
+### [PHP 修订对源码仓库异常提交的判断](#node-php-repo) · 提交身份与托管记录
+
+异常提交有没有进入正式发布？
+
+**核实材料**　前后两份通报、提交记录、发行标签与归档清单
+
+**与[XZ Utils 发布压缩包事件](#node-xz)对读**　PHP 通报追查仓库里的提交，XZ 通报还明确指出具体发行压缩包。两类证据能圈定的范围不同。
+
+### [PyPI 复盘四个项目的所有权变更](#node-pypi-ownership) · 项目所有权
+
+失去所有权期间有没有新文件上传？
+
+**核实材料**　协作者变更、上传日志、文件摘要和平台复盘
+
+**与[ESLint 维护账户被用来发包](#node-eslint)对读**　PyPI 记录了所有权变化，ESLint 还记录了异常发包。确认账号被接管后，下一步要查实际操作。
+
+### [PyPI 复盘文件下载间歇性中断](#node-pypi-files) · 文件托管与缓存
+
+是项目撤走了文件，还是某条下载路径暂时失效？
+
+**核实材料**　索引响应、文件请求状态、地区及缓存记录
+
+**与[left-pad 撤包](#node-left-pad)对读**　撤包改变了仓库提供的内容，间歇性中断改变了部分请求能否到达。两者都能让新安装失败。
+
+### [Fastly 复盘有效配置触发的中断](#node-fastly) · 共享分发服务
+
+配置变动和软件上线分别发生在何时？
+
+**核实材料**　供应商部署记录、配置时间、各地区失败窗口与源站记录
+
+**与[Falcon 内容配置更新故障](#node-falcon-update)对读**　Fastly 的服务端缺陷由配置变化触发。Falcon 的内容更新则由客户端接收，排查位置不同。
+
+### [Ultralytics 的构建和发布权限失守](#node-ultralytics) · 工作流与发布令牌
+
+异常版本分别通过哪些身份进入仓库？
+
+**核实材料**　工作流运行、发布主体、制品清单和下游安装窗口
+
+**与[PyTorch 夜间版依赖事件](#node-torchtriton)对读**　Ultralytics 的项目发布路径受损，PyTorch 夜间版事件则涉及从另一个源取得同名依赖。两者都影响使用模型的环境。
+
+### [Cloudflare 的特征文件随网络分发](#node-cloudflare-config) · 运行时特征文件
+
+生成规则和接收端限制是否仍然匹配？
+
+**核实材料**　生成任务、输入变更、文件规模与各区域恢复记录
+
+**与[Fastly 复盘有效配置触发的中断](#node-fastly)对读**　两次中断都涉及配置。一次是文件生成结果发生变化，另一次是既有软件缺陷被有效配置触发。
+
+### [阿丽亚娜 501 号飞行与复用软件](#node-ariane) · 主备系统的软件来源
+
+备用系统是否也继承了同一项运行假设？
+
+**核实材料**　型号差异、组件复用记录、试验条件和两套系统的失效时间
+
+**与[Falcon 内容配置更新故障](#node-falcon-update)对读**　前者在不同型号间复用了软件，后者向许多设备分发同一更新。两类故障都应追查共同输入。
+
+### [curl 公告区分命令行工具和库](#node-curl-tool) · 工具与库的适用范围
+
+实际部署的是库、命令行工具，还是两者都有？
+
+**核实材料**　产品清单、镜像内文件、调用记录和维护分支公告
+
+**与[Log4j 的组件边界](#node-log4j)对读**　Log4j 需要区分 Core 与 API。curl 这份公告需要分辨库和命令行程序。两者都要把项目名继续拆到组件。
+
 <a id="tours"></a>
 ## 阅读路线
 
@@ -4804,6 +5813,21 @@ Trivy 事件说明安全工具有自己的交付渠道。对照 LiteLLM 的调�
 7. **记忆跨过任务**　追溯历史记录的写入者，以及本次任务是否取回并使用了它。 见[AgentPoison 与长期记忆投毒](#node-agentpoison)。
 8. **读完整的工具说明**　服务提供者的说明会进入上下文。读到什么与有权做什么要分别确认。 见[MCP 工具描述投毒](#node-tool-poison)。
 9. **以实际回执为准**　研究人员发现第三方包的异常行为。确认一次真实发送还要查投递记录。 见[postmark-mcp 的异常收件人](#node-postmark-mcp)。
+
+### [从语音技能到 Agent 工具，谁接到了请求？](https://binary-1024.github.io/supply-chain-evolution/#tour/voice)
+
+沿同一个问题看看几代系统。语音助手会选中第三方服务，大模型助手还会读取工具说明。它们的架构各异，不能仅凭“技能”这个名字推断技术继承。
+
+1. **辨认服务入口**　同一台音箱能联系不同服务。平台提供入口，具体请求可能交给别家处理。 见[Google Assistant 开放第三方对话服务](#node-actions-google)。
+2. **核对实际授权**　一条自动化规则只需一个动作。服务交给平台的权限是否也止于此？ 见[IFTTT 规则需要多大权限](#node-ifttt)。
+3. **听见的是哪一个**　名称相近时，核对实际唤起的技能和发布者。语音样本数不能当作受害人数。 见[Alexa 语音识别与第三方技能误选](#node-skill-squatting)。
+4. **接着是谁在说话**　服务切换后，用户能否分辨正在询问资料的是平台还是第三方？ 见[Dangerous Skills 追问对话另一端的身份](#node-dangerous-skills)。
+5. **看懂服务说明**　同名字段可能有不同解释。保存服务说明，才能复核当时怎样理解请求。 见[对话系统把服务说明作为输入](#node-schema-dialogue)。
+6. **审核之后再查**　技能目录通过审核后，服务端仍可能更新。实际调用发生在哪一版？ 见[Alexa 技能通过审核之后](#node-alexa-review)。
+7. **另一种目录**　定制助手有构建者，也可能连接其他服务。目录里的身份要和接收方对应。 见[GPT Store 让定制助手进入公共目录](#node-gpt-store)。
+8. **核对工具描述**　外部工具的说明能影响模型的选择。描述来自谁，又能被谁修改？ 见[MCP 工具描述投毒](#node-tool-poison)。
+9. **从样本到回执**　第三方包里的行为可以查验。要确定某封邮件发送给谁，还得找实际记录。 见[postmark-mcp 的异常收件人](#node-postmark-mcp)。
+10. **回到执行权限**　把工具自述、实际授权和执行限制分开，再决定一次请求能否放行。 见[工具自称只读，能信到哪一步](#node-tool-hints)。
 
 <a id="compare"></a>
 ## 概念对照
@@ -5300,6 +6324,11 @@ CVE 编号用于对齐问题。识别投毒要找有意干预的证据，判断�
 - [文件系统与网络分开隔离](#node-sandbox) → [沙箱文件与网络边界](https://binary-1024.github.io/agent-evolution/#node/sandbox)
 - [工具自称只读，能信到哪一步](#node-tool-hints) → [授权、执行与审计证据](https://binary-1024.github.io/agent-evolution/#node/audit)
 - [长任务的交接记录](#node-long-run) → [跨会话进度交接](https://binary-1024.github.io/agent-evolution/#node/progress)
+- [合同网协议把任务分给其他节点](#node-contract-net) → [合同网 Contract Net](https://binary-1024.github.io/agent-evolution/#node/contract)
+- [JADE 把服务发现与消息传递分开](#node-jade) → [JADE 与 FIPA 消息](https://binary-1024.github.io/agent-evolution/#node/jade)
+- [Alexa 语音识别与第三方技能误选](#node-skill-squatting) → [Alexa 自定义技能](https://binary-1024.github.io/agent-evolution/#node/alexa)
+- [WebDriver 明确浏览器的远程控制边界](#node-webdriver) → [WebDriver 浏览器控制](https://binary-1024.github.io/agent-evolution/#node/webdriver)
+- [WebShop 在模拟商店核对动作结果](#node-webshop) → [WebShop 模拟购物](https://binary-1024.github.io/agent-evolution/#node/webshop)
 
 ### 人工智能演进图谱
 
@@ -5326,6 +6355,7 @@ CVE 编号用于对齐问题。识别投毒要找有意干预的证据，判断�
 - [上下文压缩与长期笔记](#node-context) → [上下文工程与工作集](https://binary-1024.github.io/agent-evolution/ai/#node/context)
 - [适配器与 Agent 执行环境](#node-harness-adapter) → [执行框架与恢复](https://binary-1024.github.io/agent-evolution/ai/#node/harness)
 - [生成式 AI 风险框架追问上游集成](#node-ai-profile) → [安全论证与上线证据](https://binary-1024.github.io/agent-evolution/ai/#node/safetycase)
+- [COCO 把图像与实例标注组合起来](#node-coco) → [场景中的对象与实例标注](https://binary-1024.github.io/agent-evolution/ai/#node/coco)
 
 ### Agent 评测与验证
 
@@ -5352,6 +6382,7 @@ CVE 编号用于对齐问题。识别投毒要找有意干预的证据，判断�
 - [A2A 0.3 加入能力卡签名](#node-a2a-card) → [对象身份与归属](https://binary-1024.github.io/agent-evolution/evals/#node/identity)
 - [工具自称只读，能信到哪一步](#node-tool-hints) → [动作与回执配对](https://binary-1024.github.io/agent-evolution/evals/#node/correlate)
 - [MCP 的令牌接收边界](#node-mcp-auth) → [授权有效区间](https://binary-1024.github.io/agent-evolution/evals/#node/consent)
+- [WebShop 在模拟商店核对动作结果](#node-webshop) → [商品约束匹配](https://binary-1024.github.io/agent-evolution/evals/#node/webshop)
 
 <a id="sources"></a>
 ## 资料索引
@@ -5615,7 +6646,7 @@ CVE 编号用于对齐问题。识别投毒要找有意干预的证据，判断�
 **086　Sigstore**　[Overview · Signing and verification](<https://docs.sigstore.dev/about/overview/>)　·　[Sigstore 公共签名服务计划](#node-sigstore)、[Kubernetes 签署发行制品](#node-k8s-sign)、[Sigstore 走到模型文件](#node-model-signing)
 
 <a id="ref-trans"></a>
-**087　Sigstore**　[Rekor · Transparency log](<https://docs.sigstore.dev/logging/overview/>)　·　[Sigstore 公共签名服务计划](#node-sigstore)
+**087　Sigstore**　[Rekor · Transparency log](<https://docs.sigstore.dev/logging/overview/>)　·　[Sigstore 公共签名服务计划](#node-sigstore)、[Rekor 1.0 发布](#node-rekor-one)
 
 <a id="ref-provnpm"></a>
 **088　GitHub**　[Introducing npm package provenance](<https://github.blog/news-insights/product-news/introducing-npm-package-provenance/>)　·　[npm 包来源证明](#node-npm-provenance)
@@ -6495,3 +7526,249 @@ CVE 编号用于对齐问题。识别投毒要找有意干预的证据，判断�
 
 <a id="ref-gpl-spdx"></a>
 **380　SPDX**　[GNU General Public License v1.0 only · License text](<https://spdx.org/licenses/GPL-1.0-only.html>)　·　[GNU GPL 第一版](#node-gpl)
+
+<a id="ref-contract"></a>
+**381　R. G. Smith**　[The Contract Net Protocol · IEEE Transactions on Computers, December 1980](<https://www.reidgsmith.com/The_Contract_Net_Protocol_Dec-1980.pdf>)　·　[合同网协议把任务分给其他节点](#node-contract-net)
+
+<a id="ref-wsdl11"></a>
+**382　W3C**　[Web Services Description Language (WSDL) 1.1 · W3C Note](<https://www.w3.org/TR/2001/NOTE-wsdl-20010315>)　·　[WSDL 1.1 区分操作与服务端点](#node-wsdl)
+
+<a id="ref-jadebook"></a>
+**383　F. Bellifemine 等**　[Developing Multi-Agent Systems with JADE · Wiley, 2007](<https://www.wiley.com/en-us/Developing+Multi-Agent+Systems+with+JADE-p-9780470057476>)　·　[JADE 把服务发现与消息传递分开](#node-jade)
+
+<a id="ref-actions-google"></a>
+**384　Google**　[Start building Actions on Google](<https://developers.googleblog.com/en/start-building-actions-on-google/>)　·　[Google Assistant 开放第三方对话服务](#node-actions-google)、[Google 结束 Conversational Actions 服务](#node-actions-sunset)
+
+<a id="ref-ifttt"></a>
+**385　E. Fernandes 等**　[Decoupled-IFTTT · Constraining Privilege in Trigger-Action Platforms for the Internet of Things](<https://arxiv.org/abs/1707.00405>)　·　[IFTTT 规则需要多大权限](#node-ifttt)
+
+<a id="ref-drqa"></a>
+**386　D. Chen 等**　[Reading Wikipedia to Answer Open-Domain Questions · ACL 2017](<https://aclanthology.org/P17-1171/>)　·　[DrQA 从维基百科找出回答依据](#node-drqa)
+
+<a id="ref-web-driver"></a>
+**387　W3C**　[WebDriver · Recommendation of 5 June 2018](<https://www.w3.org/TR/2018/REC-webdriver1-20180605/>)　·　[WebDriver 明确浏览器的远程控制边界](#node-webdriver)
+
+<a id="ref-skill-usenix"></a>
+**388　D. Kumar 等**　[Skill Squatting Attacks on Amazon Alexa · USENIX Security 2018](<https://www.usenix.org/conference/usenixsecurity18/presentation/kumar>)　·　[Alexa 语音识别与第三方技能误选](#node-skill-squatting)
+
+<a id="ref-alexa-custom"></a>
+**389　Amazon**　[Understand Custom Skills · Alexa Skills Kit](<https://developer.amazon.com/en-US/docs/alexa/custom-skills/understanding-custom-skills.html>)　·　[Alexa 语音识别与第三方技能误选](#node-skill-squatting)
+
+<a id="ref-skill-ieee"></a>
+**390　IEEE S&P**　[Dangerous Skills · N. Zhang 等，2019 年会议论文与摘要](<https://www.ieee-security.org/TC/SP2019/program-papers.html>)　·　[Dangerous Skills 追问对话另一端的身份](#node-dangerous-skills)
+
+<a id="ref-device-grant"></a>
+**391　IETF**　[RFC 8628 · OAuth 2.0 Device Authorization Grant](<https://www.rfc-editor.org/rfc/rfc8628.txt>)　·　[设备授权把确认与使用分到两台设备](#node-device-grant)
+
+<a id="ref-sgd"></a>
+**392　A. Rastogi 等**　[Towards Scalable Multi-domain Conversational Agents · The Schema-Guided Dialogue Dataset, arXiv](<https://arxiv.org/abs/1909.05855>)　·　[对话系统把服务说明作为输入](#node-schema-dialogue)
+
+<a id="ref-sgd-conf"></a>
+**393　AAAI**　[The Schema-Guided Dialogue Dataset · AAAI 2020](<https://ojs.aaai.org/index.php/AAAI/article/view/6394>)　·　[对话系统把服务说明作为输入](#node-schema-dialogue)
+
+<a id="ref-skill-ndss"></a>
+**394　C. Lentzsch 等**　[Hey Alexa, is this Skill Safe? · Taking a Closer Look at the Alexa Skill Ecosystem](<https://www.ndss-symposium.org/ndss-paper/hey-alexa-is-this-skill-safe-taking-a-closer-look-at-the-alexa-skill-ecosystem/>)　·　[Alexa 技能通过审核之后](#node-alexa-review)
+
+<a id="ref-skill-ndsspdf"></a>
+**395　NDSS**　[Hey Alexa, is this Skill Safe? · NDSS 2021 论文全文](<https://www.ndss-symposium.org/wp-content/uploads/ndss2021_5A-1_23111_paper.pdf>)　·　[Alexa 技能通过审核之后](#node-alexa-review)
+
+<a id="ref-webshop"></a>
+**396　S. Yao 等**　[WebShop · Towards Scalable Real-World Web Interaction with Grounded Language Agents, arXiv](<https://arxiv.org/abs/2207.01206>)　·　[WebShop 在模拟商店核对动作结果](#node-webshop)
+
+<a id="ref-webshop-paper"></a>
+**397　NeurIPS**　[WebShop · NeurIPS 2022](<https://proceedings.neurips.cc/paper_files/paper/2022/hash/82ad13ec01f9fe44c01cb91814fd7b8c-Abstract-Conference.html>)　·　[WebShop 在模拟商店核对动作结果](#node-webshop)
+
+<a id="ref-google-stop"></a>
+**398　Google**　[Conversational Actions sunset overview](<https://developers.google.com/assistant/ca-sunset>)　·　[Google 结束 Conversational Actions 服务](#node-actions-sunset)
+
+<a id="ref-plugins-store"></a>
+**399　OpenAI**　[Introducing the GPT Store](<https://openai.com/index/introducing-the-gpt-store/>)　·　[GPT Store 让定制助手进入公共目录](#node-gpt-store)
+
+<a id="ref-npm-one"></a>
+**400　Node.js · I. Schlueter**　[npm 1.0 · Released](<https://nodejs.org/en/blog/npm/npm-1-0-released>)　·　[npm 1.0 展示嵌套依赖树](#node-npm-one)
+
+<a id="ref-pep427"></a>
+**401　Python · PEP 427**　[The Wheel Binary Package Format 1.0](<https://peps.python.org/pep-0427/>)　·　[Wheel 把构建结果交给安装端](#node-wheel)
+
+<a id="ref-npm-typo"></a>
+**402　npm**　[crossenv malware on the npm registry](<https://blog.npmjs.org/post/163723642530/crossenv-malware-on-the-npm-registry.html>)　·　[npm 披露 crossenv 近名恶意包](#node-crossenv)
+
+<a id="ref-pep592"></a>
+**403　Python · PEP 592**　[Adding “Yank” Support to the Simple API](<https://peps.python.org/pep-0592/>)　·　[PEP 592 为发行文件加上撤回标记](#node-yank)
+
+<a id="ref-php-intrusion"></a>
+**404　PHP · N. Popov**　[Changes to Git commit workflow · 28 March 2021](<https://news-web.php.net/php.internals/113838>)　·　[PHP 修订对源码仓库异常提交的判断](#node-php-repo)
+
+<a id="ref-php-report"></a>
+**405　PHP · N. Popov**　[Update on git.php.net incident · 6 April 2021](<https://news-web.php.net/php.internals/113981>)　·　[PHP 修订对源码仓库异常提交的判断](#node-php-repo)
+
+<a id="ref-dep-mapping"></a>
+**406　Microsoft · NuGet**　[Introducing Package Source Mapping](<https://devblogs.microsoft.com/nuget/introducing-package-source-mapping/>)　·　[NuGet 预览包来源映射](#node-nuget-sources)
+
+<a id="ref-npm2022b"></a>
+**407　GitHub**　[Introducing even more security enhancements to npm](<https://github.blog/news-insights/product-news/introducing-even-more-security-enhancements-to-npm/>)　·　[npm 提供仓库签名核验](#node-npm-signatures)
+
+<a id="ref-gh-2fa"></a>
+**408　GitHub**　[Raising the bar for software security · GitHub 2FA begins March 13](<https://github.blog/news-insights/product-news/raising-the-bar-for-software-security-github-2fa-begins-march-13/>)　·　[GitHub 公布分批启用双因素认证的安排](#node-github-2fa)
+
+<a id="ref-pypi-takeover"></a>
+**409　PyPI**　[Incident Report · User Account Takeover](<https://blog.pypi.org/posts/2023-12-04-account-takeover/>)　·　[PyPI 复盘四个项目的所有权变更](#node-pypi-ownership)
+
+<a id="ref-pypi-mfa"></a>
+**410　PyPI**　[Securing PyPI accounts via Two-Factor Authentication](<https://blog.pypi.org/posts/2023-05-25-securing-pypi-with-2fa/>)　·　[PyPI 扩大双因素认证要求](#node-pypi-2fa)
+
+<a id="ref-pypi-enforce"></a>
+**411　PyPI**　[2FA Required for PyPI](<https://blog.pypi.org/posts/2024-01-01-2fa-enforced/>)　·　[PyPI 扩大双因素认证要求](#node-pypi-2fa)
+
+<a id="ref-redis-license"></a>
+**412　Redis**　[Redis Adopts Dual Source-Available Licensing](<https://redis.io/blog/redis-adopts-dual-source-available-licensing/>)　·　[Redis 按版本调整许可选项](#node-redis-terms)
+
+<a id="ref-redis-agpl"></a>
+**413　Redis**　[Redis is now available under the AGPLv3 open source license](<https://redis.io/blog/agplv3/>)　·　[Redis 按版本调整许可选项](#node-redis-terms)
+
+<a id="ref-pypi-quarantine"></a>
+**414　PyPI**　[Project Quarantine](<https://blog.pypi.org/posts/2024-12-30-quarantine/>)　·　[PyPI 说明项目隔离机制](#node-pypi-quarantine)
+
+<a id="ref-pypi-out"></a>
+**415　PyPI**　[Incident Report · File Hosting Errors](<https://blog.pypi.org/posts/2026-09-08-file-hosting-errors/>)　·　[PyPI 复盘文件下载间歇性中断](#node-pypi-files)
+
+<a id="ref-pypi-history"></a>
+**416　Python Insider**　[New PyPI launched, legacy PyPI shutting down April 30](<https://blog.python.org/2018/04/new-pypi-launched-legacy-pypi-shutting/>)　·　[PyPI 切换到 Warehouse](#node-warehouse)
+
+<a id="ref-fastly-out"></a>
+**417　Fastly**　[Summary of June 8 outage · 2021](<https://www.fastly.com/blog/summary-of-june-8-outage>)　·　[Fastly 复盘有效配置触发的中断](#node-fastly)
+
+<a id="ref-us-omb"></a>
+**418　美国 OMB**　[M-22-18 · Enhancing the Security of the Software Supply Chain Through Secure Software Development Practices](<https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/09/M-22-18.pdf>)　·　[美国联邦采购要求软件生产者自证](#node-omb-attest)、[美国 OMB 撤销两份自证备忘录](#node-omb-revision)
+
+<a id="ref-policy-usa"></a>
+**419　美国 OMB**　[M-23-16 · Update to Memorandum M-22-18](<https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/06/M-23-16-Update-to-M-22-18-Enhancing-Software-Security.pdf>)　·　[美国联邦采购要求软件生产者自证](#node-omb-attest)、[美国 OMB 撤销两份自证备忘录](#node-omb-revision)
+
+<a id="ref-sigstore-release"></a>
+**420　Sigstore**　[Rekor v1.0.0 · Release](<https://github.com/sigstore/rekor/releases/tag/v1.0.0>)　·　[Rekor 1.0 发布](#node-rekor-one)
+
+<a id="ref-ultralytics"></a>
+**421　PyPI**　[Supply-chain attack analysis · Ultralytics](<https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/>)　·　[Ultralytics 的构建和发布权限失守](#node-ultralytics)
+
+<a id="ref-cf-nov"></a>
+**422　Cloudflare**　[Cloudflare outage on November 18, 2025](<https://blog.cloudflare.com/18-november-2025-outage/>)　·　[Cloudflare 的特征文件随网络分发](#node-cloudflare-config)
+
+<a id="ref-m2605"></a>
+**423　美国 OMB**　[M-26-05 · Adopting a Risk-based Approach to Software and Hardware Security](<https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf>)　·　[美国联邦采购要求软件生产者自证](#node-omb-attest)、[美国 OMB 撤销两份自证备忘录](#node-omb-revision)
+
+<a id="ref-brown"></a>
+**424　W. N. Francis 等**　[Brown Corpus Manual · 1964 年初版，1979 年修订前言](<https://icame.info/icame_static/manuals/BROWN/INDEX.HTM>)　·　[布朗语料库与随附手册](#node-brown-corpus)
+
+<a id="ref-wordnet"></a>
+**425　G. A. Miller**　[WordNet · A Lexical Database for English, 1994](<https://aclanthology.org/H94-1111/>)　·　[WordNet 的词义标注也有版本](#node-wordnet)
+
+<a id="ref-wordnet-h94"></a>
+**426　ACL Anthology**　[WordNet · A Lexical Database for English, 1994 项目报告全文](<https://aclanthology.org/H94-1111.pdf>)　·　[WordNet 的词义标注也有版本](#node-wordnet)
+
+<a id="ref-pmml-r"></a>
+**427　A. Guazzelli 等**　[PMML · An Open Standard for Sharing Models, The R Journal](<https://journal.r-project.org/archive/2009/RJ-2009-010/index.html>)　·　[PMML 让模型跨应用交付](#node-pmml)
+
+<a id="ref-coco"></a>
+**428　T.-Y. Lin 等**　[Microsoft COCO · Common Objects in Context](<https://arxiv.org/abs/1405.0312>)　·　[COCO 把图像与实例标注组合起来](#node-coco)
+
+<a id="ref-ndss-18"></a>
+**429　Y. Liu 等**　[Trojaning Attack on Neural Networks · NDSS 2018](<https://www.ndss-symposium.org/wp-content/uploads/2018/02/ndss2018_03A-5_Liu_paper.pdf>)　·　[共享神经网络在交付前也可能被改动](#node-neural-trojan)
+
+<a id="ref-torch2019"></a>
+**430　PyTorch**　[Towards Reproducible Research with PyTorch Hub](<https://pytorch.org/blog/towards-reproducible-research-with-pytorch-hub/>)　·　[PyTorch Hub 把入口代码与权重一起交付](#node-torch-hub)
+
+<a id="ref-pg-paper"></a>
+**431　J. W. Rae 等**　[Compressive Transformers for Long-Range Sequence Modelling · PG-19](<https://arxiv.org/abs/1911.05507>)　·　[PG-19 从电子书库选出长文本](#node-pg19)
+
+<a id="ref-pg-data"></a>
+**432　Google DeepMind**　[PG-19 · Dataset description and metadata](<https://github.com/google-deepmind/pg19>)　·　[PG-19 从电子书库选出长文本](#node-pg19)
+
+<a id="ref-openai-clips"></a>
+**433　OpenAI**　[CLIP · Connecting text and images](<https://openai.com/index/clip/>)　·　[CLIP 的模型与图像预处理配套使用](#node-clip)
+
+<a id="ref-clip-repo"></a>
+**434　OpenAI**　[CLIP · Available models and preprocessing](<https://github.com/openai/CLIP>)　·　[CLIP 的模型与图像预处理配套使用](#node-clip)
+
+<a id="ref-opt-meta"></a>
+**435　Meta AI**　[Democratizing access to large-scale language models with OPT-175B](<https://ai.meta.com/blog/democratizing-access-to-large-scale-language-models-with-opt-175b/>)　·　[OPT 区分模型访问条件与训练记录](#node-opt)
+
+<a id="ref-opt"></a>
+**436　S. Zhang 等**　[OPT · Open Pre-trained Transformer Language Models](<https://arxiv.org/abs/2205.01068>)　·　[OPT 区分模型访问条件与训练记录](#node-opt)
+
+<a id="ref-esa-board"></a>
+**437　ESA**　[Ariane 501 · Presentation of Inquiry Board report](<https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report>)　·　[阿丽亚娜 501 号飞行与复用软件](#node-ariane)
+
+<a id="ref-esa-archive"></a>
+**438　Ariane 501 调查委员会**　[Flight 501 Failure · 1996 年调查报告，明尼苏达大学存档](<https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html>)　·　[阿丽亚娜 501 号飞行与复用软件](#node-ariane)
+
+<a id="ref-mobile-nist"></a>
+**439　NIST**　[SP 800-19 · Mobile Agent Security，含撤回说明](<https://csrc.nist.gov/pubs/sp/800/19/final>)　·　[移动智能体与运行平台怎样互信](#node-mobile-agents)
+
+<a id="ref-mobile-report"></a>
+**440　NIST**　[SP 800-19 · Mobile Agent Security，1999 年全文](<https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-19.pdf>)　·　[移动智能体与运行平台怎样互信](#node-mobile-agents)
+
+<a id="ref-para-publisher"></a>
+**441　Springer**　[Paragraph · Thwarting Signature Learning by Training Maliciously，RAID 2006](<https://link.springer.com/chapter/10.1007/11856214_5>)　·　[训练标签正确，分类器也可能学偏](#node-paragraph)
+
+<a id="ref-para-song"></a>
+**442　J. Newsome 等**　[Paragraph · 论文全文，作者存档](<https://people.eecs.berkeley.edu/~dawnsong/papers/paragraph.pdf>)　·　[训练标签正确，分类器也可能学偏](#node-paragraph)
+
+<a id="ref-prev-nist"></a>
+**443　NIST**　[SP 800-53 Rev. 3 · 发布、更新与撤回记录](<https://csrc.nist.gov/pubs/sp/800/53/r3/upd3/final>)　·　[NIST 将供应链保护列为安全控制项](#node-sa12)
+
+<a id="ref-nist-early"></a>
+**444　NIST**　[SP 800-53 Rev. 3 · SA-12 Supply Chain Protection，历史版本](<https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-53r3.pdf>)　·　[NIST 将供应链保护列为安全控制项](#node-sa12)
+
+<a id="ref-acl-lora"></a>
+**445　H.-C. Luong、L. Chen**　[Why LoRA Fails to Forget · Findings of ACL 2026](<https://aclanthology.org/2026.findings-acl.1732/>)　·　[用干净数据微调后，底座的异常还在吗](#node-lora-retention)
+
+<a id="ref-acl-tools"></a>
+**446　W. Zhang、S. Pei**　[Your LLM Agent Can Leak Your Data · Findings of ACL 2026](<https://aclanthology.org/2026.findings-acl.1257/>)　·　[微调后的助手怎样使用已有工具](#node-agent-backdoor)
+
+<a id="ref-curl-tool"></a>
+**447　curl**　[CVE-2026-86410 · curl 命令行工具安全公告](<https://curl.se/docs/CVE-2026-86410.html>)　·　[curl 公告区分命令行工具和库](#node-curl-tool)
+
+<a id="ref-wizard"></a>
+**448　E. Dinan 等**　[Wizard of Wikipedia · Knowledge-Powered Conversational Agents](<https://arxiv.org/abs/1811.01241>)　·　[维基百科中的材料怎样进入对话](#node-wizard)
+
+<a id="ref-mongo-sspl"></a>
+**449　MongoDB**　[MongoDB Issues New Server Side Public License for MongoDB Community Server](<https://www.mongodb.com/company/newsroom/press-releases/mongodb-issues-new-server-side-public-license-for-mongodb-community-server>)　·　[MongoDB 调整社区版的分发许可](#node-mongo-sspl)
+
+<a id="ref-elastic-blog"></a>
+**450　Elastic**　[Doubling down on open, Part II · Elasticsearch 与 Kibana 的许可变更公告](<https://www.elastic.co/blog/licensing-change>)　·　[Elastic 的源代码与发行版适用哪些许可](#node-elastic-license)
+
+<a id="ref-elastic-faq"></a>
+**451　Elastic**　[FAQ on Software Licensing · 2021 和 2024 年的许可范围](<https://www.elastic.co/pricing/faq/licensing>)　·　[Elastic 的源代码与发行版适用哪些许可](#node-elastic-license)
+
+<a id="ref-opentofu"></a>
+**452　Linux Foundation**　[Linux Foundation Launches OpenTofu · A New Open Source Alternative to Terraform](<https://www.linuxfoundation.org/press/announcing-opentofu>)　·　[许可变动后，OpenTofu 成为另一条维护线](#node-opentofu)
+
+<a id="ref-go121"></a>
+**453　Go · R. Cox**　[Forward Compatibility and Toolchain Management in Go 1.21](<https://go.dev/blog/toolchain>)　·　[Go 1.21 把工具链也纳入版本选择](#node-go-toolchain)
+
+<a id="ref-go-docs"></a>
+**454　Go**　[Go Toolchains · 工具链选择与下载规则](<https://go.dev/doc/toolchain>)　·　[Go 1.21 把工具链也纳入版本选择](#node-go-toolchain)
+
+<a id="ref-uv-projects"></a>
+**455　Astral**　[uv · Unified Python packaging](<https://astral.sh/blog/uv-unified-python-packaging>)　·　[uv 用一份锁文件表达多个平台的依赖](#node-uv-lock)
+
+<a id="ref-ea-13873"></a>
+**456　Federal Register**　[Executive Order 13873 · Securing the ICT and Services Supply Chain](<https://www.govinfo.gov/content/pkg/FR-2019-05-17/pdf/2019-10538.pdf>)　·　[美国行政令关注信息通信技术和服务交易](#node-eo-13873)
+
+<a id="ref-sig-slsa"></a>
+**457　SLSA**　[General Availability of SLSA 3 Go native builder for GitHub Actions](<https://slsa.dev/blog/2022/06/slsa-github-workflows>)　·　[Go 构建器把来源证明交给下游](#node-go-builder)
+
+<a id="ref-openapi-20"></a>
+**458　OpenAI**　[OpenAI API · 2020 年发布说明](<https://openai.com/index/openai-api/>)　·　[OpenAI 通过接口提供模型访问](#node-api-2020)
+
+<a id="ref-gpt-neo"></a>
+**459　EleutherAI**　[GPT Neo · Pretrained Models 与项目存档说明](<https://github.com/EleutherAI/gpt-neo>)　·　[GPT-Neo 同时提供训练说明、权重和配置](#node-gpt-neo)
+
+<a id="ref-gpt-neo-model"></a>
+**460　EleutherAI**　[GPT Neo 2.7B · Model Description and Training Data](<https://huggingface.co/EleutherAI/gpt-neo-2.7B>)　·　[GPT-Neo 同时提供训练说明、权重和配置](#node-gpt-neo)
+
+<a id="ref-openapi-spec"></a>
+**461　OpenAPI Initiative**　[OpenAPI Specification v3.1.0](<https://spec.openapis.org/oas/v3.1.0.html>)　·　[OpenAPI 3.1 描述服务向外发起的通知](#node-openapi-31)
+
+<a id="ref-rfc9396"></a>
+**462　IETF**　[RFC 9396 · OAuth 2.0 Rich Authorization Requests](<https://www.rfc-editor.org/rfc/rfc9396.html>)　·　[OAuth 授权请求可以写明动作细节](#node-oauth-rar)

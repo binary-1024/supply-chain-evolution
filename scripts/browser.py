@@ -125,6 +125,8 @@ def exercise(browser,home,deep=False):
     assert abs(page.evaluate('scrollY')-sy)<6,(sy,page.evaluate('scrollY'))
     q('.brand').click()
     q('.matrix a[href="#time/boundaries/origins"]').click()
+    assert q('.timeline .entry').count()>1
+    q('#kind').select_option(label='事件')
     expect(q('.timeline .entry')).to_have_count(1)
     expect(q('.side-body [aria-current] em')).to_have_text('1')
     q('.entry').first.click()
@@ -139,7 +141,7 @@ def exercise(browser,home,deep=False):
     expect(q('#node-title')).to_contain_text('XZ Utils')
     q('#reader [data-action="close"]').click()
     expect(q('#reader')).to_be_hidden()
-    expect(q('#view')).to_have_attribute('data-route','time/boundaries/origins')
+    expect(q('#view')).to_have_attribute('data-route','time/boundaries/origins/event')
     q('#kind').select_option(label='论文')
     expect(q('#kind')).to_be_focused()
     expect(q('.notice')).to_be_visible()
@@ -171,7 +173,7 @@ def exercise(browser,home,deep=False):
     q('#tabs [href="#risk"]').click()
     expect(q('.risk-item')).to_have_count(len(db.records))
     q('.risk-cell[href="#risk/model/all/inputs"]').click()
-    expect(q('.risk-item .proof')).to_have_text(['研究演示']*q('.risk-item').count())
+    expect(q('.risk-item .proof')).to_have_text([db.proofs['study']['name']]*q('.risk-item').count())
     q('#risk-era').select_option('')
     q('.risk-types [href="#risk/model/attack"]').click()
     expect(q('.risk-item')).to_have_count(0)
@@ -304,6 +306,39 @@ def exercise(browser,home,deep=False):
             check_layout()
     if deep:
         exhaustive(page,db)
+    # Start with a fresh history, as someone arriving directly from the timeline would.
+    page.goto('about:blank')
+    page.goto(home,timeout=60000)
+    page.set_viewport_size({'width':390,'height':840})
+    q('.matrix a[href="#time/inventory/agents"]').click()
+    expect(q('.article-head h1')).to_have_text('2018–2019 · Agent 供应链')
+    expect(q('.overview-text')).to_contain_text('技术前史')
+    selected=[e['id'] for e in db.events if e['date'][:4] in ('2018','2019')
+              and db.shelf[db.chapter[e['id']]['id']]['id']=='agents']
+    assert q('.timeline .entry').evaluate_all('els=>els.map(a=>a.hash.slice(6))')==selected
+    check_layout()
+    q('.entry[href="#node/skill-squatting"]').click()
+    expect(q('#paper .proof')).to_have_text(db.proofs['study']['name'])
+    expect(q('#paper')).to_contain_text('11,460')
+    page.keyboard.press('Escape')
+    expect(q('#reader')).to_be_hidden()
+    q('.result-label a[href="#risk/agent/study/publish"]').click()
+    assert q('.risk-item').evaluate_all('els=>els.map(el=>el.dataset.node)')==[
+        'skill-squatting','dangerous-skills','alexa-review']
+    expect(q('.risk-item .date-note')).to_have_text(['会议发表']*3)
+    check_layout()
+    q('.risk-focus a[href="#tour/voice"]').click()
+    expect(q('.stops li')).to_have_count(len(next(t for t in db.db['tours'] if t['id']=='voice')['steps']))
+    check_layout()
+    page.keyboard.press('/')
+    q('#query').fill('Agent 供应链 18-19')
+    expect(q('#matches a').first).to_have_attribute('href','#time/inventory/agents')
+    page.keyboard.press('Enter')
+    expect(q('#view')).to_have_attribute('data-route','time/inventory/agents')
+    q('#kind').select_option(label='事件')
+    expect(q('.notice')).to_be_visible()
+    q('#kind').select_option(label='全部类型')
+    expect(q('.entry')).to_have_count(len(selected))
     # A bookmarked CVE must not silently expand to all risks on a fresh visit.
     page.goto('about:blank')
     page.goto(home+'#risk/CVE-2017-5638',timeout=60000)
@@ -373,7 +408,7 @@ def exhaustive(page,db):
     # Chromium's history API can handle this many same-document transitions.
     result=page.evaluate('''() => {
       const db=JSON.parse(document.getElementById("db").textContent);
-      let visited=0, combinations=0, pairs=0, riskFilters=0, timeFilters=0;
+      let visited=0, combinations=0, pairs=0, riskFilters=0, timeFilters=0, timeCells=0, riskCells=0;
       const topics=db.books.flatMap(b=>b.topics);
       const labels=new Map(db.risks.records.map(r=>[r.node,r.dateLabel]));
       function open(path) {
@@ -424,6 +459,34 @@ def exhaustive(page,db):
       }
       const years=new Map(topics.flatMap(t=>t.events.map(e=>[e.id,Number(e.date.slice(0,4))])));
       const records=db.risks.records;
+      const span=p=>p.first===p.last?String(p.first):p.first+'–'+p.last;
+      const inPeriod=(p,e)=>!p || (years.get(e.id)>=p.first && years.get(e.id)<=p.last);
+      // Check the visible links independently of the filters they lead to. A missing
+      // or transposed cell can otherwise go unnoticed when totals still balance.
+      open('home');
+      const matrix=document.querySelectorAll('.matrix .cell');
+      for(const b of db.books)for(const p of db.periods){
+        const cell=matrix[timeCells++];
+        const n=b.topics.flatMap(t=>t.events).filter(e=>inPeriod(p,e)).length;
+        const label=span(p)+' · '+b.name+' · '+n+' 个节点';
+        if(!cell || (n ? cell.hash!=='#time/'+p.id+'/'+b.id || cell.textContent!==String(n) ||
+            cell.getAttribute('aria-label')!==label : !cell.classList.contains('empty')))
+          throw Error('Timeline cell '+label);
+      }
+      if(matrix.length!==timeCells)throw Error('Extra timeline cell');
+      open('risk');
+      const riskGrid=document.querySelectorAll('.risk-cell');
+      for(const t of db.risks.tracks)for(const p of db.risks.eras){
+        const cell=riskGrid[riskCells++];
+        const group=records.filter(r=>r.tracks.includes(t.id) && inPeriod(p,{id:r.node}));
+        const kinds=db.risks.evidence.filter(k=>group.some(r=>r.evidence===k.id));
+        const label=t.name+' · '+span(p)+' · '+group.length+' 条 · '+kinds.map(k=>k.name).join('、');
+        if(!cell || (group.length ? cell.hash!=='#risk/'+t.id+'/all/'+p.id ||
+            cell.getAttribute('aria-label')!==label ||
+            [...cell.querySelectorAll('[data-proof]')].map(el=>el.dataset.proof).join()!==kinds.map(k=>k.id).join()
+            : !cell.classList.contains('empty')))throw Error('Risk cell '+label);
+      }
+      if(riskGrid.length!==riskCells)throw Error('Extra risk cell');
       const codes=[...new Set(records.filter(r=>r.cve).map(r=>r.cve.toLowerCase()))];
       for(const track of ['all','cve',...codes,...db.risks.tracks.map(t=>t.id)]){
         for(const kind of ['all',...db.risks.evidence.map(k=>k.id)]){
@@ -450,9 +513,13 @@ def exhaustive(page,db):
         }
       }
       for(const c of db.comparisons)open("compare/"+c.id);
-      for(const c of db.tours)open("tour/"+c.id);
+      for(const tour of db.tours){
+        open('tour/'+tour.id);
+        const steps=[...document.querySelectorAll('.stops li a')];
+        if(steps.length!==tour.steps.length || steps.some((el,i)=>el.hash!=='#node/'+tour.steps[i].node))
+          throw Error('Tour '+tour.id);
+      }
       const periods=[null,...db.periods];
-      const inPeriod=(p,e)=>!p || (years.get(e.id)>=p.first && years.get(e.id)<=p.last);
       const kinds={all:null,release:'发布',practice:'实践',spec:'规范',paper:'论文',event:'事件',policy:'政策',report:'报告'};
       for(const b of [null,...db.books]){
         const events=(b?b.topics:topics).flatMap(t=>t.events).sort((a,b)=>a.date.localeCompare(b.date));
@@ -477,7 +544,7 @@ def exhaustive(page,db):
           }
         }
       }
-      return {visited,combinations,pairs,riskFilters,timeFilters};
+      return {visited,combinations,pairs,riskFilters,timeFilters,timeCells,riskCells};
     }''')
     assert result['combinations']==27*len(db.db['cases'])
     assert result['pairs']==len(db.topics)*(len(db.topics)-1)

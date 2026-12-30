@@ -52,12 +52,13 @@
 <li><a href="#node-swhid"><time>2025</time>为源码对象保留持久标识</a></li>
 <li><a href="#node-purl"><time>2025</time>Package URL 成为 ECMA-427</a></li>
 <li><a href="#node-malware-advisory"><time>2026</time>恶意包通报扩展到多个生态</a></li>
+<li><a href="#node-curl-tool"><time>2026</time>curl 公告区分命令行工具和库</a></li>
 <li><a href="#node-purl-2"><time>2026</time>ECMA-427 第二版与类型定义</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 构建与交付　 /　 第 07 章</div>
 <h1>清单与响应</h1><p>清单里出现一个名字，产品就受影响吗？</p></header>
 <p>成分清单描述装了什么，公共编号帮助多方对齐同一个问题，产品状态声明还要解释问题是否适用于特定交付物。把三件事接在一起，才知道下一通电话应该打给谁。</p>
-<details class="in-page"><summary>本章目录 · 25 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 26 篇</summary><ol>
 <li><a href="#node-morris"><time>1988.11.02</time>Morris 蠕虫与共用系统的缺陷</a></li>
 <li><a href="#node-first"><time>1990</time>FIRST 连接响应团队</a></li>
 <li><a href="#node-cve"><time>1999.09</time>CVE 公开列表</a></li>
@@ -82,6 +83,7 @@
 <li><a href="#node-swhid"><time>2025.04.23</time>为源码对象保留持久标识</a></li>
 <li><a href="#node-purl"><time>2025.12</time>Package URL 成为 ECMA-427</a></li>
 <li><a href="#node-malware-advisory"><time>2026.08.06</time>恶意包通报扩展到多个生态</a></li>
+<li><a href="#node-curl-tool"><time>2026.10.14</time>curl 公告区分命令行工具和库</a></li>
 <li><a href="#node-purl-2"><time>2026.12</time>ECMA-427 第二版与类型定义</a></li>
 </ol></details>
 <section class="passage" id="node-morris" tabindex="-1">
@@ -434,6 +436,23 @@
 <li><span>[116]</span><a href="https://github.blog/security/supply-chain-security/how-we-took-malware-advisories-beyond-npm/" target="_blank" rel="noopener noreferrer">GitHub · How we took malware advisories beyond npm ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/malware-advisory">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-curl-tool" tabindex="-1">
+<div class="passage-top"><time datetime="2026-10-14">2026.10.14</time><small class="date-note">公告发布</small>事件<a href="#node-curl-tool" aria-label="定位到curl 公告区分命令行工具和库">本节链接</a></div>
+<h2>curl 公告区分命令行工具和库</h2>
+<div class="risk-meta"><b>漏洞公告</b>
+<a href="risks.html#vuln">组件漏洞</a>
+<a class="cve" href="risks.html#cve-2026-86410">CVE-2026-86410</a>
+</div>
+<p class="asking">清单里出现 libcurl，就能认定这份公告适用于该产品吗？</p><p>curl 项目在 CVE-2026-86410 公告中说明，主机身份核验问题涉及 curl 命令行工具，使用 libcurl 库本身不在这份公告的范围内。项目还列出多个维护分支中已修复的版本。排查要落实到实际使用的程序和修订。</p>
+<h3>举个例子</h3><p>两个镜像都列有 libcurl。一个只由应用调用库，另一个还用命令行工具下载文件。核实工具是否随镜像交付以及运行时是否使用，需要两份不同的记录。</p>
+<div class="note-box"><b>证据边界</b><p>日期取项目安全公告日。清单中出现名称无法单独判断暴露情况，发行版也可能单独回移修复。该公告不能证明具体环境已经遭到攻击。</p></div>
+<div class="paired"><b>事件对读</b><p>Log4j 需要区分 Core 与 API。curl 这份公告需要分辨库和命令行程序。两者都要把项目名继续拆到组件。</p><a class="arrow-link" href="inventory.html#node-log4j">Log4j 的组件边界　→</a></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[447]</span><a href="https://curl.se/docs/CVE-2026-86410.html" target="_blank" rel="noopener noreferrer">curl · CVE-2026-86410 · curl 命令行工具安全公告 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/curl-tool">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-purl-2" tabindex="-1">

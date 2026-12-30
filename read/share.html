@@ -39,11 +39,15 @@
 <li><a href="#node-osi"><time>1998</time>“开源”名称与定义</a></li>
 <li><a href="#node-apache-license"><time>2004</time>Apache License 2.0</a></li>
 <li><a href="#node-gpl3"><time>2007</time>GPL 第三版与设备里的软件</a></li>
+<li><a href="#node-mongo-sspl"><time>2018</time>MongoDB 调整社区版的分发许可</a></li>
+<li><a href="#node-elastic-license"><time>2021</time>Elastic 的源代码与发行版适用哪些许可</a></li>
+<li><a href="#node-opentofu"><time>2023</time>许可变动后，OpenTofu 成为另一条维护线</a></li>
+<li><a href="#node-redis-terms"><time>2024</time>Redis 按版本调整许可选项</a></li>
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 开源软件　 /　 第 01 章</div>
 <h1>共享与许可</h1><p>拿到源码，能把它交给谁？</p></header>
 <p>一卷磁带能从一间机房寄往另一间机房，收件人却未必有权再寄出去。早期用户组织解决了知识交流，软件许可逐步写清复制、修改、再分发的条件。读这段历史，先看收到的是哪一份，再看条款允许对它做什么。</p>
-<details class="in-page"><summary>本章目录 · 11 篇</summary><ol>
+<details class="in-page"><summary>本章目录 · 15 篇</summary><ol>
 <li><a href="#node-share"><time>1955</time>SHARE 用户组织</a></li>
 <li><a href="#node-unix"><time>1969</time>Unix 从实验室走向大学</a></li>
 <li><a href="#node-bsd"><time>1977</time>伯克利整理软件磁带</a></li>
@@ -55,6 +59,10 @@
 <li><a href="#node-osi"><time>1998.02.03</time>“开源”名称与定义</a></li>
 <li><a href="#node-apache-license"><time>2004.01</time>Apache License 2.0</a></li>
 <li><a href="#node-gpl3"><time>2007.06.29</time>GPL 第三版与设备里的软件</a></li>
+<li><a href="#node-mongo-sspl"><time>2018.10.16</time>MongoDB 调整社区版的分发许可</a></li>
+<li><a href="#node-elastic-license"><time>2021.01.14</time>Elastic 的源代码与发行版适用哪些许可</a></li>
+<li><a href="#node-opentofu"><time>2023.09.20</time>许可变动后，OpenTofu 成为另一条维护线</a></li>
+<li><a href="#node-redis-terms"><time>2024.03.20</time>Redis 按版本调整许可选项</a></li>
 </ol></details>
 <section class="passage" id="node-share" tabindex="-1">
 <div class="passage-top"><time datetime="1955">1955</time>实践<a href="#node-share" aria-label="定位到SHARE 用户组织">本节链接</a></div>
@@ -198,6 +206,56 @@
 <li><span>[284]</span><a href="https://opensource.org/license/gpl-3-0" target="_blank" rel="noopener noreferrer">Open Source Initiative · GNU General Public License version 3 ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/gpl3">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-mongo-sspl" tabindex="-1">
+<div class="passage-top"><time datetime="2018-10-16">2018.10.16</time>实践<a href="#node-mongo-sspl" aria-label="定位到MongoDB 调整社区版的分发许可">本节链接</a></div>
+<h2>MongoDB 调整社区版的分发许可</h2>
+<p class="asking">只升级补丁版本，能否直接沿用原来的许可记录？</p><p>MongoDB 宣布为 Community Server 引入 SSPL。公告说明，此后发布的社区版本采用新许可，包括旧版本线后来发布的补丁。团队需要把采用许可与实际发行物对应起来，尤其要查清是否作为服务向他人提供。</p>
+<h3>举个例子</h3><p>两个部门使用同一个大版本，却在不同时间取得了不同补丁。采购台账如只保留产品名和主版本，就无法复核各自接受了什么条款。</p>
+<div class="note-box"><b>证据边界</b><p>日期取厂商公告。公告说明当时的发布安排。能下载源码、是否满足开源定义和某项用途是否符合许可，要分别核对。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[449]</span><a href="https://www.mongodb.com/company/newsroom/press-releases/mongodb-issues-new-server-side-public-license-for-mongodb-community-server" target="_blank" rel="noopener noreferrer">MongoDB · MongoDB Issues New Server Side Public License for MongoDB Community Server ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mongo-sspl">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-elastic-license" tabindex="-1">
+<div class="passage-top"><time datetime="2021-01-14">2021.01.14</time>实践<a href="#node-elastic-license" aria-label="定位到Elastic 的源代码与发行版适用哪些许可">本节链接</a></div>
+<h2>Elastic 的源代码与发行版适用哪些许可</h2>
+<p class="asking">同一项目的源码和官方安装包，许可选择是否完全一致？</p><p>Elastic 公布调整计划，自 7.11 起，Elasticsearch 和 Kibana 中原按 Apache 2.0 授权的代码改用 SSPL 与 Elastic License 双许可。后来的 FAQ 说明，2024 年又为源代码中的免费部分增加 AGPLv3 选项。</p>
+<h3>举个例子</h3><p>供应商提交了源码目录的许可页，实际交货的是预先打包的发行版。验收时还要取回该发行版附带的许可和组件清单。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 2021 年公告。选择许可要区分具体代码范围、下载的发行版和对应年份。2024 年的新增选项不能推及项目里的所有文件。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[450]</span><a href="https://www.elastic.co/blog/licensing-change" target="_blank" rel="noopener noreferrer">Elastic · Doubling down on open, Part II · Elasticsearch 与 Kibana 的许可变更公告 ↗</a></li>
+<li><span>[451]</span><a href="https://www.elastic.co/pricing/faq/licensing" target="_blank" rel="noopener noreferrer">Elastic · FAQ on Software Licensing · 2021 和 2024 年的许可范围 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/elastic-license">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-opentofu" tabindex="-1">
+<div class="passage-top"><time datetime="2023-09-20">2023.09.20</time>实践<a href="#node-opentofu" aria-label="定位到许可变动后，OpenTofu 成为另一条维护线">本节链接</a></div>
+<h2>许可变动后，OpenTofu 成为另一条维护线</h2>
+<p class="asking">两个项目早期能读取相同的配置，未来的修复会同步发布吗？</p><p>Linux 基金会宣布成立 OpenTofu 项目。公告将这一决定与 Terraform 从 MPL 2.0 转向 BSL 1.1 的许可调整联系起来，并说明了原 OpenTF 项目的更名。接收方从此还要区分各自的维护者和发布渠道。</p>
+<h3>举个例子</h3><p>运维团队改用另一个能读原配置的工具。上线前应更新包来源、发行签名、插件兼容性和后续修复的通知渠道。</p>
+<div class="note-box"><b>证据边界</b><p>日期取基金会公告。能读同一种配置不保证所有版本行为一致。历史许可、具体发行件和外部插件的条件需要逐一核对。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[452]</span><a href="https://www.linuxfoundation.org/press/announcing-opentofu" target="_blank" rel="noopener noreferrer">Linux Foundation · Linux Foundation Launches OpenTofu · A New Open Source Alternative to Terraform ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/opentofu">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-redis-terms" tabindex="-1">
+<div class="passage-top"><time datetime="2024-03-20">2024.03.20</time>实践<a href="#node-redis-terms" aria-label="定位到Redis 按版本调整许可选项">本节链接</a></div>
+<h2>Redis 按版本调整许可选项</h2>
+<p class="asking">过去批准过的项目，升级后还能沿用原来的许可判断吗？</p><p>Redis 在 2024 年 3 月公告，自 7.4 起采用 RSALv2 与 SSPLv1 两种许可选项，改变此前的三条款 BSD 安排。2025 年 5 月，项目又宣布为 Redis 8 增加 AGPLv3 选项。只登记产品名会漏掉这些差异。</p>
+<h3>举个例子</h3><p>一份清单写着“Redis 已批准”。复核时补上实际版本、取得的发行物、所选许可和使用方式，才能沿用或更新判断。</p>
+<div class="note-box"><b>证据边界</b><p>节点日期取第一次公告。应查所用版本附带的许可文件，并按适用条件判断。新版本的选项不能直接套到旧版本。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[412]</span><a href="https://redis.io/blog/redis-adopts-dual-source-available-licensing/" target="_blank" rel="noopener noreferrer">Redis · Redis Adopts Dual Source-Available Licensing ↗</a></li>
+<li><span>[413]</span><a href="https://redis.io/blog/agplv3/" target="_blank" rel="noopener noreferrer">Redis · Redis is now available under the AGPLv3 open source license ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/redis-terms">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="afterword"><h2>读完这一章</h2><p>沿着 BSD 与 GNU 两条路往回读。它们都让协作成为可能，对交付修改版的要求却各有安排。今天核查开放模型也要逐项读代码、权重和数据的条款。</p></section>

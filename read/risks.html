@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f9f8f2">
   <title>风险演进 · 软件供应链安全演进史</title>
-  <meta name="description" content="漏洞能随共用组件进入许多产品，恶意改动也能沿更新渠道传播。到了大模型和 Agent，还要追查训练数据、模型权重和工具说明。">
+  <meta name="description" content="共用组件把漏洞带进不同产品，发布渠道也能传递恶意改动。早期的训练数据与移动智能体研究已经提出信任问题。今天还要追到模型权重、工具说明和实际接收数据的服务。">
   <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/risks.html">
   <meta property="og:title" content="风险演进 · 软件供应链安全演进史">
   <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
-  <meta property="og:description" content="漏洞能随共用组件进入许多产品，恶意改动也能沿更新渠道传播。到了大模型和 Agent，还要追查训练数据、模型权重和工具说明。">
+  <meta property="og:description" content="共用组件把漏洞带进不同产品，发布渠道也能传递恶意改动。早期的训练数据与移动智能体研究已经提出信任问题。今天还要追到模型权重、工具说明和实际接收数据的服务。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/risks.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -25,26 +25,26 @@
     </div>
   </header>
   <main class="wrap" id="content">
-<div class="reading risk-manual"><aside aria-label="风险索引"><a href="index.html">←　手册目录</a><h2>风险演进</h2><ol><li><a href="#eras">六段历史</a></li><li><a href="#signals">四组报告数据</a></li><li><a href="#cve">CVE 编号索引</a></li><li><a href="#vuln">组件漏洞</a></li><li><a href="#delivery">构建与更新攻击</a></li><li><a href="#oss">开源软件投毒</a></li><li><a href="#model">数据与大模型投毒</a></li><li><a href="#artifact">托管与模型文件</a></li><li><a href="#agent">Agent 与外部工具</a></li><li><a href="#outage">可用性中断</a></li></ol></aside><article><header class="reading-title"><div class="crumb">研读手册　 /　 风险专题</div><h1>风险演进</h1><p>漏洞能随共用组件进入许多产品，恶意改动也能沿更新渠道传播。到了大模型和 Agent，还要追查训练数据、模型权重和工具说明。</p></header>
+<div class="reading risk-manual"><aside aria-label="风险索引"><a href="index.html">←　手册目录</a><h2>风险演进</h2><ol><li><a href="#eras">六段历史</a></li><li><a href="#signals">四组报告数据</a></li><li><a href="#cve">CVE 编号索引</a></li><li><a href="#vuln">组件漏洞</a></li><li><a href="#delivery">构建与更新攻击</a></li><li><a href="#oss">开源软件投毒</a></li><li><a href="#model">数据与大模型投毒</a></li><li><a href="#artifact">托管与模型文件</a></li><li><a href="#agent">Agent 与外部工具</a></li><li><a href="#outage">可用性中断</a></li></ol></aside><article><header class="reading-title"><div class="crumb">研读手册　 /　 风险专题</div><h1>风险演进</h1><p>共用组件把漏洞带进不同产品，发布渠道也能传递恶意改动。早期的训练数据与移动智能体研究已经提出信任问题。今天还要追到模型权重、工具说明和实际接收数据的服务。</p></header>
 <details class="in-page" open><summary>专题目录</summary><ol><li><a href="#eras">六段历史</a></li><li><a href="#signals">四组报告数据</a></li><li><a href="#cve">CVE 编号索引</a></li><li><a href="#vuln">组件漏洞</a></li><li><a href="#delivery">构建与更新攻击</a></li><li><a href="#oss">开源软件投毒</a></li><li><a href="#model">数据与大模型投毒</a></li><li><a href="#artifact">托管与模型文件</a></li><li><a href="#agent">Agent 与外部工具</a></li><li><a href="#outage">可用性中断</a></li></ol></details>
-<p>日期旁注明事件、披露或研究的时间依据。每条记录按主要证据归类，可关联多条风险线。总数按节点去重，收录量不代表发生率，空白仅表示本册未收录。</p>
+<p>日期注明发生、披露或研究的时间依据。每条记录按主要证据归类，可以关联多条风险线。总数按节点去重，收录量不表示发生率。技术前史与今天的产品分开解读。</p>
 <p class="risk-explain"><b>漏洞公告</b>　公告确认缺陷及受影响范围。下游是否遭到攻击还需单独证据。</p>
 <p class="risk-explain"><b>攻击事件</b>　有入侵、未授权改动或恶意发布记录。对下游是否受害另作核实。</p>
 <p class="risk-explain"><b>样本观测</b>　研究者在公开渠道发现并分析了恶意样本。未据此推算实际安装或受害人数。</p>
-<p class="risk-explain"><b>研究演示</b>　论文、实验或技术演示验证了风险。不能据此断言在用产品已经遭到攻击。</p>
-<p class="risk-explain"><b>中断复盘</b>　撤包或更新故障影响了可用性。所引材料不足以将其列为恶意投毒。</p>
+<p class="risk-explain"><b>研究与演示</b>　威胁分析提出可能性，实验和演示在给定条件下验证。均不能单独证明真实入侵。</p>
+<p class="risk-explain"><b>中断复盘</b>　软件复用、分发、撤包或更新中的问题导致运行或交付中断。所引材料不足以将其列为恶意投毒。</p>
 <section class="passage" id="eras"><h2>六段历史</h2>
-<h3>1984–2007　源码之外，还有编译器与镜像</h3><p>编译器研究提出了一个老问题，读完源码能否知道最后运行的内容？此后，主站归档和单向同步的源码副本分别出现异常。接收者开始需要另一份独立的记录来对照。</p>
+<h3>1984–2007　源码之外，还有编译器与镜像</h3><p>编译器、复用的软件、托管主机和镜像都能影响用户实际取得的结果。移动智能体研究关心托管程序的主机，早期学习系统的研究开始追问谁能影响训练样本。</p>
 <div class="row-links"><a href="build.html#node-trusting-trust">编译器也在信任范围内</a><a href="delivery.html#node-openssh">OpenSSH 镜像分发事件</a><a href="maintain.html#node-linux-cvs">Linux 内核 CVS 副本的异常改动</a></div>
 <h3>2008–2017　同一份输入，许多个下游</h3><p>一个基础库的漏洞、一次开发工具改动和一份外包训练的模型，都会随复用进入别人的产品。漏洞修复、构建留样和独立验证因此要落到每一份交付物。</p>
 <div class="row-links"><a href="maintain.html#node-heartbleed">Heartbleed 与公共基础设施</a><a href="build.html#node-xcodeghost">XcodeGhost 从开发工具进入应用</a><a href="weights.html#node-badnets">BadNets 追问外包训练的模型</a></div>
-<h3>2018–2021　维护权和发布流程也会传递风险</h3><p>维护者交接能让新依赖进入旧项目，厂商的正式更新也可能夹带异常。语言模型研究在同一时期提出相似的交接问题，下游微调能否消除上游权重带来的行为？</p>
-<div class="row-links"><a href="maintain.html#node-event-stream">event-stream 的维护权交接</a><a href="weights.html#node-weight-poison">预训练语言模型的权重投毒</a><a href="delivery.html#node-solarwinds">SolarWinds Orion 更新事件</a></div>
+<h3>2018–2021　谁在接收请求，谁能改动发布？</h3><p>语音平台替用户选择第三方技能，维护权交接让新依赖进入旧项目，厂商更新也可能夹带异常。审查时要把服务身份、实际发布者和最终交付的内容逐一对上。</p>
+<div class="row-links"><a href="agents.html#node-skill-squatting">Alexa 语音识别与第三方技能误选</a><a href="maintain.html#node-event-stream">event-stream 的维护权交接</a><a href="delivery.html#node-solarwinds">SolarWinds Orion 更新事件</a></div>
 <h3>2022–2024　从软件包追到训练数据和知识库</h3><p>安装框架、训练模型和生成答案分别接收软件包、训练样本和检索内容。三处都可能受干预，但决定影响范围的记录各不相同。</p>
 <div class="row-links"><a href="registry.html#node-torchtriton">PyTorch 夜间版依赖事件</a><a href="data.html#node-instruction-poison">指令微调中的大模型投毒</a><a href="context.html#node-poisonedrag">PoisonedRAG 与知识库投毒</a></div>
-<h3>2025　工具和账户开始替人行动</h3><p>同一维护账户可以接触多个软件包。助手读到工具说明后，也可能带着用户权限联系其他系统。判断后果需要真实的发布记录或服务回执。</p>
+<h3>2025　共用账户与工具授权</h3><p>同一维护账户可以接触多个软件包。助手读到工具说明后，也可能带着用户权限联系其他系统。判断后果需要真实的发布记录或服务回执。</p>
 <div class="row-links"><a href="tools.html#node-tool-poison">MCP 工具描述投毒</a><a href="maintain.html#node-shai-hulud">Shai-Hulud 与 npm 连锁发布</a><a href="tools.html#node-postmark-mcp">postmark-mcp 的异常收件人</a></div>
-<h3>2026　技能说明和安全工具也要接受审查</h3><p>技能目录分发可被助手读取的操作说明。安全扫描器又是其他项目构建时使用的软件。检查链条需要覆盖说明引用的外部程序，还要覆盖执行检查的工具本身。</p>
+<h3>2026　技能说明和安全工具也要接受审查</h3><p>技能目录分发操作说明，安全扫描器也是上游依赖。模型微调研究进一步追问，换了底座或适配器之后，同样的工具会不会被用于不同的行动？</p>
 <div class="row-links"><a href="agents.html#node-toxicskills">ToxicSkills 调查中的恶意技能</a><a href="build.html#node-trivy">Trivy 扫描器与配套动作遭到篡改</a><a href="registry.html#node-litellm">LiteLLM 的 PyPI 发布与上游扫描器</a></div>
 </section><section class="passage" id="signals"><h2>四组报告数据</h2>
 <p>每一组使用不同的时间窗口、样本与单位，彼此不能拼成一条增长曲线。点篇名核对原报告。</p>
@@ -71,6 +71,7 @@
 <div class="row-links" id="cve-2025-32711"><b class="cve">CVE-2025-32711</b><a href="context.html#node-copilot-advisory">Microsoft 365 Copilot 信息披露公告</a></div>
 <div class="row-links" id="cve-2025-49596"><b class="cve">CVE-2025-49596</b><a href="tools.html#node-mcp-inspector">MCP Inspector 的代理认证漏洞</a></div>
 <div class="row-links" id="cve-2026-33634"><b class="cve">CVE-2026-33634</b><a href="build.html#node-trivy">Trivy 扫描器与配套动作遭到篡改</a></div>
+<div class="row-links" id="cve-2026-86410"><b class="cve">CVE-2026-86410</b><a href="inventory.html#node-curl-tool">curl 公告区分命令行工具和库</a></div>
 </section>
 <section class="passage" data-book="delivery" id="vuln"><h2>组件漏洞</h2><p class="asking">上游发了修复，谁还在运行旧副本？</p><p>从共用系统服务到图像库、模型加载器和 MCP 调试器，缺陷跟着组件进入不同产品。Struts 的修复与 Equifax 的披露相隔半年，同一编号把技术公告和一场真实泄露联系起来。</p>
 <h3>1984–2007　相似系统，共同暴露</h3><p>1988 年的蠕虫让一批运行相近系统的机构同时受影响。它展示了复用造成的共同暴露，传播发生在网络中。</p><ol class="risk-index">
@@ -93,12 +94,15 @@
 <li><small>2025.06.11　·　公告发布　·　漏洞公告　CVE-2025-32711</small><a href="context.html#node-copilot-advisory">Microsoft 365 Copilot 信息披露公告</a><p>厂商确认指令注入带来信息披露风险，具体租户是否受影响还需审计。</p></li>
 <li><small>2025.06.13　·　公告发布　·　漏洞公告　CVE-2025-49596</small><a href="tools.html#node-mcp-inspector">MCP Inspector 的代理认证漏洞</a><p>调试代理也需要认证，风险位于 Inspector 的特定版本。</p></li>
 </ol>
+<h3>2026　先辨认具体程序</h3><p>同一项目的命令行工具和库可以有不同的受影响范围。定位程序之后，还要核对各个维护分支的修复记录。</p><ol class="risk-index">
+<li><small>2026.10.14　·　公告发布　·　漏洞公告　CVE-2026-86410</small><a href="inventory.html#node-curl-tool">curl 公告区分命令行工具和库</a><p>项目名相同，库和命令行工具的受影响范围仍可能不同。还要对照各维护分支的修复记录。</p></li>
+</ol>
 <div class="note-box"><b>怎样核实</b><p>先核对具体组件及修复分支，再找部署副本与实际调用。确认攻击还需要受害方、厂商或独立调查的记录。</p></div>
 <div class="row-links"><a href="inventory.html#node-cve">CVE 公开列表</a><a href="inventory.html#node-sbom-min">美国商务部公布 SBOM 最小要素</a><a href="inventory.html#node-vex">VEX 记录产品影响状态</a></div>
 <div class="row-links"><a href="../index.html#risk/vuln">交互筛选 ↗</a><a href="#top">章首 ↑</a></div></section>
 <section class="passage" data-book="delivery" id="delivery"><h2>构建与更新攻击</h2><p class="asking">哪一步把变化带进了用户收到的文件？</p><p>OpenSSH 的发行包在分发时被改动，XcodeGhost 把问题带进应用构建，SolarWinds 则让收件人拿到了带签名的受损更新。到了 Trivy，负责检查其他软件的工具也成了上游。</p>
 <h3>1984–2007　生成程序和分发副本</h3><p>编译器研究关注文件如何生成，OpenSSH 公告则追踪生成之后的副本。两处都可能令用户拿到与阅读源码时预想不同的内容。</p><ol class="risk-index">
-<li><small>1984.08　·　论文刊载　·　研究演示</small><a href="build.html#node-trusting-trust">编译器也在信任范围内</a><p>编译器会影响输出，只复核业务源码漏掉了生成程序。</p></li>
+<li><small>1984.08　·　论文刊载　·　研究与演示</small><a href="build.html#node-trusting-trust">编译器也在信任范围内</a><p>编译器会影响输出，只复核业务源码漏掉了生成程序。</p></li>
 <li><small>2002.08.01　·　事件披露　·　攻击事件</small><a href="delivery.html#node-openssh">OpenSSH 镜像分发事件</a><p>主站上的发行包被改动，镜像可能把异常副本继续分发。</p></li>
 </ol>
 <h3>2008–2017　开发工具、安装包与更新</h3><p>应用上架、日常安装和自动更新各有检查关口。回查这些事件时，关键是确定异常第一次出现在哪份交付物中。</p><ol class="risk-index">
@@ -111,9 +115,10 @@
 <li><small>2020.12.18　·　调查报告　·　攻击事件</small><a href="delivery.html#node-solarwinds">SolarWinds Orion 更新事件</a><p>经过签名的 Orion 更新带出受损组件，调查必须回到签署之前。</p></li>
 <li><small>2021.04.15　·　事件披露　·　攻击事件</small><a href="build.html#node-codecov">Codecov 上传脚本被改动</a><p>被改动的上传脚本在下游的构建任务中运行，能够接触任务环境。</p></li>
 </ol>
-<h3>2022–2024　跨项目的上游关系</h3><p>一份受损安装程序可以影响另一个组织的交付。源代码和发行归档也可能有差异。调查得沿文件跨越组织和工序的路径走。</p><ol class="risk-index">
+<h3>2022–2024　跨项目的上游关系</h3><p>一份安装程序可以影响另一家组织的交付。查到源代码后，还需核对发行归档、构建任务和向仓库上传的身份。</p><ol class="risk-index">
 <li><small>2023.04.20　·　调查报告　·　攻击事件</small><a href="build.html#node-three-cx">3CX 披露两次软件供应链事件的联系</a><p>一家公司的上游安装程序出问题，调查又把它与该公司向客户的交付联系起来。</p></li>
 <li><small>2024.03.29　·　风险通告　·　攻击事件　CVE-2024-3094</small><a href="maintain.html#node-xz">XZ Utils 发布压缩包事件</a><p>发行压缩包含有后门，发布者签名与仓库审阅仍不足以说明其内容。</p></li>
+<li><small>2024.12.11　·　调查报告　·　攻击事件</small><a href="build.html#node-ultralytics">Ultralytics 的构建和发布权限失守</a><p>机器学习工具通过常规软件仓库分发。工作流和发布凭据先后受损，需要分别核查工具包、训练任务和模型产物。</p></li>
 </ol>
 <h3>2025　自动化任务也有发布权</h3><p>版本标签的指向会变，工作流里的发布权限也可能被滥用。下游需同时保留运行输入和上游上传记录。</p><ol class="risk-index">
 <li><small>2025.03.15　·　公告入库　·　攻击事件　CVE-2025-30066</small><a href="build.html#node-tj-actions">changed-files 标签漂移</a><p>工作流仍写着原来的动作标签，当时解析到的提交却已改变。</p></li>
@@ -131,9 +136,13 @@
 <li><small>2002.08.01　·　事件披露　·　攻击事件</small><a href="delivery.html#node-openssh">OpenSSH 镜像分发事件</a><p>主站上的发行包被改动，镜像可能把异常副本继续分发。</p></li>
 <li><small>2003.11.06　·　媒体报道　·　攻击事件</small><a href="maintain.html#node-linux-cvs">Linux 内核 CVS 副本的异常改动</a><p>内核的导出副本出现主线没有的修改，未据此判定正式版受影响。</p></li>
 </ol>
-<h3>2018–2021　熟悉的包换了操作者</h3><p>账户失守和维护权交接都可能改变一个老项目的下一次发布。核查范围也从直接安装的包扩展到新增依赖。</p><ol class="risk-index">
+<h3>2008–2017　只差一个连字符</h3><p>近名包和原项目可由不同的人发布。即使原项目从未被改动，名称选错也会把另一份程序带进环境。</p><ol class="risk-index">
+<li><small>2017.08.02　·　事件披露　·　攻击事件</small><a href="registry.html#node-crossenv">npm 披露 crossenv 近名恶意包</a><p>近名包可以让用户选中另一个发布者的文件。排查时先确认包的完整身份，再看版本是否异常。</p></li>
+</ol>
+<h3>2018–2021　提交、维护与发包</h3><p>冒名提交、账户失守和维护权交接都能改变上游。还要核对哪些改动进入了发行文件，哪些又传给了下游。</p><ol class="risk-index">
 <li><small>2018.07.12　·　复盘发布　·　攻击事件</small><a href="maintain.html#node-eslint">ESLint 维护账户被用来发包</a><p>维护账户被控制后，相关工具包出现未经批准的版本。</p></li>
 <li><small>2018.11.27　·　复盘发布　·　攻击事件</small><a href="maintain.html#node-event-stream">event-stream 的维护权交接</a><p>维护权交接后新增的依赖，把恶意内容送到特定的下游应用。</p></li>
+<li><small>2021.04.06　·　调查更新　·　攻击事件</small><a href="maintain.html#node-php-repo">PHP 修订对源码仓库异常提交的判断</a><p>源码仓库出现冒名提交。调查更新改变了对受损环节的判断，正式发行物和下游采用仍须另查。</p></li>
 <li><small>2021.10.22　·　公告入库　·　攻击事件　CVE-2021-4229</small><a href="registry.html#node-ua-parser">ua-parser-js 的三个恶意版本</a><p>同一个 npm 包有三个离散的恶意版本，不能合成一个连续区间。</p></li>
 </ol>
 <h3>2022–2024　包名、发布者和归档各有风险</h3><p>维护者主动改动、同名包出现在另一索引、批量新包与发行归档后门都能改变下载结果。调查时按实际发生变化的环节拆开。</p><ol class="risk-index">
@@ -141,6 +150,7 @@
 <li><small>2022.12.31　·　事件披露　·　攻击事件</small><a href="registry.html#node-torchtriton">PyTorch 夜间版依赖事件</a><p>外部索引中的同名恶意包影响特定 PyTorch 夜间版安装，稳定版不在公告范围内。</p></li>
 <li><small>2023.02.27　·　样本报告　·　样本观测</small><a href="registry.html#node-pypi-batch">PyPI 上批量出现恶意包</a><p>同一批活动能在公共仓库留下许多包名，样本数和攻击次数不能等同。</p></li>
 <li><small>2024.03.29　·　风险通告　·　攻击事件　CVE-2024-3094</small><a href="maintain.html#node-xz">XZ Utils 发布压缩包事件</a><p>发行压缩包含有后门，发布者签名与仓库审阅仍不足以说明其内容。</p></li>
+<li><small>2024.12.11　·　调查报告　·　攻击事件</small><a href="build.html#node-ultralytics">Ultralytics 的构建和发布权限失守</a><p>机器学习工具通过常规软件仓库分发。工作流和发布凭据先后受损，需要分别核查工具包、训练任务和模型产物。</p></li>
 </ol>
 <h3>2025　一个账户牵出多个项目</h3><p>工作流凭据和多项目维护权让异常发布跨仓库传播。看清每轮涉及的账户和实际上传，比用项目总下载量估计损失更可靠。</p><ol class="risk-index">
 <li><small>2025.03.15　·　公告入库　·　攻击事件　CVE-2025-30066</small><a href="build.html#node-tj-actions">changed-files 标签漂移</a><p>工作流仍写着原来的动作标签，当时解析到的提交却已改变。</p></li>
@@ -159,26 +169,34 @@
 <div class="note-box"><b>怎样核实</b><p>区分新建仿冒包、既有包被改动和同名包来自另一索引。保留维护权变化、发布记录、依赖差异与实际安装时间。</p></div>
 <div class="row-links"><a href="inventory.html#node-mal-packages">OpenSSF 汇集恶意包报告</a><a href="delivery.html#node-trusted-npm">npm 可信发布正式可用</a><a href="registry.html#node-npm-token">npm 停用经典令牌</a></div>
 <div class="row-links"><a href="../index.html#risk/oss">交互筛选 ↗</a><a href="#top">章首 ↑</a></div></section>
-<section class="passage" data-book="models" id="model"><h2>数据与大模型投毒</h2><p class="asking">训练材料或上游权重改变后，异常会留到下一版吗？</p><p>早期实验关注分类误差，BadNets 把外包训练的模型带入视野。预训练权重、指令示例和图文语料都可能影响派生模型。后来的研究又追问，安全训练或增加数据规模能否消除这些影响。</p>
-<h3>2008–2017　从分类误差到条件性异常</h3><p>垃圾邮件和支持向量机实验问的是整体误差如何改变。BadNets 进一步展示，一份模型可以在常规验证中表现良好，只在部分情境出现异常。</p><ol class="risk-index">
-<li><small>2008　·　论文刊载　·　研究演示</small><a href="data.html#node-spam-filter">垃圾邮件过滤器与训练数据投毒</a><p>过滤器从邮件学习，今天收集的样本改变了以后的分类。</p></li>
-<li><small>2012.06.27　·　预印本提交　·　研究演示</small><a href="data.html#node-svm-poison">支持向量机的投毒实验</a><p>研究者让测试集保持不变，观察训练材料受干预后的分类误差。</p></li>
-<li><small>2017.08.22　·　预印本提交　·　研究演示</small><a href="weights.html#node-badnets">BadNets 追问外包训练的模型</a><p>外包训练得到的模型可在普通验证样本上表现良好，同时保留条件性异常。</p></li>
+<section class="passage" data-book="models" id="model"><h2>数据与大模型投毒</h2><p class="asking">训练材料或上游权重改变后，异常会留到下一版吗？</p><p>从分类器的样本选择到大模型的预训练与微调，材料、底座和适配器都可能影响最终行为。核对风险时，先定位被改变的是哪一份输入，再看变化是否保留到下游。</p>
+<h3>1984–2007　先查谁能影响样本选择</h3><p>早期分类研究表明，逐条标签正确仍不足以保证训练可靠。样本从何处来、被选入多少，同样影响学习结果。</p><ol class="risk-index">
+<li><small>2006　·　论文发表　·　研究与演示</small><a href="data.html#node-paragraph">训练标签正确，分类器也可能学偏</a><p>研究者把问题从标签是否正确推进到样本集合由谁控制。准确标注的材料也可能让某些分类系统学不到可靠的规则。</p></li>
 </ol>
-<h3>2018–2021　底座影响可以跨过微调</h3><p>研究者开始对照两种路径，一种先改变训练材料，另一种先取得已经受干预的权重。下游即便自己训练，也要说明起点。</p><ol class="risk-index">
-<li><small>2020.07　·　论文刊载　·　研究演示</small><a href="weights.html#node-weight-poison">预训练语言模型的权重投毒</a><p>从外部取得的预训练权重，在下游微调后仍可能保留异常行为。</p></li>
-<li><small>2020.07.05　·　预印本提交　·　研究演示</small><a href="weights.html#node-code-poison">代码补全器把建议带回软件开发</a><p>开源代码被用于训练，模型的建议又可能回到软件开发过程。</p></li>
-<li><small>2021.06　·　论文刊载　·　研究演示</small><a href="data.html#node-nlp-poison">语言任务中的隐蔽训练集改动</a><p>研究者在训练阶段改变材料，后续用户的输入不变也可能得到不同预测。</p></li>
+<h3>2008–2017　从分类误差到条件性异常</h3><p>垃圾邮件和支持向量机实验问的是整体误差如何改变。BadNets 进一步展示，一份模型可以在常规验证中表现良好，只在部分情境出现异常。</p><ol class="risk-index">
+<li><small>2008　·　论文刊载　·　研究与演示</small><a href="data.html#node-spam-filter">垃圾邮件过滤器与训练数据投毒</a><p>过滤器从邮件学习，今天收集的样本改变了以后的分类。</p></li>
+<li><small>2012.06.27　·　预印本提交　·　研究与演示</small><a href="data.html#node-svm-poison">支持向量机的投毒实验</a><p>研究者让测试集保持不变，观察训练材料受干预后的分类误差。</p></li>
+<li><small>2017.08.22　·　预印本提交　·　研究与演示</small><a href="weights.html#node-badnets">BadNets 追问外包训练的模型</a><p>外包训练得到的模型可在普通验证样本上表现良好，同时保留条件性异常。</p></li>
+</ol>
+<h3>2018–2021　训练完成之后仍有交接</h3><p>网络可以在训练完毕之后发生改变，预训练模型的影响也可能跨过微调。下游需要记录取得的文件和实际使用的起点。</p><ol class="risk-index">
+<li><small>2018.02　·　会议发表　·　研究与演示</small><a href="weights.html#node-neural-trojan">共享神经网络在交付前也可能被改动</a><p>研究从外包训练延伸到已经训练好的共享网络。常规测试得分无法单独还原权重在交付途中发生的改变。</p></li>
+<li><small>2020.07　·　论文刊载　·　研究与演示</small><a href="weights.html#node-weight-poison">预训练语言模型的权重投毒</a><p>从外部取得的预训练权重，在下游微调后仍可能保留异常行为。</p></li>
+<li><small>2020.07.05　·　预印本提交　·　研究与演示</small><a href="weights.html#node-code-poison">代码补全器把建议带回软件开发</a><p>开源代码被用于训练，模型的建议又可能回到软件开发过程。</p></li>
+<li><small>2021.06　·　论文刊载　·　研究与演示</small><a href="data.html#node-nlp-poison">语言任务中的隐蔽训练集改动</a><p>研究者在训练阶段改变材料，后续用户的输入不变也可能得到不同预测。</p></li>
 </ol>
 <h3>2022–2024　开始拆分大模型的训练阶段</h3><p>网页语料、指令样本、图文配对和安全训练承接不同输入。将它们全部记成一次“模型更新”，会丢失定位变化所需的批次和参数关系。</p><ol class="risk-index">
-<li><small>2023.02.20　·　预印本提交　·　研究演示</small><a href="data.html#node-web-data">网页语料的时间差</a><p>采集者和训练者在不同时间访问同一网址，取回的训练样本可能不同。</p></li>
-<li><small>2023.05.01　·　预印本提交　·　研究演示</small><a href="data.html#node-instruction-poison">指令微调中的大模型投毒</a><p>微调集混入受干预的指令样本后，模型在多个任务上的行为出现变化。</p></li>
-<li><small>2023.10.20　·　预印本提交　·　研究演示</small><a href="data.html#node-nightshade">Nightshade 与图文训练材料</a><p>文生图模型对局部概念的表现变化，可能在总体评分中被忽略。</p></li>
-<li><small>2024.01.10　·　预印本提交　·　研究演示</small><a href="weights.html#node-sleeper-agents">Sleeper Agents 与安全训练后的后门</a><p>实验构造的异常行为在一些后续安全训练中仍然保留。</p></li>
-<li><small>2024.08.23　·　预印本提交　·　研究演示</small><a href="weights.html#node-backdoorllm">BackdoorLLM 分开评测多类后门</a><p>统一评测让训练数据、模型权重等不同干预位置可以分别比较。</p></li>
+<li><small>2023.02.20　·　预印本提交　·　研究与演示</small><a href="data.html#node-web-data">网页语料的时间差</a><p>采集者和训练者在不同时间访问同一网址，取回的训练样本可能不同。</p></li>
+<li><small>2023.05.01　·　预印本提交　·　研究与演示</small><a href="data.html#node-instruction-poison">指令微调中的大模型投毒</a><p>微调集混入受干预的指令样本后，模型在多个任务上的行为出现变化。</p></li>
+<li><small>2023.10.20　·　预印本提交　·　研究与演示</small><a href="data.html#node-nightshade">Nightshade 与图文训练材料</a><p>文生图模型对局部概念的表现变化，可能在总体评分中被忽略。</p></li>
+<li><small>2024.01.10　·　预印本提交　·　研究与演示</small><a href="weights.html#node-sleeper-agents">Sleeper Agents 与安全训练后的后门</a><p>实验构造的异常行为在一些后续安全训练中仍然保留。</p></li>
+<li><small>2024.08.23　·　预印本提交　·　研究与演示</small><a href="weights.html#node-backdoorllm">BackdoorLLM 分开评测多类后门</a><p>统一评测让训练数据、模型权重等不同干预位置可以分别比较。</p></li>
 </ol>
 <h3>2025　数据更多能否稀释风险</h3><p>预训练研究把模型规模和数据量也列为变量。解释实验结果时，应说明测试行为与训练设置，避免把单组观察当成通用规律。</p><ol class="risk-index">
-<li><small>2025.10.08　·　预印本提交　·　研究演示</small><a href="data.html#node-llm-scale">大模型预训练投毒与数据规模</a><p>在所测条件下，数据量增加时，造成异常行为所需的文档数没有同比增加。</p></li>
+<li><small>2025.10.08　·　预印本提交　·　研究与演示</small><a href="data.html#node-llm-scale">大模型预训练投毒与数据规模</a><p>在所测条件下，数据量增加时，造成异常行为所需的文档数没有同比增加。</p></li>
+</ol>
+<h3>2026　微调与工具使用连起来看</h3><p>一组研究检查底座异常会不会被微调保留，另一组追问模型行为变化会怎样影响工具调用。两组实验各有条件。</p><ol class="risk-index">
+<li><small>2026.07　·　论文发表　·　研究与演示</small><a href="weights.html#node-lora-retention">用干净数据微调后，底座的异常还在吗</a><p>干净的下游训练材料无法单独证明上游模型的异常已经消失。适配方法、底座和最终行为要配套复核。</p></li>
+<li><small>2026.07　·　论文发表　·　研究与演示</small><a href="context.html#node-agent-backdoor">微调后的助手怎样使用已有工具</a><p>同一套工具也可能因使用者换了模型而收到不同的数据。调查时要把训练和运行两个阶段的记录连起来。</p></li>
 </ol>
 <div class="note-box"><b>怎样核实</b><p>本线收录论文和研究演示。调查真实模型还要核实谁改动了材料、哪次训练采用了它、异常能否在排除检索和运行环境变化后复现。</p></div>
 <div class="row-links"><a href="data.html#node-datasheets">给数据集写说明书</a><a href="loading.html#node-mlbom">CycloneDX 1.5 引入 ML-BOM</a><a href="govern.html#node-aml-taxonomy">对抗机器学习风险有了分层术语</a></div>
@@ -190,7 +208,11 @@
 <h3>2008–2017　拿事前副本交叉检查</h3><p>独立镜像除了帮助分发，也会保留可以对照的历史副本。事故之后生成的校验值需要事前材料作参照。</p><ol class="risk-index">
 <li><small>2013.01.31　·　调查报告　·　攻击事件</small><a href="registry.html#node-rubygems-audit">RubyGems 复核仓库里的包</a><p>仓库出事后，独立镜像成了核对存量文件的依据。</p></li>
 </ol>
-<h3>2022–2024　托管平台还保管服务凭据</h3><p>模型演示应用需要调用外部服务。密钥存储受影响时，先查凭据能接触哪些资源，再查实际使用历史。</p><ol class="risk-index">
+<h3>2018–2021　初步判断会随证据改变</h3><p>PHP 项目先确认了冒名提交，后续更新修订了对受损环节的推断。调查报告也需要保存版本和日期。</p><ol class="risk-index">
+<li><small>2021.04.06　·　调查更新　·　攻击事件</small><a href="maintain.html#node-php-repo">PHP 修订对源码仓库异常提交的判断</a><p>源码仓库出现冒名提交。调查更新改变了对受损环节的判断，正式发行物和下游采用仍须另查。</p></li>
+</ol>
+<h3>2022–2024　项目归属和服务凭据</h3><p>托管平台掌握项目所有权记录，也可能保存演示应用的密钥。要先确认哪项权限受影响，再查是否上传了文件或调用了服务。</p><ol class="risk-index">
+<li><small>2023.12.04　·　复盘发布　·　攻击事件</small><a href="maintain.html#node-pypi-ownership">PyPI 复盘四个项目的所有权变更</a><p>取得托管账号可以改变项目的控制权。核对文件变动后，才知道是否需要把调查扩大到下游安装。</p></li>
 <li><small>2024.05.31　·　事件披露　·　攻击事件</small><a href="loading.html#node-spaces">Spaces 凭据事件</a><p>托管应用的密钥存储发生未授权访问，需要核查服务凭据的实际范围。</p></li>
 </ol>
 <h3>2025　危险文件和有缺陷的加载器</h3><p>两份材料分别确认了恶意序列化样本和加载器缺陷。它们没有建立共同的利用链，更没有确认模型学到了后门。</p><ol class="risk-index">
@@ -203,32 +225,56 @@
 <div class="note-box"><b>怎样核实</b><p>对照受影响的服务、文件修订、格式和运行环境。文件里的代码能否执行与模型学到了什么，要分别验证。</p></div>
 <div class="row-links"><a href="loading.html#node-safetensors">Safetensors 的早期发行</a><a href="loading.html#node-hf-scan">模型托管页面增加第三方扫描信号</a><a href="loading.html#node-torch26">PyTorch 2.6 收紧默认加载行为</a></div>
 <div class="row-links"><a href="../index.html#risk/artifact">交互筛选 ↗</a><a href="#top">章首 ↑</a></div></section>
-<section class="passage" data-book="agents" id="agent"><h2>Agent 与外部工具</h2><p class="asking">谁写的内容进入了上下文，最后谁动用了权限？</p><p>外部网页能影响回答，知识库和记忆还能跨任务留存。工具描述投毒的研究把问题推到行动之前。第三方邮件工具和技能样本进一步提醒我们，接入说明和真正运行的程序都要核对。</p>
+<section class="passage" data-book="agents" id="agent"><h2>Agent 与外部工具</h2><p class="asking">请求交给了谁，谁又能使用这份权限？</p><p>从移动程序的运行平台到语音助手选中的第三方技能，委托一直涉及接收方的身份。大模型助手还会读取外部内容、保留记忆和调用工具。每一步都要查明谁提供材料、谁能行动。</p>
+<h3>1984–2007　程序与接收平台相互审查</h3><p>1999 年的报告分析可迁移程序与主机的风险。它提供早期威胁模型，没有声称当时已经出现今天的大模型助手。</p><ol class="risk-index">
+<li><small>1999.10　·　报告发布　·　研究与演示</small><a href="access.html#node-mobile-agents">移动智能体与运行平台怎样互信</a><p>程序能在多台主机之间迁移时，接收方要辨认程序，委托方也要判断接收平台能否保护任务状态。</p></li>
+</ol>
+<h3>2008–2017　一条规则用了多少权限</h3><p>自动化服务把触发条件和动作连接起来。研究发现，一条规则需要的权限可能小于平台实际获得的权限。</p><ol class="risk-index">
+<li><small>2017.07.03　·　预印本提交　·　研究与演示</small><a href="access.html#node-ifttt">IFTTT 规则需要多大权限</a><p>自动化规则只调用一个动作，平台拿到的权限却可能覆盖更多操作。授权范围需要与任务逐项比对。</p></li>
+</ol>
+<h3>2018–2021　辨认被唤起的第三方技能</h3><p>语音助手选中了谁，交谈中又是谁在接收资料？商店审核之后，远端服务还可能改变。三篇研究分别考察这些边界。</p><ol class="risk-index">
+<li><small>2018.08　·　会议发表　·　研究与演示</small><a href="agents.html#node-skill-squatting">Alexa 语音识别与第三方技能误选</a><p>语音入口会先替用户选择第三方技能。核对实际选中的服务，才能判断请求有没有交给预期的提供者。</p></li>
+<li><small>2019.05　·　会议发表　·　研究与演示</small><a href="agents.html#node-dangerous-skills">Dangerous Skills 追问对话另一端的身份</a><p>核验范围从启动时的技能名称延伸到交谈中的服务身份。平台入口、当前发言方和数据接收方需要分别辨认。</p></li>
+<li><small>2021.02　·　会议发表　·　研究与演示</small><a href="agents.html#node-alexa-review">Alexa 技能通过审核之后</a><p>商店里审核过的条目与之后运行的服务之间存在时间差。上架记录只能说明当时的状态。</p></li>
+</ol>
 <h3>2022–2024　从当次检索到长期记忆</h3><p>外部网页可能只在一次请求里出现，知识库和长期记忆则可能反复进入任务。复查范围因此延伸到内容写入和检索的两个时点。</p><ol class="risk-index">
-<li><small>2023.02.23　·　预印本提交　·　研究演示</small><a href="context.html#node-indirect">间接提示注入</a><p>网页和文档可能夹带指令，提出任务的人与提供内容的人各有自己的意图。</p></li>
-<li><small>2024.02.12　·　预印本提交　·　研究演示</small><a href="context.html#node-poisonedrag">PoisonedRAG 与知识库投毒</a><p>外部知识库的变化能影响检索结果和答案，模型参数可以完全不变。</p></li>
-<li><small>2024.07.17　·　预印本提交　·　研究演示</small><a href="context.html#node-agentpoison">AgentPoison 与长期记忆投毒</a><p>长期记忆把此前写入的材料带到后续任务，影响模型选择的动作。</p></li>
+<li><small>2023.02.23　·　预印本提交　·　研究与演示</small><a href="context.html#node-indirect">间接提示注入</a><p>网页和文档可能夹带指令，提出任务的人与提供内容的人各有自己的意图。</p></li>
+<li><small>2024.02.12　·　预印本提交　·　研究与演示</small><a href="context.html#node-poisonedrag">PoisonedRAG 与知识库投毒</a><p>外部知识库的变化能影响检索结果和答案，模型参数可以完全不变。</p></li>
+<li><small>2024.07.17　·　预印本提交　·　研究与演示</small><a href="context.html#node-agentpoison">AgentPoison 与长期记忆投毒</a><p>长期记忆把此前写入的材料带到后续任务，影响模型选择的动作。</p></li>
 </ol>
 <h3>2025　工具描述、权限和程序实现</h3><p>研究演示、产品漏洞公告与邮件工具样本分别落在不同层面。即使使用同一套协议，也要区分描述、调用资格和实际传出的数据。</p><ol class="risk-index">
-<li><small>2025.04.01　·　演示公开　·　研究演示</small><a href="tools.html#node-tool-poison">MCP 工具描述投毒</a><p>工具的完整描述会进入模型上下文，人看到的界面可能只显示名字。</p></li>
-<li><small>2025.05.26　·　演示公开　·　研究演示</small><a href="access.html#node-mcp-github-demo">GitHub MCP 演示中的跨仓库权限</a><p>助手同时能读公开和私有内容时，权限组合可能让信息跨越仓库边界。</p></li>
+<li><small>2025.04.01　·　演示公开　·　研究与演示</small><a href="tools.html#node-tool-poison">MCP 工具描述投毒</a><p>工具的完整描述会进入模型上下文，人看到的界面可能只显示名字。</p></li>
+<li><small>2025.05.26　·　演示公开　·　研究与演示</small><a href="access.html#node-mcp-github-demo">GitHub MCP 演示中的跨仓库权限</a><p>助手同时能读公开和私有内容时，权限组合可能让信息跨越仓库边界。</p></li>
 <li><small>2025.06.11　·　公告发布　·　漏洞公告　CVE-2025-32711</small><a href="context.html#node-copilot-advisory">Microsoft 365 Copilot 信息披露公告</a><p>厂商确认指令注入带来信息披露风险，具体租户是否受影响还需审计。</p></li>
 <li><small>2025.06.13　·　公告发布　·　漏洞公告　CVE-2025-49596</small><a href="tools.html#node-mcp-inspector">MCP Inspector 的代理认证漏洞</a><p>调试代理也需要认证，风险位于 Inspector 的特定版本。</p></li>
 <li><small>2025.09.25　·　样本报告　·　样本观测</small><a href="tools.html#node-postmark-mcp">postmark-mcp 的异常收件人</a><p>第三方邮件工具包出现额外密送逻辑，投递范围要查实际邮件记录。</p></li>
 </ol>
-<h3>2026　技能说明也在分发行为</h3><p>目录里的一份说明可以要求使用者另装软件。除了审核技能包自身，还需要把它指向的程序列入核查。</p><ol class="risk-index">
+<h3>2026　说明、模型与执行记录</h3><p>技能说明可能引入外部软件，模型的变化也会影响调用。复核一项委托，需要用实际记录辨认是谁作了决定。</p><ol class="risk-index">
 <li><small>2026.02.05　·　样本报告　·　样本观测</small><a href="agents.html#node-toxicskills">ToxicSkills 调查中的恶意技能</a><p>技能说明本身可能带有恶意内容，自动告警和人工确认有不同统计口径。</p></li>
 <li><small>2026.02.10　·　样本报告　·　样本观测</small><a href="agents.html#node-claw-sample">ClawHub 上冒充常用服务的技能</a><p>一份第三方技能说明把用户引向外部程序，审查范围延伸到技能目录之外。</p></li>
+<li><small>2026.07　·　论文发表　·　研究与演示</small><a href="context.html#node-agent-backdoor">微调后的助手怎样使用已有工具</a><p>同一套工具也可能因使用者换了模型而收到不同的数据。调查时要把训练和运行两个阶段的记录连起来。</p></li>
 </ol>
-<div class="note-box"><b>怎样核实</b><p>保存当次检索材料、工具与技能修订，对照实际授权、服务端回执和数据接收方。模型提出动作并不能证明动作已经发生。</p></div>
+<div class="note-box"><b>怎样核实</b><p>核对实际选中的服务、检索材料、工具和技能版本，再查授权与执行回执。语音技能、远程工具和本地技能包各有运行方式。</p></div>
 <div class="row-links"><a href="context.html#node-agentdojo">AgentDojo 同时检查任务和安全</a><a href="tools.html#node-tool-hints">工具自称只读，能信到哪一步</a><a href="context.html#node-injection-design">把敏感动作留给执行边界</a></div>
 <div class="row-links"><a href="../index.html#risk/agent">交互筛选 ↗</a><a href="#top">章首 ↑</a></div></section>
-<section class="passage" data-book="origins" id="outage"><h2>可用性中断</h2><p class="asking">影响很广的交付故障，能据此归为攻击吗？</p><p>left-pad 撤包让一批新安装中断，Falcon 配置更新令部分运行中的设备崩溃。前者缺少预期输入，后者收到了有问题的更新。两者都说明日常分发路径也会放大故障。</p>
+<section class="passage" data-book="origins" id="outage"><h2>可用性中断</h2><p class="asking">影响很广的交付故障，能据此归为攻击吗？</p><p>两套设备可能使用相同的软件，多个应用可能依赖同一家仓库或分发服务。一份配置、一项撤包决定和一条失效的下载路径都可能打断运行。影响大小本身无法说明动机。</p>
+<h3>1984–2007　备份也会继承同一假设</h3><p>两套设备采用相同的软件，遇到超出设计假设的条件时可能同时失效。要核对组件来源，也要重验使用环境。</p><ol class="risk-index">
+<li><small>1996.07.23　·　结论公布　·　中断复盘</small><a href="build.html#node-ariane">阿丽亚娜 501 号飞行与复用软件</a><p>主备设备沿用了相同的软件。复制一套设备可以应对个别硬件故障，仍须验证两套设备共同继承的假设。</p></li>
+</ol>
 <h3>2008–2017　上游撤下预期文件</h3><p>旧缓存可以暂时掩盖撤包影响。到一个没有缓存的新环境中，才看得出原有版本还能不能完整取得。</p><ol class="risk-index">
 <li><small>2016.03.22　·　事件发生　·　中断复盘</small><a href="registry.html#node-left-pad">left-pad 撤包</a><p>作者撤下一个小包，传递依赖让许多项目无法重新安装。</p></li>
 </ol>
+<h3>2018–2021　分发服务是共同依赖</h3><p>多个站点可能共用一个分发服务。Fastly 复盘把软件部署与后来触发问题的客户配置分开记录。</p><ol class="risk-index">
+<li><small>2021.06.08　·　事件发生　·　中断复盘</small><a href="delivery.html#node-fastly">Fastly 复盘有效配置触发的中断</a><p>较早部署的软件缺陷被后来的合规配置触发。多个下游即使使用不同源站，也可能共用一条分发路径。</p></li>
+</ol>
 <h3>2022–2024　设备收到有问题的配置</h3><p>设备的软件版本可以相同，收到的配置却不同。能否还原更新窗口和内容修订，决定了能否解释不同结果。</p><ol class="risk-index">
 <li><small>2024.07.19　·　事件发生　·　中断复盘</small><a href="delivery.html#node-falcon-update">Falcon 内容配置更新故障</a><p>随时更新的配置也能使大批设备失效，复盘指向验证与参数问题。</p></li>
+</ol>
+<h3>2025　生成的文件也在发布</h3><p>特征文件按新的输入规则生成后，仍由既有软件读取。要同时核对生成端、接收端和文件到达各地的时间。</p><ol class="risk-index">
+<li><small>2025.11.18　·　事件发生　·　中断复盘</small><a href="delivery.html#node-cloudflare-config">Cloudflare 的特征文件随网络分发</a><p>服务在运行中持续接收生成的数据文件。上游生成规则改变，故障也会随文件分发扩大。</p></li>
+</ol>
+<h3>2026　索引和文件可能分别可用</h3><p>版本仍能查到，部分下载请求却失败了。跨地区查验托管和缓存记录，才能分清文件缺失和路径中断。</p><ol class="risk-index">
+<li><small>2026.09.08　·　复盘发布　·　中断复盘</small><a href="registry.html#node-pypi-files">PyPI 复盘文件下载间歇性中断</a><p>清单和索引仍然有效时，文件托管链路也能让部分安装中断。下载失败不能直接作为投毒证据。</p></li>
 </ol>
 <div class="note-box"><b>怎样核实</b><p>先查缺的是哪份文件、谁收到了哪次更新，再判断有无恶意证据。影响范围本身不能说明动机。</p></div>
 <div class="row-links"><a href="resolve.html#node-npm-lock">npm 5 自动生成锁文件</a><a href="delivery.html#node-tuf">TUF 分离更新职责</a><a href="inventory.html#node-vex">VEX 记录产品影响状态</a></div>

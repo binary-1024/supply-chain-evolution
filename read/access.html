@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f9f8f2">
   <title>身份与授权 · 软件供应链安全演进史</title>
-  <meta name="description" content="用户能做的事，Agent 可以全部代做吗？ 人、客户端、代理、资源服务与真正执行动作的后台，可能分属不同组织。早期访问控制研究提出按任务缩小权限，后来的委托协议把主体、受众和范围写进交换流程。Agent 让这些老问题在一次对话里同时出现。">
+  <meta name="description" content="用户能做的事，Agent 可以全部代做吗？ 权限可以交给一段移动的程序、一条自动化规则或一个远端服务。用户按下确认时，哪些操作获得了批准？谁能在什么地方、以什么身份继续行动？">
   <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/access.html">
   <meta property="og:title" content="身份与授权 · 软件供应链安全演进史">
   <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
-  <meta property="og:description" content="用户能做的事，Agent 可以全部代做吗？ 人、客户端、代理、资源服务与真正执行动作的后台，可能分属不同组织。早期访问控制研究提出按任务缩小权限，后来的委托协议把主体、受众和范围写进交换流程。Agent 让这些老问题在一次对话里同时出现。">
+  <meta property="og:description" content="用户能做的事，Agent 可以全部代做吗？ 权限可以交给一段移动的程序、一条自动化规则或一个远端服务。用户按下确认时，哪些操作获得了批准？谁能在什么地方、以什么身份继续行动？">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/access.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -30,12 +30,16 @@
 <h2>15　身份与授权</h2><ol>
 <li><a href="#node-least"><time>1975</time>最小权限与完整仲裁</a></li>
 <li><a href="#node-rbac"><time>1992</time>基于角色的访问控制</a></li>
+<li><a href="#node-mobile-agents"><time>1999</time>移动智能体与运行平台怎样互信</a></li>
 <li><a href="#node-oauth"><time>2012</time>OAuth 2.0 的有限委托</a></li>
 <li><a href="#node-oidc"><time>2014</time>OpenID Connect 说明身份</a></li>
+<li><a href="#node-ifttt"><time>2017</time>IFTTT 规则需要多大权限</a></li>
+<li><a href="#node-device-grant"><time>2019</time>设备授权把确认与使用分到两台设备</a></li>
 <li><a href="#node-token-exchange"><time>2020</time>令牌交换与代理关系</a></li>
 <li><a href="#node-audience"><time>2020</time>资源指示与令牌受众</a></li>
 <li><a href="#node-zero-trust"><time>2020</time>零信任架构关注资源访问</a></li>
 <li><a href="#node-issuer"><time>2022</time>授权响应标明签发方</a></li>
+<li><a href="#node-oauth-rar"><time>2023</time>OAuth 授权请求可以写明动作细节</a></li>
 <li><a href="#node-oauth-bcp"><time>2025</time>OAuth 安全实践更新</a></li>
 <li><a href="#node-agent-trace"><time>2025</time>把 Agent 的执行记录接到观测系统</a></li>
 <li><a href="#node-resource-meta"><time>2025</time>受保护资源发布元数据</a></li>
@@ -47,16 +51,20 @@
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 15 章</div>
 <h1>身份与授权</h1><p>用户能做的事，Agent 可以全部代做吗？</p></header>
-<p>人、客户端、代理、资源服务与真正执行动作的后台，可能分属不同组织。早期访问控制研究提出按任务缩小权限，后来的委托协议把主体、受众和范围写进交换流程。Agent 让这些老问题在一次对话里同时出现。</p>
-<details class="in-page"><summary>本章目录 · 16 篇</summary><ol>
+<p>权限可以交给一段移动的程序、一条自动化规则或一个远端服务。用户按下确认时，哪些操作获得了批准？谁能在什么地方、以什么身份继续行动？</p>
+<details class="in-page"><summary>本章目录 · 20 篇</summary><ol>
 <li><a href="#node-least"><time>1975</time>最小权限与完整仲裁</a></li>
 <li><a href="#node-rbac"><time>1992</time>基于角色的访问控制</a></li>
+<li><a href="#node-mobile-agents"><time>1999.10</time>移动智能体与运行平台怎样互信</a></li>
 <li><a href="#node-oauth"><time>2012.10</time>OAuth 2.0 的有限委托</a></li>
 <li><a href="#node-oidc"><time>2014.02.25</time>OpenID Connect 说明身份</a></li>
+<li><a href="#node-ifttt"><time>2017.07.03</time>IFTTT 规则需要多大权限</a></li>
+<li><a href="#node-device-grant"><time>2019.08</time>设备授权把确认与使用分到两台设备</a></li>
 <li><a href="#node-token-exchange"><time>2020.01</time>令牌交换与代理关系</a></li>
 <li><a href="#node-audience"><time>2020.02</time>资源指示与令牌受众</a></li>
 <li><a href="#node-zero-trust"><time>2020.08</time>零信任架构关注资源访问</a></li>
 <li><a href="#node-issuer"><time>2022.03</time>授权响应标明签发方</a></li>
+<li><a href="#node-oauth-rar"><time>2023.05</time>OAuth 授权请求可以写明动作细节</a></li>
 <li><a href="#node-oauth-bcp"><time>2025.01</time>OAuth 安全实践更新</a></li>
 <li><a href="#node-agent-trace"><time>2025.03.06</time>把 Agent 的执行记录接到观测系统</a></li>
 <li><a href="#node-resource-meta"><time>2025.04</time>受保护资源发布元数据</a></li>
@@ -93,6 +101,22 @@
 <a href="../index.html#node/rbac">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-mobile-agents" tabindex="-1">
+<div class="passage-top"><time datetime="1999-10">1999.10</time><small class="date-note">报告发布</small>报告<a href="#node-mobile-agents" aria-label="定位到移动智能体与运行平台怎样互信">本节链接</a></div>
+<h2>移动智能体与运行平台怎样互信</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">把一段正在执行的程序移交给另一台主机，谁在保护它的运行状态？</p><p>NIST 的报告讨论可以暂停、迁移到另一台主机并继续运行的移动智能体。报告分别考察程序对平台、平台对程序以及智能体之间的威胁。交接时既要审查接收的代码，也要核对谁能接触运行状态。</p>
+<h3>举个例子</h3><p>报价程序带着已收集的结果访问下一家服务。接收平台关心程序会使用哪些资源，委托方还关心之前的报价能否保持原样。</p>
+<div class="note-box"><b>证据边界</b><p>这是对移动代码的威胁分析，未报告真实入侵。NIST 已在 2018 年 8 月撤回该文件，这里仅用来说明当年讨论过哪些问题。现代大模型助手也未必迁移程序本身。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[439]</span><a href="https://csrc.nist.gov/pubs/sp/800/19/final" target="_blank" rel="noopener noreferrer">NIST · SP 800-19 · Mobile Agent Security，含撤回说明 ↗</a></li>
+<li><span>[440]</span><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-19.pdf" target="_blank" rel="noopener noreferrer">NIST · SP 800-19 · Mobile Agent Security，1999 年全文 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/mobile-agents">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-oauth" tabindex="-1">
 <div class="passage-top"><time datetime="2012-10">2012.10</time>规范<a href="#node-oauth" aria-label="定位到OAuth 2.0 的有限委托">本节链接</a></div>
 <h2>OAuth 2.0 的有限委托</h2>
@@ -119,6 +143,34 @@
 </ol><div class="row-links">
 <a href="../index.html#node/oidc">在图谱中打开 ↗</a>
 <a href="../index.html#compare/authorization">对照 · 权限判断 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-ifttt" tabindex="-1">
+<div class="passage-top"><time datetime="2017-07-03">2017.07.03</time><small class="date-note">预印本提交</small>论文<a href="#node-ifttt" aria-label="定位到IFTTT 规则需要多大权限">本节链接</a></div>
+<h2>IFTTT 规则需要多大权限</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">用户批准一条自动化规则，实际交出了多少权限？</p><p>Fernandes 等人研究了触发条件和动作由平台连接的自动化服务。论文报告，所分析的 IFTTT 服务通道中有 75% 使用的 OAuth 令牌权限过宽。作者据此研究怎样把权限约束到具体规则。</p>
+<h3>举个例子</h3><p>一条规则只需要读取明天的天气并打开提醒。审核时要把规则用到的动作列出来，再与服务授予的实际权限比对。</p>
+<div class="note-box"><b>证据边界</b><p>比例的单位是该研究分析的服务通道。它不表示有相同比例的用户遭到攻击，也不能套用到今天的 Agent 平台。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[385]</span><a href="https://arxiv.org/abs/1707.00405" target="_blank" rel="noopener noreferrer">E. Fernandes 等 · Decoupled-IFTTT · Constraining Privilege in Trigger-Action Platforms for the Internet of Things ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/ifttt">在图谱中打开 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-device-grant" tabindex="-1">
+<div class="passage-top"><time datetime="2019-08">2019.08</time>规范<a href="#node-device-grant" aria-label="定位到设备授权把确认与使用分到两台设备">本节链接</a></div>
+<h2>设备授权把确认与使用分到两台设备</h2>
+<p class="asking">在手机上点了允许，哪台设备能在随后使用这份权限？</p><p>IETF 发布 RFC 8628，为不便输入或缺少合适浏览器的联网设备规定授权流程。用户可以在另一台设备上完成确认。人操作的界面、申请授权的客户端与实际访问的资源因此分处不同位置。</p>
+<h3>举个例子</h3><p>会议室音箱申请读取日历，员工在手机上看到请求。确认前要辨认会议室和应用，核对它要读的是公共会议日历还是个人日历。</p>
+<div class="note-box"><b>证据边界</b><p>设备授权解决输入受限条件下的委托问题。一次账户授权不能代替以后每个高影响动作的确认，也不能据此推定所有语音助手都采用了该协议。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[391]</span><a href="https://www.rfc-editor.org/rfc/rfc8628.txt" target="_blank" rel="noopener noreferrer">IETF · RFC 8628 · OAuth 2.0 Device Authorization Grant ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/device-grant">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-token-exchange" tabindex="-1">
@@ -174,6 +226,18 @@
 <a href="../index.html#node/issuer">在图谱中打开 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
+<section class="passage" id="node-oauth-rar" tabindex="-1">
+<div class="passage-top"><time datetime="2023-05">2023.05</time>规范<a href="#node-oauth-rar" aria-label="定位到OAuth 授权请求可以写明动作细节">本节链接</a></div>
+<h2>OAuth 授权请求可以写明动作细节</h2>
+<p class="asking">“可以代付”和“可以向指定商户付这一笔”有多大差别？</p><p>RFC 9396 为 OAuth 引入结构化的授权细节。规范以付款等情境说明，客户端可以在请求中表达比一般权限名称更具体的操作条件。复核一项委托，应把请求的内容、实际批准的范围和执行记录放在一起。</p>
+<h3>举个例子</h3><p>采购人员只同意向指定商户支付一次固定金额。核查时要把批准对象和金额与最终回执对齐，知道应用有支付权限还不够。</p>
+<div class="note-box"><b>证据边界</b><p>月份取 RFC 发布记录。规范给出表达授权信息的方式，具体系统是否采用、怎样显示与执行约束仍需另查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[462]</span><a href="https://www.rfc-editor.org/rfc/rfc9396.html" target="_blank" rel="noopener noreferrer">IETF · RFC 9396 · OAuth 2.0 Rich Authorization Requests ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/oauth-rar">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-oauth-bcp" tabindex="-1">
 <div class="passage-top"><time datetime="2025-01">2025.01</time>规范<a href="#node-oauth-bcp" aria-label="定位到OAuth 安全实践更新">本节链接</a></div>
 <h2>OAuth 安全实践更新</h2>
@@ -216,7 +280,7 @@
 <section class="passage" id="node-mcp-github-demo" tabindex="-1">
 <div class="passage-top"><time datetime="2025-05-26">2025.05.26</time><small class="date-note">演示公开</small>报告<a href="#node-mcp-github-demo" aria-label="定位到GitHub MCP 演示中的跨仓库权限">本节链接</a></div>
 <h2>GitHub MCP 演示中的跨仓库权限</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#agent">Agent 与外部工具</a>
 </div>
 <p class="asking">读公开讨论和读私有资料分别合规，放在一次任务里会怎样？</p><p>Invariant Labs 演示了一个接入 GitHub MCP 的助手在处理外部内容时，可能把原本只在私有仓库中可见的信息带到公开输出。关键条件包括任务读到的资料、令牌允许的范围和输出目的地。</p>

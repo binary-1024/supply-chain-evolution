@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f9f8f2">
   <title>工具与协议 · 软件供应链安全演进史</title>
-  <meta name="description" content="同名工具换了服务端，原来的批准还算数吗？ 从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。">
+  <meta name="description" content="同名工具换了服务端，原来的批准还算数吗？ 从服务描述、浏览器自动化与语音接口，到大模型调用的工具，能力名称、实现位置和权限可以分属不同一方。记录一次调用，要把用户看到的说明和服务实际收到的请求对应起来。">
   <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/tools.html">
   <meta property="og:title" content="工具与协议 · 软件供应链安全演进史">
   <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
-  <meta property="og:description" content="同名工具换了服务端，原来的批准还算数吗？ 从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。">
+  <meta property="og:description" content="同名工具换了服务端，原来的批准还算数吗？ 从服务描述、浏览器自动化与语音接口，到大模型调用的工具，能力名称、实现位置和权限可以分属不同一方。记录一次调用，要把用户看到的说明和服务实际收到的请求对应起来。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/tools.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -28,9 +28,16 @@
 <div class="reading" data-book="agents">
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>14　工具与协议</h2><ol>
+<li><a href="#node-wsdl"><time>2001</time>WSDL 1.1 区分操作与服务端点</a></li>
+<li><a href="#node-actions-google"><time>2016</time>Google Assistant 开放第三方对话服务</a></li>
+<li><a href="#node-webdriver"><time>2018</time>WebDriver 明确浏览器的远程控制边界</a></li>
+<li><a href="#node-schema-dialogue"><time>2019</time>对话系统把服务说明作为输入</a></li>
+<li><a href="#node-openapi-31"><time>2021</time>OpenAPI 3.1 描述服务向外发起的通知</a></li>
+<li><a href="#node-webshop"><time>2022</time>WebShop 在模拟商店核对动作结果</a></li>
 <li><a href="#node-toolformer"><time>2023</time>Toolformer 学习调用时机</a></li>
 <li><a href="#node-plugins"><time>2023</time>ChatGPT 插件试验</a></li>
 <li><a href="#node-function"><time>2023</time>函数调用给出结构化参数</a></li>
+<li><a href="#node-actions-sunset"><time>2023</time>Google 结束 Conversational Actions 服务</a></li>
 <li><a href="#node-computer-use"><time>2024</time>通过图形界面使用电脑</a></li>
 <li><a href="#node-mcp"><time>2024</time>模型上下文协议公开</a></li>
 <li><a href="#node-mcp-march"><time>2025</time>MCP 加入工具注解与授权框架</a></li>
@@ -47,11 +54,18 @@
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 14 章</div>
 <h1>工具与协议</h1><p>同名工具换了服务端，原来的批准还算数吗？</p></header>
-<p>从应用内的函数调用到可以动态发现的远程服务，工具描述、实现位置和凭据逐渐分离。一段说明可能来自第三方，调用结果又会进入下一轮上下文。工具升级还可能带来新界面和新的数据去向。</p>
-<details class="in-page"><summary>本章目录 · 16 篇</summary><ol>
+<p>从服务描述、浏览器自动化与语音接口，到大模型调用的工具，能力名称、实现位置和权限可以分属不同一方。记录一次调用，要把用户看到的说明和服务实际收到的请求对应起来。</p>
+<details class="in-page"><summary>本章目录 · 23 篇</summary><ol>
+<li><a href="#node-wsdl"><time>2001.03.15</time>WSDL 1.1 区分操作与服务端点</a></li>
+<li><a href="#node-actions-google"><time>2016.12.08</time>Google Assistant 开放第三方对话服务</a></li>
+<li><a href="#node-webdriver"><time>2018.06.05</time>WebDriver 明确浏览器的远程控制边界</a></li>
+<li><a href="#node-schema-dialogue"><time>2019.09.12</time>对话系统把服务说明作为输入</a></li>
+<li><a href="#node-openapi-31"><time>2021.02.15</time>OpenAPI 3.1 描述服务向外发起的通知</a></li>
+<li><a href="#node-webshop"><time>2022.07.04</time>WebShop 在模拟商店核对动作结果</a></li>
 <li><a href="#node-toolformer"><time>2023.02.09</time>Toolformer 学习调用时机</a></li>
 <li><a href="#node-plugins"><time>2023.03.23</time>ChatGPT 插件试验</a></li>
 <li><a href="#node-function"><time>2023.06.13</time>函数调用给出结构化参数</a></li>
+<li><a href="#node-actions-sunset"><time>2023.06.13</time>Google 结束 Conversational Actions 服务</a></li>
 <li><a href="#node-computer-use"><time>2024.10.22</time>通过图形界面使用电脑</a></li>
 <li><a href="#node-mcp"><time>2024.11.25</time>模型上下文协议公开</a></li>
 <li><a href="#node-mcp-march"><time>2025.03.26</time>MCP 加入工具注解与授权框架</a></li>
@@ -66,6 +80,85 @@
 <li><a href="#node-tool-hints"><time>2026.03.16</time>工具自称只读，能信到哪一步</a></li>
 <li><a href="#node-mcp-stateless"><time>2026.07.28</time>MCP 转向无状态核心</a></li>
 </ol></details>
+<section class="passage" id="node-wsdl" tabindex="-1">
+<div class="passage-top"><time datetime="2001-03-15">2001.03.15</time>规范<a href="#node-wsdl" aria-label="定位到WSDL 1.1 区分操作与服务端点">本节链接</a></div>
+<h2>WSDL 1.1 区分操作与服务端点</h2>
+<p class="asking">接口名称没变，就能把原有数据交给这个地址吗？</p><p>W3C 发布的 WSDL 1.1 说明把消息和操作的抽象描述，与具体协议、数据格式及网络地址分开。同一个操作可以出现在不同端点。核对外部工具时，服务描述和实际接收方需要分别留证。</p>
+<h3>举个例子</h3><p>两个服务都提供查询库存的操作，一个是企业内部系统，另一个是供应商的演示站。先核对端点归属，再决定能否传入订单号。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 W3C Note 的发布日。描述文件能表示怎样调用，无法单独证明服务所有者、运行代码或数据处理承诺。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[382]</span><a href="https://www.w3.org/TR/2001/NOTE-wsdl-20010315" target="_blank" rel="noopener noreferrer">W3C · Web Services Description Language (WSDL) 1.1 · W3C Note ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/wsdl">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-actions-google" tabindex="-1">
+<div class="passage-top"><time datetime="2016-12-08">2016.12.08</time>发布<a href="#node-actions-google" aria-label="定位到Google Assistant 开放第三方对话服务">本节链接</a></div>
+<h2>Google Assistant 开放第三方对话服务</h2>
+<p class="asking">一直对着同一台音箱说话，究竟是谁在答复？</p><p>Google 宣布开发者可以为 Google Home 构建 Conversation Actions，把各自的服务通过 Google Assistant 提供给用户。对话入口由平台提供，处理某个具体请求的服务却可能由另一家机构负责。</p>
+<h3>举个例子</h3><p>听天气预报和向外部餐厅订位都通过音箱发起。订位前应明确哪家服务将收到姓名、日期和电话。</p>
+<div class="note-box"><b>证据边界</b><p>这是面向开发者的开放公告。它没有说明每个服务的权限，也不能用来判断这些入口今天是否仍在运营。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[384]</span><a href="https://developers.googleblog.com/en/start-building-actions-on-google/" target="_blank" rel="noopener noreferrer">Google · Start building Actions on Google ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/actions-google">在图谱中打开 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-webdriver" tabindex="-1">
+<div class="passage-top"><time datetime="2018-06-05">2018.06.05</time>规范<a href="#node-webdriver" aria-label="定位到WebDriver 明确浏览器的远程控制边界">本节链接</a></div>
+<h2>WebDriver 明确浏览器的远程控制边界</h2>
+<p class="asking">外部程序可以代人点按钮，谁允许它接管浏览器？</p><p>W3C 将 WebDriver 发布为推荐标准，规定自动化程序控制浏览器的远程接口。规范的安全考量建议，用户应当明确采取行动，才能启用远程控制。后来审查浏览器助手时，也要查清哪个进程控制哪段会话。</p>
+<h3>举个例子</h3><p>测试浏览器和日常办公浏览器打开了同一个报销页面。前者只用测试账户，后者已有真实登录状态。即使操作脚本相同，两次委托的影响也不同。</p>
+<div class="note-box"><b>证据边界</b><p>这里的 user agent 指浏览器。WebDriver 是自动化接口的技术前史，规范本身不负责判断自然语言指令是否可信。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[387]</span><a href="https://www.w3.org/TR/2018/REC-webdriver1-20180605/" target="_blank" rel="noopener noreferrer">W3C · WebDriver · Recommendation of 5 June 2018 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/webdriver">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/webdriver">Agent 演进树 · WebDriver 浏览器控制 ↗</a></div>
+</section>
+<section class="passage" id="node-schema-dialogue" tabindex="-1">
+<div class="passage-top"><time datetime="2019-09-12">2019.09.12</time>论文<a href="#node-schema-dialogue" aria-label="定位到对话系统把服务说明作为输入">本节链接</a></div>
+<h2>对话系统把服务说明作为输入</h2>
+<p class="asking">助手读到的服务说明，和真正执行的接口能对上吗？</p><p>Rastogi 等人在 Schema-Guided Dialogue 研究中，把不同服务的意图和槽位用自然语言描述，作为对话系统的输入。面对功能相近的服务，说明文字会参与系统对请求的理解。复核时需要保留当时使用的描述版本。</p>
+<h3>举个例子</h3><p>两家酒店服务都有“日期”字段，一家指入住日，另一家指离店日。保留当时的字段解释和送出的参数，才能判断是哪一层理解错了。</p>
+<div class="note-box"><b>证据边界</b><p>日期取预印本首次提交日，会议版见 AAAI 2020。这是任务型对话研究，不能据此认定作者演示了工具投毒，也不能把它等同于后来的 MCP。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[392]</span><a href="https://arxiv.org/abs/1909.05855" target="_blank" rel="noopener noreferrer">A. Rastogi 等 · Towards Scalable Multi-domain Conversational Agents · The Schema-Guided Dialogue Dataset, arXiv ↗</a></li>
+<li><span>[393]</span><a href="https://ojs.aaai.org/index.php/AAAI/article/view/6394" target="_blank" rel="noopener noreferrer">AAAI · The Schema-Guided Dialogue Dataset · AAAI 2020 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/schema-dialogue">在图谱中打开 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-openapi-31" tabindex="-1">
+<div class="passage-top"><time datetime="2021-02-15">2021.02.15</time>规范<a href="#node-openapi-31" aria-label="定位到OpenAPI 3.1 描述服务向外发起的通知">本节链接</a></div>
+<h2>OpenAPI 3.1 描述服务向外发起的通知</h2>
+<p class="asking">助手这次只提交了一张表，之后还有服务会主动发来消息吗？</p><p>OpenAPI 3.1.0 在接口文档顶层提供 webhooks 字段，描述使用方可能接收并选择实现的请求。读一份服务说明时，除了查看客户端主动调用的操作，还需查清服务能向哪些系统送达后续通知。</p>
+<h3>举个例子</h3><p>申请服务接受表格后会单独通知处理结果。审核时把提交地址、接收通知的系统和确认消息来源的方式分别登记。</p>
+<div class="note-box"><b>证据边界</b><p>日期取规范版本页。接口文档能够表达预期交互，不能证明具体服务启用了通知，更不能代替接收端的身份检查。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[461]</span><a href="https://spec.openapis.org/oas/v3.1.0.html" target="_blank" rel="noopener noreferrer">OpenAPI Initiative · OpenAPI Specification v3.1.0 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/openapi-31">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-webshop" tabindex="-1">
+<div class="passage-top"><time datetime="2022-07-04">2022.07.04</time>论文<a href="#node-webshop" aria-label="定位到WebShop 在模拟商店核对动作结果">本节链接</a></div>
+<h2>WebShop 在模拟商店核对动作结果</h2>
+<p class="asking">助手说“找到了”，它选中的商品真的满足全部要求吗？</p><p>Yao 等人构建 WebShop，把现实商品信息放入模拟购物网站，让语言智能体依据自然语言要求检索并选择商品。对照用户约束、候选页面和最后选定的商品，可以把看见信息与做出选择分别评估。</p>
+<h3>举个例子</h3><p>顾客要小号蓝色背包。搜索结果中有蓝色款，最后选中的规格却是大号。核验应落到商品和规格标识，不能只读助手的说明。</p>
+<div class="note-box"><b>证据边界</b><p>日期取预印本首次提交日。模拟环境中的选择结果不能证明真实商户收到了订单或发生了付款。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[396]</span><a href="https://arxiv.org/abs/2207.01206" target="_blank" rel="noopener noreferrer">S. Yao 等 · WebShop · Towards Scalable Real-World Web Interaction with Grounded Language Agents, arXiv ↗</a></li>
+<li><span>[397]</span><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/82ad13ec01f9fe44c01cb91814fd7b8c-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">NeurIPS · WebShop · NeurIPS 2022 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/webshop">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/webshop">Agent 演进树 · WebShop 模拟购物 ↗</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/webshop">Agent 评测与验证 · 商品约束匹配 ↗</a></div>
+</section>
 <section class="passage" id="node-toolformer" tabindex="-1">
 <div class="passage-top"><time datetime="2023-02-09">2023.02.09</time>论文<a href="#node-toolformer" aria-label="定位到Toolformer 学习调用时机">本节链接</a></div>
 <h2>Toolformer 学习调用时机</h2>
@@ -107,6 +200,19 @@
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/function">Agent 演进树 · Function Calling 函数调用 ↗</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/ai/#node/function">人工智能演进图谱 · 函数调用与参数生成 ↗</a></div>
 <div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/evals/#node/bfcl">Agent 评测与验证 · 函数调用的结构与执行 ↗</a></div>
+</section>
+<section class="passage" id="node-actions-sunset" tabindex="-1">
+<div class="passage-top"><time datetime="2023-06-13">2023.06.13</time>实践<a href="#node-actions-sunset" aria-label="定位到Google 结束 Conversational Actions 服务">本节链接</a></div>
+<h2>Google 结束 Conversational Actions 服务</h2>
+<p class="asking">一项依赖平台转交的服务停用后，旧授权和待办怎样处理？</p><p>Google 将 6 月 13 日列为 Conversational Actions 的终止日。通过这条路径提供的自定义对话体验不再向用户或开发者开放。一个服务即便仍能独立运行，原来的调用入口也可能随平台决定而关闭。</p>
+<h3>举个例子</h3><p>原先通过音箱向第三方订餐的用户发现入口消失。迁移前先向原服务核实订单，再处理旧账户绑定，避免重复下单。</p>
+<div class="note-box"><b>证据边界</b><p>这是已公告的服务退役，范围限定在 Conversational Actions。Google 另列了不受该安排影响的其他路径。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[398]</span><a href="https://developers.google.com/assistant/ca-sunset" target="_blank" rel="noopener noreferrer">Google · Conversational Actions sunset overview ↗</a></li>
+<li><span>[384]</span><a href="https://developers.googleblog.com/en/start-building-actions-on-google/" target="_blank" rel="noopener noreferrer">Google · Start building Actions on Google ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/actions-sunset">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-computer-use" tabindex="-1">
 <div class="passage-top"><time datetime="2024-10-22">2024.10.22</time>发布<a href="#node-computer-use" aria-label="定位到通过图形界面使用电脑">本节链接</a></div>
@@ -153,7 +259,7 @@
 <section class="passage" id="node-tool-poison" tabindex="-1">
 <div class="passage-top"><time datetime="2025-04-01">2025.04.01</time><small class="date-note">演示公开</small>报告<a href="#node-tool-poison" aria-label="定位到MCP 工具描述投毒">本节链接</a></div>
 <h2>MCP 工具描述投毒</h2>
-<div class="risk-meta"><b>研究演示</b>
+<div class="risk-meta"><b>研究与演示</b>
 <a href="risks.html#agent">Agent 与外部工具</a>
 </div>
 <p class="asking">仅仅让模型看见一个工具的描述，会改变其他工具的使用吗？</p><p>Invariant Labs 在公开演示中研究了 MCP 工具描述中的指令性文字如何影响模型的选择。应用会把服务提供者写的说明交给模型，用户界面却可能仅展示工具名。人和模型实际读到的内容可能不同。</p>
@@ -164,6 +270,7 @@
 </ol><div class="row-links">
 <a href="../index.html#node/tool-poison">在图谱中打开 ↗</a>
 <a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
 <a href="../index.html#compare/poison">对照 · 投毒层次 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
@@ -233,6 +340,7 @@
 </ol><div class="row-links">
 <a href="../index.html#node/postmark-mcp">在图谱中打开 ↗</a>
 <a href="../index.html#tour/poison">路线 · 识别投毒 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-mcp-code" tabindex="-1">
@@ -287,6 +395,7 @@
 <a href="../index.html#node/tool-hints">在图谱中打开 ↗</a>
 <a href="../index.html#tour/first">路线 · 跨越七十年 ↗</a>
 <a href="../index.html#tour/toolchain">路线 · 工具接入 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
 <a href="../index.html#compare/authorization">对照 · 权限判断 ↗</a>
 <a href="../index.html#case/readonly">案例 · 只读查询 ↗</a>
 <a href="#top">章首 ↑</a></div>

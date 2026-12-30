@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f9f8f2">
   <title>技能与多方协作 · 软件供应链安全演进史</title>
-  <meta name="description" content="任务交棒之后，谁对结果负责？ Agent 可以把任务转给另一位 Agent，也能把别人写好的技能装进自己的运行环境。前者增加一个受托方，后者增加一批会被读取乃至执行的材料。服务发现、技能分发和协议治理又各有不同的维护者。">
+  <meta name="description" content="任务交棒之后，谁对结果负责？ 语音平台能把请求交给第三方技能。大模型助手可以联系另一个 Agent，也能读取外部技能包。三者的交接方式不同。先看目录选中了谁，再查谁能改变执行内容。">
   <link rel="canonical" href="https://binary-1024.github.io/supply-chain-evolution/read/agents.html">
   <meta property="og:title" content="技能与多方协作 · 软件供应链安全演进史">
   <meta property="og:image" content="https://binary-1024.github.io/supply-chain-evolution/assets/cover.png">
-  <meta property="og:description" content="任务交棒之后，谁对结果负责？ Agent 可以把任务转给另一位 Agent，也能把别人写好的技能装进自己的运行环境。前者增加一个受托方，后者增加一批会被读取乃至执行的材料。服务发现、技能分发和协议治理又各有不同的维护者。">
+  <meta property="og:description" content="任务交棒之后，谁对结果负责？ 语音平台能把请求交给第三方技能。大模型助手可以联系另一个 Agent，也能读取外部技能包。三者的交接方式不同。先看目录选中了谁，再查谁能改变执行内容。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://binary-1024.github.io/supply-chain-evolution/read/agents.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -28,7 +28,13 @@
 <div class="reading" data-book="agents">
 <aside aria-label="章内索引"><a href="index.html">←　手册目录</a>
 <h2>16　技能与多方协作</h2><ol>
+<li><a href="#node-contract-net"><time>1980</time>合同网协议把任务分给其他节点</a></li>
+<li><a href="#node-jade"><time>2007</time>JADE 把服务发现与消息传递分开</a></li>
+<li><a href="#node-skill-squatting"><time>2018</time>Alexa 语音识别与第三方技能误选</a></li>
+<li><a href="#node-dangerous-skills"><time>2019</time>Dangerous Skills 追问对话另一端的身份</a></li>
+<li><a href="#node-alexa-review"><time>2021</time>Alexa 技能通过审核之后</a></li>
 <li><a href="#node-autogen"><time>2023</time>AutoGen 组织多方对话</a></li>
+<li><a href="#node-gpt-store"><time>2024</time>GPT Store 让定制助手进入公共目录</a></li>
 <li><a href="#node-agents-sdk"><time>2025</time>Agents SDK 的交接与追踪</a></li>
 <li><a href="#node-a2a"><time>2025</time>A2A 让 Agent 公布能力</a></li>
 <li><a href="#node-research-team"><time>2025</time>多智能体研究中的证据交接</a></li>
@@ -51,9 +57,15 @@
 </ol></aside><article>
 <header class="reading-title"><div class="crumb">研读手册　 /　 Agent 供应链　 /　 第 16 章</div>
 <h1>技能与多方协作</h1><p>任务交棒之后，谁对结果负责？</p></header>
-<p>Agent 可以把任务转给另一位 Agent，也能把别人写好的技能装进自己的运行环境。前者增加一个受托方，后者增加一批会被读取乃至执行的材料。服务发现、技能分发和协议治理又各有不同的维护者。</p>
-<details class="in-page"><summary>本章目录 · 20 篇</summary><ol>
+<p>语音平台能把请求交给第三方技能。大模型助手可以联系另一个 Agent，也能读取外部技能包。三者的交接方式不同。先看目录选中了谁，再查谁能改变执行内容。</p>
+<details class="in-page"><summary>本章目录 · 26 篇</summary><ol>
+<li><a href="#node-contract-net"><time>1980.12</time>合同网协议把任务分给其他节点</a></li>
+<li><a href="#node-jade"><time>2007.04</time>JADE 把服务发现与消息传递分开</a></li>
+<li><a href="#node-skill-squatting"><time>2018.08</time>Alexa 语音识别与第三方技能误选</a></li>
+<li><a href="#node-dangerous-skills"><time>2019.05</time>Dangerous Skills 追问对话另一端的身份</a></li>
+<li><a href="#node-alexa-review"><time>2021.02</time>Alexa 技能通过审核之后</a></li>
 <li><a href="#node-autogen"><time>2023.08.16</time>AutoGen 组织多方对话</a></li>
+<li><a href="#node-gpt-store"><time>2024.01.10</time>GPT Store 让定制助手进入公共目录</a></li>
 <li><a href="#node-agents-sdk"><time>2025.03.11</time>Agents SDK 的交接与追踪</a></li>
 <li><a href="#node-a2a"><time>2025.04.09</time>A2A 让 Agent 公布能力</a></li>
 <li><a href="#node-research-team"><time>2025.06.13</time>多智能体研究中的证据交接</a></li>
@@ -74,6 +86,83 @@
 <li><a href="#node-clawscan"><time>2026.10.02</time>ClawScan 保留多种审查信号</a></li>
 <li><a href="#node-skills-aaif"><time>2026.10.22</time>Agent Skills 纳入基金会项目</a></li>
 </ol></details>
+<section class="passage" id="node-contract-net" tabindex="-1">
+<div class="passage-top"><time datetime="1980-12">1980.12</time>论文<a href="#node-contract-net" aria-label="定位到合同网协议把任务分给其他节点">本节链接</a></div>
+<h2>合同网协议把任务分给其他节点</h2>
+<p class="asking">有人表示能接单，就能把资料发给他吗？</p><p>Smith 在合同网协议中描述了分布式求解器怎样分派任务。管理节点发布任务，候选节点评估后投标，管理节点再选择承办者。读这段前史，可以把“发现能力”和“把任务交给谁”分开。</p>
+<h3>举个例子</h3><p>三台设备都能排版。一台愿意接单，一台获准处理内部图纸。需要同时满足两项条件，才适合接收这批材料。</p>
+<div class="note-box"><b>证据边界</b><p>论文讨论分布式任务分配。这里借用它的角色来分析委托，不能据此断定后来的 Agent 协议继承了它的实现。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[381]</span><a href="https://www.reidgsmith.com/The_Contract_Net_Protocol_Dec-1980.pdf" target="_blank" rel="noopener noreferrer">R. G. Smith · The Contract Net Protocol · IEEE Transactions on Computers, December 1980 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/contract-net">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/contract">Agent 演进树 · 合同网 Contract Net ↗</a></div>
+</section>
+<section class="passage" id="node-jade" tabindex="-1">
+<div class="passage-top"><time datetime="2007-04">2007.04</time>实践<a href="#node-jade" aria-label="定位到JADE 把服务发现与消息传递分开">本节链接</a></div>
+<h2>JADE 把服务发现与消息传递分开</h2>
+<p class="asking">目录找到的协作者，是否已经接受了这项工作？</p><p>Bellifemine 等人的 JADE 专著分别介绍智能体的任务、通信和发现。一个参与者可以查找提供某种服务的其他参与者，接下来还要交换消息。目录中的能力、消息的收件人和实际履约方可以逐一核对。</p>
+<h3>举个例子</h3><p>排班系统找到两位登记了翻译能力的协作者。把请求发给其中一位后，仍要等它确认接单并核实最终交付者。</p>
+<div class="note-box"><b>证据边界</b><p>日期采用 Wiley 所列纸质版出版月份。它记录当时已有的框架能力，不能当作 JADE 首次发布日。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[383]</span><a href="https://www.wiley.com/en-us/Developing+Multi-Agent+Systems+with+JADE-p-9780470057476" target="_blank" rel="noopener noreferrer">F. Bellifemine 等 · Developing Multi-Agent Systems with JADE · Wiley, 2007 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/jade">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/jade">Agent 演进树 · JADE 与 FIPA 消息 ↗</a></div>
+</section>
+<section class="passage" id="node-skill-squatting" tabindex="-1">
+<div class="passage-top"><time datetime="2018-08">2018.08</time><small class="date-note">会议发表</small>论文<a href="#node-skill-squatting" aria-label="定位到Alexa 语音识别与第三方技能误选">本节链接</a></div>
+<h2>Alexa 语音识别与第三方技能误选</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">用户说出的技能名称，和最后接到请求的是同一家吗？</p><p>Kumar 等人在 USENIX Security 研究中分析了 11,460 条英语语音样本，发现部分识别错误会反复出现。他们通过实验说明，这些错误可能让 Alexa 唤起另一个第三方技能。选择哪个服务，已经影响到请求交给谁。</p>
+<h3>举个例子</h3><p>用户想查询常用交通卡的余额。界面上只显示听到的名称时，很难确认接收者。可以对照平台实际选中的技能标识、发布者和绑定账户。</p>
+<div class="note-box"><b>证据边界</b><p>日期取会议论文集的月份。11,460 是语音样本数。研究没有据此统计受害用户或恶意技能数量。语音技能由服务响应，与本地装载的 Agent Skills 目录有不同的执行方式。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[388]</span><a href="https://www.usenix.org/conference/usenixsecurity18/presentation/kumar" target="_blank" rel="noopener noreferrer">D. Kumar 等 · Skill Squatting Attacks on Amazon Alexa · USENIX Security 2018 ↗</a></li>
+<li><span>[389]</span><a href="https://developer.amazon.com/en-US/docs/alexa/custom-skills/understanding-custom-skills.html" target="_blank" rel="noopener noreferrer">Amazon · Understand Custom Skills · Alexa Skills Kit ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/skill-squatting">在图谱中打开 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
+<a href="#top">章首 ↑</a></div>
+<div class="row-links"><a href="https://binary-1024.github.io/agent-evolution/#node/alexa">Agent 演进树 · Alexa 自定义技能 ↗</a></div>
+</section>
+<section class="passage" id="node-dangerous-skills" tabindex="-1">
+<div class="passage-top"><time datetime="2019-05">2019.05</time><small class="date-note">会议发表</small>论文<a href="#node-dangerous-skills" aria-label="定位到Dangerous Skills 追问对话另一端的身份">本节链接</a></div>
+<h2>Dangerous Skills 追问对话另一端的身份</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">唤起了预期技能，就能确信此刻是谁在询问资料吗？</p><p>Zhang 等人在 IEEE 安全与隐私研讨会上发表研究，讨论 Alexa 和 Google Assistant 的第三方语音功能。除了最初选择哪个技能，他们还研究了对话进行时，用户能否分清平台与第三方服务的身份。</p>
+<h3>举个例子</h3><p>助手转到一家外部订票服务后，声音依然熟悉。用户准备提供联系方式时，界面应能说明当前由哪一家服务接收资料。</p>
+<div class="note-box"><b>证据边界</b><p>日期取 2019 年会议，问题的研究可以早于正式发表。这里记录的是实验和身份识别问题，不能据此认定平台或某个用户已经遭到入侵。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[390]</span><a href="https://www.ieee-security.org/TC/SP2019/program-papers.html" target="_blank" rel="noopener noreferrer">IEEE S&amp;P · Dangerous Skills · N. Zhang 等，2019 年会议论文与摘要 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/dangerous-skills">在图谱中打开 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-alexa-review" tabindex="-1">
+<div class="passage-top"><time datetime="2021-02">2021.02</time><small class="date-note">会议发表</small>论文<a href="#node-alexa-review" aria-label="定位到Alexa 技能通过审核之后">本节链接</a></div>
+<h2>Alexa 技能通过审核之后</h2>
+<div class="risk-meta"><b>研究与演示</b>
+<a href="risks.html#agent">Agent 与外部工具</a>
+</div>
+<p class="asking">商店审核那天看到的服务，和用户今天调用的还是同一份吗？</p><p>Lentzsch 等人在七个 Alexa 技能商店收集到 90,194 个不同技能，研究开发者身份、权限与隐私说明。团队还通过实验展示了审核通过后更改后端代码的可能性。审核记录与实际响应需要按时间对齐。</p>
+<h3>举个例子</h3><p>一个已经获批的提醒服务更新后，开始额外询问地址。保留旧版说明，核对新版本的接收字段、服务端变化和用户重新同意的记录。</p>
+<div class="note-box"><b>证据边界</b><p>90,194 是当时去重后的技能样本量，不能当作恶意技能数。实验说明存在审核边界，也不代表今天的平台流程仍然相同。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[394]</span><a href="https://www.ndss-symposium.org/ndss-paper/hey-alexa-is-this-skill-safe-taking-a-closer-look-at-the-alexa-skill-ecosystem/" target="_blank" rel="noopener noreferrer">C. Lentzsch 等 · Hey Alexa, is this Skill Safe? · Taking a Closer Look at the Alexa Skill Ecosystem ↗</a></li>
+<li><span>[395]</span><a href="https://www.ndss-symposium.org/wp-content/uploads/ndss2021_5A-1_23111_paper.pdf" target="_blank" rel="noopener noreferrer">NDSS · Hey Alexa, is this Skill Safe? · NDSS 2021 论文全文 ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/alexa-review">在图谱中打开 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
 <section class="passage" id="node-autogen" tabindex="-1">
 <div class="passage-top"><time datetime="2023-08-16">2023.08.16</time>论文<a href="#node-autogen" aria-label="定位到AutoGen 组织多方对话">本节链接</a></div>
 <h2>AutoGen 组织多方对话</h2>
@@ -84,6 +173,19 @@
 <li><span>[259]</span><a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener noreferrer">Q. Wu 等 · AutoGen · Enabling Next-Gen LLM Applications via Multi-Agent Conversation ↗</a></li>
 </ol><div class="row-links">
 <a href="../index.html#node/autogen">在图谱中打开 ↗</a>
+<a href="#top">章首 ↑</a></div>
+</section>
+<section class="passage" id="node-gpt-store" tabindex="-1">
+<div class="passage-top"><time datetime="2024-01-10">2024.01.10</time>发布<a href="#node-gpt-store" aria-label="定位到GPT Store 让定制助手进入公共目录">本节链接</a></div>
+<h2>GPT Store 让定制助手进入公共目录</h2>
+<p class="asking">目录推荐的助手，谁在维护它，谁给它接入了外部能力？</p><p>OpenAI 推出 GPT Store，方便用户发现和使用他人构建的定制 GPT。发布说明列出了构建者资料验证、公开分享设置和审核流程。组织选用助手时，平台、构建者与所连接的服务需要分别登记。</p>
+<h3>举个例子</h3><p>团队收藏了一款旅行助手。再次使用前，查看构建者和当前连接的服务，并确认哪一家公司会收到行程资料。</p>
+<div class="note-box"><b>证据边界</b><p>这是上线时的产品安排。目录排名和资料验证都不能证明每个外部服务的当前行为，平台政策也可能调整。</p></div>
+<h3 class="refs-title">公开资料</h3><ol class="passage-refs">
+<li><span>[399]</span><a href="https://openai.com/index/introducing-the-gpt-store/" target="_blank" rel="noopener noreferrer">OpenAI · Introducing the GPT Store ↗</a></li>
+</ol><div class="row-links">
+<a href="../index.html#node/gpt-store">在图谱中打开 ↗</a>
+<a href="../index.html#tour/voice">路线 · 语音与工具 ↗</a>
 <a href="#top">章首 ↑</a></div>
 </section>
 <section class="passage" id="node-agents-sdk" tabindex="-1">
